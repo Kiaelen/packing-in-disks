@@ -10,6 +10,12 @@
 
 The target uses open planar regions and an isometric equivalence for each piece. The bridge recovers the first local coordinate and the square of the second from two distances, so reflection symmetry handles either sign of the second coordinate. It proves equivalence between containment of the open interior in the open disk and containment of the closed body in the closed disk. Negative candidate radii are treated via `Real.toNNReal`, as in the upstream statement. The conclusion is `IsLeast`, including the matching construction.
 
+### How the square port differs from the paper
+
+The [first single-file check](https://github.com/Kiaelen/packing-in-disks/actions/runs/52084550081) reached the judge's 60-minute limit. This port keeps the same statement and geometric argument. It uses a smaller subdivision with 4,637 leaves. The two local estimates use half-widths of 1/100 and 7/400, split into six and fourteen intervals respectively for the derivative bounds. All interval comparisons still use exact arithmetic in Lean. The [paper and its modular proof](../twelve-squares/) retain their original 6,130 leaves and narrower neighborhoods.
+
+### Reproducing the checks
+
 For a local source check, use the upstream `lean` directory with its original toolchain, Lake file and manifest. Copy a solution to `Solution.lean` and run
 
     lake exe cache get
