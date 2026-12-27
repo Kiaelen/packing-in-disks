@@ -39,8 +39,9 @@ The following certificates cover the least radius. Each was verified locally aga
 | --- | --- | --- | --- |
 | Four hexagons | [52079128452](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079128452) | [Certificate](certificates/hexincir-4-optimal.certificate.json) | [Contribution](submissions/hexincir-4.json) |
 | Five hexagons | [52079133578](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079133578) | [Certificate](certificates/hexincir-5-optimal.certificate.json) | [Contribution](submissions/hexincir-5.json) |
+| Twelve squares | [52099596464](https://github.com/Kiaelen/packing-in-disks/actions/runs/52099596464) | [Certificate](certificates/squincir-12-optimal.certificate.json) | [Contribution](submissions/squincir-12.json) |
 
-To verify, use [PackingArena-Verify at the certification revision](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16). From its root, in a Python virtual environment, run the following commands with `ARENA` set to the absolute path of this directory. The owner and Sigstore checks need network access.
+The two hexagon runs used [PackingArena-Verify at 456059a](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16). The square run used [revision 9f8f36f](https://github.com/Darkstorme697/PackingArena-Verify/tree/9f8f36f25d1382319d4e5c9544b5d4e02ed35302). The revisions differ only in data for other cases. From the root of either checkout, in a Python virtual environment, run the following commands with `ARENA` set to the absolute path of this directory. The owner and Sigstore checks need network access.
 
 ```sh
 python -m pip install --require-hashes -r requirements-certificates.txt
@@ -48,7 +49,7 @@ python tools/check_certificates.py --owners "$ARENA/certificates"
 python -m packing_verify "$ARENA/submissions"
 ```
 
-Both runs used the verifier at commit `456059aa74a010998c5d2f521776c8af2d651a16`. The signed verdicts name Lean default, Lean paranoid, con-leche, con-ron, lean4lean and nanoda. For each submission the authorization to publish under CC BY 4.0 is limited to the catalogue metadata (value, bound and link). It does not extend to the source code or manuscript.
+All three signed verdicts name Lean default, Lean paranoid, con-leche, con-ron, lean4lean and nanoda. For each submission the authorization to publish under CC BY 4.0 is limited to the catalogue metadata (value, bound and link). It does not extend to the source code or manuscript.
 
 ## Source notices
 
