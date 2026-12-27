@@ -34,6 +34,8 @@ The Python drivers invoke Lean. The proofs do not depend on Python results. Each
 
 The [single-file ports](arena/) use the open sets and arbitrary Euclidean isometries of Packing Arena. They target that project's separate toolchain. The proofs of rigidity, capacity and the variable-size assertion are in the modular projects above.
 
+The four- and five-hexagon minimum-radius results have passed the Packing Arena judge. [Signed certificates and verification instructions](arena/README.md#certificates) are available. The catalogue decides whether to register a submission.
+
 ## Papers and provenance
 
 Run `pdflatex -no-shell-escape -halt-on-error main.tex` three times from the relevant `paper` directory. Each uses `amsart` with the references in the source, a single vector figure, and no custom class or external programs. The PDFs were checked using TeX Live 2025.

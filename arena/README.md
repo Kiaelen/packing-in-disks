@@ -22,6 +22,23 @@ For a full independent check use the upstream Linux judge on the pinned verifier
 
 The manual [certification workflow](../.github/workflows/packing-arena.yml) calls the published Packing Arena workflow. It is limited to the project owner's manual request on this repository's main branch. It requests read access to this repository's contents, an OIDC token and permission to write attestations for the selected job only. It passes no personal credentials or inherited secrets. Successful signatures are public and permanent. [Workflow runs](https://github.com/Kiaelen/packing-in-disks/actions/workflows/packing-arena.yml) and certificate files, when available, are distinct from a listing in the problem catalogue.
 
+The following certificates cover the least radius. Each was verified locally against the signed case, statement hash, Git commit and file hash. The verifier's signature and personal owner checks also passed. The certificates do not establish priority, uniqueness or paper correctness.
+
+| Case | GitHub run | Signed file | Submission with paper link |
+| --- | --- | --- | --- |
+| Four hexagons | [52079128452](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079128452) | [Certificate](certificates/hexincir-4-optimal.certificate.json) | [Contribution](submissions/hexincir-4.json) |
+| Five hexagons | [52079133578](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079133578) | [Certificate](certificates/hexincir-5-optimal.certificate.json) | [Contribution](submissions/hexincir-5.json) |
+
+To verify, use [PackingArena-Verify at the certification revision](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16). From its root, in a Python virtual environment, run the following commands with `ARENA` set to the absolute path of this directory. The owner and Sigstore checks need network access.
+
+```sh
+python -m pip install --require-hashes -r requirements-certificates.txt
+python tools/check_certificates.py --owners "$ARENA/certificates"
+python -m packing_verify "$ARENA/submissions"
+```
+
+Both runs used the verifier at commit `456059aa74a010998c5d2f521776c8af2d651a16`. The signed verdicts name Lean default, Lean paranoid, con-leche, con-ron, lean4lean and nanoda. For each submission the authorization to publish under CC BY 4.0 is limited to the catalogue metadata (value, bound and link). It does not extend to the source code or manuscript.
+
 ## Source notices
 
 The upstream definitions are included under their original notice. Each file selects the definitions needed for its case, adds imports and includes a separate mathematical proof and interface lemmas. See the [Apache 2.0 license](licenses/Apache-2.0.txt) for the Formal Conjectures material and [the MIT notice](licenses/PackingArena-MIT.txt) for the verifier repository. Original sources are [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/Wikipedia/SquarePacking.lean) and [Packing Arena](https://github.com/Darkstorme697/PackingArena-Verify/blob/456059aa74a010998c5d2f521776c8af2d651a16/lean/Definitions.lean).

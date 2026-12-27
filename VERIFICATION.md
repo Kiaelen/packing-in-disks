@@ -23,8 +23,11 @@ Run the following commands from the repository root using Python 3.9+ and its st
     python twelve-squares/checks/replay.py
     python twelve-squares/checks/verify.py
     python twelve-squares/checks/circle_score.py
+    python twelve-squares/checks/weights.py
 
-The first reconstructs 17 exact Bernstein inequalities for the five-tile proof. The two square interval programs use different subdivisions, derivative enclosures and trigonometric bounds. The first uses fixed-point intervals of scale 10²⁰ and alternating series. The second uses a quadtree with a different angle test. Neither supplies results to Lean. The last program generates the twelve-square optimum using exact integer geometry in tenths of the radius, validates every vertex and every pair, then prints the center and half-edge representation on a grid of step 10⁻⁹.
+The first reconstructs 17 exact Bernstein inequalities for the five-tile proof. The two square interval programs use different subdivisions, derivative enclosures and trigonometric bounds. The first uses fixed-point intervals of scale 10²⁰ and alternating series. The second uses a quadtree with a different angle test. Neither supplies results to Lean. The program `circle_score.py` generates the twelve-square optimum using exact integer geometry in tenths of the radius, validates every vertex and every pair, then prints the center and half-edge representation on a grid of step 10⁻⁹.
+
+The enclosures in Section 3 of the square paper are proved by `wt127_box` and `wt57_box` in [Geometric.lean](twelve-squares/lean/Geometric.lean). The fixed-point replay can return a slightly wider interval for the first weight. To reproduce both printed bounds directly, [weights.py](twelve-squares/checks/weights.py) solves the two derivative equations with exact rational arithmetic and encloses each square root between consecutive multiples of 10⁻³⁰.
 
 ## Reading the papers
 
