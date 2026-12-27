@@ -1,5 +1,8 @@
-"""Independent replay. No imports from the search or primary checker.
-Uses interval-valued corner potentials and their first and second derivatives.
+"""Directed-interval replay of the square estimates at scale 10^20.
+
+The published tight weight bounds are separate Lean lemmas. This program
+recomputes its own enclosures and uses only those in the covering proof.
+It imports no data from the search, the Lean proof, or the quadtree check.
 """
 
 from math import isqrt
@@ -274,10 +277,13 @@ check(T.a - H.a > pct(57).b)  # the whole square misses this circle
 b57 = diff(H, H, True)[0] / (-diff(H, H, True, r57)[0])
 rings.append((pct(57), b57))
 check(all(w.a > 0 for r, w in rings + first))
-print("stationary weights", b57, b127)
+print("fixed-point weights at scale 10^20: b_0.57", b57, "b_1.27", b127)
 alpha = integral(H, H, 2)
 beta = integral(T, H, 2)
 check(alpha.a > beta.b)
+# Verify the strict score enclosures printed in Section 3.2.
+check(89245369564079 * 10**6 < alpha.a <= alpha.b < 89245369564081 * 10**6)
+check(33917131560308 * 10**6 < beta.a <= beta.b < 33917131560309 * 10**6)
 print("reference scores", alpha, beta, flush=True)
 
 
@@ -334,8 +340,6 @@ def test_curve(low, high):
     y = R(low, high)
     if local(y):
         return True
-    if y.b > pct(120).a:
-        return False
     x = bound(y)
     if integral(x, y, 2).a > beta.b:
         return True
@@ -402,4 +406,4 @@ check(
 if __name__ == "__main__":
     cover(1)
     cover(2)
-    print("Independent replay passed.")
+    print("Directed-interval replay passed.")

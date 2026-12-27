@@ -20,7 +20,7 @@ def run(args,env):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--batch',type=int,default=4,help='maximum numerical modules per build invocation')
+    parser.add_argument('--batch',type=int,default=1,help='maximum numerical modules per build invocation')
     parser.add_argument('--replay',action='store_true',help='also recheck compiled declarations with Lean.Environment.replay')
     parser.add_argument('--audit-only',action='store_true',help='replay a complete build without rebuilding it')
     parser.add_argument('--packages',help='optional Lake package overrides file for preinstalled dependencies')
@@ -42,16 +42,27 @@ def main():
         run(lake+['build','+DiskScore'],env)
         report=run(lake+['env','lean','-s32768','Twelve.lean'],env)
         report += run(lake+['env','lean','-s32768','DiskScore.lean'],env)
-        for t in ['DiskScore.greatest_score','DiskScore.equal_at_optimum','least_radius','unique_packing','exact_capacity','least_squared','first_verified','second_verified']:
+        public=['DiskScore.greatest_score','DiskScore.equal_at_optimum','DiskScore.unique_at_optimum',
+                'least_radius','unique_packing','exact_capacity','least_squared','first_verified','second_verified']
+        for t in public:
             m=re.search(r"'Twelve\."+re.escape(t)+r"' depends on axioms:\s*\[([^\]]+)\]",report)
             if m is None or {x.strip() for x in m[1].split(',')}!={'propext','Classical.choice','Quot.sound'}:
                 raise SystemExit('Unexpected dependencies for '+t)
-        print('All eight public axiom reports checked.',flush=True)
+        print(f'All {len(public)} public axiom reports checked.',flush=True)
     if args.replay or args.audit_only:
         def replay(names):
             log=run(lake+['env','lean','-s32768','--run','Audit.lean']+names,env)
             if sorted(re.findall(r'^OK (\w+) ',log,re.M))!=sorted(names):
                 raise SystemExit('Missing replay result')
+            expected={'Arithmetic':{'Twelve.Ang.go._unsafe_rec','Twelve.Ang.visit._unsafe_rec'},
+                      'Geometric':{'Twelve.Outer.Box.newton._unsafe_rec'}}
+            allowed=sorted((n,s) for n in names for s in expected.get(n,()))
+            if sorted(re.findall(r'^SKIP (\w+) (\S+)',log,re.M))!=allowed:
+                raise SystemExit('Unexpected change in compiler-generated helpers')
+            counts=re.findall(r'^OK (\w+) \((\d+) checked, (\d+) unsafe or partial skipped\)',log,re.M)
+            if sorted(n for n,_,_ in counts)!=sorted(names) or any(
+                int(total)<1 or int(skipped)!=len(expected.get(n,())) for n,total,skipped in counts):
+                raise SystemExit('Unexpected replay counts')
         for n in base:replay([n])
         groups=list(chunks(cases,2))
         with ThreadPoolExecutor(max_workers=args.batch) as pool:

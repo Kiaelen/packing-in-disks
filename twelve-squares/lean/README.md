@@ -16,8 +16,10 @@ The 1997 construction is credited to Erich Friedman in [Squares in Circles, entr
 | `Twelve.unique_packing` | A common rotation and a permutation match both the closed squares and their interiors |
 | `Twelve.least_squared` | The least squared radius is 5 in local coordinates |
 | `Twelve.exact_capacity` | 12 is the largest possible cardinality at squared radius 5 |
+| `Twelve.first_verified`, `Twelve.second_verified` | The counting and sharp score inequalities on the continuous domain |
 | `Twelve.DiskScore.greatest_score d` | The maximum possible minimum side in a unit disk is √5/5 |
 | `Twelve.DiskScore.equal_at_optimum` | All twelve squared side lengths equal 1/5 at equality |
+| `Twelve.DiskScore.unique_at_optimum` | After centering and scaling by √5, one rotation and one permutation identify all twelve closed tiles and interiors with the reference array |
 
 [DiskScore.lean](DiskScore.lean) uses arbitrary nonzero half-edge vectors and does not assume equal sizes. It inscribes congruent smaller squares, rescales the disk and applies the unit-square result. If an original square were strictly larger, the inscribed square could slide a positive distance while staying optimal. This would contradict the finite set of permissible offsets in the classification.
 
@@ -30,7 +32,7 @@ lake exe cache get
 python check.py --batch 1
 ```
 
-The optional Python 3.9+ driver uses only the standard library. It schedules Lake builds in batches, runs Lean on the two root files and checks all eight axiom reports. Reduce the batch size if memory is tight. No Python package or script supplies a lemma to Lean. The following commands are sufficient for a Lean-only build on a machine with enough memory.
+The optional Python 3.9+ driver uses only the standard library. It schedules Lake builds in batches, runs Lean on the two root files and checks all nine axiom reports. The default batch size is one. No Python package or script supplies a lemma to Lean. The following commands are sufficient for a Lean-only build on a machine with enough memory.
 
 ```sh
 lake exe cache get
@@ -64,4 +66,4 @@ After a successful build this replays local declarations with `Lean.Environment.
 | E | 284 | 8 | [0,1.09] |
 | Total | 6,130 | 59 | |
 
-Leaf counts include exclusions, local estimates, and reductions to the curve. The separate Python checkers in the research bundle use different partitions and angle enclosures. They are useful cross-checks and are unnecessary for the Lean build.
+Leaf counts include exclusions, local estimates and reductions to the curve. The release includes [the axiom and replay log](Verification.txt). The driver checks the three named compiler helpers against an explicit list, rejects unexpected skips, and requires a replay result for every module. The separate directed-interval calculation and numerical cross-check in the research bundle are unnecessary for the Lean build.

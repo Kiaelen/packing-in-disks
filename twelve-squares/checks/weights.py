@@ -1,10 +1,17 @@
-"""Enclose the two unknown arc weights from the displayed derivative equations.
+"""Check the stationary weights and the reference scores using rational intervals.
 
 This does not import or execute the released checkers. All rational operations
-are exact. Only the square roots are rounded, to adjacent multiples of 10^-30.
+are exact. Square roots use a 10^-30 mesh. Arctangents are enclosed by
+alternating sums. The two score checks use disk segments and avoid the
+four-corner primitives of the main interval code.
 """
 from fractions import Fraction as Q
 from math import isqrt
+
+
+def require(condition):
+    if not condition:
+        raise ArithmeticError("a reference value failed its enclosure")
 
 
 def data(entries):
@@ -18,15 +25,15 @@ c = data([(18, 3738938098), (95, 76935855), (97, 191269751),
           (110, 300520443), (112, -144343689), (113, -8279523065),
           (114, 13368422375)])
 for r in c:
-    assert sum(w for t, w in c.items() if t >= r) > 0
-assert sum(w if r > 1 else -w for r, w in c.items()) == Q(".1179580636")
+    require(sum(w for t, w in c.items() if t >= r) > 0)
+require(sum(w if r > 1 else -w for r, w in c.items()) == Q(".1179580636"))
 
 
 def h(r, high):
     scale = 10**30
     p = (r*r-1)*scale**2
     n = isqrt(p.numerator // p.denominator)
-    assert n*n <= p < (n+1)**2
+    require(n*n <= p < (n+1)**2)
     return Q(n + high, scale)
 
 
@@ -36,10 +43,10 @@ def tangent(high):
 
 
 r0 = Q("1.27")
-assert tangent(False) > 0
-assert 1/r0 > 1/(2*h(r0, False))
+require(tangent(False) > 0)
+require(1/r0 > 1/(2*h(r0, False)))
 b127 = tuple(tangent(t) / (1/r0 - 1/(2*h(r0, not t))) for t in (False, True))
-assert Q(".274282195192168739") < b127[0] < b127[1] < Q(".274282195192168741")
+require(Q(".274282195192168739") < b127[0] < b127[1] < Q(".274282195192168741"))
 
 
 def central(high):
@@ -50,7 +57,62 @@ def central(high):
 
 
 b57 = tuple(map(central, (False, True)))
-assert Q(".137195403321634918") < b57[0] < b57[1] < Q(".137195403321634924")
+require(Q(".137195403321634918") < b57[0] < b57[1] < Q(".137195403321634924"))
 for name, (lo, hi) in [("b127", b127), ("b57", b57)]:
     scale = 10**26
     print(name, (lo*scale//1, -(-hi*scale//1)), "/ 10^26")
+
+
+def atan_bounds(x):
+    require(0 < x < Q(53,100))
+    s, power = Q(0), x
+    for n in range(64):
+        s += power/(2*n+1)
+        power *= -x*x
+    require(0 < power/129 < Q(1,10**36))
+    return s, s + power/129
+
+
+f,g = atan_bounds(Q(1,5)),atan_bounds(Q(1,239))
+pi = (16*f[0]-4*g[1],16*f[1]-4*g[0])
+require(pi[0] < pi[1] and pi[1]-pi[0] < Q(1,10**45))
+
+
+def cap(r):
+    require(0 < r and r*r < 2)
+    if r<1:
+        return ((0,0),(0,0))
+    require(r>1)
+    lo,hi = h(r,False),h(r,True)
+    # phi = arctan(h). The area in T is the sector less a triangle.
+    xlo,xhi = (1-hi)/(1+hi),(1-lo)/(1+lo)
+    phi = (pi[0]/4-atan_bounds(xhi)[1],pi[1]/4-atan_bounds(xlo)[0])
+    return phi,((r*r*phi[0]-hi)/2,(r*r*phi[1]-lo)/2)
+
+
+angles = {r:(v,v) for r,v in b.items()}
+angles[Q(".57")]=b57
+angles[Q("1.27")]=b127
+disks = {r:(v,v) for r,v in c.items()}
+
+
+def accumulate(bounds, values, coeff):
+    products = tuple(x*y for x in values for y in coeff)
+    bounds[0]+=min(products)
+    bounds[1]+=max(products)
+
+
+P,T = [0,0],[0,0]
+for kind,prices in enumerate((angles,disks)):
+    for r,coeff in prices.items():
+        segment = cap(r)[kind]
+        quadrant = tuple(t/2 if kind==0 else t*r*r/4 for t in pi)
+        central_mass = (quadrant[0]-2*segment[1],quadrant[1]-2*segment[0])
+        require(min(central_mass) > 0 and min(segment) >= 0)
+        accumulate(P,central_mass,coeff)
+        accumulate(T,segment,coeff)
+
+require(Q(".89245369564079") < P[0] < P[1] < Q(".89245369564081"))
+require(Q(".33917131560308") < T[0] < T[1] < Q(".33917131560309"))
+for name,(lo,hi) in (("alpha",P),("beta",T)):
+    print(name,lo*10**23//1,-(-hi*10**23//1)," / 10^23")

@@ -1,6 +1,12 @@
-"""Exact certificate for 12 freely oriented unit squares in a disk. Python >=3.9."""
+"""Secondary fixed-point numerical cross-check for twelve unit squares.
 
-from math import isqrt, asin
+Uses a quadtree, inverse-sine bracketing, and a derived absolute error
+budget for rounded rectangle values at scale D = 10^16. See replay.py for
+the directed-interval covering proof. The Lean proof uses neither script.
+Python 3.9 or newer is sufficient.
+"""
+
+from math import isqrt, asin, factorial
 from functools import lru_cache
 from collections import Counter
 
@@ -12,7 +18,7 @@ P = 15707963267948966  # pi/2 within 1/D, checked below
 
 def require(ok):
     if not ok:
-        raise ArithmeticError("certificate check failed")
+        raise ArithmeticError("fixed-point cross-check failed")
 
 
 # Fixed point closed intervals with denominator D.
@@ -151,7 +157,7 @@ def coefficients():
     for n, v in w.items():
         require(v.l > 0 and v.h - v.l <= 100)
         if n in (57, 127):
-            print("arc", n, v.l, v.h)
+            print("fixed-point arc weight", n, (v.l, v.h), "/ 10^16")
     return w, c
 
 
@@ -218,8 +224,10 @@ def curvature(fn):
 
 print("curvature", curvature(local_inner), curvature(local_outer))
 
-# Certified inverse sine. Floating point only suggests a bracket.
+# Inverse sine. Floating point only suggests a bracket.
 Q = D**3
+SINE_ERR = 60
+ANGLE_ERR = 16
 
 
 def sin_approx(z):
@@ -232,9 +240,17 @@ def sin_approx(z):
     return s
 
 
-from math import factorial
-
+# Every Taylor recurrence multiplier is at most (P/D)^2/6 < 1/2,
+# so each term is in error by less than 2/Q. The first term is exact.
+# The first omitted term is at most 2^53/53! < 1/Q.
+require(P + 1 < 2 * D and P**2 < 3 * D**2)
 require(2**53 * Q < factorial(53))
+require(25 * 2 + 1 < SINE_ERR)
+
+
+def midpoint(lo, hi):
+    require(0 <= lo <= hi <= P + 1 and hi - lo <= 2 * ANGLE_ERR)
+    return (lo + hi) // 2
 
 
 @lru_cache(maxsize=400000)
@@ -243,34 +259,38 @@ def angle(a, r):
         return 0
     if a >= r:
         return P
-    z = round(asin(a / r) * D)
+    z = max(0, min(P, round(asin(a / r) * D)))
     lo, hi = 0, P + 1
     for k in (8, 64, 1024):
         l = max(0, z - k)
         h = min(P + 1, z + k)
-        if l < P and (l == 0 or (sin_approx(l) + 60) * r < a * Q):
+        if l < P and (l == 0 or (sin_approx(l) + SINE_ERR) * r < a * Q):
             lo = l
-        if h >= P or (sin_approx(h) - 60) * r > a * Q:
+        if h >= P or (sin_approx(h) - SINE_ERR) * r > a * Q:
             hi = max(h, P + 1) if h >= P else h
-        if hi - lo <= 32:
-            return (lo + hi) // 2
-    while hi - lo > 32:
+        if hi - lo <= 2 * ANGLE_ERR:
+            return midpoint(lo, hi)
+    while hi - lo > 2 * ANGLE_ERR:
         m = (lo + hi) // 2
+        require(m < P)  # Below pi/2, where sine is increasing.
         v = sin_approx(m) * r - a * Q
-        require(abs(v) > 60 * r)
+        require(abs(v) > SINE_ERR * r)
         if v < 0:
             lo = m
         else:
             hi = m
-    return (lo + hi) // 2
+    return midpoint(lo, hi)
 
 
 def components(weights):
+    # The discarded width is explicitly charged in rectangle_error().
     return [(n * (D // 100), w.l) for n, w in weights.items()]
 
 
-arcsA = components({n: weight(v) for n, v in A.items()})
+WA = {n: weight(v) for n, v in A.items()}
+arcsA = components(WA)
 arcsB = components(W)
+arc_upper = {n * (D // 100): w.h for n, w in W.items()}
 discs = components(C)
 
 
@@ -312,11 +332,46 @@ def value(x, y):
     return rect(x - H, x + H, y - H, y + H, arcsB, discs)
 
 
-# Conservative error in a rectangle value (scaled by D).
-ERR = 100000
+def ceil_ratio(a, b):
+    return -(-a // b)
+
+
+def rectangle_error(arcs, areas):
+    """Absolute error in units of 1/D, including all four corners."""
+    require(D % 10**10 == 0 and all(0 < n <= 200 for n in (*arcs, *areas)))
+    require(all(w.l == w.h for w in areas.values()))
+    # Machin's identity above gives |P - D*pi/2| < 1. The signed angle
+    # primitive is a sum of two angles minus pi/2. Its magnitude before
+    # rounding is at most pi/2 < 2 radians. Thus dropping the interval
+    # width in a weight w costs at most 2*(w.h-w.l) scaled units.
+    angular = 2 * ANGLE_ERR + 1
+    # The unsaturated primitive is (a*sqrt(r^2-a^2) + r^2*angle)/2.
+    # Here a <= r <= 2 in real units. The square-root floor costs < 1
+    # unit before multiplying by a. Charge a further unit for the final
+    # division. The saturated quarter disk uses P and one division.
+    primitive_err = 1 + ceil_ratio(2 + 4 * ANGLE_ERR, 2)
+    quarter_err = 1 + ceil_ratio(4, 2)
+    area = max(1, 2 * primitive_err + quarter_err)
+    # Split w_lower*f_rounded - w_true*f_true at w_lower*f_true.
+    # The integer products are summed exactly until rect's final floor.
+    weighted = angular * sum(abs(w.l) for w in arcs.values())
+    weighted += area * sum(abs(w.l) for w in areas.values())
+    dropped = 2 * sum(w.h - w.l for w in arcs.values())
+    return 1 + 4 * dropped + ceil_ratio(4 * weighted, D)
+
+
+# cut and credit each involve P and one effective floor. The two
+# consecutive positive divisions used in cut give the same floor as one
+# division by the product. Opposite rounding of the two terms is allowed.
+cut_err = 1 + ceil_ratio(sum(A.values()) + bonus, 3 * 10**10)
+credit_err = 1 + ceil_ratio(4 * bonus, 3 * 10**10)
+COUNT_ERR = rectangle_error(WA, {}) + cut_err + credit_err
+SCORE_ERR = rectangle_error(W, C)
+require(max(COUNT_ERR, SCORE_ERR) < 100000)  # Regression test only.
+print("derived errors in units of 10^-16", "count", COUNT_ERR, "score", SCORE_ERR)
 alpha = value(H, H)
 beta = value(3 * H, H)
-require(alpha > beta + 2 * ERR)
+require(alpha > beta + 2 * SCORE_ERR)
 print("scores", alpha, beta)
 total = 4 * P * sum(list(A.values()) + [bonus]) // 10**10
 cut = total // 12
@@ -329,7 +384,7 @@ def small_count(x, X, y, Y):
     v = rect(X - H, x + H, Y - H, y + H, arcsA, [])
     if X * X + Y * Y <= D * D:
         v += credit
-    return v > cut + ERR
+    return v > cut + COUNT_ERR
 
 
 def explore(test, stop=32):
@@ -387,7 +442,7 @@ def edge(x, X, y, Y):
         n = int(y - H <= h and Y + H >= l) + int(y - H <= -l and Y + H >= -h)
         m = int(Y - H <= l and y + H >= h) + int(Y - H <= -h and y + H >= -l)
         lo += m * w * D // h
-        hi += n * ((w + 100) * D // l + 1)
+        hi += n * (arc_upper[r] * D // l + 1)
     for r, w in discs:
         if a >= r:
             continue
@@ -410,7 +465,7 @@ def deriv(x, X, y, Y):
 def enclosed(x, X, y, Y, target):
     if X - x >= D or Y - y >= D:
         return False
-    return rect(X - H, x + H, Y - H, y + H, arcsB, discs) > target + 2 * ERR
+    return rect(X - H, x + H, Y - H, y + H, arcsB, discs) > target + 2 * SCORE_ERR
 
 
 def big_count(x, X, y, Y):
@@ -430,7 +485,7 @@ def big_count(x, X, y, Y):
         return False
     u = (x + X) // 2
     v = (y + Y) // 2
-    return (value(u, v) - target - 2 * ERR) * D > gx.mag() * (X - u) + gy.mag() * (
+    return (value(u, v) - target - 2 * SCORE_ERR) * D > gx.mag() * (X - u) + gy.mag() * (
         Y - v
     )
 
@@ -454,7 +509,7 @@ def boundary():
         gy = deriv(y, Y, x, X)
         if gx is not None and gy is not None:
             f = gy - gx * (I(y + H, Y + H) / I(x + H, X + H))
-            if (value(u, v) - beta - 2 * ERR) * D > f.mag() * (Y - v) + gx.mag():
+            if (value(u, v) - beta - 2 * SCORE_ERR) * D > f.mag() * (Y - v) + gx.mag():
                 return
         if depth > 34:
             print("unresolved boundary", v, value(u, v) - beta)
@@ -469,4 +524,4 @@ def boundary():
 if __name__ == "__main__":
     boundary()
     explore(big_count)
-    print("Certificate verified.")
+    print("Fixed-point numerical cross-check passed.")

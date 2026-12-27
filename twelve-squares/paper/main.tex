@@ -1,8 +1,9 @@
 \documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amssymb,mathtools,booktabs,graphicx,array}
-\usepackage[letterpaper,includeheadfoot,hmargin=1.32in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.18in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={Twelve unit squares in a disk},pdfauthor={},pdfsubject={Discrete geometry}}
@@ -35,8 +36,8 @@ least four centers into the concentric unit disk. The second has two
 different sharp minima, one for each class of centers. A computer-assisted
 argument in two real variables proves the required estimates. We also
 determine the maximum minimum side length for twelve squares of possibly
-unequal sizes in a unit disk and show that equality forces all sides to
-be equal. The results are formalized in Lean~4.
+unequal sizes in a unit disk. Equality forces the same array, scaled
+uniformly. We formalize both results in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -56,8 +57,8 @@ up to rotation about the disk center and relabeling. The maximum number
 of unit squares in a disk of radius $\sqrt5$ is twelve.
 \end{theorem}
 
-The following formulation allows the side lengths to vary, as in the
-optimization problem in \cite{minmax}.
+The next formulation also covers the minimum-side objective in
+\cite{minmax}, allowing the side lengths to vary independently.
 
 \begin{corollary}\label{cor:score}
 Among packings of twelve squares in a disk of radius one, the greatest
@@ -166,10 +167,11 @@ small circle centered there, their interiors cut out four disjoint open
 quarter circles. The endpoints must coincide cyclically. This fixes a
 common pair of orthogonal axes, so the four squares form $[-1,1]^2$
 after rotation. A $T$ square has a unique nearest point to $O$, a
-vertex at distance one. It belongs to the closed central block. If it
-were in the interior of the block, nearby interior points of the outer
-square off the two coordinate axes would lie inside an inner square.
-The vertex must therefore be a side midpoint. The two edges there go
+vertex at distance one. It belongs to the closed central block. A point
+of the unit circle in $(-1,1)^2$ has two nonzero coordinates and hence
+lies inside an inner square. If the vertex lay there, so would interior
+points of the outer square arbitrarily close to it. Thus the vertex is
+a side midpoint. The two edges there go
 radially outward and tangentially in one of two directions, by the local
 coordinates $[1,2]\times[0,1]$. Exactly eight positions are available
 and all are needed.
@@ -192,7 +194,9 @@ original square. Each displacement gives an optimal packing. But in a
 frame parallel to that moving square, either signed coordinate of its
 center relative to the disk center must belong to
 $\{-3/2,-1/2,1/2,3/2\}$ by the equality classification. A continuously
-varying coordinate cannot do so.
+varying coordinate cannot do so. Thus every side equals $1/\sqrt5$.
+Theorem~\ref{thm:twelve} now identifies the rescaled packing with the
+cross, up to one rotation and a relabeling. Scaling back proves the claim.
 \end{proof}
 
 \section{Constructing the measures}\label{sec:data}
@@ -245,23 +249,25 @@ $\frac{d}{dy}G(X(y),y)|_{y=1/2}=0$, then $G_x(P)=0$. Explicitly,
 The coefficient of $b_{1.27}$ in the first equation is strictly
 negative since $1.27>2/\sqrt3$. Once this weight is fixed, the
 coefficient of $b_{0.57}$ in the second equation is $-1/0.57$.
-Thus the two weights are uniquely determined. Outward rounding as in
-Section~\ref{sec:checks} gives
+Thus the two weights are uniquely determined. In \texttt{Geometric.lean},
+the lemmas \texttt{wt127\_box} and \texttt{wt57\_box} bracket the square
+roots between consecutive multiples of $10^{-28}$ and use rational
+arithmetic to prove
 \[
 \begin{aligned}
  .274282195192168739&\le b_{1.27}\le .274282195192168741,\\
  .137195403321634918&\le b_{0.57}\le .137195403321634924 .
 \end{aligned}
 \]
-In particular both weights are positive. By symmetry $G_y(P)=G_x(P)$.
-The same arithmetic gives
+Both weights are positive. By symmetry $G_y(P)=G_x(P)$.
+The interval calculation in Section~\ref{sec:checks} proves
+$\alpha>\beta$ via the bounds
 \[
 \begin{aligned}
  .89245369564079&<\alpha<.89245369564081,\\
- .33917131560308&<\beta<.33917131560309,
+ .33917131560308&<\beta<.33917131560309.
 \end{aligned}
 \]
-so $\alpha>\beta$.
 
 
 \section{Evaluating a square}\label{sec:eval}
@@ -328,11 +334,18 @@ zero and the relevant outside limits at a switch, and decline this derivative te
 $|a|=r$ is possible at a tangency. In that event the direct rectangle
 bound in Section~\ref{sec:cover} remains available.
 
-The first-order bounds apply across branch changes by continuity and
-piecewise differentiation along line segments or the boundary arc.
-Each cut is a line or a circle, so a path has finitely many pieces unless
-it follows a cut. In that case its tangential derivative agrees with the
-restriction of either adjacent smooth formula wherever used.
+Continuity lets us sum the first-order bounds over smooth pieces of
+a segment or boundary arc. In corner coordinates
+$(a,b)=(x+\epsilon,y+\eta)$ with $\epsilon,\eta=\pm\half$, the arc lies on
+\[
+ (a+\half-\epsilon)^2+(b+\half-\eta)^2=5 .
+\]
+It meets each line cut and each circle $a^2+b^2=r^2$ in at most two
+points, since $r<\sqrt5$ even for the concentric upper-right corner.
+A segment can follow a line cut. On $a=0$ or $b=0$ the signed primitive
+vanishes identically, so both smooth restrictions have tangential
+derivative zero. At saturation the clipped area derivative is continuous,
+and the angular test declines boxes with a possible singular derivative.
 
 
 \section{Covering the admissible positions}\label{sec:cover}
@@ -369,8 +382,7 @@ or the analogous midpoint bound with
 Round each midpoint down to the fixed-point grid. At a curve midpoint
 $z$, use a common rectangle from an outward enclosure of $X(z)$ to
 lower-bound $f(z)$, and use the full enclosure of $X(J)$ for the
-derivative. The initial box gives $y\le1.09$, so a guard at $1.20$
-in the implementation is redundant. If a curve test is inconclusive,
+derivative. If a curve test is inconclusive,
 bisect the height interval. In the general planar subdivision, bisect
 the longer side. Away from the local tests every accepted score
 comparison is strict.
@@ -411,9 +423,12 @@ For $0\le a\le r$ the code uses
 \]
 It checks $z<1/2$ and encloses the alternating series by the partial sums
 through powers $51$ and $53$. The same routine gives $\pi/2$ at $a=r=1$.
-All trigonometric comparisons thus reduce to integer arithmetic. Intervals for the two
-starred coefficients are obtained by solving the derivative equations
-with the corner rules. Strict comparisons use separated interval endpoints.
+All trigonometric comparisons thus reduce to integer arithmetic.
+The program solves both derivative equations afresh. Its enclosure for
+$b_{1.27}$ is $[27428219519216873763,27428219519216874198]/10^{20}$,
+slightly wider than the Lean bound. It uses its own intervals throughout.
+The script \texttt{weights.py} checks the printed weight bounds on a
+$10^{-30}$ square-root mesh and checks both scores using circular segments.
 
 \begin{center}\small
 \begin{tabular}{lrr}
@@ -431,13 +446,15 @@ point arguments in Section~\ref{sec:cover} complete the proof of
 Lemma~\ref{lem:est}.
 
 \subsection{Cross-check and discovery}
-The companion \texttt{verify.py} uses a quadtree, direct line-intersection
-derivatives, a sine series to check angle brackets and a different local
-radius. It cross-checks the preceding argument.
-Both implementations were written in the same research session.
-The weights were found by sampled linear programming, refining near
-low-score positions. Floating-point optimization plays no role in
-validating the final certificate.
+The secondary program \texttt{verify.py} is a fixed-point numerical
+cross-check. It uses a quadtree, derivatives from line intersections
+and a sine series to check angle brackets. In units of $10^{-16}$ the
+midpoint angle error is at most $16$. The program accounts for
+weight widths and truncations at all four corners, giving error bounds
+of $1389$ for the counting comparison and $2133$ per second-measure
+score. Neither the directed-interval proof nor the Lean proof depends on
+this program. We found the weights by sampled linear programming,
+refining near low-score positions.
 
 \section{Formal verification}\label{sec:lean}
 \subsection{Statement}
@@ -462,7 +479,10 @@ equivalent to
 The parameter $s>0$ imposes only the inequality $4\|u\|^2\ge s^2$ on
 each tile. The theorems \texttt{greatest\_score} and
 \texttt{equal\_at\_optimum} give the maximum $\sqrt5/5$ and the
-identity $4\|u\|^2=1/5$ for every tile at this maximum.
+identity $4\|u\|^2=1/5$ for every tile at this maximum. Finally,
+\texttt{unique\_at\_optimum} identifies the closed tiles and their
+interiors with those of the cross after $z\mapsto\sqrt5(z-d)$,
+one common rotation and a permutation.
 
 \subsection{How finite computations prove continuous inequalities}
 \texttt{Geometric.lean} proves the angular budget using integration of
@@ -502,8 +522,9 @@ Total & 6,130 & 59\\
 \end{center}
 Each split has two children sharing the same cut. Checked leaf propositions
 include exclusions, local estimates and reductions to the boundary. Closed
-arithmetic uses \texttt{decide +kernel}. No Python output, native evaluation
-axiom or assumed inequality occurs in the final theorem.
+arithmetic uses \mbox{\texttt{decide +kernel}}. Python generated the subdivision
+trees as Lean source. The final theorems rely on no unverified Python
+output, native evaluation axiom or assumed inequality.
 
 \subsection{Local estimates in the formalization}
 The local proofs differ from the Hessian tests used by
@@ -545,9 +566,9 @@ This proves strict decrease on the left and strict increase on the
 right, as required for the outer minimum.
 
 \section*{Reproducibility and disclosure}
-The Lean~4.24.0 sources, the pinned Mathlib dependency and instructions
-for checking the results are available in the
-\href{https://github.com/Kiaelen/packing-in-disks/tree/main/twelve-squares}{companion repository}.
+The Lean~4.24.0 project, Mathlib revision, scripts and verification
+instructions are available at
+\url{https://github.com/Kiaelen/packing-in-disks/tree/main/twelve-squares}.
 The main theorems use only propositional extensionality, classical choice
 and quotient soundness beyond the kernel's type theory.
 OpenAI Codex agents developed the argument, implemented the formalization
@@ -578,7 +599,8 @@ project notes and formal proofs for one through eight squares.
 R. Sadaka and Astra, \emph{Nine unit squares in a circle},
 Lean~4 proof and supporting files, December 2026.
 \href{https://doi.org/10.5281/zenodo.25568852}{doi:10.5281/zenodo.25568852},
-\href{https://github.com/RoySadaka/nine-squares-in-a-circle/tree/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3}{repository snapshot}.
+\href{https://github.com/RoySadaka/nine-squares-in-a-circle/tree/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3}{GitHub
+\texttt{RoySadaka/nine-squares-in-a-circle}, commit \texttt{3d97d2ef}}.
 
 \bibitem{r68}
 ShaneZhang, \emph{Strict bounds for packing 68 unit squares in a circle},
@@ -588,9 +610,9 @@ preprint and weighted annulus certificate, 2026.
 
 \bibitem{minmax}
 MinMax Arena, \emph{Tilted equal squares in a circle}, case $n=12$.
-\href{https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2}{Problem statement}
-and \href{https://github.com/lshhhhhhh/minmaxarena.com/blob/09bf69f50a7f0006772eb31e21dd14a5c1cda700/records/tilted-squares-in-circle.json}{record file}
-(accessed December 27, 2026).
+Problem statement and record (accessed December 27, 2026).\par\raggedright
+\url{https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2}\par
+\url{https://github.com/lshhhhhhh/minmaxarena.com/blob/09bf69f50a7f0006772eb31e21dd14a5c1cda700/records/tilted-squares-in-circle.json}
 \end{thebibliography}
 
 \end{document}

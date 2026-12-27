@@ -6,13 +6,13 @@ Checked on 27 December 2026 with Lean 4.24.0. The proof projects pin Mathlib com
 | --- | ---: | ---: | ---: | --- |
 | Four regular hexagons | 19 | 7 | 264 | [Log](four-hexagons/verification.txt) |
 | Five regular hexagons | 26 | 7 | 454 | [Log](five-hexagons/verification.txt) |
-| Twelve squares, including variable sides | 69 | 8 | 19,781 | [Log](twelve-squares/verification.txt) |
+| Twelve squares, including variable sides | 69 | 9 | 19,782 | [Log](twelve-squares/verification.txt) |
 
 ## What each check means
 
 1. Lake builds each project from Lean source. The mathematical statements have no external certificate hypotheses. Imported declarations from Lean and its libraries are trusted. See the top-level declarations linked from the [release overview](README.md).
 2. The checker invokes Lean on the theorem files and parses `#print axioms` for each audited statement. This tests the dependencies of the theorem. Reading the definitions is still essential to assess whether they express the intended mathematics.
-3. The optional `Audit.lean` driver uses `Lean.Environment.replay` on local module data with the imported environment. This is a repeated check with the same kernel. Counts include compiler-generated declarations and are per module. Three partial compiler helpers in the square project were skipped by this replay driver. Their names are in the log. The original source build and theorem checks passed. For the square result the original clean 68-module build was followed by a separate compilation and replay of `DiskScore` against the same proof. The provided driver includes both in one invocation.
+3. The optional `Audit.lean` driver uses `Lean.Environment.replay` on local module data with the imported environment. This is a repeated check with the same kernel. Counts include compiler-generated declarations and are per module. Three partial compiler helpers in the square project were skipped by this replay driver. Their names are in the log. The fresh square build covers all 69 modules. The 68 dependencies of the revised `DiskScore` were byte-identical to the previously replayed objects. The new `DiskScore` replay checked all 42 of its declarations. The provided driver runs the whole check in one invocation.
 4. The single-file [Arena ports](arena/) use a separate version of Lean and different definitions of packing. Their role is to connect the stated least radii to those exact definitions. A successful local compilation is distinct from a certificate issued by the Arena judge.
 
 ## Independent arithmetic checks
@@ -25,9 +25,9 @@ Run the following commands from the repository root using Python 3.9+ and its st
     python twelve-squares/checks/circle_score.py
     python twelve-squares/checks/weights.py
 
-The first reconstructs 17 exact Bernstein inequalities for the five-tile proof. The two square interval programs use different subdivisions, derivative enclosures and trigonometric bounds. The first uses fixed-point intervals of scale 10²⁰ and alternating series. The second uses a quadtree with a different angle test. Neither supplies results to Lean. The program `circle_score.py` generates the twelve-square optimum using exact integer geometry in tenths of the radius, validates every vertex and every pair, then prints the center and half-edge representation on a grid of step 10⁻⁹.
+The first reconstructs 17 exact Bernstein inequalities for the five-tile proof. For the square estimates, `replay.py` uses directed intervals at scale 10²⁰ and alternating series. A secondary numerical cross-check, `verify.py`, uses a quadtree. It derives absolute error bounds of 1,389 units for the count comparison and 2,133 units per score at scale 10¹⁶. Neither supplies results to Lean. The program `circle_score.py` generates the twelve-square optimum using exact integer geometry in tenths of the radius, validates every vertex and every pair, then prints the center and half-edge representation on a grid of step 10⁻⁹.
 
-The enclosures in Section 3 of the square paper are proved by `wt127_box` and `wt57_box` in [Geometric.lean](twelve-squares/lean/Geometric.lean). The fixed-point replay can return a slightly wider interval for the first weight. To reproduce both printed bounds directly, [weights.py](twelve-squares/checks/weights.py) solves the two derivative equations with exact rational arithmetic and encloses each square root between consecutive multiples of 10⁻³⁰.
+The enclosures in Section 3 of the square paper are proved by `wt127_box` and `wt57_box` in [Geometric.lean](twelve-squares/lean/Geometric.lean) using a square-root mesh of 10⁻²⁸. The fixed-point replay returns a slightly wider interval for the first weight. To reproduce both printed bounds directly, [weights.py](twelve-squares/checks/weights.py) solves the two derivative equations with exact rational arithmetic and encloses each square root between consecutive multiples of 10⁻³⁰. It also verifies both reference scores independently using circular segments.
 
 ## Reading the papers
 

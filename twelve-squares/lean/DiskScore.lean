@@ -263,7 +263,62 @@ theorem equal_at_optimum {d : Point} {c u : Fin 12 → Point}
   unfold s
   linarith [sq_sqrt (show 0 ≤ (5:ℝ) by norm_num)]
 
+/-- An optimal layout is the reference cross after centering the disk,
+dilating by √5, and applying one common rotation and one relabelling.
+The equivalence holds for the closed tiles and for their interiors. -/
+theorem unique_at_optimum {d : Point} {c u : Fin 12 → Point}
+    (p : Layout d (√5/5) c u) :
+    ∃ t : ℝ, ∃ σ : Equiv.Perm (Fin 12), ∀ i z,
+      (hit (c i) (u i) z ↔
+        (cross (σ i)).closed (frame t (grow √5 (z-d)))) ∧
+      (inside (c i) (u i) z ↔
+        (cross (σ i)).inside (frame t (grow √5 (z-d)))) := by
+  let s : ℝ := √5/5
+  have hs : 0 < s := p.1
+  have inv : 1/s = √5 := by
+    apply (div_eq_iff hs.ne').mpr
+    unfold s
+    linarith [sq_sqrt (show 0 ≤ (5:ℝ) by norm_num)]
+  have hs2 : s^2 = 1/5 := by
+    unfold s
+    rw [div_pow,sq_sqrt (by norm_num : (0:ℝ) ≤ 5)]
+    norm_num
+  choose r θ hr hu using fun i => decompose hs (u i) (p.2.1 i)
+  have hv (i) : u i = vec (s/2) (θ i) := by
+    have he := equal_at_optimum p i
+    rw [hu,norm_vec] at he
+    have hri : r i = s/2 := by nlinarith [hr i]
+    rw [hu,hri]
+  have hz (a : ℝ) (x : Point) : slide a 0 x = x := by
+    have h : frame (-a) (0,0) = (0 : Point) := by ext <;> simp [frame]
+    rw [slide,h,add_zero]
+  have hp := inscribe p (fun _ => s/2) θ (fun _ => 0) hv (by
+    intro i
+    change s * (1/2 + |(0:ℝ)|) ≤ s/2
+    rw [abs_zero,add_zero]
+    exact le_of_eq (by ring))
+  change WorldPacking (grow (1/s) d)
+    (fun i => slide (θ i) 0 (grow (1/s) (c i))) θ (1/s) at hp
+  simp only [inv,hz] at hp
+  obtain ⟨t,σ,h⟩ := Twelve.unique_packing hp
+  refine ⟨t,σ,?_⟩
+  intro i z
+  have hc (w : Point) : grow s (grow √5 w) = w := inv ▸ grow_inv hs w
+  have hd : grow √5 z - grow √5 d = grow √5 (z-d) := by
+    apply Prod.ext <;> simp only [grow,Prod.fst_sub,Prod.snd_sub] <;> ring
+  have hh := scale_hit (θ := θ i) hs (show 0 < s/2 by positivity)
+    (grow √5 z) (grow √5 (c i))
+  have hi := scale_inside (θ := θ i) hs (show 0 < s/2 by positivity)
+    (grow √5 z) (grow √5 (c i))
+  rw [hc,hc,← hv i] at hh hi
+  simp only [show s/2 = s*(1/2) by ring, mul_le_mul_iff_right₀ hs,
+    mul_lt_mul_iff_right₀ hs] at hh hi
+  have hx := h i (grow √5 z)
+  rw [hd] at hx
+  exact ⟨hh.trans hx.1, hi.trans hx.2⟩
+
 end
 end Twelve.DiskScore
 #print axioms Twelve.DiskScore.greatest_score
 #print axioms Twelve.DiskScore.equal_at_optimum
+#print axioms Twelve.DiskScore.unique_at_optimum

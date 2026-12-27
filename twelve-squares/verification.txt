@@ -1,20 +1,22 @@
 Lean 4.24.0, 27 December 2026
 Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 
-Initial verification of the 68-module proof and a separate build and replay of
-DiskScore against the same proof. Three partial compiler helpers are named below.
-They were omitted only by the optional Lean.Environment.replay driver.
+All 69 proof modules were built from source. All nine declarations below
+were checked in the two entry files. The replay covers the 68 unchanged
+objects (identical bytes in the clean rebuild) and the revised DiskScore.
+The optional replay driver skips only the three compiler helpers named below.
 
 Public axiom reports
 
+'Twelve.exact_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Twelve.first_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Twelve.second_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Twelve.least_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Twelve.least_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Twelve.exact_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.least_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Twelve.unique_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Twelve.DiskScore.greatest_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Twelve.DiskScore.equal_at_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.DiskScore.unique_at_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Lean.Environment.replay
 
@@ -89,7 +91,7 @@ OK ProofA (17 checked, 0 unsafe or partial skipped)
 OK ProofC (77 checked, 0 unsafe or partial skipped)
 OK ProofE (8 checked, 0 unsafe or partial skipped)
 OK Twelve (7 checked, 0 unsafe or partial skipped)
-OK DiskScore (41 checked, 0 unsafe or partial skipped)
+OK DiskScore (42 checked, 0 unsafe or partial skipped)
 
 Modules: 69
-Declarations replayed, counted by module: 19781
+Declarations replayed, counted by module: 19782
