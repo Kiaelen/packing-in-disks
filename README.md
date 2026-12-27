@@ -1,5 +1,7 @@
 # Packing in disks
 
+The [twelve-square release v1.0.0](https://github.com/Kiaelen/packing-in-disks/releases/tag/twelve-squares-v1.0.0) includes the revised paper, Lean project, complete review bundle and SHA-256 checksums.
+
 Three computer-checked proofs in plane geometry. Each piece has unit side length and can translate and rotate independently. Boundaries may touch. **Each optimum is unique up to a common rotation about the disk center and a permutation of the pieces.** In each case the indicated number of pieces is the maximum at the optimal radius.
 
 | Pieces | Least radius | Paper | Lean statements |

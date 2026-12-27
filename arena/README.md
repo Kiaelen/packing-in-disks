@@ -1,11 +1,12 @@
 # Single-file formalizations for Packing Arena
 
-[Definitions and submission protocol](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16/lean) inspected on 27 December 2026. The two files below were each compiled under the required Lean 4.37.1 toolchain and Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. A separate file importing each solution checked the expected type and printed its axioms. Both reported only `propext`, `Classical.choice` and `Quot.sound`.
+[Definitions and submission protocol](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16/lean) inspected on 27 December 2026. The required toolchain is Lean 4.37.1 with Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The two hexagon files were locally compiled as single files. The square file was locally checked by regrouping its 68 proof sections into smaller modules, including the isometry bridge in the final module. An additional file checked each expected type and printed its axioms. All three reported only `propext`, `Classical.choice` and `Quot.sound`. The table of certificates below reports the judge's separate single-file checks.
 
 | File | Lean theorem |
 | --- | --- |
 | [hexincir-4.lean](hexincir-4.lean) | `SquarePacking.hexincir_4_optimal` |
 | [hexincir-5.lean](hexincir-5.lean) | `SquarePacking.hexincir_5_optimal` |
+| [squincir-12.lean](squincir-12.lean) | `SquarePacking.squincir_12_optimal` |
 
 The target uses open planar regions and an isometric equivalence for each piece. The bridge recovers the first local coordinate and the square of the second from two distances, so reflection symmetry handles either sign of the second coordinate. It proves equivalence between containment of the open interior in the open disk and containment of the closed body in the closed disk. Negative candidate radii are treated via `Real.toNNReal`, as in the upstream statement. The conclusion is `IsLeast`, including the matching construction.
 

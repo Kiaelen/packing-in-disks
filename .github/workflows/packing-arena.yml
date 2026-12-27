@@ -11,6 +11,7 @@ on:
         options:
           - hexincir-4
           - hexincir-5
+          - squincir-12
 
 permissions: {}
 
@@ -39,3 +40,15 @@ jobs:
       n: 5
       kind: optimal
       proof: arena/hexincir-5.lean
+  squincir-12:
+    if: github.repository == 'Kiaelen/packing-in-disks' && github.actor == 'Kiaelen' && github.ref == 'refs/heads/main' && inputs.case_id == 'squincir-12'
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: squincir
+      n: 12
+      kind: optimal
+      proof: arena/squincir-12.lean
