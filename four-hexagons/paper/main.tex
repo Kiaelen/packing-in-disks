@@ -1,0 +1,394 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,graphicx,array}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.19in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Four regular hexagons in a disk},pdfauthor={},pdfsubject={Discrete geometry}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\title[Four regular hexagons in a disk]{Four regular hexagons in a disk}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 52C15. Secondary 68V15}
+\keywords{Packing, regular hexagon, projection, angular separation, Lean}
+
+\begin{document}
+\begin{abstract}
+The least radius of a disk containing four regular hexagons of side one
+with pairwise disjoint interiors is $(21-\sqrt{145})/4$.
+The tiles can be rotated independently. We assign each tile a direction
+and prove a linear upper bound for its minimum projection onto any
+eligible normal. Separation then forces a quarter turn between assigned
+directions. The equality cases determine the packing uniquely up to
+rotation and relabeling. In particular, all four tiles must be parallel.
+The proof is formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The result and the construction}
+
+Friedman's catalogue \cite{friedman} credits Maurizio Morandi with the
+arrangement in Figure~\ref{fig:four}. Its symmetry suggests that the
+centers should alternate between two distances from the disk center.
+To prove that this is forced, we first associate a direction to each
+tile. The direction generally differs from the ray to the center.
+At equality the two directions coincide.
+
+\begin{theorem}\label{thm:four}
+Four closed regular hexagons of side one, each freely translated and
+rotated, fit with disjoint interiors in a closed disk of radius $r$ if
+and only if
+\[
+                   r\ \ge\ R=\frac{21-\sqrt{145}}4 .
+\]
+At radius $R$ the packing is unique up to a common rotation about the
+disk center and a permutation. A fifth tile cannot fit.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.99\linewidth]{hex.pdf}
+\caption{The optimal packing and the local coordinates of a single
+tile. Extending $(x,y)$ to $(A,y)$ determines an adjusted direction $f$.
+The projection estimate compares $f$ with a separating normal at angle $t$.}
+\label{fig:four}
+\end{figure}
+
+\subsection{Construction}
+Place the origin at the disk center. Write $h=\sqrt3/2$ and $D=2h(3-R)$.
+Since $2R^2-21R+37=0$,
+\begin{equation}\label{eq:construction}
+        (D+h)^2+1/4=R^2,\qquad D/2+h(R-1)=2h.
+\end{equation}
+Take four tiles of the same orientation, with vertices relative to their
+centers at $(\pm h,\pm1/2)$ and $(0,\pm1)$. Their centers are
+$(\pm D,0)$ and $(0,\pm(R-1))$. The first identity checks the two
+horizontal tiles at their farthest vertices. The vertical ones fit by
+the triangle inequality. For adjacent tiles a common side normal of the
+form $(\pm1/2,\pm h)$ gives a projected separation of $2h$ between centers by \eqref{eq:construction}. Opposite tiles
+are separated by a coordinate axis.
+
+\subsection{Idea of the lower bound}
+A related use of angular markers occurs in Vu-Le's work
+on seven squares in a disk \cite{vule}. There an appropriate point on
+a common circle gives a marker. Here the assignment depends on the
+tile's center and orientation. A linear bound on minimum projections
+will force the assigned directions of any two tiles with disjoint
+interiors to be at least a quarter turn apart. The critical feature
+is an entire arc of equality for one separating normal. We choose the
+adjustment to preserve this equality.
+
+\section{Choosing the direction of a tile}
+Consider a packing with $0\le r\le R$. Use local axes through the disk
+center, with the tile oriented as in the construction. Choose an outward side normal
+of the tile closest to its center ray as the positive horizontal axis,
+reflecting the vertical axis if necessary. The angle to the center ray is
+then at most $\pi/6$. For a center at the origin any such frame works.
+In these coordinates the center $(x,y)$ and a vertex satisfy
+\begin{equation}\label{eq:sector}
+        0\le y,\qquad 2hy\le x,\qquad
+        (x+h)^2+(y+1/2)^2\le r^2.
+\end{equation}
+The center distance $d$ is at most $D$. For $d>0$, some relative vertex direction
+makes angle at most $\pi/6$ with the center ray. Its squared distance
+from the origin is at least $d^2+2hd+1$, which at $d=D$ equals $R^2$.
+
+\subsection{The limiting arc}
+Increase just the first coordinate to $A\ge x$ given by
+\begin{equation}\label{eq:arc}
+ (A+h)^2+(y+1/2)^2=R^2,\qquad A+h>0.
+\end{equation}
+This auxiliary point need not give a feasible packing. Since
+$A+h\ge 2h(y+1/2)$, equation \eqref{eq:arc} gives $y\le(R-1)/2$ and then
+$h(R-1)\le A\le D$. Subtracting \eqref{eq:arc} from \eqref{eq:construction} gives
+\begin{equation}\label{eq:drop}
+ (D-A)(D+A+2h)=y+y^2,\qquad y/5\le D-A\le y,
+\end{equation}
+where $1+y\le D+A+2h\le5$. The tangent to \eqref{eq:arc} at its upper endpoint gives
+\begin{equation}\label{eq:tangent}
+ h(A+h)+(y+1/2)/2\le R,\qquad 3A/2+hy\le 2h(R-1).
+\end{equation}
+The first inequality is Cauchy--Schwarz with the unit vector $(h,1/2)$.
+Equality in either holds only at $(A,y)=(h(R-1),(R-1)/2)$.
+
+\subsection{The adjustment}
+Put $L=\pi/3$, $q=h-D/2=h(R-2)$ and $K=12q/\pi$. Assign to the tile
+the direction at local angle
+\begin{equation}\label{eq:mark}
+             f=\frac{A/2+hy-D/2}{K},\qquad 0\le f\le\pi/6.
+\end{equation}
+The lower bound follows from \eqref{eq:drop} and $h>1/2$. For the upper bound use
+\eqref{eq:tangent} and $A\ge h(R-1)$ to get $A/2+hy\le h(R-1)$, so $Kf\le 2q$.
+The choice in \eqref{eq:mark} makes the next estimate sharp at $t=L$ along the
+entire arc.
+
+\section{From projections to angular separation}
+For a unit normal at local angle $t\in[-\pi,\pi]$ let $b(t)$ be the
+minimum scalar projection of the tile on that normal. Its inscribed
+disk and its vertices give the following three bounds in one formula.
+\begin{equation}\label{eq:support}
+ b(t)\le x\cos t+y\sin t-
+    \max\{h,\ h\cos t+|\sin t|/2,\ |\sin t|\}.
+\end{equation}
+In particular $b(t)\le D-h$ by the center distance bound.
+
+\begin{lemma}[Projection bound]\label{lem:proj}
+If $b(t)\ge h-D$, then
+\begin{equation}\label{eq:majorant}
+                 b(t)+K|t-f|\le 3q=K\pi/4.
+\end{equation}
+Equality requires $x=A$ and one of the following cases.
+\begin{equation}\label{eq:sharp}
+\begin{array}{c|l}
+ t & \text{condition on the arc point}\\
+ \hline
+ L & \text{any point of the limiting arc in the sector}\\
+ 0 & (A,y)=(h(R-1),(R-1)/2)\\
+ -L & (A,y)=(D,0)
+\end{array}
+\end{equation}
+\end{lemma}
+
+For example, at $t=L$, the bound in \eqref{eq:support} with $x=A$ is $A/2+hy-h$.
+Adding $K(L-f)$ gives $3q$ exactly. This explains the numerator in \eqref{eq:mark}.
+We prove the lemma in Section~\ref{sec:proj}.
+
+\subsection{A separating line}
+Two tiles with disjoint interiors admit a separating line by convex
+separation. Their closed bodies lie in opposite closed half-planes,
+since each is the closure of its interior. Choose opposite unit normals
+pointing toward their respective tiles. The two minimum projections
+$b_1,b_2$ then satisfy $b_1+b_2\ge0$. As each is at most $D-h$, both
+qualify for \eqref{eq:majorant}.
+
+Let $\phi_1,\phi_2$ denote the assigned global directions. Write $d_i$
+for $t_i-f_i$ with its sign reversed if the local frame was reflected.
+Thus the corresponding normal has direction $\phi_i+d_i$ modulo $2\pi$.
+Adding \eqref{eq:majorant} gives
+\begin{equation}\label{eq:gap}
+ |d_1|+|d_2|\le\pi/2,\qquad
+ \phi_1-\phi_2\equiv d_2-d_1-\pi\pmod {2\pi}.
+\end{equation}
+Consequently $\cos(\phi_1-\phi_2)=-\cos(d_2-d_1)\le0$.
+If the two directions are perpendicular, both applications of \eqref{eq:majorant}
+must be equalities.
+
+\section{Proof of the projection bound}\label{sec:proj}
+\begin{proof}[Proof of Lemma~\ref{lem:proj}]
+All decimals in the proof denote rational bounds. Squaring the radicals
+and using $3.14<\pi<3.15$ gives
+\[
+\begin{gathered}
+ .866<h<.867,\quad 2.239<R<2.24,\quad 1.316<D<1.32,\\
+ .206<q<.2081,\quad .78<K<.81,\quad A>1.07,\quad y<.62.
+\end{gathered}
+\]
+Write $F(t)=b(t)+K|t-f|$. When $\cos t\ge0$ we can replace $x$ by $A$
+in \eqref{eq:support}. The increase is strict if $x<A$ and $\cos t>0$.
+
+\smallskip\noindent\emph{The interval from zero to $L$.}
+For $0\le t\le L$, put $g(t)=(A-h)\cos t+(y-1/2)\sin t$.
+Then $F(t)\le g(t)+K|t-f|$. Its smooth part has
+\[
+        |g'(t)|\le\sqrt{(A-h)^2+(y-1/2)^2}\le\sqrt{1/2}<K .
+\]
+The bound on $F$ therefore decreases strictly up to $f$ and increases
+strictly afterwards. Its value at $L$ is $3q$. At zero its value is
+$3A/2+hy-h-D/2\le 3q$ by \eqref{eq:tangent} and \eqref{eq:construction}, with equality only at the
+upper endpoint of the arc. This proves the first two cases of \eqref{eq:sharp}.
+
+\smallskip\noindent\emph{Between $L$ and a right angle.}
+For $L<t\le\pi/2$, the bound is $A\cos t+(y-1)\sin t+K(t-f)$.
+Its derivative is at most $-Ah+K<0$ since $\sin t\ge h$.
+The value at $L$ is $3q$, giving strict inequality throughout this range.
+
+\smallskip\noindent\emph{Obtuse normals.}
+By hypothesis and \eqref{eq:support}, $x\cos t+y\sin t\ge 2h-D>.41$.
+This rules out $-\pi\le t\le-\pi/2$. For $\pi/2\le t\le\pi$ put
+$z=t-\pi/2$. If $z\ge\pi/6$ the center projection is
+$-x\sin z+y\cos z\le-x/2+hy\le0$. Hence $0\le z<\pi/6$.
+Also $y>.41$ and $x\ge 2hy>.70$.
+Since $\cos z\ge h$ we have $\sin z\ge hz$ by the mean value theorem.
+Use the original $x$ in \eqref{eq:support} to obtain
+\[
+\begin{aligned}
+ F(t)&\le -x\sin z+(y-1)\cos z+K(\pi/2+z-f)\\
+     &\le (K-hx)z+5q-A/2<3q.
+\end{aligned}
+\]
+Indeed $K-hx<.21$, $z<.525$ and $.111+2q<A/2$.
+
+\smallskip\noindent\emph{Negative angles.}
+Write $u=-t$ with $0<u\le\pi/2$. On $0<u\le L$ the bound from \eqref{eq:support} is
+\begin{equation}\label{eq:negative}
+ F(-u)\le B(u)=(A-h)\cos u-(y+1/2)\sin u+K(u+f).
+\end{equation}
+
+\smallskip\noindent\emph{An envelope for $0<u\le\pi/4$.}
+Substitute \eqref{eq:mark} to group the coefficients of the vertex in \eqref{eq:arc}.
+\[
+\begin{aligned}
+ B(u)={}&(A+h)(\cos u+1/2)+(y+1/2)(h-\sin u)\\
+        &{}-2h\cos u-h-D/2+Ku.
+\end{aligned}
+\]
+The squared norm of $(\cos u+1/2,h-\sin u)$ is
+$2+2\cos(L+u)=4\cos^2(\pi/6+u/2)$. By Cauchy--Schwarz,
+\[
+ B(u)\le H(u)-h-D/2,\qquad
+ H(u)=2R\cos(\pi/6+u/2)-2h\cos u+Ku .
+\]
+This function $H$ is strictly convex on $[0,\pi/4]$ because
+\[
+ H''(u)=2h\cos u-(R/2)\cos(\pi/6+u/2)
+       \ge(2h-R/2)\cos u>0.
+\]
+At zero, $H(0)=h+D/2+3q$. At $\pi/4$ its value is smaller, since
+$2R\cos(7\pi/24)<\sqrt2 h+h+D/2$. To check this, use $\sqrt2>1.414$
+and $\cos^2(7\pi/24)=(1+(1/2-h)\sqrt2/2)/2<.61^2$ together with the
+bounds at the start of the proof. Convexity now gives $B(u)<3q$ throughout this range.
+
+\smallskip\noindent\emph{The endpoint $-L$.}
+For $\pi/4\le u\le L$, \eqref{eq:drop} gives
+\[
+ \begin{aligned}
+ B(u)-\big((D-h)\cos u-\tfrac12\sin u+Ku\big)
+   &=-(D-A)(\cos u+1/2)+y(h-\sin u)\\
+   &\le-y/5+.19y\le0.
+ \end{aligned}
+\]
+The expression in parentheses increases strictly by the derivative
+estimate for $g$ above, with $A=D$ and $y=0$. At $L$ its value is $3q$.
+Equality therefore requires $u=L$ and $y=0$, which gives $A=D$.
+
+For $L<u\le\pi/2$ use $A\cos u-(y+1)\sin u+K(u+f)$ instead.
+Its derivative is at most $-Ah+K<0$ and at $L$ it agrees with $B(L)$.
+Every possible equality angle has positive cosine, hence requires $x=A$.
+\end{proof}
+
+\section{Rigidity}
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+By \eqref{eq:gap}, successive assigned directions in cyclic order are separated by
+at least $\pi/2$. Four directions must therefore be spaced by exactly
+$\pi/2$. The two projections in every neighboring pair attain equality
+in \eqref{eq:majorant}. In particular $x=A$ for every tile, so \eqref{eq:sector} and \eqref{eq:arc} force $r=R$.
+Together with the construction this proves the radius claim.
+
+\smallskip\noindent\emph{Each tile meets both angular constraints.}
+Fix one tile with assigned direction $\phi_1$. For its neighbor at
+$\phi_2=\phi_1-\pi/2$, \eqref{eq:gap} gives $d_2-d_1=-\pi/2$ and
+$|d_1|+|d_2|=\pi/2$. Thus $d_1\ge0$. Its other neighbor gives
+$d_1\le0$ for the corresponding separating normal. This reasoning works
+with any choices of separating lines.
+
+In a fixed local frame one of these two normals must have $t-f\le0$,
+even if the frame reverses orientation. The case $t=L$ is then excluded
+by $f\le\pi/6$. The remaining cases in \eqref{eq:sharp} give exactly two possible
+types. Substitution in \eqref{eq:mark} determines $f$ and the offsets on either side.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Center $(x,y)$ & $f$ & Possible $t$ & $|t-f|$\\
+\midrule
+$(D,0)$ & $0$ & $-L,\ L$ & $\pi/3$\\
+$(h(R-1),(R-1)/2)$ & $\pi/6$ & $0,\ L$ & $\pi/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neighboring offsets have absolute values summing to $\pi/2$, so the
+types alternate. In both rows the assigned direction is exactly the
+center ray. It points along a side normal for the first type and toward
+a vertex for the second. Since a regular hexagon is symmetric under
+reflection in either axis, these constraints determine the whole
+packing up to the stated symmetries. The same spacing bound rules
+out five directions, proving the capacity assertion.
+\end{proof}
+
+\subsection{A counting argument for capacity}
+The formal proof also
+uses a counting argument that avoids sorting angles. For $n$ assigned
+directions sum $1+2\cos u+\cos(2u)$ over all ordered pairs, where
+$u=\phi_i-\phi_j$. This gives at least $n^2$ because each sum of cosines
+is a squared modulus. On the diagonal each term is $4$, while off the
+diagonal it is $2\cos u(1+\cos u)\le0$. Thus $n^2\le4n$.
+
+\section{Checking the theorem in Lean}
+\subsection{What the statements quantify}
+The formalization uses the namespace \texttt{Hex4}. A \texttt{Tile} has an arbitrary center in
+$\R^2$ and its own real angle. After subtracting the center and rotating
+back through this angle, a point $(u,v)$ belongs to the tile exactly when
+\[
+          |u|\le h,\qquad |u/2+hv|\le h,\qquad |u/2-hv|\le h .
+\]
+These are the six supporting half-planes of the reference hexagon in Figure~\ref{fig:four}.
+The predicate \texttt{Fits} checks the squared distance of every point in
+this closed body against $r^2$. The lower bound takes $r\ge0$.
+The disjointness condition refers to topological interiors, allowing all
+boundary contacts. The predicate \texttt{Packing} and the final theorems
+allow an arbitrary disk center. The proof of \texttt{transport} checks
+the translation to and from the origin.
+
+\subsection{Map from the proof to the project}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.42\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
+\toprule
+Mathematical step & Lean declarations or files\\
+\midrule
+Constants, construction and \eqref{eq:construction} & \texttt{HexConst}, \texttt{four\_upper} in \texttt{HexUpper}\\
+Coordinates and separating normals & \texttt{canonical\_exact} in \texttt{HWorldExact},\newline \texttt{separate} in \texttt{HWorldSep}\\
+Arc bounds \eqref{eq:sector}--\eqref{eq:mark} & \texttt{reach\_arc}, \texttt{Arc.shift\_range} in \texttt{HexBounds}\\
+Projection lemma \eqref{eq:support}--\eqref{eq:sharp} & \texttt{HexCalculus}, \texttt{HexEnvelope},\newline \texttt{HexAcute}, \texttt{angle\_bound} in \texttt{HexAngle}\\
+Direction assignment and \eqref{eq:gap} & \texttt{mark\_exists}, \texttt{Mark.gap} in \texttt{HexMark}\\
+Quarter turns and lower bound & \texttt{Apart.cycle} in \texttt{HexCycle}, \texttt{four\_lower} in \texttt{HexLower}\\
+Body classification and uniqueness & \texttt{HexEquality}, \texttt{HModel}, \texttt{four\_unique} in \texttt{HexUnique}\\
+Least radius and capacity & \texttt{least\_radius}, \texttt{exact\_capacity} in \texttt{FourHexagons}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The theorem \texttt{unique\_packing} gives a common angle and a permutation,
+with equality of the four actual sets of points. In the tile model
+\texttt{true} identifies a radial side normal and \texttt{false} a radial
+vertex. All decimal bounds in Section~\ref{sec:proj} are rational numbers.
+The cosine-sum argument is formalized in \texttt{HCapacity}.
+
+The accompanying checker tests the axiom dependencies of seven public
+declarations. It can also replay the compiled project declarations.
+
+\section*{Reproducibility and disclosure}
+The Lean~4.24.0 sources, the pinned Mathlib dependency and instructions
+for checking the results are available in the
+\href{https://github.com/Kiaelen/packing-in-disks/tree/main/four-hexagons}{companion repository}.
+The main theorems use only propositional extensionality, classical choice
+and quotient soundness beyond the kernel's type theory.
+OpenAI Codex agents developed the argument, implemented the formalization
+and drafted the manuscript at the project maintainer's request.
+The maintainer is not listed as an author. The results are offered for
+external review. No claim of priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{friedman}
+E. Friedman, \emph{Hexagons in circles}, Erich's Packing Center,
+entry~4, construction credited to M. Morandi (March 2026).
+\url{https://erich-friedman.github.io/packing/hexincir/}
+(accessed December 27, 2026).
+
+\bibitem{vule}
+T.-A. Vu-Le, \emph{Formalization of squares in circles in Lean~4},
+project notes and formal proofs for one through eight squares.
+\url{https://vltanh.me/projects/lean4-squares-in-circles/}
+(accessed December 27, 2026).
+\end{thebibliography}
+
+\end{document}

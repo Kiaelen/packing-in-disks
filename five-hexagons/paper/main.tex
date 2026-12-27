@@ -1,0 +1,583 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,graphicx}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.32in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Five regular hexagons in a disk},pdfauthor={},pdfsubject={Discrete geometry}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Five regular hexagons in a disk]{Five regular hexagons in a disk}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 52C15. Secondary 68V15}
+\keywords{Packing, regular hexagons, angular separation, Bernstein polynomials, Lean}
+
+\begin{document}
+\begin{abstract}
+The least radius of a disk containing five regular hexagons of side one
+with pairwise disjoint interiors is
+\(\sqrt{7/2+\sqrt5/10+\sqrt{3+6/\sqrt5}}\).
+Translations and rotations of the tiles are independent.
+At this radius the packing is unique up to a common rotation and
+permutation, and a sixth hexagon cannot fit. We assign a direction to
+each tile and prove that any two assigned directions differ by at least
+\(2\pi/5\). The main estimate bounds minimum projections by a piecewise
+trigonometric function of the angular displacement. It reduces to
+seventeen rational polynomial certificates of degree at most six.
+The proof is formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Statement and construction}
+
+A tile is a closed regular hexagon of side one. A packing in a closed
+disk consists of tiles contained in the disk with pairwise disjoint
+interiors. Each tile may be translated and rotated independently.
+We take the disk center as origin.
+
+\begin{theorem}\label{thm:five}
+The least radius of a disk containing a packing of five tiles is
+\begin{equation}\label{eq:radius}
+ R=\sqrt{\frac72+\frac{\sqrt5}{10}+\sqrt{3+\frac6{\sqrt5}}}
+   =2.471349877\ldots .
+\end{equation}
+At radius \(R\), the maximum number of tiles is five. Every packing of
+five tiles at this radius is the construction below, up to rotation
+about the origin and permutation of the tiles.
+\end{theorem}
+
+Friedman's catalogue \cite{friedman} credits the construction at this
+radius to Maurizio Morandi in March 2026. A related use of angular
+markers appears in Vu-Le's proof for seven squares in a disk
+\cite{vule}. There, an appropriate point of each eligible square on a
+common circle serves as a marker. For four regular hexagons, a linear
+bound on projections gives angular separation \cite{four}. Here the
+critical packing has a whole interval of tight separating directions.
+We use a trigonometric bound on that interval and change its slope
+outside the interval.
+
+\subsection{A pentagonal arrangement}
+Set
+\begin{equation}\label{eq:basic}
+ h=\frac{\sqrt3}{2},\qquad A=\frac1{2\sin(\pi/5)},\qquad
+ D=h+A\cos(\pi/5).
+\end{equation}
+The quantities \(h\) and \(A\) are the inradius of a tile and the
+circumradius of a regular pentagon of side one. Since
+\(\cot^2(\pi/5)=1+2/\sqrt5\), direct expansion gives
+\begin{equation}\label{eq:outer}
+                    R^2=(D+h)^2+\tfrac14.
+\end{equation}
+
+Place one tile at \((D,0)\), with relative vertices
+\((\pm h,\pm1/2)\) and \((0,\pm1)\). Rotate it about the origin through
+the five angles \(2j\pi/5\), \(0\le j\le4\). The farthest two vertices
+of each tile have distance \(R\) from the origin by \eqref{eq:outer}.
+The two inward vertices of the first tile are
+\(A(\cos(\pi/5),\pm\sin(\pi/5))\). The entire tile lies in the sector
+\(\{(u,v): |v|\le u\tan(\pi/5)\}\). Indeed the inward vertices attain
+equality and the other four satisfy strict inequality, using
+\(D\tan(\pi/5)=h\tan(\pi/5)+1/2>1\).
+The five sectors have disjoint interiors. The inward edges form a regular
+pentagon of side one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{five.pdf}
+\caption{The packing and the projection bound. The minimum projection
+of the radial tile (dashed) agrees with the bound \(B\) (solid) throughout
+\(48^\circ\le s\le60^\circ\).}
+\label{fig:five}
+\end{figure}
+
+\section{A direction for each tile}
+
+Suppose a packing lies in a disk of radius \(r\le R\), where \(r\ge0\).
+We may assume it contains at least two tiles. Our aim is to assign each
+tile a direction, independently of the other tiles, so that the
+directions of any pair are separated by at least \(2\pi/5\).
+
+\subsection{Center positions}
+The distance \(d\) of any tile center from the origin is at most \(D\).
+For a nonzero center, one of the six relative vertex directions lies
+within \(\pi/6\) of the center ray. Thus the squared distance of some
+vertex is at least \(d^2+2hd+1\), which equals \(R^2\) at \(d=D\).
+
+For any unit normal let \(b\) denote the minimum scalar projection of
+the tile onto that normal. The tile contains a disk of radius \(h\)
+about its center, so \(b\le D-h\). We shall need only normals satisfying
+\begin{equation}\label{eq:eligible}
+                         b\ge h-D .
+\end{equation}
+In fact any two tiles admit a separating line by convex separation of
+their interiors. The separation extends to their closed bodies since
+each is the closure of its interior. Using opposite unit normals pointing
+toward the two tiles gives \(b_1+b_2\ge0\), so both normals satisfy
+\eqref{eq:eligible}. The center projection on each such normal is at
+least \(2h-D>0\). In particular no tile center is the origin.
+
+Choose an orthonormal frame through the origin for each tile. Take as
+positive horizontal direction a side normal nearest the center ray.
+Reflect the vertical coordinate if necessary. In this frame the tile
+is oriented as in the construction and its center \((x_0,y_0)\) satisfies
+\[
+       0\le y_0,\qquad 2hy_0\le x_0,\qquad
+       (x_0+h)^2+(y_0+1/2)^2\le r^2.
+\]
+Extend the center radially to \((x,y)=\lambda(x_0,y_0)\) with
+\(\lambda\ge1\) so that
+\begin{equation}\label{eq:arc}
+ (x+h)^2+(y+1/2)^2=R^2,\qquad 0\le y,\qquad 2hy\le x .
+\end{equation}
+The left side of the equality increases continuously to infinity along
+the ray. This extension is used to estimate the original projections.
+For every normal satisfying \eqref{eq:eligible}, the minimum projection
+increases strictly if \(\lambda>1\), because the original center has
+positive projection.
+
+Writing \(z=D-x\), we have
+\begin{equation}\label{eq:arc-bounds}
+ 0\le y\le (R-1)/2,\qquad h(R-1)\le x\le D,\qquad
+ z(2(D+h)-z)=y+y^2 .
+\end{equation}
+Indeed \(x+h\ge2h(y+1/2)\) bounds \(y\) in \eqref{eq:arc}, and \(x\)
+decreases with \(y\). Subtracting \eqref{eq:arc} from \eqref{eq:outer}
+gives the final identity.
+
+\subsection{A symmetric projection bound}
+Use the angles
+\[
+ L=\pi/3,\qquad P=4\pi/15,\qquad T=3\pi/10,\qquad E=L-P=\pi/15 .
+\]
+In degrees these are \(60,48,54,12\), respectively.
+We have \(P+L=2T=\pi-2\pi/5\). Put
+\begin{equation}\label{eq:qC}
+ q=h-D/2=A\sin(L-T),\qquad C=h(D-h)+1/4=A\cos(L-T).
+\end{equation}
+These identities follow from \(A\cos T=1/2\), \(A\sin T=D-h\).
+For the radial tile of the construction, the minimum projection in a
+direction at angle \(s\) to its center ray, \(0\le s\le L\), is
+\begin{equation}\label{eq:radial}
+ (D-h)\cos s-\tfrac12\sin s=A\sin(T-s).
+\end{equation}
+For neighboring tiles at angles \(0\) and \(2\pi/5\), take opposite
+normals at \(-s\) and \(\pi-s\), with \(0\le s\le 2T\). Their local
+normal angles have magnitudes \(s\) and \(2T-s\).
+Both lie in \([0,L]\) precisely when both lie in \([P,L]\).
+In that interval the expressions in \eqref{eq:radial} for the two tiles
+sum to zero. This accounts for the interval of equality in
+Figure~\ref{fig:five}.
+
+Retain \eqref{eq:radial} on \([P,L]\) and define
+\begin{equation}\label{eq:envelope}
+ \begin{aligned}
+ m&=53/50,\qquad J(u)=q\cos u+m\sin u,\\
+ B(s)&=
+ \begin{cases}
+    J(P-s),       &0\le s\le P,\\
+    A\sin(T-s),   &P\le s\le L,\\
+    -J(s-L),      &L\le s\le 2L .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+The three branches agree at their endpoints by \eqref{eq:qC}.
+Moreover \(B\) is strictly decreasing, since
+\(J'(u)\ge m/2-q>0\) for \(0\le u\le L\), and the central branch has
+negative derivative. Its symmetry is
+\begin{equation}\label{eq:odd}
+          B(P+L-s)=-B(s)\qquad(0\le s\le P+L).
+\end{equation}
+
+\subsection{Choosing the angular adjustment}
+The assigned local direction is \(f=2\arctan \rho\), where
+\begin{equation}\label{eq:ratio}
+ \rho=\begin{cases}
+    .454y,       &0\le y\le1/4,\\
+    .032+.32y,   &1/4<y\le(R-1)/2.
+ \end{cases}
+\end{equation}
+Every terminating decimal in the proof denotes an exact rational.
+The choice gives \(0\le f\le\pi/6\), as verified below. Continuity at the
+change of formula is unnecessary, since the estimate is pointwise.
+
+Here is one way to motivate both choices. Suppose the middle sine
+branch in \eqref{eq:envelope} were used everywhere and the assigned
+angle had \(f(0)=0\) and a right derivative at zero. The inward side
+at normal angle zero would require
+\(x-h\le A\sin(T-f)\). Since \(z'(0)=1/(2(D+h))\), this forces
+\(f'(0)\le2z'(0)<.414\). At normal angle \(L\), the inequality
+\(x/2+hy-h\le A\sin(T-L+f)\) requires
+\(f'(0)\ge(h-z'(0)/2)/C>.90\).
+The low branch in \eqref{eq:envelope} creates slack near zero while
+preserving \eqref{eq:odd}. The two normals \(L,-L\) then suggest the
+range
+\[
+ \frac{h-z'(0)/2}{C}\le f'(0)\le\frac{h+z'(0)/2}{m}.
+\]
+The first branch of \eqref{eq:ratio} gives \(f'(0)=.908\) in this range.
+The half-angle parameter makes the remaining checks polynomial after
+multiplication by \(1+\rho^2\). The proof of validity is given in the
+following sections.
+
+\section{The pair inequality and rigidity}
+
+In the local frame, write \(t\in[-\pi,\pi]\) for the angle of a unit
+normal, and \(G(t)\) for the minimum projection after the radial
+extension. A normal satisfying \eqref{eq:eligible} has
+\(-\pi/2<t<2L\). Indeed, for \(-\pi\le t\le-\pi/2\) the center
+projection is nonpositive. For \(2L\le t\le\pi\) it is at most
+\(-x/2+hy\le0\).
+
+\begin{lemma}[Projection bound]\label{lem:projection}
+For every point of \eqref{eq:arc} and \(-\pi/2\le t\le2L\),
+\[
+                   G(t)\le B(|t-f|).
+\]
+If \(y>0\), the inequality is strict.
+\end{lemma}
+The proof occupies the next two sections. We first give its geometric
+consequences.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five} assuming Lemma~\ref{lem:projection}]
+Let \(\phi_i\) be the global direction corresponding to the local angle
+\(f_i\) of tile \(i\). For a pair of tiles choose separating normals as
+above. Put \(d_i=t_i-f_i\), reversing the sign if the frame reverses
+orientation. The two global normal angles are \(\phi_i+d_i\) modulo
+\(2\pi\). Write \(s_i=|d_i|\). The angle bounds give \(s_i\le2L\), and
+\begin{equation}\label{eq:paired}
+ 0\le b_1+b_2\le G_1(t_1)+G_2(t_2)\le B(s_1)+B(s_2).
+\end{equation}
+Each \(s_i\le P+L\), since \(B(P+L)=-J(P)<h-D\) and
+\(b_i\ge h-D\). Here \(J(P)\ge.847\) and \(D-h<.6883\), with bounds
+verified in Section~\ref{sec:numbers}. Strict decrease and
+\eqref{eq:odd} now give \(s_1+s_2\le P+L\).
+As the two normals are opposite,
+\[
+ \cos(\phi_1-\phi_2)=-\cos(d_2-d_1)
+       \le-\cos(P+L)=\cos(2\pi/5).
+\]
+Thus the assigned directions are separated by at least \(2\pi/5\).
+
+At most five such directions fit on a circle. For five, all successive
+gaps in cyclic order equal \(2\pi/5\). Each neighboring pair then satisfies
+\(|d_2-d_1|=s_1+s_2=P+L\), so every inequality in
+\eqref{eq:paired} is an equality. The strict part of
+Lemma~\ref{lem:projection} forces \(y=0\) for every tile, hence \(x=D\)
+and \(f=0\). Equality in the radial extension forces \(\lambda=1\).
+Equation~\eqref{eq:outer} now gives \(r=R\).
+Every center lies at distance \(D\) on its assigned ray and every
+tile has a radial side normal. Reflection across that axis preserves the
+tile, so the assigned directions determine precisely the pentagonal
+arrangement. The construction proves attainment.
+\end{proof}
+
+\section{Reduction to finitely many normal angles}
+
+On \([-\pi/2,2L]\) the minimum projection of the extended tile is
+\begin{equation}\label{eq:vertices}
+ G(t)=
+ \begin{cases}
+ x\cos t+(y+1)\sin t,&-\pi/2\le t\le-L,\\
+ (x-h)\cos t+(y+1/2)\sin t,&-L\le t\le0,\\
+ (x-h)\cos t+(y-1/2)\sin t,&0\le t\le L,\\
+ x\cos t+(y-1)\sin t,&L\le t\le2L .
+ \end{cases}
+\end{equation}
+Each formula is the projection of one vertex. The inward supporting
+vertex changes at the intervening side normals. In fact, using each
+formula only as an upper bound on \(G\) suffices.
+
+\begin{lemma}[Endpoint interpolation]\label{lem:interpolate}
+Let \(F(t)=a\cos t+b\sin t\) on \([\alpha,\beta]\) with
+\(0<\beta-\alpha<\pi\). If \(F\) is nonnegative at both endpoints,
+then it is nonnegative on the entire interval. The conclusion also holds
+with strict positivity.
+\end{lemma}
+\begin{proof}
+Expansion of the sines gives
+\[
+ F(t)\sin(\beta-\alpha)=F(\alpha)\sin(\beta-t)
+                      +F(\beta)\sin(t-\alpha).
+\]
+All the sine factors are positive in the interior.
+\end{proof}
+
+For fixed \(x,y,f\) the difference \(B(|t-f|)-G(t)\) has this form
+between consecutive entries of the following list, sorted by angle.
+\begin{equation}\label{eq:knots}
+ -\pi/2,\quad -L,\quad f-L,\quad f-P,\quad 0,\quad f,\quad
+ L,\quad f+P,\quad f+L,\quad 2L .
+\end{equation}
+The entries \(L\) and \(f+P\) exchange order at \(f=E\). Coincident
+entries are checked once. All intervals have length at most \(L\), so
+Lemma~\ref{lem:interpolate} applies.
+
+Three entries give strict inequality immediately using the bounds in
+Section~\ref{sec:numbers}. At \(t=-\pi/2\),
+\(G(t)=-1-y\le-1\), whereas \(B(s)\ge-J(L)>-1\).
+At \(t=f\), use \(0\le\sin f\le1/2\) to obtain
+\[
+ G(f)\le D-h+(.736-.5)/2<.847\le B(0).
+\]
+At \(t=2L\), the value of \(G\) is \(-x/2+h(y-1)\).
+For \(y\le1/2\) this is less than \(-1\) since \(x\ge1.27\).
+For \(y>1/2\), one has \(f\ge E\), and then
+\[
+ G(2L)\le-h<-J(P)\le-J(L-f)=B(2L-f).
+\]
+The other seven entries are handled by the polynomial certificates below.
+
+\section{Exact endpoint certificates}\label{sec:numbers}
+
+\subsection{Rational enclosures}
+All inequalities in this section can be checked using rational
+arithmetic. The following open intervals suffice. Here
+\(u=\cos P,\ v=\sin P,\ e=\cos E,\ g=\sin E\).
+\[
+\begin{array}{c|cc@{\qquad}c|cc}
+ \text{quantity}&\text{lower}&\text{upper}&
+ \text{quantity}&\text{lower}&\text{upper}\\ \hline
+ h&.866&.8661&u&.6691&.6692\\
+ D&1.5542&1.5543&v&.7431&.7432\\
+ R&2.471&2.472&e&.9781&.9782\\
+ q&.0889&.089&g&.2079&.208\\
+ C&.8459&.8461&&&
+\end{array}
+\]
+For reproduction, take \(c=(1+\sqrt5)/4\) and \(s=\sqrt{1-c^2}\).
+These are the cosine and sine of \(\pi/5\). With
+\(c_2=(\sqrt5-1)/4,\ s_2=2sc\), use
+\[
+ u=hs_2-c_2/2,\quad v=hc_2+s_2/2,\quad
+ e=hs_2+c_2/2,\quad g=s_2/2-hc_2.
+\]
+Enclose each square root between successive multiples of \(10^{-12}\)
+by squaring, using the lower and upper endpoints of its radicand
+separately. Substitution in \eqref{eq:basic}, \eqref{eq:outer} and
+\eqref{eq:qC} gives the table. In particular
+\(y\le.736\) and \(x\ge1.27\). We also obtain
+\begin{align*}
+ .847&\le J(P)<h,& N&=mu-qv\le.6434,\\
+ U&=qe-mg\ge-.1336,& V&=qg+me\ge1.0551,\\
+ D-h&\le.6883,& hD+1/2&\ge1.845,\qquad J(L)<1 .
+\end{align*}
+
+For \(0\le y\le.736\), equation~\eqref{eq:ratio} gives
+\(0\le\rho\le.26752\). The identity
+\(\cos f=(1-\rho^2)/(1+\rho^2)\) gives \(\cos f>.8661\), so
+\(0\le f\le\pi/6\). We also have
+\begin{equation}\label{eq:branch}
+ f\le E\ \Longrightarrow\ y\le1/4,\qquad
+ f\ge E\ \Longrightarrow\ y\ge.225.
+\end{equation}
+In fact \(y\ge1/4\) gives \(\rho\ge.112\) and \(\cos f<.9781\),
+whereas \(y\le.225\) gives \(\rho\le.103\) and \(\cos f>.9782\).
+
+\subsection{Eliminating the square root in the arc}
+Equation~\eqref{eq:arc-bounds} gives
+\[
+           y+y^2+z^2=2(D+h)z\le4.842z.
+\]
+A convenient lower bound is
+\begin{equation}\label{eq:gap}
+         z\ge Z=.2065y+.215y^2+.018y^3+.01y^4.
+\end{equation}
+To see this, write \(a_1,\ldots,a_4\) for the four displayed
+coefficients. They satisfy
+\[
+ 4.842a_1\le1,\quad
+ 4.842a_2\le1+a_1^2,\quad
+ 4.842a_3\le2a_1a_2,\quad
+ 4.842a_4\le a_2^2+2a_1a_3 .
+\]
+Starting with \(z\ge0\), substitute the previous lower bound in \(z^2\)
+to obtain the next partial sum of \eqref{eq:gap}.
+
+\subsection{The nine endpoint formulas}
+Write
+\[
+ p=1-\rho^2,\qquad k=2\rho,\qquad w=1+\rho^2,\qquad j=2\rho^2 .
+\]
+Thus \(p=w\cos f,\ k=w\sin f,\ j=w-p\). For each remaining angle
+\(t\) set \(S_t=w(B(|t-f|)-G(t))\).
+Use subscript \(a\) for the case \(f\le E\) and \(b\) for \(f\ge E\)
+where two formulas are needed. Expanding
+\eqref{eq:vertices} and \eqref{eq:envelope} gives
+\begin{align*}
+ S_0 &= J(P)p-Nk-(D-h-z)w,\\
+ S_{-L} &= (z/2+hy)w+qj-mk,\\
+ S_{f-L} &= -qj-Ck+z(p/2+hk)+y(hp-k/2),\\
+ S_{f-P} &= qj-Ck+z(up+vk)+y(vp-uk),\\
+ S_{f+P,a} &= qj+Ck+z(up-vk)-y(vp+uk),\\
+ S_{f+P,b} &= S_{f+P,a}+ek-gp,\\
+ S_{f+L} &= -qj+(hD+1/2)k+z(p/2-hk)-y(hp+k/2),\\
+ S_{L,a} &= qj+Ck+(z/2-hy)w,\\
+ S_{L,b} &= Up+Vk+qw+(z/2-hy)w .
+\end{align*}
+For example, at \(f+P\) the envelope is \(q\).
+On the third branch of \eqref{eq:vertices}, expand using
+\[
+       (D-h)u-v/2=q,\qquad (D-h)v+u/2=C.
+\]
+These follow from \(T-P=L-T\) and \eqref{eq:qC}.
+The fourth branch subtracts \(\sin(t-L)\) from the third, so switching
+at \(t=f+P\) adds \(w\sin(f-E)=ek-gp\) to the slack.
+At \(L\) the two possible envelope values are
+\(A\sin(T-L+f)\) and \(J(f-E)\). Multiplying the latter by \(w\)
+gives \(Up+Vk\).
+
+Obtain a rational polynomial \(Q_t\le S_t\) by the following rules,
+in the indicated order.
+\begin{enumerate}
+\item In \(S_{f+L}\) drop the term \(z(p/2-hk)\).
+Its coefficient is \(w\cos(f+L)\ge0\).
+In every other formula replace \(z\) by \(Z\).
+All coefficients of \(z\) are nonnegative, in particular
+\(up-vk=w\cos(P+f)\ge0\).
+\item Use the displayed one-sided bounds for the six quantities
+\(J(P),N,U,V,D-h,hD+1/2\), treating them as units.
+\item Distribute the remaining products without expanding \(p,k,w,j,Z\).
+For each occurrence of \(h,q,C,u,v,e,g\) use its lower bound for a
+positive term and its upper bound for a negative term.
+This is valid since \(y,p,k,w,j,Z\) are all nonnegative.
+\end{enumerate}
+For clarity, two of the resulting polynomials are
+\begin{align*}
+ Q_{f+P,a}
+ &=.0889j+.8459k+Z(.6691p-.7432k)-y(.7432p+.6692k),\\
+ Q_{L,b}
+ &=-.1336p+1.0551k+.0889w+(Z/2-.8661y)w .
+\end{align*}
+After substituting either branch of \eqref{eq:ratio}, each \(Q_t\)
+is a polynomial in \(y\) of degree at most six.
+
+\subsection{Checking the polynomials}
+We verify \(Q_t\ge y/10000\). Denote the two branches of
+\eqref{eq:ratio} by I and II. Use the closed intervals
+\[
+ I=[0,1/4],\qquad I'=[.225,1/4],\qquad II=[1/4,.736].
+\]
+An \(a\)-formula needs only \(I\). A \(b\)-formula uses \(I'\) and
+\(II\) by \eqref{eq:branch}. On the left endpoint of \(II\) we may
+check the second formula for \(\rho\) as an extra case.
+For \(Q_{L,b}\) split \(II\) at \(1/2\).
+
+On any of these intervals \([\ell,H]\), write
+\[
+   Q_t(\ell+(H-\ell)\xi)-(\ell+(H-\ell)\xi)/10000
+   =\sum_{i=0}^6 b_i \binom{6}{i}\xi^i(1-\xi)^{6-i}.
+\]
+If \(a_j\) denotes the coefficient of \(\xi^j\) on the left, compute
+the Bernstein coefficients as
+\begin{equation}\label{eq:bernstein}
+            b_i=\sum_{j=0}^i
+             \frac{\binom{i}{j}}{\binom{6}{j}}\,a_j .
+\end{equation}
+This identity follows by multiplying \(\xi^j\) by
+\((\xi+(1-\xi))^{6-j}\). The basis functions on the right are
+nonnegative for \(0\le\xi\le1\).
+
+Table~\ref{tab:coeff} gives the minimum coefficient in each of the
+seventeen checks, scaled by \(10^5\) and rounded down. An asterisk
+means that \(b_0=0\), in which case the entry gives the minimum of
+\(b_1,\ldots,b_6\). A dash means that the interval is unused.
+All coefficients are nonnegative.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\hline
+Angle and branch & I & \(I'\) & II\\
+\hline
+\(0\)         & 5907 & --- & 299\\
+\(-L\)        & \(27^*\) & --- & 1708\\
+\(f-L\)       & \(837^*\) & --- & 3896\\
+\(f-P\)       & \(470^*\) & --- & 1273\\
+\(f+P,a\)     & \(505^*\) & --- & ---\\
+\(f+P,b\)     & --- & 179 & 1676\\
+\(f+L\)       & \(3371^*\) & --- & 16921\\
+\(L,a\)       & \(21^*\) & --- & ---\\
+\(L,b\)       & --- & 533 & \(248,\ 160\)\\
+\hline
+\end{tabular}
+\caption{Scaled lower bounds on the Bernstein coefficients. The last
+entry uses the subintervals \([1/4,1/2]\) and \([1/2,.736]\) in order.}
+\label{tab:coeff}
+\end{table}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:projection}]
+Each certified endpoint satisfies \(S_t\ge y/10000\).
+Since \(w>0\), the difference between the envelope and the relevant
+vertex projection is nonnegative, and positive whenever \(y>0\).
+Together with the three strict estimates following \eqref{eq:knots},
+this covers every endpoint. Lemma~\ref{lem:interpolate} proves the
+claim on the intervening intervals.
+\end{proof}
+
+\subsection{Independent reproduction}
+The file \texttt{check\_five.py} uses only the Python standard library.
+It encloses the radical constants by exact integer square roots and
+constructs the rational lower bounds from the formulas above.
+For each interval it evaluates the polynomial at the seven points
+\(\xi=i/6\), \(0\le i\le6\), and solves for the degree-six Bernstein
+coefficients by rational elimination. These evaluations determine the
+coefficients exactly because the degree bound is known.
+The option \texttt{--all} prints every coefficient as a fraction.
+The default output also gives each entry of Table~\ref{tab:coeff}.
+The Lean proof checks the polynomial identities directly by ring
+normalization and proves nonnegativity term by term. In the cubic case
+it can use degree three directly. The proof does not import output from the Python program. Both
+implementations were developed in the same research project.
+
+The Lean file \texttt{FiveHexagons.lean} uses the namespace \texttt{Hex5}.
+Here \texttt{least\_radius} includes attainment. Uniqueness is proved in \texttt{unique\_packing},
+and the maximum in \texttt{exact\_capacity}. Each tile has its own center
+and angle. Its closed body is given in body coordinates by
+\[
+ |u|\le h,\qquad |u/2+hv|\le h,\qquad |u/2-hv|\le h.
+\]
+All its points must lie in the closed disk. Disjointness is required
+only of interiors. The equality theorem identifies the actual sets
+after a rotation and a permutation, for an arbitrary disk center.
+
+\section*{Reproducibility and disclosure}
+The Lean~4.24.0 sources, the pinned Mathlib dependency and instructions
+for checking the results are available in the
+\href{https://github.com/Kiaelen/packing-in-disks/tree/main/five-hexagons}{companion repository}.
+The main theorems use only propositional extensionality, classical choice
+and quotient soundness beyond the kernel's type theory.
+OpenAI Codex agents developed the argument, implemented the formalization
+and drafted the manuscript at the project maintainer's request.
+The maintainer is not listed as an author. The results are offered for
+external review. No claim of priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{friedman}
+E. Friedman, \emph{Hexagons in circles}, Erich's Packing Center,
+entry~5, construction credited to M. Morandi (March 2026).
+\url{https://erich-friedman.github.io/packing/hexincir/}
+(accessed December 27, 2026).
+
+\bibitem{vule}
+T.-A. Vu-Le, \emph{Formalization of squares in circles in Lean~4},
+project notes and formal proofs for one through eight squares.
+\url{https://vltanh.me/projects/lean4-squares-in-circles/}
+(accessed December 27, 2026).
+
+\bibitem{four}
+\emph{Four regular hexagons in a disk}, companion preprint with Lean~4
+sources, December 2026.
+\url{https://github.com/Kiaelen/packing-in-disks/tree/main/four-hexagons}.
+\end{thebibliography}
+
+\end{document}

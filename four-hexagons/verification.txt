@@ -1,0 +1,37 @@
+Lean 4.24.0, 27 December 2026
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+Public axiom reports
+
+'Hex4.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex4.four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex4.four_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex4.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex4.least_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex4.exact_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex4.unique_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean.Environment.replay
+
+OK HexConst (31 checked, 0 unsafe or partial skipped)
+OK HWorld (38 checked, 0 unsafe or partial skipped)
+OK HexBounds (24 checked, 0 unsafe or partial skipped)
+OK HexUpper (13 checked, 0 unsafe or partial skipped)
+OK HexCalculus (8 checked, 0 unsafe or partial skipped)
+OK HexEnvelope (16 checked, 0 unsafe or partial skipped)
+OK HexAngle (8 checked, 0 unsafe or partial skipped)
+OK HexAcute (11 checked, 0 unsafe or partial skipped)
+OK HWorldFrame (9 checked, 0 unsafe or partial skipped)
+OK HWorldSep (15 checked, 0 unsafe or partial skipped)
+OK HexMark (33 checked, 0 unsafe or partial skipped)
+OK HWorldExact (8 checked, 0 unsafe or partial skipped)
+OK HexCycle (7 checked, 0 unsafe or partial skipped)
+OK HModel (10 checked, 0 unsafe or partial skipped)
+OK HexLower (2 checked, 0 unsafe or partial skipped)
+OK HexUnique (2 checked, 0 unsafe or partial skipped)
+OK HexEquality (9 checked, 0 unsafe or partial skipped)
+OK HCapacity (6 checked, 0 unsafe or partial skipped)
+OK FourHexagons (14 checked, 0 unsafe or partial skipped)
+
+Modules: 19
+Declarations replayed, counted by module: 264

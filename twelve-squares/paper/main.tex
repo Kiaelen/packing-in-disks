@@ -1,0 +1,596 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,graphicx,array}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.32in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Twelve unit squares in a disk},pdfauthor={},pdfsubject={Discrete geometry}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\title[Twelve unit squares in a disk]{Twelve unit squares in a disk}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 52C15. Secondary 65G30, 68V15}
+\keywords{Square packing, rigidity, radial measures, interval arithmetic, Lean}
+
+\begin{document}
+\begin{abstract}
+We prove that the least radius of a disk containing twelve unit squares
+with disjoint interiors is $\sqrt5$, allowing each square its own
+orientation. Equality forces the $4$ by $4$ array with the four corner
+cells removed. The proof uses two radial measures. The first forces at
+least four centers into the concentric unit disk. The second has two
+different sharp minima, one for each class of centers. A computer-assisted
+argument in two real variables proves the required estimates. We also
+determine the maximum minimum side length for twelve squares of possibly
+unequal sizes in a unit disk and show that equality forces all sides to
+be equal. The results are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+
+A packing in a closed disk is a collection of closed squares, each
+contained in the disk, with pairwise disjoint interiors. We allow
+independent rotations and translations. The construction in
+Figure~\ref{fig:cross} is due to Friedman \cite{friedman}. It is obtained
+by deleting the four corner cells of a $4\times4$ grid of unit squares.
+We call its union the \emph{cross}.
+
+\begin{theorem}\label{thm:twelve}
+The least radius of a disk containing a packing of twelve unit squares
+is $\sqrt5$. Every packing at this radius is the indicated array,
+up to rotation about the disk center and relabeling. The maximum number
+of unit squares in a disk of radius $\sqrt5$ is twelve.
+\end{theorem}
+
+The following formulation allows the side lengths to vary, as in the
+optimization problem in \cite{minmax}.
+
+\begin{corollary}\label{cor:score}
+Among packings of twelve squares in a disk of radius one, the greatest
+possible value of the shortest side length is $1/\sqrt5$. At this value
+all twelve squares have side length $1/\sqrt5$ and form a scaled copy of
+the array in Theorem~\ref{thm:twelve}.
+\end{corollary}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.99\linewidth]{square.pdf}
+\caption{Left, the extremal vertices of the array have coordinates
+$(\pm2,\pm1)$ or $(\pm1,\pm2)$. Right, the arc of radius $r=1.27$
+in the cell $Q(T)=[1,2]\times[0,1]$ has angular measure $\arccos(1/r)$.}
+\label{fig:cross}
+\end{figure}
+
+\subsection{Background and approach}
+Rigorous interval techniques for packing unit squares in disks appear
+in the work of Montanher et al.~\cite{montanher}. Vu-Le's account of
+formal proofs for up to eight squares \cite{vule} includes the use of
+concentric circles. Sadaka and Astra present a formal proof for nine squares
+\cite{sadaka}. In a different regime, a computational lower bound for
+68 squares uses a weighted combination of annuli \cite{r68}.
+
+A radial measure assigns a score to a single square. Summing the scores
+over a packing costs at most the total mass. In the array of
+Figure~\ref{fig:cross} the four central cells and the eight outer cells
+need not have equal scores. To avoid losing this information, we first
+bound the number of cells of one kind and then use a second measure,
+with different sharp minima in the two classes. Its support lies inside
+the cross. Thus at equality the available mass is exactly exhausted.
+The resulting computations have just two real variables.
+
+\section{Reduction to two single-square inequalities}\label{sec:reduce}
+
+Translate the disk center to $O=(0,0)$ and assume radius $\sqrt5$.
+Every smaller concentric disk is contained in this one. The reference
+array fits by inspection of its vertices. For a single square, choose
+axes parallel to its sides. Signs and axes may be chosen separately for
+each square since all measures used here are invariant under orthogonal
+transformations. Write
+\begin{align*}
+ Q(x,y)&=[x-\half,x+\half]\times[y-\half,y+\half],\\
+ \Omega&=\{(x,y):0\le y\le x,\ (x+\half)^2+(y+\half)^2\le5\}.
+\end{align*}
+The farthest vertex gives exactly the displayed constraint. Call a
+square \emph{inner} if $x^2+y^2\le1$ and \emph{outer} otherwise.
+Let $k$ count the inner squares and let $\chi$ denote the indicator of
+the inner condition. For $r>0$ and a Borel set $S$ put
+\begin{align*}
+ \A_r(S)&=\int_0^{2\pi}\mathbf{1}_{S}(r\cos t,r\sin t)\,dt,\\
+ \D_r(S)&=\int_0^r s\,\A_s(S)\,ds.
+\end{align*}
+Thus $\A_r$ measures angles in radians, and $\D_r$ is ordinary area in
+the disk of radius $r$. Neither measure charges a line segment. We may
+use open or closed squares. For a nonnegative combination the sum over
+a packing is at most the mass of the plane. The same holds with signed
+disk coefficients provided their net density is nonnegative.
+
+\subsection{The certificates}
+Use the weights in Section~\ref{sec:data} and set
+\[
+ F(Q)=\sum_r a_r\A_r(Q),\qquad M=2\pi\sum_r a_r,\qquad E=2\pi e.
+\]
+Define also
+\[
+ G(Q)=\sum_r b_r\A_r(Q)+\sum_r c_r\D_r(Q).
+\]
+Abbreviate $G(Q(x,y))$ to $G(x,y)$. Put $P=(\half,\half)$,
+$T=(\tfrac32,\half)$, $\alpha=G(P)$ and $\beta=G(T)$.
+
+\begin{lemma}\label{lem:est}
+For every $(x,y)\in\Omega$ we have
+\begin{equation}\label{eq:count}
+ F(Q(x,y))+\tfrac E3\chi>(M+E)/12,
+\end{equation}
+\begin{equation}\label{eq:sharp}
+ G(x,y)\ge
+ \begin{cases}
+ \alpha&\chi=1,\quad\text{with equality only at }P,\\
+ \beta&\chi=0,\quad\text{with equality only at }T .
+ \end{cases}
+\end{equation}
+Moreover, $\alpha>\beta$.
+\end{lemma}
+
+The proof of Lemma~\ref{lem:est} occupies Sections~\ref{sec:data}--\ref{sec:checks}.
+We give the geometric argument first.
+
+\begin{proof}[Proof of Theorem~\ref{thm:twelve} assuming Lemma~\ref{lem:est}]
+If $k\le3$, summing \eqref{eq:count} gives a sum strictly larger than
+$M+E$, yet at most $M+kE/3\le M+E$. Hence $k\ge4$.
+
+The cross contains the disk of radius $\sqrt2$, since each point of
+that disk has at least one coordinate of absolute value at most one,
+and both have absolute value at most two. Every support radius of $G$
+is smaller than $\sqrt2$. Thus $G(\R^2)=4\alpha+8\beta$. By
+\eqref{eq:sharp} the sum of the twelve scores is at least
+$k\alpha+(12-k)\beta\ge4\alpha+8\beta$. All inequalities are equalities.
+In particular $k=4$ and each square attains its own minimum. Each
+outer square has a vertex at radius $\sqrt5$, excluding smaller disks.
+
+Each of the four $P$ squares has a vertex at $O$. On any sufficiently
+small circle centered there, their interiors cut out four disjoint open
+quarter circles. The endpoints must coincide cyclically. This fixes a
+common pair of orthogonal axes, so the four squares form $[-1,1]^2$
+after rotation. A $T$ square has a unique nearest point to $O$, a
+vertex at distance one. It belongs to the closed central block. If it
+were in the interior of the block, nearby interior points of the outer
+square off the two coordinate axes would lie inside an inner square.
+The vertex must therefore be a side midpoint. The two edges there go
+radially outward and tangentially in one of two directions, by the local
+coordinates $[1,2]\times[0,1]$. Exactly eight positions are available
+and all are needed.
+
+If thirteen squares fit, deleting any one would leave four inner squares.
+The thirteen indicators would then be identical. No sum of twelve
+identical indicators can equal four.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:score}]
+Let $s>0$ be the shortest side. In each square inscribe a concentric,
+parallel square of side $s$ and scale the packing by $1/s$. This gives
+twelve unit squares in a disk of radius $1/s$. Theorem~\ref{thm:twelve}
+gives $s\le1/\sqrt5$, attained by the scaled array.
+
+Suppose equality holds and one original square is larger. Its inscribed
+unit square in the rescaled picture can move through a small nonzero
+distance parallel to one of its sides, while remaining inside the
+original square. Each displacement gives an optimal packing. But in a
+frame parallel to that moving square, either signed coordinate of its
+center relative to the disk center must belong to
+$\{-3/2,-1/2,1/2,3/2\}$ by the equality classification. A continuously
+varying coordinate cannot do so.
+\end{proof}
+
+\section{Constructing the measures}\label{sec:data}
+The radii in the tables are exact decimals. Multiply each integer entry
+by $10^{-10}$. The coefficients multiply radians or area directly. The
+two starred entries are specified by equations below.
+\subsection{First measure}
+\begin{center}\small
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$r$ & $10^{10}a_r$ & $r$ & $10^{10}a_r$ & $r$ & $10^{10}a_r$\\
+\midrule
+0.20&2955235135&1.28&21615044889&1.54&16952833841\\
+0.44&622377870&1.36&7723453843&1.60&2769430190\\
+0.54&11086314513&1.40&13129167069&1.66&3204398918\\
+0.56&542913401&1.44&7285467437&\multicolumn{2}{c}{}\\
+1.23&11727426578&1.49&4865329067& $e$ &14668361034\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Second measure}
+\begin{center}\small
+\begin{tabular}{rr@{\qquad\qquad}rr}
+\toprule
+$r$ & $10^{10}b_r$ & $r$ & $10^{10}c_r$\\
+\midrule
+0.57&$\ast$&0.18&3738938098\\
+0.58&361436280&0.95&76935855\\
+0.70&163219433&0.97&191269751\\
+1.24&1244173606&0.98&$-239953142$\\
+1.25&66099880&0.99&32624977\\
+1.27&$\ast$&1.05&$-265679889$\\
+1.28&269370551&1.10&300520443\\
+1.32&349325112&1.12&$-144343689$\\
+&&1.13&$-8279523065$\\
+&&1.14&13368422375\\
+\bottomrule
+\end{tabular}
+\end{center}
+The density at radius $s$ is $\sum_{r\ge s}c_r$. All suffix sums in the
+last column are nonnegative. For $r>1$ put $h_r=\sqrt{r^2-1}$.
+Let $X(y)=\sqrt{5-(y+\half)^2}-\half$. Impose
+$\frac{d}{dy}G(X(y),y)|_{y=1/2}=0$, then $G_x(P)=0$. Explicitly,
+\begin{align*}
+0&=\sum_{r>1} b_r\left(\frac{1}{2h_r}-\frac1r\right)
+   +\sum_{r>1} c_r(h_r/2-r+1),\\
+0&=\sum_{r>1} b_r/h_r-\sum_{r<1} b_r/r+
+    \sum_{r>1} c_r(h_r-1)-\sum_{r<1} c_r r .
+\end{align*}
+The coefficient of $b_{1.27}$ in the first equation is strictly
+negative since $1.27>2/\sqrt3$. Once this weight is fixed, the
+coefficient of $b_{0.57}$ in the second equation is $-1/0.57$.
+Thus the two weights are uniquely determined. Outward rounding as in
+Section~\ref{sec:checks} gives
+\[
+\begin{aligned}
+ .274282195192168739&\le b_{1.27}\le .274282195192168741,\\
+ .137195403321634918&\le b_{0.57}\le .137195403321634924 .
+\end{aligned}
+\]
+In particular both weights are positive. By symmetry $G_y(P)=G_x(P)$.
+The same arithmetic gives
+\[
+\begin{aligned}
+ .89245369564079&<\alpha<.89245369564081,\\
+ .33917131560308&<\beta<.33917131560309,
+\end{aligned}
+\]
+so $\alpha>\beta$.
+
+
+\section{Evaluating a square}\label{sec:eval}
+For either measure $\mu$ in Section~\ref{sec:reduce}, let $K(a,b)$ be its signed integral
+from $(0,0)$ to $(a,b)$ over the coordinate rectangle. Use the sign of
+$ab$ times the value at $(|a|,|b|)$, with zero on either axis.
+For $l\le u$ and $v\le w$, the rectangle mass is
+\[
+ K(u,w)-K(l,w)-K(u,v)+K(l,v).
+\]
+Consequently all evaluations and derivatives reduce to four corners.
+
+\subsection{Angular and area primitives}
+For $a,b\ge0$ let $s=\min(a,r)$, $\theta_r(a)=\arcsin(s/r)$ and
+\[
+ J_r(a)=\tfrac12\left(s\sqrt{r^2-s^2}+r^2\theta_r(a)\right)
+       =\int_0^s\sqrt{r^2-t^2}\,dt .
+\]
+If $a^2+b^2\le r^2$, the two primitives for $\A_r,\D_r$ are $0,ab$.
+Otherwise they are
+\[
+ \theta_r(a)+\theta_r(b)-\pi/2,\qquad
+ J_r(a)+J_r(b)-\pi r^2/4.
+\]
+Indeed, in the first quadrant the portions beyond the vertical and
+horizontal cuts have disjoint interiors in this second case. Subtract
+both portions from the entire quadrant. These formulas agree on the
+switching curve and are continuous after signed extension.
+
+\subsection{Derivatives for interval tests}
+Inside the circle the signed area primitive is $ab$ and the angular
+primitive is zero. If $|a|>r$ the first-coordinate derivative vanishes.
+For $a^2+b^2>r^2$ and $|a|<r$ write $h=\sqrt{r^2-a^2}$ and
+$\sigma=\operatorname{sgn}(b)$. Differentiation gives
+\[
+\begin{array}{c|ccc}
+  &K_a&K_{aa}&K_{ab}\\ \hline
+  \A_r&\sigma/h&\sigma a/h^3&0\\
+  \D_r&\sigma h&-\sigma a/h&0 .
+\end{array}
+\]
+Applying the four-corner difference gives the following gradients with
+respect to the center for each radius in the second measure.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+Center & Radius & $\nabla\A_r$ & $\nabla\D_r$\\
+\midrule
+$P$ & $r<1$ & $(-1/r,-1/r)$ & $(-r,-r)$\\
+$P$ & $r>1$ & $(1/h_r,1/h_r)$ & $(h_r-1,h_r-1)$\\
+$T$ & $r<1$ & $(0,0)$ & $(0,0)$\\
+$T$ & $r>1$ & $(-1/h_r,-1/r)$ & $(-h_r,1-r)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $X'(\half)=-1/2$, taking the scalar product of the $T$ gradients
+with $(-1/2,1)$ gives the first stationarity equation. The first
+components at $P$ give the second.
+
+On boxes spanning several
+branches we use only first derivatives. For area, clip $b$ to
+$[-h,h]$ with $h=\sqrt{\max(0,r^2-a^2)}$. For angular measure include
+zero and the relevant outside limits at a switch, and decline this derivative test if
+$|a|=r$ is possible at a tangency. In that event the direct rectangle
+bound in Section~\ref{sec:cover} remains available.
+
+The first-order bounds apply across branch changes by continuity and
+piecewise differentiation along line segments or the boundary arc.
+Each cut is a line or a circle, so a path has finitely many pieces unless
+it follows a cut. In that case its tangential derivative agrees with the
+restriction of either adjacent smooth formula wherever used.
+
+
+\section{Covering the admissible positions}\label{sec:cover}
+We describe the proof of Lemma~\ref{lem:est} as implemented in
+\texttt{replay.py}. Section~\ref{sec:lean} explains the differences
+in the Lean formalization.
+The initial box $[0,1.68]\times[0,1.09]$ contains $\Omega$ by the two
+bounds $x\le\sqrt{19}/2-1/2$ and $y\le\sqrt{5/2}-1/2$. Bisect it recursively, rejecting boxes certified
+by $x_{\max}<y_{\min}$ or by the farthest-vertex test at their lower
+corner. The subboxes are closed and cover their parent.
+
+\subsection{Direct lower bound}
+For center coordinates in $I=[l,u]$, $J=[v,w]$, the common rectangle is
+\[
+ [u-\half,l+\half]\times[w-\half,v+\half].
+\]
+Use zero if either interval has nonpositive length. Since the net measure
+is nonnegative, this rectangle gives a lower bound even with signed disk
+coefficients. In \eqref{eq:count} add $E/3$ only if $u^2+w^2\le1$. In \eqref{eq:sharp} test against
+$\alpha$ whenever $l^2+v^2\le1$, otherwise against $\beta$. Thus boxes
+that straddle the classification boundary are treated conservatively.
+
+\subsection{First-order bound and reduction to a curve}
+For \eqref{eq:sharp} one can also evaluate $G$ at the midpoint $m$ and add the interval
+dot product of the gradient bounds with $(I,J)-m$. If the box is wholly
+outer and $l\ge0.90$, the right edge stays beyond every support radius of
+$G$. Moving to the right can only remove mass. It suffices to check
+$f(y)=G(X(y),y)$ over $J$. Use the direct common rectangle with $X(J)$
+or the analogous midpoint bound with
+\[
+ f'=G_y+X'G_x,\quad X'=-(y+\half)/(X+\half),\quad
+ X''=-(1+(X')^2)/(X+\half).
+\]
+Round each midpoint down to the fixed-point grid. At a curve midpoint
+$z$, use a common rectangle from an outward enclosure of $X(z)$ to
+lower-bound $f(z)$, and use the full enclosure of $X(J)$ for the
+derivative. The initial box gives $y\le1.09$, so a guard at $1.20$
+in the implementation is redundant. If a curve test is inconclusive,
+bisect the height interval. In the general planar subdivision, bisect
+the longer side. Away from the local tests every accepted score
+comparison is strict.
+
+\subsection{Local tests, including the equality cases}
+Put $J_0=[\half-1/160,\half+1/160]$. On $J_0^2$ the checker proves
+$G_{xx}>|G_{xy}|$ and $G_{yy}>|G_{xy}|$, so $G$ has positive definite
+Hessian. On $J_0$ it proves
+\[
+ f''=G_{xx}(X')^2+2G_{xy}X'+G_{yy}+G_x X''>0 .
+\]
+The second derivative tests enforce smooth branches for all corners.
+Strict convexity and the exact stationary equations give the unique
+minima $P$ and $y=\half$ on these neighborhoods. Finally, when $y=\half$
+and $0.90\le x<1.5$, moving to $1.5$ loses a positive arc of radius
+$1.24$. Indeed the upper arc of this circle with horizontal coordinate in
+\[
+   \bigl(\max\{x-\half,\sqrt{1.24^2-1}\},1\bigr)
+\]
+lies at heights strictly between zero and one. It lies in the original
+square and disappears at $x=1.5$. The indicated interval is nonempty.
+Thus only $T$ attains the outer minimum. 
+
+
+\section{Certification by interval arithmetic}\label{sec:checks}
+\subsection{Integer interval arithmetic}
+The program \texttt{replay.py} uses only the standard library of
+Python 3.9 or newer. Endpoints are integers scaled by
+$S=10^{20}$. Products and quotients use integer floor and ceiling, with
+division restricted to positive denominators. For a nonnegative endpoint
+$n/S$ the interval for its square root starts at
+$\lfloor\sqrt{Sn}\rfloor/S$ and has width $1/S$.
+
+For $0\le a\le r$ the code uses
+\[
+ t=\frac{a}{r+\sqrt{r^2-a^2}},\quad
+ z=\frac{t}{1+\sqrt{1+t^2}},\quad \arcsin(a/r)=4\arctan z .
+\]
+It checks $z<1/2$ and encloses the alternating series by the partial sums
+through powers $51$ and $53$. The same routine gives $\pi/2$ at $a=r=1$.
+All trigonometric comparisons thus reduce to integer arithmetic. Intervals for the two
+starred coefficients are obtained by solving the derivative equations
+with the corner rules. Strict comparisons use separated interval endpoints.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Test in \texttt{replay.py}& Nodes visited & Maximum depth\\
+\midrule
+Inequality \eqref{eq:count}&9,525&25\\
+Inequality \eqref{eq:sharp}, including the boundary reduction&9,255&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+The separate convexity checks used 16 inner boxes and 32 outer intervals.
+An unresolved leaf raises an exception. The coverage of the initial box and the stationary
+point arguments in Section~\ref{sec:cover} complete the proof of
+Lemma~\ref{lem:est}.
+
+\subsection{Cross-check and discovery}
+The companion \texttt{verify.py} uses a quadtree, direct line-intersection
+derivatives, a sine series to check angle brackets and a different local
+radius. It cross-checks the preceding argument.
+Both implementations were written in the same research session.
+The weights were found by sampled linear programming, refining near
+low-score positions. Floating-point optimization plays no role in
+validating the final certificate.
+
+\section{Formal verification}\label{sec:lean}
+\subsection{Statement}
+The code uses real Cartesian coordinates. For disk center $d$, each square
+has its own center $c_i$ and angle $\theta_i$. Its closed set is given by
+$\|R_{-\theta_i}(z-c_i)\|_\infty\le 1/2$. Strict inequality defines
+its interior. Every closed square is required to lie in the closed disk,
+and distinct interiors are disjoint. In \texttt{Twelve.lean},
+\texttt{Twelve.least\_radius} is an \texttt{IsLeast} assertion, so it
+includes attainment. The theorem \texttt{Twelve.unique\_packing} identifies
+the closed sets and interiors after a single rotation and permutation.
+The deletion argument for thirteen squares is formalized as
+\texttt{exact\_capacity}.
+
+For Corollary~\ref{cor:score} the file \texttt{DiskScore.lean} represents
+each square by its center $c$ and a nonzero half-edge vector $u$.
+The other half-edge is $u^\perp=(-u_2,u_1)$. Thus membership is
+equivalent to
+\[
+ |(z-c)\cdot u|\le\|u\|^2,\qquad |(z-c)\cdot u^\perp|\le\|u\|^2.
+\]
+The parameter $s>0$ imposes only the inequality $4\|u\|^2\ge s^2$ on
+each tile. The theorems \texttt{greatest\_score} and
+\texttt{equal\_at\_optimum} give the maximum $\sqrt5/5$ and the
+identity $4\|u\|^2=1/5$ for every tile at this maximum.
+
+\subsection{How finite computations prove continuous inequalities}
+\texttt{Geometric.lean} proves the angular budget using integration of
+interior indicators over one period. Integrating in the radial variable
+with density $r$ gives the annular budgets. It also gives the local estimates
+on neighborhoods of half-width $1/200$ and resolves the geometric equality
+case. \texttt{BoundsProof.lean} proves that the integer tests imply the
+required inequalities for \emph{every} point of their respective boxes.
+
+For an example of the rounding argument, let $\phi(u)=\arcsin\sqrt u$ on
+$[0,1]$. Then $\phi(4u(1-u))$ is $2\phi(u)$ on $[0,1/2]$ and
+$\pi-2\phi(u)$ on $[1/2,1]$. The sign of $a$ is handled separately. When $|a|\ge r$ the angular
+primitive uses the saturated value $\pi/2$ for its one-coordinate term.
+For $|a|<r$, starting from $(a/r)^2$, the computation
+repeatedly folds the angle and records the chosen branch. On the reflected
+branch the direction of the next bound reverses. This gives one-sided
+bounds in units of $\pi/2$ using integer operations. The implementation
+proves each rounding step and also verifies its accelerated recurrence.
+
+For \eqref{eq:sharp}, the enclosure $a+bu+cv$ keeps the same parameters $u,v\in[-1,1]$
+throughout a box, while $a,b,c$ range in certified intervals. Secant bounds
+for $J_r$ remain valid through tangencies. Integer comparisons decide the
+corner formulas and uncertain branches are enclosed together.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Lean certificate & Closed leaves & Source modules for leaves\\
+\midrule
+\texttt{ProofA}, inequality \eqref{eq:count} & 3,127 & 9\\
+\texttt{ProofC}, planar part of \eqref{eq:sharp} & 2,719 & 42\\
+\texttt{ProofE}, boundary curve in \eqref{eq:sharp} & 284 & 8\\
+\midrule
+Total & 6,130 & 59\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each split has two children sharing the same cut. Checked leaf propositions
+include exclusions, local estimates and reductions to the boundary. Closed
+arithmetic uses \texttt{decide +kernel}. No Python output, native evaluation
+axiom or assumed inequality occurs in the final theorem.
+
+\subsection{Local estimates in the formalization}
+The local proofs differ from the Hessian tests used by
+\texttt{replay.py}. Near $P$, write $u=x-1/2$ and $v=y-1/2$.
+The score splits into a constant, two one-variable functions and
+$-cuv$ with $c=0.1179580636$. The two pure second derivatives exceed
+$c$ on $[-.005,.005]$, checked on the three subintervals with internal
+cuts $-.0025,0$. Subtracting $ct^2/2$ from each one-variable term
+leaves a strict minimum at zero in each variable, and the remainder is
+$c(u-v)^2/2$.
+
+Near $T$ put $v=y-1/2$, $j=\sqrt{5-(1+v)^2}$, $u=j-1$ and
+$a=(1+v)/j$. The masses for support radii below one vanish on this
+neighborhood. For each larger support radius write
+$s=\sqrt{r^2-1}$, $h_x=\sqrt{r^2-u^2}$ and $h_y=\sqrt{r^2-v^2}$.
+On the boundary the angular and area masses are respectively
+\[
+ \pi/2-\arcsin(u/r)-\arcsin(v/r),\qquad
+ \pi r^2/4-J_r(u)-J_r(v)+uv ,
+\]
+where $J_r$ is extended oddly. Their derivatives with respect to $v$
+are $a/h_x-1/h_y$ and $a(h_x-v)+u-h_y$. Set
+\[
+ k=\frac{2+v}{j+2},\quad q=\frac{1+k/2}{j},\quad
+ d=\frac{kj}{h_x+s},\quad e_*=\frac{v}{h_y+r}.
+\]
+Rationalizing the differences gives
+$u-1=-kv$, $a-1/2=qv$, $h_x-s=dv$ and $h_y-r=-e_*v$.
+Thus the differences of the derivatives from their values at zero are
+\[
+ v\left(\frac{q-d/(2s)}{h_x}-\frac{e_*}{h_y r}\right),
+ \qquad
+ v\left(q(h_x-v)+\frac{d-1}2-k+e_*\right).
+\]
+The constant derivatives cancel in the weighted sum by stationarity.
+Four consecutive intervals of width $1/400$ covering $|v|\le1/200$
+suffice to show that the coefficient of $v$ in the sum is positive.
+This proves strict decrease on the left and strict increase on the
+right, as required for the outer minimum.
+
+\section*{Reproducibility and disclosure}
+The Lean~4.24.0 sources, the pinned Mathlib dependency and instructions
+for checking the results are available in the
+\href{https://github.com/Kiaelen/packing-in-disks/tree/main/twelve-squares}{companion repository}.
+The main theorems use only propositional extensionality, classical choice
+and quotient soundness beyond the kernel's type theory.
+OpenAI Codex agents developed the argument, implemented the formalization
+and drafted the manuscript at the project maintainer's request.
+The maintainer is not listed as an author. The results are offered for
+external review. No claim of priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{friedman}
+E. Friedman, \emph{Squares in circles}, Erich's Packing Center, entry~12,
+construction of 1997.
+\url{https://erich-friedman.github.io/packing/squincir/}
+(accessed December 27, 2026).
+
+\bibitem{montanher}
+T. de M. Montanher, A. Neumaier, M. C. Mark\'ot, F. Domes and H. Schichl,
+\emph{Rigorous packing of unit squares into a circle},
+J. Global Optim. \textbf{73} (2019), no.~3, 547--565.
+\href{https://doi.org/10.1007/s10898-018-0711-5}{doi:10.1007/s10898-018-0711-5}.
+
+\bibitem{vule}
+T.-A. Vu-Le, \emph{Formalization of squares in circles in Lean~4},
+project notes and formal proofs for one through eight squares.
+\url{https://vltanh.me/projects/lean4-squares-in-circles/}
+(accessed December 27, 2026).
+
+\bibitem{sadaka}
+R. Sadaka and Astra, \emph{Nine unit squares in a circle},
+Lean~4 proof and supporting files, December 2026.
+\href{https://doi.org/10.5281/zenodo.25568852}{doi:10.5281/zenodo.25568852},
+\href{https://github.com/RoySadaka/nine-squares-in-a-circle/tree/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3}{repository snapshot}.
+
+\bibitem{r68}
+ShaneZhang, \emph{Strict bounds for packing 68 unit squares in a circle},
+preprint and weighted annulus certificate, 2026.
+\href{https://github.com/chromoany/r68-square-packing/blob/1fed59015ca9c74ce8b61a34990677d008fcac74/README.en.md}{Repository
+\texttt{chromoany/r68-square-packing}, commit \texttt{1fed5901}}.
+
+\bibitem{minmax}
+MinMax Arena, \emph{Tilted equal squares in a circle}, case $n=12$.
+\href{https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2}{Problem statement}
+and \href{https://github.com/lshhhhhhh/minmaxarena.com/blob/09bf69f50a7f0006772eb31e21dd14a5c1cda700/records/tilted-squares-in-circle.json}{record file}
+(accessed December 27, 2026).
+\end{thebibliography}
+
+\end{document}

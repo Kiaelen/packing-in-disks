@@ -1,0 +1,75 @@
+{
+  "root": "FiveHexagons",
+  "modules": [
+    "FiveBase",
+    "FiveNum",
+    "FiveWorld",
+    "FiveUpper",
+    "FivePoly",
+    "FiveArc",
+    "FiveCert",
+    "FiveCertified",
+    "FiveTrig",
+    "FiveRate",
+    "FiveHarmonic",
+    "FiveEdge",
+    "FiveSlacks",
+    "FiveEnvelope",
+    "FiveNodes",
+    "FiveOuterNodes",
+    "FiveSectors",
+    "FiveAngle",
+    "FiveFrame",
+    "FiveExact",
+    "FiveSeparate",
+    "FiveMark",
+    "FiveCycle",
+    "FiveLower",
+    "FiveRadical",
+    "FiveHexagons"
+  ],
+  "theorems": [
+    "Hex5.five_lower",
+    "Hex5.five_upper",
+    "Hex5.five_fixed",
+    "Hex5.five_iff",
+    "Hex5.least_radius",
+    "Hex5.exact_capacity",
+    "Hex5.unique_packing"
+  ],
+  "prebuild": [
+    [
+      "FiveBase"
+    ],
+    [
+      "FiveNum",
+      "FiveWorld"
+    ],
+    [
+      "FiveUpper",
+      "FiveRadical"
+    ],
+    [
+      "FiveCycle",
+      "FiveExact"
+    ],
+    [
+      "FiveSeparate",
+      "FiveCertified"
+    ],
+    [
+      "FiveEdge",
+      "FiveSlacks"
+    ],
+    [
+      "FiveEnvelope",
+      "FiveOuterNodes"
+    ],
+    [
+      "FiveSectors"
+    ],
+    [
+      "FiveLower"
+    ]
+  ]
+}

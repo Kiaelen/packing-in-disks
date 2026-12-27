@@ -1,0 +1,46 @@
+Lean 4.24.0, 27 December 2026
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+The last four replays used a resumed serial pass over the same build.
+
+Public axiom reports
+
+'Hex5.five_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex5.five_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex5.five_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex5.five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex5.least_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex5.exact_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex5.unique_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean.Environment.replay
+
+OK FiveBase (23 checked, 0 unsafe or partial skipped)
+OK FiveNum (22 checked, 0 unsafe or partial skipped)
+OK FiveWorld (38 checked, 0 unsafe or partial skipped)
+OK FiveUpper (24 checked, 0 unsafe or partial skipped)
+OK FivePoly (47 checked, 0 unsafe or partial skipped)
+OK FiveArc (19 checked, 0 unsafe or partial skipped)
+OK FiveCertified (29 checked, 0 unsafe or partial skipped)
+OK FiveCert (17 checked, 0 unsafe or partial skipped)
+OK FiveTrig (35 checked, 0 unsafe or partial skipped)
+OK FiveRate (18 checked, 0 unsafe or partial skipped)
+OK FiveHarmonic (12 checked, 0 unsafe or partial skipped)
+OK FiveEdge (9 checked, 0 unsafe or partial skipped)
+OK FiveEnvelope (7 checked, 0 unsafe or partial skipped)
+OK FiveSlacks (10 checked, 0 unsafe or partial skipped)
+OK FiveOuterNodes (8 checked, 0 unsafe or partial skipped)
+OK FiveNodes (20 checked, 0 unsafe or partial skipped)
+OK FiveAngle (4 checked, 0 unsafe or partial skipped)
+OK FiveSectors (14 checked, 0 unsafe or partial skipped)
+OK FiveFrame (9 checked, 0 unsafe or partial skipped)
+OK FiveExact (8 checked, 0 unsafe or partial skipped)
+OK FiveSeparate (15 checked, 0 unsafe or partial skipped)
+OK FiveMark (22 checked, 0 unsafe or partial skipped)
+OK FiveCycle (23 checked, 0 unsafe or partial skipped)
+OK FiveLower (4 checked, 0 unsafe or partial skipped)
+OK FiveRadical (3 checked, 0 unsafe or partial skipped)
+OK FiveHexagons (14 checked, 0 unsafe or partial skipped)
+
+Modules: 26
+Declarations replayed, counted by module: 454

@@ -1,0 +1,27 @@
+# Single-file formalizations for Packing Arena
+
+[Definitions and submission protocol](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16/lean) inspected on 27 December 2026. The two files below were each compiled under the required Lean 4.37.1 toolchain and Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. A separate file importing each solution checked the expected type and printed its axioms. Both reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+| File | Lean theorem |
+| --- | --- |
+| [hexincir-4.lean](hexincir-4.lean) | `SquarePacking.hexincir_4_optimal` |
+| [hexincir-5.lean](hexincir-5.lean) | `SquarePacking.hexincir_5_optimal` |
+
+The target uses open planar regions and an isometric equivalence for each piece. The bridge recovers the first local coordinate and the square of the second from two distances, so reflection symmetry handles either sign of the second coordinate. It proves equivalence between containment of the open interior in the open disk and containment of the closed body in the closed disk. Negative candidate radii are treated via `Real.toNNReal`, as in the upstream statement. The conclusion is `IsLeast`, including the matching construction.
+
+For a local source check, use the upstream `lean` directory with its original toolchain, Lake file and manifest. Copy a solution to `Solution.lean` and run
+
+    lake exe cache get
+    lake build +Solution
+
+For a full independent check use the upstream Linux judge on the pinned verifier revision, for example from the root of that checkout
+
+    python3 tools/judge_lean.py hexincir 4 optimal /path/to/hexincir-4.lean
+
+## Certificates
+
+The manual [certification workflow](../.github/workflows/packing-arena.yml) calls the published Packing Arena workflow. It is limited to the project owner's manual request on this repository's main branch. It requests read access to this repository's contents, an OIDC token and permission to write attestations for the selected job only. It passes no personal credentials or inherited secrets. Successful signatures are public and permanent. [Workflow runs](https://github.com/Kiaelen/packing-in-disks/actions/workflows/packing-arena.yml) and certificate files, when available, are distinct from a listing in the problem catalogue.
+
+## Source notices
+
+The upstream definitions are included under their original notice. Each file selects the definitions needed for its case, adds imports and includes a separate mathematical proof and interface lemmas. See the [Apache 2.0 license](licenses/Apache-2.0.txt) for the Formal Conjectures material and [the MIT notice](licenses/PackingArena-MIT.txt) for the verifier repository. Original sources are [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/Wikipedia/SquarePacking.lean) and [Packing Arena](https://github.com/Darkstorme697/PackingArena-Verify/blob/456059aa74a010998c5d2f521776c8af2d651a16/lean/Definitions.lean).

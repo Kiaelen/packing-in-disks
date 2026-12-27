@@ -1,0 +1,95 @@
+Lean 4.24.0, 27 December 2026
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+Initial verification of the 68-module proof and a separate build and replay of
+DiskScore against the same proof. Three partial compiler helpers are named below.
+They were omitted only by the optional Lean.Environment.replay driver.
+
+Public axiom reports
+
+'Twelve.first_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.second_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.least_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.least_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.exact_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.unique_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.DiskScore.greatest_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twelve.DiskScore.equal_at_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean.Environment.replay
+
+SKIP Arithmetic Twelve.Ang.go._unsafe_rec
+SKIP Arithmetic Twelve.Ang.visit._unsafe_rec
+OK Arithmetic (211 checked, 2 unsafe or partial skipped)
+SKIP Geometric Twelve.Outer.Box.newton._unsafe_rec
+OK Geometric (951 checked, 1 unsafe or partial skipped)
+OK BoundsProof (161 checked, 0 unsafe or partial skipped)
+OK World (17 checked, 0 unsafe or partial skipped)
+OK Capacity (3 checked, 0 unsafe or partial skipped)
+OK CasesA002 (1087 checked, 0 unsafe or partial skipped)
+OK CasesA003 (1057 checked, 0 unsafe or partial skipped)
+OK CasesA004 (957 checked, 0 unsafe or partial skipped)
+OK CasesA005 (1060 checked, 0 unsafe or partial skipped)
+OK CasesA006 (1291 checked, 0 unsafe or partial skipped)
+OK CasesA007 (895 checked, 0 unsafe or partial skipped)
+OK CasesA000 (1049 checked, 0 unsafe or partial skipped)
+OK CasesA001 (1657 checked, 0 unsafe or partial skipped)
+OK CasesA008 (311 checked, 0 unsafe or partial skipped)
+OK CasesC000 (247 checked, 0 unsafe or partial skipped)
+OK CasesC001 (256 checked, 0 unsafe or partial skipped)
+OK CasesC002 (268 checked, 0 unsafe or partial skipped)
+OK CasesC005 (190 checked, 0 unsafe or partial skipped)
+OK CasesC006 (190 checked, 0 unsafe or partial skipped)
+OK CasesC003 (206 checked, 0 unsafe or partial skipped)
+OK CasesC004 (196 checked, 0 unsafe or partial skipped)
+OK CasesC007 (206 checked, 0 unsafe or partial skipped)
+OK CasesC008 (202 checked, 0 unsafe or partial skipped)
+OK CasesC009 (190 checked, 0 unsafe or partial skipped)
+OK CasesC010 (211 checked, 0 unsafe or partial skipped)
+OK CasesC011 (164 checked, 0 unsafe or partial skipped)
+OK CasesC012 (164 checked, 0 unsafe or partial skipped)
+OK CasesC013 (164 checked, 0 unsafe or partial skipped)
+OK CasesC014 (164 checked, 0 unsafe or partial skipped)
+OK CasesC015 (215 checked, 0 unsafe or partial skipped)
+OK CasesC016 (226 checked, 0 unsafe or partial skipped)
+OK CasesC017 (199 checked, 0 unsafe or partial skipped)
+OK CasesC018 (208 checked, 0 unsafe or partial skipped)
+OK CasesC019 (223 checked, 0 unsafe or partial skipped)
+OK CasesC020 (184 checked, 0 unsafe or partial skipped)
+OK CasesC023 (178 checked, 0 unsafe or partial skipped)
+OK CasesC024 (146 checked, 0 unsafe or partial skipped)
+OK CasesC021 (205 checked, 0 unsafe or partial skipped)
+OK CasesC022 (190 checked, 0 unsafe or partial skipped)
+OK CasesC025 (146 checked, 0 unsafe or partial skipped)
+OK CasesC026 (164 checked, 0 unsafe or partial skipped)
+OK CasesC027 (143 checked, 0 unsafe or partial skipped)
+OK CasesC028 (140 checked, 0 unsafe or partial skipped)
+OK CasesC029 (140 checked, 0 unsafe or partial skipped)
+OK CasesC030 (187 checked, 0 unsafe or partial skipped)
+OK CasesC031 (199 checked, 0 unsafe or partial skipped)
+OK CasesC032 (187 checked, 0 unsafe or partial skipped)
+OK CasesC033 (178 checked, 0 unsafe or partial skipped)
+OK CasesC034 (232 checked, 0 unsafe or partial skipped)
+OK CasesC037 (205 checked, 0 unsafe or partial skipped)
+OK CasesC038 (262 checked, 0 unsafe or partial skipped)
+OK CasesC039 (196 checked, 0 unsafe or partial skipped)
+OK CasesC040 (154 checked, 0 unsafe or partial skipped)
+OK CasesC035 (199 checked, 0 unsafe or partial skipped)
+OK CasesC036 (166 checked, 0 unsafe or partial skipped)
+OK CasesE007 (104 checked, 0 unsafe or partial skipped)
+OK CasesE003 (107 checked, 0 unsafe or partial skipped)
+OK CasesE004 (104 checked, 0 unsafe or partial skipped)
+OK CasesE001 (107 checked, 0 unsafe or partial skipped)
+OK CasesE002 (107 checked, 0 unsafe or partial skipped)
+OK CasesE005 (104 checked, 0 unsafe or partial skipped)
+OK CasesE006 (104 checked, 0 unsafe or partial skipped)
+OK CasesC041 (190 checked, 0 unsafe or partial skipped)
+OK CasesE000 (107 checked, 0 unsafe or partial skipped)
+OK ProofA (17 checked, 0 unsafe or partial skipped)
+OK ProofC (77 checked, 0 unsafe or partial skipped)
+OK ProofE (8 checked, 0 unsafe or partial skipped)
+OK Twelve (7 checked, 0 unsafe or partial skipped)
+OK DiskScore (41 checked, 0 unsafe or partial skipped)
+
+Modules: 69
+Declarations replayed, counted by module: 19781

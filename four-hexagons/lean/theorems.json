@@ -1,0 +1,53 @@
+{
+  "root": "FourHexagons",
+  "modules": [
+    "HexConst",
+    "HWorld",
+    "HexUpper",
+    "HexBounds",
+    "HexCalculus",
+    "HexEnvelope",
+    "HexAcute",
+    "HexAngle",
+    "HWorldSep",
+    "HWorldFrame",
+    "HWorldExact",
+    "HexMark",
+    "HexCycle",
+    "HexLower",
+    "HModel",
+    "HexEquality",
+    "HexUnique",
+    "HCapacity",
+    "FourHexagons"
+  ],
+  "theorems": [
+    "Hex4.four_lower",
+    "Hex4.four_upper",
+    "Hex4.four_unique",
+    "Hex4.four_iff",
+    "Hex4.least_radius",
+    "Hex4.exact_capacity",
+    "Hex4.unique_packing"
+  ],
+  "prebuild": [
+    [
+      "HexConst"
+    ],
+    [
+      "HexUpper",
+      "HWorldSep"
+    ],
+    [
+      "HWorldExact",
+      "HexCycle"
+    ],
+    [
+      "HexAngle",
+      "HCapacity"
+    ],
+    [
+      "HexUnique"
+    ]
+  ]
+}

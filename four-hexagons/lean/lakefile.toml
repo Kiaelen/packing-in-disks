@@ -1,0 +1,13 @@
+name = "hexagons"
+version = "1.0.0"
+defaultTargets = ["FourHexagons"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "FourHexagons"
+roots = ["HexConst", "HWorld", "HexUpper", "HexBounds", "HexCalculus", "HexEnvelope", "HexAcute", "HexAngle", "HWorldSep", "HWorldFrame", "HWorldExact", "HexMark", "HexCycle", "HexLower", "HModel", "HexEquality", "HexUnique", "HCapacity", "FourHexagons"]
+moreLeanArgs = ["-s32768"]

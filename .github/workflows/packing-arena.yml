@@ -1,0 +1,41 @@
+name: Verify a packing with Packing Arena
+run-name: Verify ${{ inputs.case_id }} at ${{ github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      case_id:
+        type: choice
+        description: The single proof to certify
+        required: true
+        options:
+          - hexincir-4
+          - hexincir-5
+
+permissions: {}
+
+jobs:
+  hexincir-4:
+    if: github.repository == 'Kiaelen/packing-in-disks' && github.actor == 'Kiaelen' && github.ref == 'refs/heads/main' && inputs.case_id == 'hexincir-4'
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: hexincir
+      n: 4
+      kind: optimal
+      proof: arena/hexincir-4.lean
+  hexincir-5:
+    if: github.repository == 'Kiaelen/packing-in-disks' && github.actor == 'Kiaelen' && github.ref == 'refs/heads/main' && inputs.case_id == 'hexincir-5'
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
+    with:
+      family: hexincir
+      n: 5
+      kind: optimal
+      proof: arena/hexincir-5.lean

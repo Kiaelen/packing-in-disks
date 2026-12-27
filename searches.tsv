@@ -1,0 +1,50 @@
+time_utc	endpoint	query	total_at_search	incomplete	first_page_items
+Sun, 27 Dec 2026 06:53:48 GMT	code	"hexincir"	44	false	44
+Sun, 27 Dec 2026 06:53:55 GMT	code	"SquaresInCircles" "Twelve" language:Lean	1	false	1
+Sun, 27 Dec 2026 06:56:32 GMT	code	"smallest circle" "squares" "lean4"	3	false	3
+Sun, 27 Dec 2026 06:56:40 GMT	code	"2.239601" "hexagon"	4	false	4
+Sun, 27 Dec 2026 06:56:47 GMT	code	"2.47135" "hexagon"	48	false	48
+Sun, 27 Dec 2026 06:55:58 GMT	code	"squares in circles" "12"	182	false	100
+Sun, 27 Dec 2026 06:56:07 GMT	code	"unit squares" "sqrt 5" "disk"	15	false	15
+Sun, 27 Dec 2026 06:56:17 GMT	code	"twelve unit squares"	56	false	56
+Sun, 27 Dec 2026 06:56:24 GMT	code	"unit squares" "sqrt 5" language:Lean	5	false	5
+Sun, 27 Dec 2026 06:54:57 GMT	code	"sqrt(145)" "hexagons"	36	false	36
+Sun, 27 Dec 2026 06:54:50 GMT	code	"squares in circles" "sqrt 5"	3	false	3
+Sun, 27 Dec 2026 06:53:40 GMT	code	"squincir"	78	false	78
+Sun, 27 Dec 2026 06:54:28 GMT	code	"Maurizio Morandi" "hexagon"	39	false	39
+Sun, 27 Dec 2026 06:54:36 GMT	code	"Real.sqrt 145" "hexagon" language:Lean	0	false	0
+Sun, 27 Dec 2026 06:53:26 GMT	code	square repo:vltanh/lean4-squares-in-circles	669	false	100
+Sun, 27 Dec 2026 06:51:21 GMT	commits	"twelve squares" circle is:public	23	false	23
+Sun, 27 Dec 2026 06:51:24 GMT	commits	"12 squares" circle packing is:public	0	true	0
+Sun, 27 Dec 2026 06:58:25 GMT	issues	"unit squares" "circle" "Lean" is:public	188	false	100
+Sun, 27 Dec 2026 06:58:28 GMT	issues	"hexagons in a circle" is:public	28	false	28
+Sun, 27 Dec 2026 06:58:31 GMT	issues	"hexincir" is:public	0	false	0
+Sun, 27 Dec 2026 06:58:34 GMT	issues	"squincir" is:public	1	false	1
+Sun, 27 Dec 2026 06:58:53 GMT	commits	"12 unit squares" "circle" is:public	1	false	1
+Sun, 27 Dec 2026 06:58:59 GMT	commits	"square" "packing" "circle" "radius" "Lean" is:public	41	false	41
+Sun, 27 Dec 2026 06:59:03 GMT	commits	"hexagons" "circle" "Morandi" is:public	0	true	0
+Sun, 27 Dec 2026 06:59:06 GMT	commits	"hexincir" is:public	1	false	1
+Sun, 27 Dec 2026 06:59:09 GMT	commits	"squincir" is:public	2	false	2
+Sun, 27 Dec 2026 06:59:12 GMT	commits	"squares in circles" packing is:public	3	false	3
+Sun, 27 Dec 2026 06:59:16 GMT	commits	"squares" "disk" "sqrt 5" "twelve" is:public	0	true	0
+Sun, 27 Dec 2026 06:59:20 GMT	repositories	"squares in circles" lean in:readme is:public	4	false	4
+Sun, 27 Dec 2026 06:59:22 GMT	repositories	"hexagons in circles" in:readme is:public	0	false	0
+Sun, 27 Dec 2026 06:59:26 GMT	repositories	"polygon" "packing" "Friedman" "circle" in:readme is:public	36	false	35
+Sun, 27 Dec 2026 06:59:29 GMT	repositories	"hexagon" "packing" "Morandi" in:readme is:public	7	false	6
+Sun, 27 Dec 2026 06:59:32 GMT	code	"hexagons in a circle" "Friedman"	0	false	0
+Sun, 27 Dec 2026 06:59:39 GMT	code	"hexagon" "circle" "packing" language:Lean	32	false	32
+Sun, 27 Dec 2026 06:59:47 GMT	code	"4 hexagons" "packing" "circle"	39	false	39
+Sun, 27 Dec 2026 06:59:54 GMT	code	"five regular hexagons" "circle"	3	false	3
+Sun, 27 Dec 2026 07:00:01 GMT	code	"four regular hexagons" "circle"	271	false	100
+Sun, 27 Dec 2026 07:00:11 GMT	code	"√145" "hexagons"	5	false	5
+Sun, 27 Dec 2026 07:00:19 GMT	code	"squares" "circle" "least radius" language:Lean	5	false	5
+Sun, 27 Dec 2026 07:00:26 GMT	code	"12 unit squares" "packing" "radius"	12	false	12
+Sun, 27 Dec 2026 07:00:38 GMT	code	"twelve" "unit squares" "circle" "radius"	1744	false	100
+Sun, 27 Dec 2026 07:00:46 GMT	code	"squares" "packing" "radius" "√5" language:Lean	1	false	1
+Sun, 27 Dec 2026 07:01:00 GMT	code	"hexincir" fork:true	0	false	0
+Sun, 27 Dec 2026 07:01:07 GMT	code	"squincir" fork:true	60	false	60
+Sun, 27 Dec 2026 07:01:33 GMT	code	"hexagons" "Morandi" circle	342	false	100
+Sun, 27 Dec 2026 06:51:41 GMT	commits	"four hexagons" circle is:public	4	false	4
+Sun, 27 Dec 2026 06:51:46 GMT	commits	"five hexagons" circle is:public	10	false	10
+Sun, 27 Dec 2026 06:51:04 GMT	repositories	"hexagons in a circle" in:name,description,readme is:public	4	false	4
+Sun, 27 Dec 2026 06:51:01 GMT	repositories	"squares in a circle" in:name,description,readme is:public	17	false	17
