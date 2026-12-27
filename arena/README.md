@@ -1,6 +1,6 @@
 # Single-file formalizations for Packing Arena
 
-[Definitions and submission protocol](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16/lean) inspected on 27 December 2026. The required toolchain is Lean 4.37.1 with Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The two hexagon files were locally compiled as single files. The square file was locally checked by regrouping its 68 proof sections into smaller modules, including the isometry bridge in the final module. An additional file checked each expected type and printed its axioms. All three reported only `propext`, `Classical.choice` and `Quot.sound`. The table of certificates below reports the judge's separate single-file checks.
+[Definitions and submission protocol](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16/lean) inspected on 27 December 2026. The required toolchain is Lean 4.37.1 with Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. All three files were compiled locally as single files. The square proof was also checked by regrouping its 68 sections into smaller modules, including the isometry bridge in the final module. An additional file checked each expected type and printed its axioms. All three reported only `propext`, `Classical.choice` and `Quot.sound`. The table of certificates below reports the judge's separate single-file checks.
 
 | File | Lean theorem |
 | --- | --- |
@@ -13,6 +13,10 @@ The target uses open planar regions and an isometric equivalence for each piece.
 ### How the square port differs from the paper
 
 The [first single-file check](https://github.com/Kiaelen/packing-in-disks/actions/runs/52084550081) reached the judge's 60-minute limit. This port keeps the same statement and geometric argument. It uses a smaller subdivision with 4,637 leaves. The two local estimates use half-widths of 1/100 and 7/400, split into six and fourteen intervals respectively for the derivative bounds. All interval comparisons still use exact arithmetic in Lean. The [paper and its modular proof](../twelve-squares/) retain their original 6,130 leaves and narrower neighborhoods.
+
+The [second run](https://github.com/Kiaelen/packing-in-disks/actions/runs/52092071514) also reached the 60-minute limit. The current version retains all 4,637 leaves and every cut. It selects interval endpoints by sign and simplifies the four-term difference when an edge lies outside a sampling circle or both far edges reach it. The integer square-root routine tries seven Newton steps, checks the two bounding squares and falls back to `Nat.sqrt` if needed. The Lean statement and the final isometry argument are unchanged.
+
+For a local check we exported `SquarePacking.squincir_12_optimal` and its dependencies from this single file on Lean 4.37.1. The same export passed leanchecker, leanchecker-paranoid, con-ron and con-leche in verified mode, Lean4Lean and NanoDa. Only the certificates in the table below are signed by the judge.
 
 ### Reproducing the checks
 

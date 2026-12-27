@@ -239,7 +239,23 @@ def fastMul (A B : IV) : IV :=
   ⟨Int.ediv (lowI (lowI p q) (lowI r s)) D,
     Int.add (Int.ediv (highI (highI p q) (highI r s)) D) 1⟩
 
-def mul (A B : IV) := fastMul A B
+def selectSign {α : Type} (x : Int) (p q : α) : α :=
+  match x with
+  | .ofNat _ => p
+  | .negSucc _ => q
+
+/-- For a nonnegative first interval, each requested endpoint only needs
+one endpoint of the second interval. The sign of that endpoint selects
+the corresponding extremum of the first interval. -/
+def mulPos (A B : IV) : IV :=
+  ⟨Int.ediv (Int.mul (selectSign B.lo A.lo A.hi) B.lo) D,
+    Int.add (Int.ediv (Int.mul (selectSign B.hi A.hi A.lo) B.hi) D) 1⟩
+
+def mul (A B : IV) : IV :=
+  selectSign A.lo (A.mulPos B) (selectSign (-A.hi) (A.neg.mulPos B.neg) (fastMul A B))
+
+/-- Put a fixed nonnegative factor first, leaving the other factor lazy. -/
+def mulRight (A B : IV) : IV := B.mul A
 
 def inv (A : IV) : IV := ⟨(D*D)/A.hi,(D*D)/A.lo+1⟩
 def quot (A B : IV) := A.mul B.inv
@@ -257,7 +273,12 @@ def checkedSqrt (n z : Nat) : Nat :=
   else
     if (z-1)*(z-1) ≤ n then z-1 else n.sqrt
 def sqrtProposal (n : Nat) : Nat :=
-  let z := 2 ^ ((n.log2 + 1) / 2)
+  -- Only a proposal. The two final inequalities in checkedSqrt certify the result.
+  let z := bif Nat.ble (Nat.pow 2 104) n then Nat.pow 2 54
+    else bif Nat.ble (Nat.pow 2 96) n then Nat.pow 2 50
+    else 2 ^ ((n.log2 + 1) / 2)
+  let z := Nat.div (Nat.add z (Nat.div n z)) 2
+  let z := Nat.div (Nat.add z (Nat.div n z)) 2
   let z := Nat.div (Nat.add z (Nat.div n z)) 2
   let z := Nat.div (Nat.add z (Nat.div n z)) 2
   let z := Nat.div (Nat.add z (Nat.div n z)) 2
@@ -283,7 +304,7 @@ def rawTheta (n r : Nat) : IV :=
 def angle1 (n : Int) (r : Nat) :=
   if n < 0 then (rawTheta (-n).toNat r).neg else rawTheta n.toNat r
 def angle (A : IV) (r : Nat) :=
-  (IV.mk (angle1 A.lo r).lo (angle1 A.hi r).hi).mul halfπ
+  (IV.mk (angle1 A.lo r).lo (angle1 A.hi r).hi).mulRight halfπ
 end IV
 
 /- Affine -/
@@ -319,7 +340,7 @@ open Ang
 def radic (A : IV) (r : Nat) := (IV.lit (r:Int)).sq.sub A.sq
 def valPrim (A : IV) (r : Nat) :=
   (((IV.lit (r:Int)).sq.mul (A.angle r)).plus
-    (A.mul (radic A r).fastRoot)).mul (IV.lit 5000000000000000)
+    (A.mul (radic A r).fastRoot)).mulRight (IV.lit 5000000000000000)
 def asinA (X : AF) (r : Nat) : AF :=
   let V := radic X.range r
   if 0 < V.lo ∧ 0 < V.fastRoot.lo then X.lift (X.c.angle r) V.fastRoot.inv
@@ -370,10 +391,24 @@ def fourAF (K : AF → AF → AF) (X Y : AF) : AF :=
   let d := Y.sub halfUnit
   (((K a c).add (K b d)).sub (K b c)).sub (K a d)
 def centi (n : Nat) := n * 100000000000000
+/-- A radius to the left of the near edge contributes zero. If both far
+edges reach the radius, their shared corner contributes the full quadrant
+and the two other far corners reduce to one-variable functions. -/
+def sampleF (X Y : AF) (r : Nat) (K : AF → AF → AF) (g : AF → AF) (C : AF) : AF :=
+  let a := X.add halfUnit
+  let b := X.sub halfUnit
+  let c := Y.add halfUnit
+  let d := Y.sub halfUnit
+  if (r : Int) ≤ b.range.lo then const (IV.num 0)
+  else if (r : Int) ≤ a.range.lo ∧ (r : Int) ≤ c.range.lo then
+    ((C.add (K b d)).sub (g b)).sub (g d)
+  else fourAF K X Y
 def arcSample (X Y : AF) (n : Nat) : AF :=
-  fourAF (fun U V => arcK U V (centi n)) X Y
+  sampleF X Y (centi n) (fun U V => arcK U V (centi n))
+    (fun U => U.asinA (centi n)) (const IV.halfπ)
 def diskSample (X Y : AF) (n : Nat) : AF :=
-  fourAF (fun U V => areaK U V (centi n)) X Y
+  sampleF X Y (centi n) (fun U V => areaK U V (centi n))
+    (fun U => U.primA (centi n)) (const (quadrantArea (centi n)))
 def coeffB (n : Int) : IV := IV.lit (n * 1000000)
 def weight57 : IV := ⟨1371954033216349, 1371954033216350⟩
 def weight127 : IV := ⟨2742821951921687, 2742821951921688⟩
@@ -3571,8 +3606,8 @@ theorem fastMul_eq (A B : IV) : fastMul A B = mulRef A B := by
   simp only [fastMul, mulRef, lowI_eq, highI_eq]
   rfl
 
-lemma Has.mul (h : A.Has x) (g : B.Has y) : (A.mul B).Has (x*y) := by
-  rw [IV.mul, fastMul_eq]
+lemma Has.fastMul (h : A.Has x) (g : B.Has y) : (A.fastMul B).Has (x*y) := by
+  rw [fastMul_eq]
   unfold Has IV.mulRef
   dsimp only
   constructor
@@ -3594,6 +3629,49 @@ lemma Has.mul (h : A.Has x) (g : B.Has y) : (A.mul B).Has (x*y) := by
       rcases le_total 0 (rd B.lo) with hb|hb
       · exact (mul_le_mul_of_nonneg_right h.2 hb).trans (pup ((le_max_left _ _).trans (le_max_right _ _)))
       · exact (mul_le_mul_of_nonpos_right h.1 hb).trans (pup ((le_max_left _ _).trans (le_max_left _ _)))
+
+lemma selectSign_eq {α : Type} (z : ℤ) (p q : α) :
+    selectSign z p q = if 0 ≤ z then p else q := by
+  cases z <;> simp [selectSign]
+
+lemma Has.mulPos (h : A.Has x) (g : B.Has y) (ha : 0 ≤ A.lo) :
+    (A.mulPos B).Has (x*y) := by
+  unfold IV.mulPos
+  rw [selectSign_eq, selectSign_eq]
+  have hx : 0 ≤ x := (show 0 ≤ rd A.lo by simpa using rd_mono ha).trans h.1
+  constructor
+  · apply le_trans _ (mul_le_mul_of_nonneg_left g.1 hx)
+    change rd (((if 0 ≤ B.lo then A.lo else A.hi) * B.lo) / D) ≤ _
+    by_cases hb : 0 ≤ B.lo
+    · rw [ite_eq_left hb]
+      have hy : 0 ≤ rd B.lo := by simpa using rd_mono hb
+      exact (pdown le_rfl).trans (mul_le_mul_of_nonneg_right h.1 hy)
+    · rw [ite_eq_right hb]
+      have hy : rd B.lo ≤ 0 := by simpa using rd_mono (le_of_not_ge hb)
+      exact (pdown le_rfl).trans (mul_le_mul_of_nonpos_right h.2 hy)
+  · apply le_trans (mul_le_mul_of_nonneg_left g.2 hx)
+    change _ ≤ rd (((if 0 ≤ B.hi then A.hi else A.lo) * B.hi) / D + 1)
+    by_cases hb : 0 ≤ B.hi
+    · rw [ite_eq_left hb]
+      have hy : 0 ≤ rd B.hi := by simpa using rd_mono hb
+      exact (mul_le_mul_of_nonneg_right h.2 hy).trans (pup le_rfl)
+    · rw [ite_eq_right hb]
+      have hy : rd B.hi ≤ 0 := by simpa using rd_mono (le_of_not_ge hb)
+      exact (mul_le_mul_of_nonpos_right h.1 hy).trans (pup le_rfl)
+
+lemma Has.mul (h : A.Has x) (g : B.Has y) : (A.mul B).Has (x*y) := by
+  simp only [IV.mul, selectSign_eq, neg_nonneg]
+  split
+  · next ha => exact h.mulPos g ha
+  · split
+    · next ha =>
+      have hneg : 0 ≤ A.neg.lo := neg_nonneg.mpr ha
+      simpa only [neg_mul_neg] using h.neg.mulPos g.neg hneg
+    · exact h.fastMul g
+
+lemma Has.mulRight (h : A.Has x) (g : B.Has y) : (A.mulRight B).Has (x*y) := by
+  rw [mul_comm x y]
+  exact g.mul h
 
 lemma Has.sq (h : A.Has x) : A.sq.Has (x^2) := by rw [pow_two]; exact h.mul h
 end IV
@@ -5324,7 +5402,7 @@ lemma Has.angle (h : A.Has x) {r : ℕ} (hr : 0 < r) (hp : halfπ.Has (π/2)) :
         (pt_nonneg _))) pi_div_two_pos.le),
       (div_le_div_of_nonneg_right (arcsin_le_arcsin (div_le_div_of_nonneg_right h.2
         (pt_nonneg _))) pi_div_two_pos.le).trans (angle1_sound A.hi hr).2⟩
-  simpa only [div_mul_cancel₀ _ pi_div_two_pos.ne'] using! g.mul hp
+  simpa only [div_mul_cancel₀ _ pi_div_two_pos.ne'] using! g.mulRight hp
 end Twelve.IV
 end
 
@@ -5359,7 +5437,7 @@ lemma valPrim_ok {A : IV} (hx : A.Has x) (hr : 0 < r) :
   unfold primitive
   rw [← mul_one_div]
   exact (((rad_ok r).sq.mul (hx.angle hr IV.halfπ_ok)).add
-    (hx.mul (radic_ok hx r).fastSqrt)).mul h
+    (hx.mul (radic_ok hx r).fastSqrt)).mulRight h
 
 lemma Has.asinA (h : X.Has p x) (hr : 0 < r) :
     (X.asinA r).Has p (arcsin (x / pt r)) := by
@@ -5463,6 +5541,47 @@ lemma Has.fourAF (hx : X.Has p x) (hy : Y.Has p y)
   have hd := hy.sub halfUnit_ok
   exact (((hk ha hc).add (hk hb hd)).sub (hk hb hc)).sub (hk ha hd)
 
+lemma Has.sampleF (hx : X.Has p x) (hy : Y.Has p y)
+    {r : ℕ} {K : AF → AF → AF} {G : AF → AF} {C : AF}
+    {k : ℝ → ℝ → ℝ} {g : ℝ → ℝ} {z : ℝ}
+    (hk : ∀ {U V : AF} {u v : ℝ}, U.Has p u → V.Has p v → (K U V).Has p (k u v))
+    (hg : ∀ {U : AF} {u : ℝ}, U.Has p u → (G U).Has p (g u))
+    (hz : C.Has p z)
+    (hright : ∀ {a : ℝ}, pt r ≤ a → ∀ b, k a b = g b)
+    (htop : ∀ {b : ℝ}, pt r ≤ b → ∀ a, k a b = g a)
+    (hfull : ∀ {b : ℝ}, pt r ≤ b → g b = z) :
+    (AF.sampleF X Y r K G C).Has p (diff4 k x y) := by
+  have ha := hx.add halfUnit_ok
+  have hb := hx.sub halfUnit_ok
+  have hc := hy.add halfUnit_ok
+  have hd := hy.sub halfUnit_ok
+  unfold AF.sampleF
+  dsimp only
+  split
+  · next he =>
+    have eb : pt r ≤ x - 1/2 := by
+      rw [← rd_pt]
+      exact (IV.rd_mono he).trans hb.range.1
+    have ea : pt r ≤ x + 1/2 := by linarith only [eb]
+    have e : diff4 k x y = 0 := by
+      simp only [diff4, hright ea, hright eb]
+      ring
+    rw [e]
+    exact const_ok IV.zero
+  · split
+    · next he =>
+      have ea : pt r ≤ x + 1/2 := by
+        rw [← rd_pt]
+        exact (IV.rd_mono he.1).trans ha.range.1
+      have ec : pt r ≤ y + 1/2 := by
+        rw [← rd_pt]
+        exact (IV.rd_mono he.2).trans hc.range.1
+      have e : diff4 k x y = z + k (x-1/2) (y-1/2) - g (x-1/2) - g (y-1/2) := by
+        simp only [diff4, hright ea, htop ec, hfull ec]
+      rw [e]
+      exact ((hz.add (hk hb hd)).sub (hg hb)).sub (hg hd)
+    · exact hx.fourAF hy hk
+
 lemma centi_pt (n : ℕ) : pt (centi n) = (n:ℝ)/100 := by
   norm_num [pt, centi, scale]
   ring
@@ -5471,15 +5590,30 @@ lemma Has.arcSample (hx : X.Has p x) (hy : Y.Has p y) (n : ℕ) (hn : 0 < n) :
     (AF.arcSample X Y n).Has p (angular (xy x y) ((n:ℝ)/100)) := by
   have hp : 0 < centi n := Nat.mul_pos hn (by decide)
   rw [← centi_pt, angular_formula _ (pt_pos hp)]
-  exact hx.fourAF hy (K := fun U V => AF.arcK U V (centi n))
-    (k := signedK (cap (pt (centi n)))) (fun hu hv => hu.arcK hv hp)
+  exact hx.sampleF hy (r := centi n)
+    (K := fun U V => AF.arcK U V (centi n)) (G := fun U => U.asinA (centi n))
+    (C := const IV.halfπ) (k := signedK (cap (pt (centi n))))
+    (g := fun u => arcsin (u / pt (centi n))) (z := π/2)
+    (fun hu hv => hu.arcK hv hp) (fun hu => hu.asinA hp) (const_ok IV.halfπ_ok)
+    (fun ha b => Inner.cap_right (pt_pos hp) ha b)
+    (fun hb a => Inner.cap_top (pt_pos hp) hb a)
+    (fun hb => arcsin_of_one_le ((one_le_div (pt_pos hp)).mpr hb))
 
 lemma Has.diskSample (hx : X.Has p x) (hy : Y.Has p y) (n : ℕ) (hn : 0 < n) :
     (AF.diskSample X Y n).Has p (disk (xy x y) ((n:ℝ)/100)) := by
   have hp : 0 < centi n := Nat.mul_pos hn (by decide)
   rw [← centi_pt, disk_formula (pt_pos hp).le]
-  exact hx.fourAF hy (K := fun U V => AF.areaK U V (centi n))
-    (k := signedK (diskK (pt (centi n)))) (fun hu hv => hu.areaK hv hp)
+  refine hx.sampleF hy (r := centi n)
+    (K := fun U V => AF.areaK U V (centi n)) (G := fun U => U.primA (centi n))
+    (C := const (quadrantArea (centi n))) (k := signedK (diskK (pt (centi n))))
+    (g := fun u => primitive u (pt (centi n))) (z := pt (centi n) ^ 2 * π / 4)
+    (fun hu hv => hu.areaK hv hp) (fun hu => hu.primA hp)
+    (const_ok (quadrantArea_ok (centi n)))
+    (fun ha b => Inner.disk_right (pt_pos hp) ha b)
+    (fun hb a => Inner.disk_top (pt_pos hp) hb a) ?_
+  intro b hb
+  rw [primitive_low ((pt_pos hp).le.trans hb) (pt_pos hp).le hb]
+  ring
 
 lemma coeffB_ok (n : ℤ) : (coeffB n).Has ((n:ℝ)/10000000000) := by
   rw [show (n:ℝ)/10000000000 = IV.rd (n * 1000000) by

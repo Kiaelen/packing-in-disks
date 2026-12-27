@@ -18,6 +18,8 @@ The reference array is a four-by-four grid without the corner cells. One radial 
 
 For the [unit-disk problem P05](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2) we allow **unequal** side lengths. The greatest possible minimum side length is $1/\sqrt5$. Every side length must equal this number at an optimum. [DiskScore.lean](twelve-squares/lean/DiskScore.lean) proves both assertions and identifies the scaled array, including its interiors, under one common rotation and a permutation. [An integer construction](twelve-squares/checks/circle_score.py) attains the bound on the site's decimal grid.
 
+MinMax Arena [lists the case as proved](https://minmaxarena.com/problems/tilted-squares-in-circle/p05-n12-v2) and links to release v1.0.0. Its [27 December 2026 proof announcement](https://minmaxarena.com/en/news/proofs/2026-12-27) identifies P05, $n=12$.
+
 ### Regular hexagons
 
 For four tiles a linear projection bound forces their assigned directions to be a quarter turn apart. Equality forces two alternating types. For five tiles the sharp projection bound has a whole interval of contact. A piecewise trigonometric majorant and seventeen rational polynomial checks give the pentagonal arrangement.
@@ -33,6 +35,8 @@ Each `lean` directory is a separate Lake project, pinned to Lean 4.24.0 and Math
 | [five-hexagons/lean](five-hexagons/lean/) | `lake exe cache get` then `python check.py --workers 1 --replay` |
 
 The Python drivers invoke Lean. The proofs do not depend on Python results. Each `verification.txt` records the checked theorem names, axiom sets and replay counts. The `--replay` option invokes the Lean kernel a second time. The [verification notes](VERIFICATION.md) describe what was checked, what was trusted and how to run the independent numerical checks.
+
+Palomar ran its mechanical checks on the [Lean 4.37.1 projects](https://github.com/Kiaelen/packing-in-disks-lean/tree/fe2d078675de09ffbb34d5d1882f7af195ad4f2e). The [square run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52090664229) checked six statements, including rigidity, capacity and the variable-size problem. The [hexagon run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52087392804) checked the least radius, rigidity and capacity for each of the two cases. These runs establish machine verification of the formal statements. They do not establish priority or human peer review.
 
 The [single-file ports](arena/) use the open sets and arbitrary Euclidean isometries of Packing Arena. They target that project's separate toolchain. The proofs of rigidity, capacity and the variable-size assertion are in the modular projects above.
 
