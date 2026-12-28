@@ -35,11 +35,15 @@ The manual [certification workflow](../.github/workflows/packing-arena.yml) call
 
 The following certificates cover the least radius. Each was verified locally against the signed case, statement hash, Git commit and file hash. The verifier's signature and personal owner checks also passed. The certificates do not establish priority, uniqueness or paper correctness.
 
-| Case | GitHub run | Signed file | Submission with paper link |
+| Catalogue entry | GitHub run | Signed file | Submission with paper link |
 | --- | --- | --- | --- |
-| Four hexagons | [52079128452](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079128452) | [Certificate](certificates/hexincir-4-optimal.certificate.json) | [Contribution](submissions/hexincir-4.json) |
-| Five hexagons | [52079133578](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079133578) | [Certificate](certificates/hexincir-5-optimal.certificate.json) | [Contribution](submissions/hexincir-5.json) |
-| Twelve squares | [52099596464](https://github.com/Kiaelen/packing-in-disks/actions/runs/52099596464) | [Certificate](certificates/squincir-12-optimal.certificate.json) | [Contribution](submissions/squincir-12.json) |
+| [Four hexagons](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/4.json) | [52079128452](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079128452) | [Certificate](certificates/hexincir-4-optimal.certificate.json) | [Contribution](submissions/hexincir-4.json) |
+| [Five hexagons](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/5.json) | [52079133578](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079133578) | [Certificate](certificates/hexincir-5-optimal.certificate.json) | [Contribution](submissions/hexincir-5.json) |
+| [Twelve squares](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/12.json) | [52099596464](https://github.com/Kiaelen/packing-in-disks/actions/runs/52099596464) | [Certificate](certificates/squincir-12-optimal.certificate.json) | [Contribution](submissions/squincir-12.json) |
+
+Packing Arena [added the three proofs](https://github.com/Darkstorme697/PackingArena-Verify/commit/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced) on 27 December 2026. Each record links to the exact Lean source and paper and retains the original construction credit.
+
+The catalogue also derives the same minimum radius of $\sqrt{5}$ for [six dominoes](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/domincir/6.json) and [four L-trominoes](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/lincir/4.json). Subdividing either collection gives twelve unit squares, so the lower bound applies. Conversely, split the optimal four-by-four array with its four corners removed into four two-by-two quadrants. Each quadrant forms one L-tromino. Pairing adjacent squares horizontally in each row gives six dominoes. These two deductions share the twelve-square proof and have no separate Lean certificates here.
 
 The two hexagon runs used [PackingArena-Verify at 456059a](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16). The square run used [revision 9f8f36f](https://github.com/Darkstorme697/PackingArena-Verify/tree/9f8f36f25d1382319d4e5c9544b5d4e02ed35302). The revisions differ only in data for other cases. From the root of either checkout, in a Python virtual environment, run the following commands with `ARENA` set to the absolute path of this directory. The owner and Sigstore checks need network access.
 

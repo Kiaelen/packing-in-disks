@@ -40,7 +40,7 @@ Palomar ran its mechanical checks on the [Lean 4.37.1 projects](https://github.c
 
 The [single-file ports](arena/) use the open sets and arbitrary Euclidean isometries of Packing Arena. They target that project's separate toolchain. The proofs of rigidity, capacity and the variable-size assertion are in the modular projects above.
 
-The Packing Arena judge has certified the minimum radii for four regular hexagons, five regular hexagons and twelve squares. See the [three signed certificates and verification instructions](arena/README.md#certificates). Catalogue registration is a separate decision.
+Packing Arena [recorded all three minimum-radius results](https://github.com/Darkstorme697/PackingArena-Verify/commit/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced) under the project account Kiaelen on 27 December 2026. See the [signed certificates, catalogue entries and verification instructions](arena/README.md#certificates).
 
 ## Papers and provenance
 
