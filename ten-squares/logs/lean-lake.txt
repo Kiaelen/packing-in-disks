@@ -1,0 +1,10 @@
+ℹ [1827/1829] Built Construction (45s)
+info: Construction.lean:131:0: 'Ten.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Construction.lean:132:0: 'Ten.example_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1828/1829] Built Geometry (37s)
+info: Geometry.lean:113:0: 'Ten.near_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Geometry.lean:114:0: 'Ten.far_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Geometry.lean:115:0: 'Ten.two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1829 jobs).
+OK Construction (26 checked, 0 unsafe or partial skipped)
+OK Geometry (6 checked, 0 unsafe or partial skipped)

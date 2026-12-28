@@ -1,0 +1,52 @@
+id	date_utc	endpoint	total_count	incomplete_results	q
+n10last0	Mon, 28 Dec 2026 05:03:16 GMT	commits	0	false	"n=10" "squares in circles" committer-date:>=2026-10-01 is:public
+n10last1	Mon, 28 Dec 2026 05:03:20 GMT	commits	0	false	"n=10" "squares in circles" committer-date:<2026-12-01 is:public
+n10last2	Mon, 28 Dec 2026 05:03:23 GMT	commits	0	false	"ten squares" "circle" "proof" is:public
+n10last3	Mon, 28 Dec 2026 05:03:28 GMT	commits	1	false	repo:vltanh/lean4-squares-in-circles "ten" is:public
+n10last4	Mon, 28 Dec 2026 05:03:31 GMT	issues	0	false	"ten squares" "circle" "Vu-Le" is:public
+n10last5	Mon, 28 Dec 2026 05:03:34 GMT	repositories	2	false	"squares-in-circles" fork:true in:name is:public
+n10last6	Mon, 28 Dec 2026 05:03:37 GMT	code	10	false	"squincir" "optimality"
+n10last7	Mon, 28 Dec 2026 05:03:44 GMT	code	14	false	"3 / Real.sqrt 2" "square" language:Lean
+n10last8	Mon, 28 Dec 2026 05:03:52 GMT	code	0	false	"ten unit squares" "circle" language:Lean
+n10more0	Mon, 28 Dec 2026 04:57:35 GMT	commits	5	false	"ten squares" "circle" committer-date:<2026-10-01 is:public
+n10more1	Mon, 28 Dec 2026 04:57:39 GMT	commits	21	false	"ten squares" "circle" committer-date:>=2026-10-01 is:public
+n10more10	Mon, 28 Dec 2026 04:58:08 GMT	code	0	false	"squincir_10_optimal"
+n10more11	Mon, 28 Dec 2026 04:58:15 GMT	code	1	false	"squincir" "2.121320"
+n10more12	Mon, 28 Dec 2026 04:58:24 GMT	code	2	false	"isLeast" "squares in circles" language:Lean
+n10more13	Mon, 28 Dec 2026 04:58:32 GMT	code	0	false	"ten squares in a disk"
+n10more14	Mon, 28 Dec 2026 04:58:40 GMT	code	0	false	"ten squares in a circle"
+n10more15	Mon, 28 Dec 2026 04:58:47 GMT	code	11	false	"10 unit squares" "circle" "packing"
+n10more16	Mon, 28 Dec 2026 04:58:54 GMT	code	0	false	"tilted-squares-in-circle" "n10"
+n10more17	Mon, 28 Dec 2026 04:59:03 GMT	code	3	false	"n=10" "squares in circles"
+n10more2	Mon, 28 Dec 2026 04:57:45 GMT	commits	0	true	"n=10" "squares in circles" is:public
+n10more3	Mon, 28 Dec 2026 04:57:48 GMT	issues	10	false	"squares in circles" "n=10" proof is:public
+n10more4	Mon, 28 Dec 2026 04:57:51 GMT	issues	5	false	"tilted squares" "circle" proof is:public
+n10more5	Mon, 28 Dec 2026 04:57:54 GMT	repositories	2	false	"squares-in-a-circle" in:name is:public
+n10more6	Mon, 28 Dec 2026 04:57:57 GMT	repositories	1	false	squincir in:name,description,readme is:public
+n10more7	Mon, 28 Dec 2026 04:57:59 GMT	repositories	0	false	"unit squares in a disk" in:readme is:public
+n10more8	Mon, 28 Dec 2026 04:58:02 GMT	repositories	0	false	"packing of squares in circles" in:readme is:public
+n10more9	Mon, 28 Dec 2026 04:58:05 GMT	repositories	0	false	"square packing" "2.121320" circle in:readme is:public
+n10rev0	Mon, 28 Dec 2026 04:38:34 GMT	repositories	4	false	"squares in a circle" packing in:name,description,readme is:public
+n10rev1	Mon, 28 Dec 2026 04:38:37 GMT	repositories	6	false	"ten squares" "circle" proof in:name,description,readme is:public
+n10rev10	Mon, 28 Dec 2026 04:39:06 GMT	issues	0	false	"squares in a circle" optimality is:public
+n10rev11	Mon, 28 Dec 2026 04:39:08 GMT	code	1	false	"squincir_10"
+n10rev12	Mon, 28 Dec 2026 04:39:16 GMT	code	12	false	"ten unit squares" "disk"
+n10rev13	Mon, 28 Dec 2026 04:39:32 GMT	code	81	false	"ten squares" "circle" "packing"
+n10rev14	Mon, 28 Dec 2026 04:39:40 GMT	code	1	false	"10 squares in a circle"
+n10rev15	Mon, 28 Dec 2026 04:39:47 GMT	code	2	false	"squincir" "10" extension:lean
+n10rev16	Mon, 28 Dec 2026 04:39:54 GMT	code	0	false	"p05-n10-v2"
+n10rev17	Mon, 28 Dec 2026 04:40:06 GMT	code	29	false	"squares in a circle" "Friedman"
+n10rev18	Mon, 28 Dec 2026 04:40:15 GMT	code	2	false	"squares in circles" extension:lean
+n10rev2	Mon, 28 Dec 2026 04:38:40 GMT	repositories	3	false	"squares in circles" Lean in:name,description,readme is:public
+n10rev3	Mon, 28 Dec 2026 04:38:43 GMT	repositories	0	false	"squincir" proof in:name,description,readme is:public
+n10rev4	Mon, 28 Dec 2026 04:38:46 GMT	repositories	0	false	"ten-squares-in-a-circle" in:name,description,readme is:public
+n10rev5	Mon, 28 Dec 2026 04:38:49 GMT	commits	0	false	"squincir_10" is:public
+n10rev6	Mon, 28 Dec 2026 04:38:53 GMT	commits	26	true	"ten squares" "circle" is:public
+n10rev7	Mon, 28 Dec 2026 04:38:57 GMT	commits	2	false	"10 squares" "circle" packing is:public
+n10rev8	Mon, 28 Dec 2026 04:39:00 GMT	issues	0	false	"squincir_10" is:public
+n10rev9	Mon, 28 Dec 2026 04:39:03 GMT	issues	3	false	"ten unit squares" "circle" is:public
+n10split0	Mon, 28 Dec 2026 04:59:33 GMT	commits	0	false	"n=10" "squares in circles" committer-date:<2026-10-01 is:public
+n10split1	Mon, 28 Dec 2026 05:02:33 GMT	commits	0	true	"n=10" "squares in circles" committer-date:>=2026-10-01 committer-date:<2026-12-01 is:public
+n10split2	Mon, 28 Dec 2026 05:02:36 GMT	commits	0	false	"n=10" "squares in circles" committer-date:>=2026-12-01 is:public
+n10split3	Mon, 28 Dec 2026 05:02:40 GMT	commits	0	false	repo:vltanh/lean4-squares-in-circles committer-date:>2026-10-31 is:public
+n10split4	Mon, 28 Dec 2026 05:02:44 GMT	commits	0	false	"ten unit squares" committer-date:>=2026-11-01 is:public

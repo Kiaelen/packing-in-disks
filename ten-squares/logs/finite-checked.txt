@@ -1,0 +1,36 @@
+Python 3.14.8
+g++.EXE (Rev6, Built by MSYS2 project) 16.2.0
+narrow proved 6615 discarded 241 maximum depth 12
+inner proved 198 discarded 76 maximum depth 11
+any proved 524 discarded 584 maximum depth 11
+PASS: normalized numerators 1000900 > 999999
+inner proved 401 discarded 137 maximum depth 8
+outer proved 48 discarded 85 maximum depth 7
+PASS 635000 > 628400 in units of 0.001 weighted radians
+Checking three.cpp
+outer counts 007 016 025 034 115 124 133 223
+level 1 tested 512 remaining 512 by pattern 512 512 512 512 512 512 512 512
+level 2 tested 13824 remaining 12097 by pattern 0 3723 7680 8230 10346 11313 11680 12078
+level 3 tested 243226 remaining 119896 by pattern 0 28 378 650 25926 69505 79804 116208
+level 4 tested 3527576 remaining 406976 by pattern 0 0 0 0 8686 63021 52888 378424
+level 5 tested 21430362 remaining 417257 by pattern 0 0 0 0 0 230 46 417118
+level 6 tested 23926812 remaining 229544 by pattern 0 0 0 0 0 0 0 229544
+level 7 tested 13466864 remaining 398 by pattern 0 0 0 0 0 0 0 398
+level 8 tested 24992 remaining 0 by pattern 0 0 0 0 0 0 0 0
+PASS 3+7: every pattern excluded
+Checking alternative.cpp
+alternative radial cover 6615 198 524 394 58
+ordered triples at scale 2 tested 512 remaining 512
+ordered triples at scale 4 tested 13824 remaining 12172
+ordered triples at scale 8 tested 244336 remaining 141478
+ordered triples at scale 16 tested 4083370 remaining 689778
+ordered triples at scale 32 tested 36216588 remaining 1068242
+ordered triples at scale 64 tested 61257812 remaining 653688
+ordered triples at scale 128 tested 38331216 remaining 1206
+ordered triples at scale 256 tested 75744 remaining 0
+PASS all ordered patterns and both radial checks
+Checking regression.cpp
+PASS sine table and 200000 angle tests
+PASS 104671 separated pairs, both directions
+PASS 192 dyadic contact boxes (artificial labels, cutoff bypassed)
+PASS requested finite checks

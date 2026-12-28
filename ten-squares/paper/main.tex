@@ -1,0 +1,787 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,array,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.18in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Ten unit squares in a disk},pdfauthor={},pdfsubject={Discrete geometry and computer-assisted proof}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\half}{\tfrac12}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Rs}{R_{\!*}}
+\newcommand{\ar}{\mathcal A}
+\newcommand{\qt}{\tfrac{\pi}{2}}
+\newcommand{\et}{\tfrac{\pi}{4}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+\title[Ten unit squares in a disk]{Ten unit squares in a disk}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 52C15. Secondary 65G30}
+\keywords{Square packing, angular separation, radial measure, interval arithmetic}
+\begin{document}
+\begin{abstract}
+We give a computer-assisted proof that the smallest disk containing ten
+unit squares with pairwise disjoint interiors has radius $3/\sqrt2$.
+All ten orientations are free. At equality the squares are parallel and
+form rows of lengths three, four and three. We describe all the allowed
+translations within these rows. The main step is to show that at most
+two centers can simultaneously lie in the open unit disk and have both
+coordinates in their own edge frames smaller than $0.80657$ in absolute
+value. Eleven weighted circles handle the case of a fourth inner center.
+For three inner centers we use lower bounds on directed angles across
+chains of outer squares. Both finite checks use integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Result and approach}
+We allow arbitrary translations and independent rotations of closed unit
+squares in the plane. Two squares may touch, but their interiors must be
+disjoint. We put the disk center at the origin $O$ and write
+\[
+ \Rs=\frac{3}{\sqrt2},\qquad L=\frac{\sqrt{17}-1}{2}.
+\]
+Friedman recorded a construction with this radius in 1997~\cite{friedman}.
+The four corner squares of that construction are forced. Its six other
+squares have room to move.
+
+\begin{theorem}\label{thm:main}
+The least radius for ten unit squares is $\Rs$. Up to a common rotation
+and a permutation, every packing at this radius has axis-parallel squares
+with centers
+\begin{align*}
+ &(\pm1,\pm1),\quad (0,b_+),\quad(0,-b_-),\quad
+ (t_1,0),\ (t_2,0),\ (t_3,0),\ (t_4,0),\\
+ &1\le b_\pm\le L,\qquad
+ -L\le t_1,\quad t_{i+1}-t_i\ge1\ \ (1\le i<4),\quad t_4\le L .
+\end{align*}
+Conversely every such choice gives a packing.
+\end{theorem}
+
+The converse follows by comparing coordinate intervals. The farthest
+vertices of the four corner squares have squared norm $9/2$. For a center
+on either axis the largest possible squared norm of a vertex is
+$(L+1/2)^2+1/4=9/2$. For instance, take $b_\pm=1$ and
+$(t_1,t_2,t_3,t_4)=(-3/2,-1/2,1/2,3/2)$.
+
+\begin{corollary}\label{cor:capacity}
+The maximum number of unit squares in the disk of radius $\Rs$ is ten.
+For ten squares of possibly unequal sizes in a unit disk, the maximum
+of the minimum side length is $\sqrt2/3$. At equality all sides have this
+length and the configurations are the uniform scalings of those in
+Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.22,line cap=round,line join=round]
+\foreach \off/\topb/\botb/\labeltext in {0/1/1/{(a) A grid packing},5.35/1.51/1.25/{(b) Another optimum}}{
+ \begin{scope}[xshift=\off cm]
+ \draw[navy,line width=.85pt] (0,0) circle (2.121320344);
+ \foreach \x in {-1,1} \foreach \y in {-1,1} {
+   \draw[navy,fill=fog,line width=.62pt] ({\x-.5},{\y-.5}) rectangle ({\x+.5},{\y+.5});
+   \fill[navy] (\x,\y) circle (.031);
+   \fill[navy] ({1.5*\x},{1.5*\y}) circle (.038);}
+ \foreach \b in {\topb,-\botb}{
+   \draw[sea,fill=sea!9,line width=.62pt] (-.5,{\b-.5}) rectangle (.5,{\b+.5});
+   \fill[sea] (0,\b) circle (.031);}
+ \ifdim\off pt=0pt
+  \def\xx{-1.5,-.5,.5,1.5}
+ \else
+  \def\xx{-1.555,-.516,.518,1.557}
+ \fi
+ \foreach \x in \xx {
+    \ifdim\x pt>-.8pt
+      \ifdim\x pt<.8pt \def\col{rust}\else\def\col{sea}\fi
+    \else \def\col{sea}\fi
+    \draw[\col,fill=\col!10,line width=.62pt] ({\x-.5},-.5) rectangle ({\x+.5},.5);
+    \fill[\col] (\x,0) circle (.031);}
+ \draw[navy,densely dashed,line width=.54pt] (0,0) circle (1.306562965);
+ \node[font=\small] at (0,-2.48) {\labeltext};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Four fixed corner squares in blue, four axial squares in green,
+and the two remaining squares in orange. The dashed circle has radius
+$r=\sqrt{1+1/\sqrt2}$. In both packings it meets eight squares in arcs of
+exactly $45^\circ$.}\label{fig:family}
+\end{figure}
+
+\subsection*{Prior work}
+Vu-Le's research notes on ten squares~\cite{vu} include the reduction
+to three or four inner centers in a putative smaller disk, the
+$45^\circ$ arc bound for centers at distance at least one, a separate
+five-center argument, and the classification with four prescribed
+corner squares. The unrestricted case was left open in that work.
+We use the same test circle and include the details of an extension
+to a larger class of squares. The use of directed angles and chains
+also draws on the nine-square analysis of Sadaka and Astra~\cite{nine}.
+Weighted radial tests occur in the twelve-square argument~\cite{twelve}.
+
+Our reduction uses a second coordinate cutoff inside the unit disk.
+It separates the equality family from the cases that require finite
+subdivision. We combine this cutoff with an eleven-circle inequality
+and a separate three-center test. The latter bounds both ends of a
+chain by optimizing over the first and last outer squares. The
+intermediate outer squares need no individual pose variables.
+
+\section{A circle and two tests on a center}\label{sec:arc}
+For each square choose a positively oriented orthonormal frame parallel
+to its edges, with origin $O$. Turn the frame by a multiple of $90^\circ$
+so the center coordinates $(x,y)$ satisfy $x\ge |y|$. Put
+\[
+ d=\sqrt{x^2+y^2},\qquad \eta=\frac{80657}{100000},\qquad
+ r=\sqrt{1+1/\sqrt2}.
+\]
+Throughout the proof assume the disk radius is at most $\Rs$. The
+containment condition is exactly
+\begin{equation}\label{eq:wall}
+ (x+\half)^2+(|y|+\half)^2\le9/2 .
+\end{equation}
+In particular $|y|\le1$ and $d^2+d\le d^2+x+|y|\le4$, so $d\le L$.
+
+\begin{definition}
+An \emph{inner} square has $d<1$, and an \emph{outer} square has $d\ge1$.
+Call a square \emph{narrow} if it is inner and $x<\eta$. A narrow square
+has both of its local center coordinates smaller than $\eta$ in absolute
+value. The designation concerns only its position and orientation.
+\end{definition}
+
+For $s>0$ let $\ar_s(Q)$ be the angular measure in radians of the
+intersection of $Q$ with the circle of radius $s$ centered at $O$.
+Since each edge meets a circle in a finite set, in any packing
+\begin{equation}\label{eq:budget}
+ \sum_Q\ar_s(Q)\le2\pi .
+\end{equation}
+
+\begin{lemma}\label{lem:arc}
+Every square that is not narrow meets the circle of radius $r$ in a
+single arc of angle at least $\pi/4$. Its center ray lies in the interior
+of the arc. The equality cases, in coordinates $(x,|y|)$, are
+\[
+ \mathrm A:\ (x,0),\ \eta\le x\le L,\qquad
+ \mathrm D:\ (1/\sqrt2,1/\sqrt2),\qquad
+ \mathrm C:\ (1,1).
+\]
+Each equality arc is symmetric about the center ray.
+\end{lemma}
+
+\begin{proof}
+Reflect for this calculation so $y\ge0$. Write
+\[
+ A=x-\half,\quad B=y-\half,\quad a=A+1,\quad b=B+1,\quad u=1/\sqrt2.
+\]
+We have $x\ge1/\sqrt2$, $0<A\le L-1/2<r\cos(\pi/8)$,
+$B\ge-1/2$ and $r\sin(\pi/8)=1/2$. Also $|r-d|<1/2$
+because $d\ge\eta$ or $d\ge1$, and $\eta>r-1/2$.
+The center ray therefore meets the circle inside the square.
+
+Use the right semicircle $(r\cos t,r\sin t)$, $-\pi/2<t<\pi/2$.
+The lower endpoint is $\arcsin(B/r)$, raised to at least
+$\arccos(a/r)$ if $a<r$. Indeed, the latter case requires $d\ge1$
+and $y\ge\sqrt{1-(r-1/2)^2}>1/2$, so the entire arc then lies
+in the first quadrant. On the negative side $r\sin t\ge B$ already
+implies $r\cos t>A$. The upper endpoint is $\arccos(A/r)$,
+lowered to at most $\arcsin(b/r)$ if $b<r$. These constraints
+give one interval. We compare each available upper and lower endpoint.
+
+\smallskip
+\noindent\emph{Opposite edges.}
+An interval of width $1$ on a coordinate axis subtends at least
+$2\arcsin(1/(2r))=\pi/4$ on a monotone semicircle. The derivative
+of $\arcsin(t/r)$ is even and increases with $|t|$, so equality requires
+the interval to be centered at zero. Only $y=0$ can do this here.
+
+\smallskip
+\noindent\emph{Two near edges.}
+The desired inequality
+$\arccos(A/r)-\arcsin(B/r)\ge\pi/4$ is equivalent to
+\[
+ A+uB\le u\sqrt{r^2-B^2}.
+\]
+If $x+y<1$, the left side is less than $1/2$ and the right side
+is larger than $1/2$. Otherwise set $s=A+B\in[0,1]$ and $v=A-B$.
+The left side is positive and $v^2\le9-(s+2)^2$ by~\eqref{eq:wall}.
+Hence
+\[
+ A^2+B^2+2uAB\le
+ \frac{1+u}{2}s^2+\frac{1-u}{2}\bigl(9-(s+2)^2\bigr)
+ \le \frac{1+u}{2}=\frac{r^2}2.
+\]
+The quadratic is strictly convex, with the larger endpoint value
+at $s=1$. Equality forces $s=1$, $v=0$.
+
+\smallskip
+\noindent\emph{Two far edges.}
+Here $a<r$, $a\ge b>ru$, and $b-ua>0$.
+The inequality $\arcsin(b/r)-\arccos(a/r)\ge\pi/4$ becomes
+$b-ua\ge u\sqrt{r^2-a^2}$. For $w=x+y\ge1$ we have
+$(x-y)^2\ge\max(0,2-w^2)$, so
+\[
+ a^2+b^2-2uab\ge
+ \frac{1-u}2(w+1)^2+\frac{1+u}2\max(0,2-w^2)
+ \ge\frac{r^2}2 .
+\]
+The last expression before the inequality decreases until $w=\sqrt2$
+and then increases. Equality requires $x=y=1/\sqrt2$.
+Direct substitution gives the three asserted symmetric arcs.
+\end{proof}
+
+\section{Ruling out a fourth inner center}\label{sec:radial}
+
+\begin{proposition}\label{prop:four}
+If ten squares fit in the disk of radius $\Rs$ and at least three are
+narrow, no fourth square is inner.
+\end{proposition}
+
+\begin{proof}
+Let $G(Q)=\sum_j w_j\ar_{s_j}(Q)$. We use the following unnormalized
+weights. The radii are given in thousandths.
+\[
+\setlength{\arraycolsep}{3.1pt}
+\begin{array}{c|rrrrrr}
+1000s_j&120&180&540&900&930&970\\
+w_j&30028&25273&274644&50879&25699&24422\\ \hline
+1000s_j&1000&1040&1090&1120&1175\\
+w_j&22403&27449&54292&43834&421076
+\end{array}
+\]
+The weights sum to $999999$. The finite calculation in
+\texttt{measure.py}, detailed below, gives the following lower bounds.
+All three rows assume~\eqref{eq:wall}.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Additional conditions&$G/(2\pi)$&Scored boxes&Discarded&Max.\ depth\\
+\midrule
+$d\le1,\ x\le\eta$&$\ge155200$&6615&241&12\\
+$d\le1$&$\ge133300$&198&76&11\\
+None&$\ge67000$&524&584&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+Select three narrow squares and a fourth inner square. Apply the first
+row to the selected three, the second row to the fourth, and the last
+row to the six remaining squares. Equation~\eqref{eq:budget} then gives
+\[
+ 999999\ \ge\ \sum_Q G(Q)/(2\pi)
+ \ \ge\ 3(155200)+133300+6(67000)=1000900,
+\]
+a contradiction. This selection also works if there are more than four
+inner squares.
+\end{proof}
+
+\subsection*{How to check the table}
+We give details so the finite test can be reimplemented without
+the original weight search. Use $x\ge y\ge0$ by symmetry. Start with
+$[0,2]^2$ and bisect both coordinates of any box not yet settled.
+For a box $[a,b]\times[c,d']$ discard it if $b<c$, if the lower
+left corner violates~\eqref{eq:wall}, or if a required upper bound on
+the norm or $x$ already fails there. Every square with center in the
+box contains the rectangle
+\begin{equation}\label{eq:inset}
+ [b-\half,a+\half]\times[d'-\half,c+\half]
+\end{equation}
+in its own frame. An inverted interval gives an empty rectangle.
+Reflection of the rectangle into the four sign choices reduces
+the arc calculation to the first quadrant. For a reflected rectangle
+$[l,h]\times[p,q]$, let
+$F_s(v)=\arcsin(\min(1,\max(0,v/s)))$.
+The contribution from that quadrant is
+\begin{equation}\label{eq:arcbox}
+ \left[\min\{\qt-F_s(l),F_s(q)\}
+      -\max\{\qt-F_s(h),F_s(p)\}\right]_+,
+ \qquad [z]_+=\max\{0,z\}.
+\end{equation}
+This follows by intersecting the two angle intervals. Clipping can
+create isolated endpoints, which have zero angular measure.
+All weights are positive, so the sum of these lower bounds applies
+simultaneously to every center in the box.
+
+The angular unit is $10^{-5}$ radians. Sine at each grid point from
+$0$ through $157079$ units is enclosed by its Taylor polynomials of
+degrees $19$ and $17$, using the common denominator $19!\,10^{95}$.
+The alternating remainder has the required sign. Integer binary
+search using the upper and lower tables brackets each $F_s$.
+For the endpoint $\pi/2$ the bracket is $[157079,157080]$.
+The script also checks
+\[
+ 3.141592653<\pi<3.141592654
+\]
+by the alternating series in Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+Using the upper bound $628320$ units for a turn in the comparison
+test is conservative. The table records complete leaves of the three
+trees. A failed subdivision or an unresolved box stops the check.
+
+As a shorter check on the five-inner case alone, \texttt{five.py}
+uses radii $(20,55,60,80,120)/100$ with weights $(1,22,17,6,54)$.
+Its scores are at least $90$ radians for $d\le1$ and $37$ for
+$d\ge1$. Both bounds include $d=1$. Five of each require at least
+$635$ radians, exceeding $200\pi$. This check is redundant in the
+proof of Proposition~\ref{prop:four}.
+
+\section{Angles along a chain of outer squares}\label{sec:angles}
+
+It remains to exclude three narrow squares together with seven
+outer squares. The following definitions keep the orientation of
+each of the three squares the same on its two incident chains.
+
+Any two centers are at distance at least one by the inscribed open
+disks. Thus none of three inner centers can be $O$. Two inner centers
+make an angle greater than $60^\circ$. Indeed, for radial distances
+$p\ge q$ an angle at most $60^\circ$ gives squared separation at most
+$p^2+q^2-pq\le p^2<1$. For two outer centers the angle is greater
+than $37^\circ$. Its cosine is at most
+\[
+ f(p,q)=\frac{p^2+q^2-1}{2pq},\qquad 1\le p,q\le1.562 .
+\]
+For fixed $q\ge1$ this function is convex in $p$, and likewise with
+the variables exchanged. At the four corners its maximum is less than
+$\cos(37^\circ)$, as checked in \texttt{geometry.hpp}.
+
+Order the centers by their counterclockwise polar angles. Break ties
+in any cyclic order consistent with a single traversal. Let $\Delta(i,j)$
+be the angle traveled from $i$ to $j$ in this order. Opposite directed
+gaps add to $2\pi$. Write $V_j^+$ and $V_j^-$ for the counterclockwise
+and clockwise extents of the arc of an outer square $j$, starting at
+its center ray. By Lemma~\ref{lem:arc},
+$V_j^++V_j^-\ge\pi/4$. The arcs have disjoint angular interiors and
+occur in the same order as their center rays.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15, line cap=round]
+ \draw[navy!55,thin] (155:2.28) arc(155:25:2.28);
+ \foreach \a in {18,162}{\draw[navy,thick] (0,0)--(\a:2.71);}
+ \foreach \a/\b/\c/\lab in {31/54/78/{j_1},83/106/130/{j_2}} {
+   \draw[sea,line width=2.3pt] (\a:2.28) arc(\a:\c:2.28);
+   \draw[sea!90!black,densely dashed] (0,0)--(\b:2.39);
+   \node[sea!85!black] at (\b:2.62) {$\lab$};
+   \fill[sea!80!black] (\b:2.28) circle (.037);}
+ \draw[rust,line width=2.7pt] (54:2.28) arc(54:78:2.28);
+ \draw[rust,line width=2.7pt] (83:2.28) arc(83:106:2.28);
+ \node[navy,right] at (18:2.65) {$i$};
+ \node[navy,left] at (162:2.65) {$k$};
+ \node[below] at (0,0) {$O$};
+ \draw[->,navy] (18:1.43) arc(18:54:1.43);
+ \draw[->,navy] (106:1.43) arc(106:162:1.43);
+ \node at (34:1.04) {\small $\Delta_1$};
+ \node at (136:1.04) {\small $\Delta_2$};
+ \node[rust] at (65:1.86) {\small $V_{j_1}^+$};
+ \node[rust] at (95:1.86) {\small $V_{j_2}^-$};
+\end{tikzpicture}
+\caption{A chain with two outer squares. Starting at the ray of $i$,
+we count $\Delta_1=\Delta(i,j_1)$, the two highlighted subarcs, and
+$\Delta_2=\Delta(j_2,k)$. The uncounted gap between the two arcs is
+nonnegative. The diagram shows angles only.}\label{fig:chain}
+\end{figure}
+
+Let $H=\pi/4$. For an inner square $i$, take any lower bounds
+\begin{align}
+ g_i^+&\le\Delta(i,j),&
+ t_i^+&\le\Delta(i,j)+V_j^+-H,\label{eq:forward}\\
+ g_i^-&\le\Delta(j,i),&
+ t_i^-&\le\Delta(j,i)+V_j^--H\label{eq:back}
+\end{align}
+valid for every compatible outer square $j$. Reflection gives the
+backward bounds from the forward bounds with $y$ negated. Let
+$P_{ik}$ be a lower bound for $\Delta(i,k)$ using just the two inner
+squares. We can always include $60^\circ$ in $P_{ik}$.
+
+\begin{lemma}\label{lem:chain}
+If the counterclockwise path from inner square $i$ to inner square $k$
+contains $m$ outer centers, then $\Delta(i,k)\ge D_{ik}(m)$, where
+$D_{ik}(m)$ is the maximum of the applicable entries
+\begin{align*}
+ P_{ik} &\qquad (m\ge0),\\
+ g_i^++g_k^-+(m-1)\,37^\circ &\qquad(m\ge1),\\
+ t_i^++t_k^-+mH &\qquad(m\ge2).
+\end{align*}
+The path may also contain another inner center.
+\end{lemma}
+\begin{proof}
+The second entry follows by adding the successive center gaps.
+For the third entry let $j_1,\ldots,j_m$ be the outer centers in order.
+The interval from the ray of $j_1$ to that of $j_m$ contains the
+counterclockwise part of the first arc, the $m-2$ intervening arcs,
+and the clockwise part of the last arc. See Figure~\ref{fig:chain}.
+Adding the two end gaps gives a lower bound of
+\[
+ \Delta(i,j_1)+V_{j_1}^+ +(m-2)H+V_{j_m}^-+\Delta(j_m,k).
+\]
+Apply~\eqref{eq:forward} and~\eqref{eq:back}. The two end arcs must
+be distinct, which explains the restriction $m\ge2$.
+\end{proof}
+
+Label the inner squares $1,2,3$ in cyclic order and let $m_i$ count
+the outer centers between $i$ and $i+1$, indices modulo three. Their
+sum is seven. Rotation and reversal act by all permutations on the
+three gaps, so we may use $m_1\le m_2\le m_3$. All signs of the local
+$y$ coordinates must still be included. The necessary conditions are
+\begin{equation}\label{eq:cycles}
+ \sum_{i=1}^3 D_{i,i+1}(m_i)\le2\pi,\qquad
+ D_{i,i+1}(m_i)+D_{i+1,i}(7-m_i)\le2\pi \quad(1\le i\le3).
+\end{equation}
+In particular, a bound for the complementary path can discard an
+assignment that passes the first test alone.
+
+\section{Finite verification for three inner squares}\label{sec:finite}
+
+\begin{proposition}\label{prop:three}
+There is no packing in the disk of radius $\Rs$ with three narrow
+squares and seven outer squares.
+\end{proposition}
+
+\subsection{Pose coordinates and separation}
+We give the algorithm and correctness argument for the finite part of
+the proof. A box now keeps the sign of $y$.
+For square $i$ let $\theta_i$ be the polar angle of its center,
+$\phi_i$ the angle of its local $x$-axis, and
+$\beta_i=\theta_i-\phi_i=\operatorname{atan2}(y_i,x_i)\in[-H,H]$.
+An interval for $\beta_i$ follows by taking the extreme directions of
+the center box and intersecting with $[-H,H]$. A box touching $O$ can
+use the full angular interval there. Only nonzero centers need to be
+covered.
+
+We use the following form of the separating axis criterion.
+Two squares with disjoint interiors have ordered, nonoverlapping open
+projections on some axis perpendicular to an edge of one of them.
+Indeed, the set of center differences producing intersection of the
+interiors is the interior of the Minkowski difference of the centered
+squares. The difference is a centrally symmetric polygon whose edge
+directions come from the two squares. A point outside its interior
+violates or saturates a facet inequality. This also proves the criterion
+for contact.
+
+Write $J=\pi/2$ and let $e_k=(\cos kJ,\sin kJ)$ with indices modulo four.
+For a fixed ordered pair let $\Delta=\Delta(i,j)$. We seek a lower bound
+capped at $\pi$, so we need only test $0\le\Delta\le\pi$.
+The relative frame angle is
+\[
+ \delta=\Delta+\beta_i-\beta_j=zJ+u,\quad
+ z\in\{-1,0,1,2\},\quad 0\le u\le J .
+\]
+This covers the entire possible range $[-J,3J]$. Put $c_i=(x_i,y_i)$
+in its own frame. To separate on axis $e_k$ of frame $i$ with $j$ on
+the positive side, set $p=k-z$. The minimum projection of $j$ must
+be at least the maximum projection of $i$, which gives
+\begin{equation}\label{eq:face}
+ (e_p\cdot c_j-\half)\cos u+(e_{p-1}\cdot c_j-\half)\sin u
+ \ \ge\ \half+e_k\cdot c_i .
+\end{equation}
+Here the direction of the normal in frame $j$ is $pJ-u$.
+For separation on an axis of $j$, interchange $i,j$, use $p=k+z$
+and replace $p-1$ by $p+1$. The four choices of $k$ include both
+signs. Since $\sin u,\cos u\ge0$, replacing the left coefficients by
+their box maxima and the right side by its minimum is safe.
+
+For $\beta_i-\beta_j\in[L_0,U_0]$, intersect the $u$ interval with
+$[L_0-zJ,\pi+U_0-zJ]$. A lower bound $u_0$ on all possible solutions
+of any one inequality gives $\Delta\ge u_0+zJ-U_0$ for that choice.
+Take the minimum over all choices and $\pi$, and truncate below at
+zero. Once a candidate bound $B$ has been found, subsequent tests
+need only cover $\Delta\le B$. This is the routine \texttt{gap}.
+It supplies the two-body part of $P_{ik}$.
+
+\subsection{Arc endpoints for an outer box}
+For an outer square with signed $y$, the following quantities bound
+its counterclockwise endpoint in local coordinates. The endpoint is the
+minimum of
+\begin{equation}\label{eq:endpoint}
+ \arccos\frac{x-1/2}{r},\qquad
+ \arcsin\frac{y+1/2}{r},\qquad
+ -\arccos\frac{x+1/2}{r}\quad
+       \text{if }x+1/2<r\text{ and }y<0 .
+\end{equation}
+Clamp the inverse trigonometric arguments to $[-1,1]$.
+The first two entries come from the left and top edges. The last one
+accounts for reaching the right edge on the negative-angle side.
+In this case the whole arc is below the horizontal axis.
+For a box $[a,b]\times[c,d']$, insert $b$ in the first expression and
+$c$ in the second. Include the third, with $x=a$, if it could apply.
+Subtract the upper endpoint of $\beta$ and take the maximum with zero.
+This lower bound for $V^+$ is the routine \texttt{extent}.
+
+For each inner box, subdivide the outer domain and take lower bounds
+for the two quantities in~\eqref{eq:forward} over all its boxes.
+The second uses the sum of the gap and extent bounds for the
+\emph{same} outer box, minus $H$. Either minimum may use a different
+box. This relaxes the constraints, as required. We can stop subdividing
+a box if neither bound can lower its respective running minimum.
+More explicitly, a discarded parent gives lower bounds no smaller than
+the current answers. Both running minima can subsequently only decrease.
+Initializing the minima to $\pi$ and $\pi-H$ merely caps the answers from
+above. For the reverse direction reflect the inner box and repeat over
+the whole outer domain.
+
+\subsection{Integer bounds}
+The unit for angles in \texttt{angles.hpp} is $1/1024$ of a degree.
+The quarter-turn $J$ is thus exactly $92160$ units.
+To tabulate sine at a grid angle $k$ in the first quadrant,
+enclose its radian value $k\pi/(2\cdot92160)$ at scale $10^9$
+using the bounds for $\pi$ from Section~\ref{sec:radial}.
+Starting from this interval, multiply the positive term of degree
+$n-2$ by the squared argument and divide by $n(n-1)$, rounding
+the two endpoints outward. The degree $19$ lower sum and degree $17$
+upper sum give sine enclosures. Cosine uses the complementary index.
+The routine \texttt{arg\_lo} bounds a polar angle by bisection on
+the sign of $x\sin u-y\cos u$ in the first quadrant, using reflection
+for negative $y$. The routine \texttt{ac\_lo} bounds $\arccos(t/\sqrt m)$
+by comparing $m\cos^2 u$ with $t^2$ after handling the sign of $t$.
+For~\eqref{eq:endpoint} we use $1.306562<r<1.306563$.
+These inequalities follow by squaring and are checked in the program.
+
+For clarity, the bisection used for~\eqref{eq:face} does not assume
+the function $f(u)=A\cos u+B\sin u$ is monotone. If a certified
+upper bound for $f(l)$ meets the target, retain $l$ as a possible
+start. Otherwise, if the target is positive and exceeds
+$\sqrt{A^2+B^2}$, reject the interval. For an interval $[l,m]$
+whose endpoints both fail, an interior maximum reaching the
+target requires
+\[
+ A>0,\quad B>0,\quad f'(l)\ge0,\quad f'(m)\le0 .
+\]
+A constant function already failed at the endpoints. These necessary
+conditions follow by differentiating on $[0,J]$. The routine
+\texttt{first} uses upper bounds for $f(m)$, $f'(l)$ and $-f'(m)$.
+It advances the lower endpoint only after excluding the entire
+prefix. Retaining an overly long prefix can weaken the answer but
+cannot exclude a solution. The final lower endpoint is rounded down.
+Intermediate products in the Taylor and squared cosine tests use signed
+128-bit integers. At the stated scales the Taylor products are below
+$10^{28}$ and the squared cosine products below $3\cdot10^{35}$.
+The implementation uses no floating-point trigonometric functions.
+
+\subsection{Cover and results}
+We start each inner square with $[0,1]\times[-1,0]$ or
+$[0,1]\times[0,1]$. The analogous outer boxes have horizontal
+interval $[5/8,13/8]$, which covers the possible range since
+$1/\sqrt2\le x\le L$. At each split bisect both coordinates.
+Discard boxes whose bounds rule out $x\ge|y|$. Inner boxes must
+meet $d\le1$, $x\le\eta$. Outer boxes must meet $d\ge1$ and
+\eqref{eq:wall}. The implementation uses separate necessary tests for
+these conditions. No center is rounded to a grid point.
+
+For each triple of inner boxes, discard it if a pair of upper
+bounds on center norms sums to less than one, or if two upper
+$x$ bounds are strictly below $1/2$, in which case both interiors
+contain $O$. For each remaining triple apply~\eqref{eq:cycles}
+to all surviving gap patterns. At inner level $h$ the outer
+boxes have maximum subdivision depth $\min(h+1,8)$. Each child
+inherits only patterns not yet excluded for its parent.
+Thus a genuine packing would retain a box and a pattern at every
+level, including when a coordinate is on a division line.
+
+\begin{table}[t]
+\caption{Integer replay of the three-center test. A box here is a
+product of three local center boxes. Pattern counts can overlap.
+The last column counts boxes retaining the pattern $(2,2,3)$.}
+\label{tab:cover}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Level&Boxes tested&Retained&Patterns left&$(2,2,3)$\\
+\midrule
+1&512&512&8&512\\
+2&13,824&12,097&7&12,078\\
+3&243,226&119,896&7&116,208\\
+4&3,527,576&406,976&4&378,424\\
+5&21,430,362&417,257&3&417,118\\
+6&23,926,812&229,544&1&229,544\\
+7&13,466,864&398&1&398\\
+8&24,992&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:three}]
+The possible gap patterns in lexicographic order are
+\[
+ (0,0,7),\ (0,1,6),\ (0,2,5),\ (0,3,4),\
+ (1,1,5),\ (1,2,4),\ (1,3,3),\ (2,2,3).
+\]
+The integer enumeration in \texttt{three.cpp} gives
+Table~\ref{tab:cover}. The last level, with coordinate width
+$1/256$, is empty. The covering argument therefore excludes every
+pattern.
+\end{proof}
+
+\newpage
+\section{Forcing the equality family}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In a packing of ten squares in the disk of radius $\Rs$ there can
+be at most two narrow squares. Indeed, if there are at least three,
+Proposition~\ref{prop:four} leaves exactly three inner squares and
+Proposition~\ref{prop:three} excludes this possibility.
+By Lemma~\ref{lem:arc} and~\eqref{eq:budget} at most eight squares
+can be non-narrow. Consequently there are exactly eight of them and
+two narrow squares. Their eight arcs tile the test circle, each with
+angle $45^\circ$.
+
+\smallskip
+\noindent\emph{Four corners.}
+At either endpoint of a type $\mathrm A$ or $\mathrm D$ arc, a short
+step toward the origin enters the interior of the square. For type
+$\mathrm C$ a short step away from the origin does so.
+To see this, write $h=(1+\sqrt2)/2$. The endpoints in the local frame
+are $(h,\pm1/2)$ for $\mathrm A$ and $(h,1/2),(1/2,h)$ for
+$\mathrm D$ and $\mathrm C$ after reflection. These are on the far
+edges for $\mathrm D$ and the near edges for $\mathrm C$.
+Two neighbors cannot allow the same step, as that would give a
+common interior point. Thus four type $\mathrm C$ squares alternate
+with four of the other types. Their farthest corners have radius
+$\Rs$, proving the lower bound, including for a packing originally
+proposed in a smaller disk.
+
+The eight center rays are spaced $45^\circ$ apart. Rotate the
+configuration so the four type $\mathrm C$ centers are $(\pm1,\pm1)$.
+Their squares are axis-parallel. A type $\mathrm D$ square on the
+positive vertical ray would have center $(0,1)$ and vertex
+$(1/\sqrt2,1)$ strictly inside the top right corner square, which
+would force interior overlap. Quarter turns give the other cases.
+The four remaining non-narrow squares are therefore of type
+$\mathrm A$, one on each half-axis.
+
+\smallskip
+\noindent\emph{What can fit between the four corners?}
+Consider one of the two narrow squares. Write its center as $(u,v)$
+in the common coordinates. Suppose first that the square is tilted
+by an acute angle $\alpha\le\pi/4$ from the nearest axis, and put
+\[
+ c=\cos\alpha,\qquad s=\sin\alpha,\qquad
+ e=(c+s-1)/2>0 .
+\]
+For the corner square in the same quadrant, the absolute center
+differences are $1-|u|$ and $1-|v|$ in $(0,1]$. Reflect the pair
+so the center of the corner square is $(1,1)$. Separation on any
+edge normal requires projected center distance at least $1+e$.
+Neither coordinate axis works. A normal with components of opposite
+signs gives absolute projection at most $1$. Thus a normal with
+positive components, either $(c,s)$ or $(s,c)$, must work.
+This implies $s d\le s(|u|+|v|)\le e<s/2$. In particular $d<1/2$.
+
+Reflect the configuration if necessary so the tilted axes are
+$(c,s)$ and $(-s,c)$. A quarter turn preserves this pair of axes
+as unoriented lines and permutes the four corner squares. We may
+therefore take both coordinates $a,b$ of the tilted center in this
+frame to be nonnegative. Put $p=(c-s)/2$. The two points
+$(1/2,1/2)$ and $(-1/2,1/2)$ in the original coordinates have
+coordinates
+\[
+ (1/2+e,p),\qquad (-p,1/2+e)
+\]
+in the tilted frame about $O$. As vertices of corner squares they
+cannot lie in the interior of our square. Since $0\le b,p<1/2$,
+the first point forces $a\le e$. Now $p+a\le p+e=c-1/2<1/2$,
+so the second point forces $b\le e$. We obtain
+\begin{equation}\label{eq:tilt}
+ d\le\sqrt2\,e\le1-1/\sqrt2 .
+\end{equation}
+
+If the narrow square is axis-parallel, avoiding its nearest corner
+square requires $uv=0$. The type $\mathrm A$ square on the same ray
+then gives $d\le L-1$ (the bound is automatic at $O$).
+The two narrow squares must be at distance at least one from each
+other. If either is tilted, their distance is at most
+$(1-1/\sqrt2)+(L-1)<1$ by~\eqref{eq:tilt}. Thus both are
+axis-parallel. They cannot be on the same ray or perpendicular rays,
+since $\sqrt2(L-1)<1$. Neither center can be the origin.
+
+Take their common line to be horizontal. The middle row now has
+four squares, all on that axis. Each vertical type $\mathrm A$
+square overlaps a middle square in the interiors of their horizontal
+projections, so its distance from $O$ is at least one. The resulting
+constraints are exactly those of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:capacity}]
+If eleven squares were present, deleting any one would leave
+exactly two narrow squares. This is impossible, since a ten-square
+subset already contains both types and deleting squares of different
+types gives different counts.
+
+For the second assertion shrink every square about its center to the
+minimum side length and rescale to unit side. Theorem~\ref{thm:main}
+gives the upper bound and an attaining family. In an equality packing
+no square of that family can be enlarged about its center. A corner
+square already touches the disk boundary. The top and bottom axial
+squares touch their flanking corners along segments of positive length
+since $1\le b_\pm\le L<2$. Each middle square has
+$2-L\le|t_i|\le L$ by the three spacing inequalities and the two
+endpoint bounds. Its horizontal interval overlaps the interior of the
+horizontal interval of a corner on its side, since $L-1/2<3/2$
+and $2-L+1/2>1/2$. Enlargement therefore creates interior overlap.
+This proves the assertion for arbitrary side lengths.
+\end{proof}
+
+\section{Reproducibility and scope}\label{sec:repro}
+The proof uses \texttt{measure.py} and \texttt{three.cpp} with headers
+\texttt{angles.hpp} and \texttt{geometry.hpp}. The supplemental sources
+are deterministic and require no numerical optimizer, cached bounds,
+random seed or network connection. From the directory containing the
+sources, the principal checks are
+\begin{verbatim}
+python -I -B measure.py
+g++ -O3 -std=c++17 three.cpp -o three
+./three
+\end{verbatim}
+The C++ implementation needs a compiler with signed 128-bit integer
+support. Failure to exhaust the subdivision is a failed check. The
+principal computation tested $62{,}634{,}168$ products of three inner
+boxes, counted with multiplicity across levels. No assumption about
+a contact graph or a positive lower bound on clearance is used.
+
+As a cross-check, \texttt{alternative.cpp} retains all $36$ ordered
+triples of counts. It uses the four corners of the common rectangle
+in~\eqref{eq:inset} to bound allowed rotations for each separating
+axis. Each vertex must lie in the required half-plane. Its projection
+condition defines a circular interval of possible frame angles. When
+a current angle violates one of the four conditions, the code advances
+to the next allowed endpoint for that vertex. This avoids the quadrant
+formula~\eqref{eq:face}. A separate inverse tangent table and integer
+square roots provide the angle enclosures. The second computation also
+checks both radial tests. It retained $1206$ products at depth seven
+and none at depth eight. These additional checks are not premises of
+the proof.
+
+\subsection*{Provenance}
+The project maintainer is \texttt{Kiaelen}. OpenAI Codex agents
+developed the proof and the two verification programs and drafted the
+manuscript. A Gemini agent reviewed the initial notes, wrote an
+exploratory angle test and reviewed the principal checks and the
+equality argument. The work is offered for external scrutiny.
+The full result is a computer-assisted proof and has not been
+certified by the Lean kernel. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{friedman} E.~Friedman, \emph{Squares in Circles}, entry for ten
+squares, construction dated 1997.
+\url{https://erich-friedman.github.io/packing/squincir/}.
+\bibitem{vu} T.-A.~Vu-Le, \emph{Research notes on ten squares in a
+circle}, October 31, 2026, revision \texttt{9885fcbf}.
+The \href{https://github.com/vltanh/lean4-squares-in-circles/pull/12}{research record}
+links to the \href{https://github.com/vltanh/lean4-squares-in-circles/blob/9885fcbfa8b006a29f27f4af3bc70c8cb4d23a60/research/ten/CENTER_RADIUS_REDUCTION.md}{center-radius reduction},
+the \href{https://github.com/vltanh/lean4-squares-in-circles/blob/9885fcbfa8b006a29f27f4af3bc70c8cb4d23a60/research/ten/FIVE_CENTER_LARGE_TURNS.md}{five-center argument}
+and the \href{https://github.com/vltanh/lean4-squares-in-circles/blob/9885fcbfa8b006a29f27f4af3bc70c8cb4d23a60/research/ten/ANCHORED_EQUALITY_CLASSIFICATION.md}{classification with four anchors}.
+\bibitem{nine} R.~Sadaka and Astra, \emph{Nine unit squares in a circle},
+2026. \url{https://doi.org/10.5281/zenodo.25568852}.
+\bibitem{twelve} Kiaelen (project maintainer), \emph{Twelve unit squares
+in a disk}, 2026, revision \texttt{924c2ea3}.
+\url{https://github.com/Kiaelen/packing-in-disks/tree/924c2ea3b1ee60e140b0547a9fd77eac8eaea20c/twelve-squares}.
+\end{thebibliography}
+\end{document}
