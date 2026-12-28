@@ -1,0 +1,218 @@
+\section{Directed angles and the finite reduction}
+\label{sec:angles11}
+
+\begin{theorem}\label{thm:three}
+If eleven squares fit at radius at most $2.214$, exactly three centers
+are inner. List the centers in order of their angles about the origin,
+resolving ties arbitrarily. The numbers of outer centers in the three
+successive gaps between inner centers have unordered pattern $224$ or $233$.
+\end{theorem}
+
+\subsection{Coordinates and angular enclosures}
+Two centers must be at distance at least one, by the inscribed disks of
+radius $1/2$. By Lemma~\ref{lem:radial11} there are at least three inner
+centers, so none of the eleven centers can be the origin.
+Write $\theta_i$ for the angle of center $i$, lifted in increasing order
+along the path under consideration. Put
+\[
+ \beta_i=\arg(x_i,y_i),\qquad
+ \alpha_i=\theta_i-\beta_i,\qquad
+ \delta_{ij}=\alpha_j-\alpha_i
+            =\theta_j-\theta_i+\beta_i-\beta_j .
+\]
+The frame angle $\alpha_i$ can decrease even as $\theta_i$ increases.
+Its successive differences around one circuit sum to $360^\circ$.
+
+If $p,q$ are squared center norms, the cosine of the angle between their
+rays is at most $(p+q-1)/(2\sqrt{pq})$. On $(0,1]^2$ this increases
+with each argument. Two inner centers therefore have angular separation at
+least $60^\circ$, improved by using the two upper bounds on $p,q$ capped
+at one. Each outer center has norm $d$ satisfying
+$d^2+d+1/2\le\rho^2$, so $1\le d<1.657$. For $p,q\in[1,1.657^2]$
+the maximum of the cosine bound occurs at a corner, since the derivative
+with respect to $p$ has the sign of $p+1-q$. The four corner tests give
+separation at least $34^\circ$.
+
+The following calculations use the common routines in \texttt{angles.hpp}.
+Let $Q$ denote a quarter turn, represented by $90\cdot1024$ units.
+Sine and cosine bounds on $[0,Q]$ use denominator $10^9$.
+First bracket the radian argument using the Machin bounds on $\pi$
+in Section~\ref{sec:radial11}. For the magnitude of each term in the alternating sine series,
+multiply the preceding magnitude by the square of this argument and
+divide by the two new factorial factors, rounding outward. For a lower
+sum use the lower endpoints of positive terms and subtract the upper
+magnitudes of negative terms. Reverse both choices for an upper sum.
+The sums through degrees 19 and 17 give a lower and an upper bound,
+respectively, clipped to $[0,1]$. Reflection about $\pi/4$ supplies cosine.
+Binary search bounds the argument of $(x,y)$ in the right half-plane by
+the sign of $x\sin u-|y|\cos u$ at trial angles. For an inverse cosine
+$\arccos(t/\sqrt{m})$ with signed $t$ and $m>0$, clamp to $[-1,1]$,
+use the sign to choose the half-interval, and compare $m\cos^2 u$ with $t^2$
+by integer products. All comparisons use the endpoint conservative for
+the requested direction. A box containing the origin may use the whole
+range $[-Q/2,Q/2]$ for $\beta$.
+
+\subsection{Testing separation}
+Let a box with coordinate denominator $N$ have
+$Nx\in[a,b]$ and $Ny\in[c,d]$. Write $w=(b,d,-a,-c)$ for the upper
+bounds on the four signed projections in the local edge frame.
+Use indices modulo four. If $\delta_{ij}=zQ+u$, $0\le u\le Q$,
+and face normal $k$ of square $i$ separates $i$ from $j$, pointing
+towards $j$, put $p=k-z$. Necessarily
+\[
+  (w_{j,p}-N/2)\cos u+(w_{j,p-1}-N/2)\sin u
+                     \ge N/2-w_{i,k+2}.                  \tag{S1}
+\]
+Indeed the projected center difference must be at least the sum of the
+half-widths, which is $(1+\cos u+\sin u)/2$ in physical units.
+For a face normal of $j$ pointing towards $i$, interchange the two
+squares and use $p=k+z$ and $p+1$ in place of $p$ and $p-1$.
+The eight choices suffice by the separating-axis criterion for two
+convex polygons. Equality is allowed. Equivalently, the difference of
+the two centered squares is a polygon whose edges are parallel to edges
+of the summands, and an interior overlap means the center difference
+is in its interior.
+
+To lower-bound the first possible $u$ in a closed subinterval $[l,h]$
+reduce (S1) to $a'\cos u+b'\sin u\ge t$. If the upper bound at $l$
+allows this inequality, retain $l$. Otherwise a maximum in $[l,m]$ can
+only help at $m$ or at an interior stationary maximum. The latter requires
+$a',b'>0$ and a change in derivative from nonnegative to nonpositive,
+as tested by upper bounds on the derivative at $l$ and its negative
+at $m$. A failed test for both possibilities excludes the entire prefix
+$[l,m]$. Binary search with this test at midpoints maintains a safe lower
+bound even when an inconclusive comparison is retained. This is
+\texttt{first}. The norm test $a'^2+b'^2<t^2$ also excludes the interval
+when $t>0$.
+
+For the directed path from $i$ to $j$, let $g$ be a lower bound for
+$\theta_j-\theta_i$, using zero if necessary. Let $L,U$ bound
+$\beta_i-\beta_j$. A center gap of at least $2Q$ gives
+$\delta_{ij}\ge2Q+L$. It therefore suffices to start with $2Q+L$ as a
+candidate lower bound, testing the quadrants $z=-1,0,1,2$ between
+$g+L$ and $2Q+U$. Take the minimum over the candidate and all retained
+portions. Additional known frame lower bounds may be imposed before
+and after this computation. In a prescribed interval of frame angles,
+one may instead test all intersecting quadrants and also test the reverse
+difference for an upper bound. In a full turn the forward difference is
+in $[-Q,5Q]$ and the reverse lift equals $4Q-\delta_{ij}$.
+
+\subsection{Outer arcs}
+At radius $r=1333/1000$, each outer center ray meets its square in an
+interior point of the square, since $|r-d|<1/2$.
+Consider the component of the intersection of the circle and the closed
+square containing that point. The square has $x\ge1/\sqrt2$, so this
+component lies on the right semicircle in its edge frame. Its upper
+angular endpoint relative to the frame is the minimum of
+\[
+ \arccos((x-1/2)/r),\qquad \arcsin((y+1/2)/r)
+\]
+and, when $y<0$ and $x+1/2<r$, also $-\arccos((x+1/2)/r)$.
+Clamp inverse function arguments to $[-1,1]$. The first two terms test
+the near vertical side and upper horizontal side. The third tests
+whether motion from a negative angle toward zero reaches the far vertical
+side. The lower endpoint is the negative of the corresponding upper
+endpoint under reflection $y\mapsto-y$.
+
+In applying this formula to a box take respectively the upper bound
+on $x$, the lower bound on $y$, and the lower bound on $x$ in the
+three terms, including the third whenever its condition is possible.
+These choices lower-bound the upper endpoint. One may also use the
+lower bound on $\beta$ for that endpoint. The interiors of the angular
+components belonging to two squares cannot overlap on an interval,
+and their order agrees with that of the outer center rays.
+
+The routine \texttt{verify\_width} subdivides the outer boxes and verifies
+a component width of at least $M=(39+746/1024)^\circ$. In the
+refinements below we use a sharper width, and a sharper bound on the
+distance of consecutive outer center rays,
+\[
+              M'=(40730/1024)^\circ,\qquad
+              T'=(38328/1024)^\circ.                       \tag{S2}
+\]
+Both bounds in (S2) apply to every enclosing radius at most $2.214$.
+The same endpoint test proves $M'$ in \texttt{arc224.cpp}, at coordinate
+denominator $2^{19}$. The pair test in \texttt{outer\_gap.cpp} proves $T'$
+by covering all pairs of outer boxes with both signs of $y$. It uses
+(S1) with $g=0$ and adds a lower bound on $\beta_j-\beta_i$ to the
+result. Both checks start with $0\le x,|y|\le2$, discard only boxes
+contradicting $x\ge |y|$, the norm bound or (R1), and fail on any
+unresolved terminal box.
+
+\subsection{Chains and exhaustive cases}
+For an inner box $i$ and a possible first outer box $j$ following it,
+let $f$ be the frame difference bound from (S1). Write $e_j$ for the
+lower bound on the outer upper endpoint, and $\beta^-$ for a lower
+bound on a local angle. Relative to $\alpha_i$ we have the bounds
+\[
+     c=\max(\beta_i^-,f+\beta_j^-),\qquad
+     e=\max(c,f+e_j)
+\]
+on the center ray and the upper endpoint, respectively. Take separate
+minima over $j$ to obtain $C_i^+,E_i^+$. Reflection supplies $C_i^-,E_i^-$
+for an outer center before $i$. If $m$ outer centers lie on the directed
+path between inner boxes $i$ and $j$, use the largest available bound
+on $\alpha_j-\alpha_i$ among
+\[
+ \begin{array}{ll}
+ \text{the direct bound from (S1)},&m\ge0,\\
+ C_i^++C_j^-+(m-1)34^\circ,&m\ge1,\\
+ E_i^++E_j^-+(m-2)M,&m\ge2 .
+ \end{array}                                               \tag{S3}
+\]
+The last line counts the intervening complete arcs between the first
+and last outer squares. Further inner centers on this path do not
+affect the three bounds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+The programs \texttt{four.cpp} and \texttt{sparse.cpp} use
+\texttt{chain.hpp} at denominator $N=4096$. Inner boxes start at
+$[0,1)\times[-1,0]$ and $[0,1)\times[0,1]$. Take the horizontal
+interval half open for membership and its closure for all enclosures.
+Outer boxes start at $[5/8,21/8]\times[-2,0]$ and
+$[5/8,21/8]\times[0,2]$. The bounds just proved ensure coverage.
+At depth $h$ inner boxes have side $2^{-h}$. To compute (S3) independently
+for a pair, take $\max(0,\min(2,6-h))$ further subdivisions of the
+two boxes and minimize the resulting bounds for each $m$.
+A pair may be rejected if both squares contain the origin in their interiors,
+or the sum of the maximum center radii is strictly below one.
+The outer searches stop at side $1/256$ through depth 6, $1/1024$
+at depth 7 and $1/4096$ thereafter. A coarse box unable to reduce
+either running minimum need not be subdivided.
+
+For four inner centers take the 120 weak compositions of seven into four
+parts up to cyclic shift and reversal. There are 20 patterns. Test the
+sum around the four-cycle, each edge against its complementary path,
+and both decompositions into two paths with opposite endpoints. Each
+two-edge path admits both the sum of the edge bounds and the direct
+bound (S3) skipping the middle inner center. Reject any lower bound
+on an entire circuit strictly exceeding $4Q$. For three inner centers
+use $x<0.84$ and do the analogous cycle and complementary-path tests
+for the eight patterns
+\[
+                     008,\ 017,\ 026,\ 035,\ 044,\ 116,\ 125,\ 134 .
+\]
+For three gaps the dihedral symmetries allow every permutation.
+Here are counts of remaining products of inner boxes, counting a product
+once even when it admits several patterns.
+\[
+\begin{array}{c|rrrrr}
+\toprule
+ h&1&2&3&4&5\\
+\midrule
+ \text{four inner}&1296&39248&208457&441202&896120\\
+ \text{three inner, eight patterns}&204&1817&4051&773&433\\
+\midrule
+ h&6&7&8&9&10\\
+\midrule
+ \text{four inner}&358706&236968&232033&68440&0\\
+ \text{three inner, eight patterns}&0& & & &\\
+\bottomrule
+\end{array}
+\]
+Of the four-inner patterns only $1123$ and $1222$ survive depth 4.
+Only $1123$ survives depth 6. The first computation tests
+$471\,756\,672$ products across levels and ends with none. The second
+tests $353\,639$ products and also ends with none. In combination with
+Lemma~\ref{lem:radial11} this leaves the asserted two patterns.
+\end{proof}

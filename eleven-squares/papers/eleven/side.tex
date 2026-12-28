@@ -1,0 +1,59 @@
+% Supplement to tilt_a.tex. Requires amsmath.
+\subsection{Three shifted windows}
+\label{sec:shifted-windows}
+The same rational linear test excludes three further closed windows at
+$\rho=1107/500$. In the frame of site $7$ their first coordinates
+at that site are respectively $[0.538,0.546]$, $[0.545,0.553]$,
+and $[0.558,0.568]$. Each test uses all eleven boxes in the
+\emph{same} window. The three short intervals alone do not suffice.
+
+\paragraph{Specification.}
+The integer data are given by \texttt{WINDOWS} in \texttt{side.py}.
+For windows $0,1,2$ the reference parameters $(\beta,\gamma)$ are
+$(-218,-260)/1000$, $(-257,-277)/1000$, and $(-289,-293)/1000$,
+respectively. In the notation of Section~\ref{sec:tilted-competitor},
+put $t_i=\beta$ for sites $5,8$, $t_i=\gamma$ for sites $4,11$, and
+$t_i=0$ for the other sites. Write $D_i$ for the upper bound on
+$|\tan\delta_i|$, with $|\delta_i|<\pi/2$. Each row for a site $i$
+gives five integers. Dividing by $1000$ gives the lower and upper
+bounds on each of the two coordinates of
+$R_{-q_i\pi/2}(x_i,y_i)$, followed by $D_i$, where
+\[
+ (q_1,\ldots,q_{11})=(0,-1,0,2,1,-1,-2,1,-1,2,2).
+\]
+In particular $D_7=0$. The coordinate convention has been chosen so
+that after a common rotation through $\pi$, the recorded first axis
+at site $7$ points along the positive horizontal direction.
+The reference centers are the midpoints of the coordinate boxes
+after conversion back to the axes $u_i,v_i$.
+
+\paragraph{Changes to the proof.}
+For pairs with a common reference frame use the following triples.
+\[
+\begin{array}{ccccc}
+ (2,1,1)&(3,1,-2)&(7,2,1)&(8,5,2)&(9,2,2)\\
+ (9,6,-1)&(10,7,1)&(11,4,-2)&(6,7,2)&(10,6,-2)
+\end{array}
+\]
+For the corner tests use the following five-entry rows.
+\[
+ \begin{array}{ccc}
+ (5,3,1,-1,1)&(2,8,2,1,-1)&(10,4,2,1,-1)\\
+ (5,11,-1,1,1)&(11,8,1,-1,1)&(8,7,-2,1,1)
+ \end{array}
+\]
+The projection checks use $|\phi|\le D_i+D_j$ and therefore
+$|\sin\phi|\le D_i+D_j$ and $\cos\phi\ge1-(D_i+D_j)^2/2$.
+They exclude both transverse directions even for $10\to6$.
+The comparisons for the six corner tests now follow directly from
+the box bounds. The same wall signs and supporting inequalities apply.
+
+For the affine estimates in (A1) and (A2) take
+$T=\max(D_i,D_j)$ for the pair in question. Each difference $d$ starts
+in $[-D_i-D_j,D_i+D_j]$. Only the six differences used for corner
+tests may be bisected. The three trees in \texttt{side.cert} have
+$8,1,1$ leaves, respectively. At each leaf the same strict weighted
+inequality as in Section~\ref{sec:tilted-competitor} gives a
+contradiction. Reproduction by \texttt{python -I -B side.py --header}
+also verifies the table in \texttt{side.hpp}. That table uses angular
+endpoints rounded inward to thousandths of a degree.

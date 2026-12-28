@@ -1,0 +1,88 @@
+\section{Radial inequalities for arbitrary orientations}
+\label{sec:radial11}
+Throughout this and the following reductions assume the enclosing
+radius is at most $\rho=1107/500=2.214$. All bounds include the endpoint.
+Call a center \emph{inner} if its norm is strictly below one, and
+\emph{outer} otherwise. Write $(x,y)$ for a center in its own edge frame,
+choosing the frame so that $x\ge |y|$. For the radial calculations alone
+we can also take $y\ge0$ by symmetry. The wall condition becomes
+\[
+              (x+1/2)^2+(|y|+1/2)^2\le\rho^2.       \tag{R1}
+\]
+\begin{lemma}\label{lem:radial11}
+There are three or four inner centers. If there are three, each has $x<0.84$.
+\end{lemma}
+\begin{proof}
+For a square $S$ let $m_t(S)$ be the fraction of the circle of radius
+$t/100$ contained in $S$. At each positive radius these fractions sum to
+at most one, since the boundaries of the squares meet the circle in
+finitely many points. For a list $W$ of pairs $(t,w)$ use
+\[
+         m_W(S)=\sum_{(t,w)\in W} w m_t(S)\Big/\sum_{(t,w)\in W}w .
+\]
+For clarity the lists are
+\[
+\begin{aligned}
+W_1={}&(123,1504),(127,2571),(131,978),(135,1084),(139,1086),\\
+     & (143,888),(147,647),(150,343),(158,379),(163,520),\\
+W_2={}&(50,38),(53,141),(60,126),(70,138),(94,56),\\
+     & (110,67),(125,299),(130,134),\\
+W_3={}&(123,46),(134,954).
+\end{aligned}
+\]
+The following are certified lower bounds on $10^6 m_W(S)$.
+The last two columns give the counts of boxes settled by the indicated
+lower bound and the maximum depth of such boxes. Boxes excluded by
+geometry are omitted from these counts.
+\[
+\begin{array}{clrrr}
+\toprule
+ W&\text{center restriction}&\text{lower bound}&\text{boxes}&\text{depth}\\
+\midrule
+ W_1&\text{outer}&111130&903&11\\
+ W_2&\text{inner}&144000&603&9\\
+ W_2&\text{any}&48000&81&7\\
+ W_3&\text{outer}&110400&443&12\\
+ W_3&\text{inner},\ x\ge0.84&117000&186&9\\
+\bottomrule
+\end{array}
+\]
+Nine outer centers violate the first bound since $9\cdot111130>10^6$.
+Five inner centers violate the next two because
+$5\cdot144000+6\cdot48000>10^6$. With exactly three inner centers,
+$8\cdot110400+117000>10^6$ rules out the last type.
+
+Here is the finite verification of the table in \texttt{reduct.py}.
+Start with $[0,2]^2$ and subdivide both coordinates at their midpoints.
+Reject a box if elementary bounds contradict (R1), $0\le y\le x$,
+or the center restriction, using the closure for the inner condition.
+Every square with center in $[a,b]\times[c,d]$ contains the rectangle
+\[
+            [b-1/2,a+1/2]\times[d-1/2,c+1/2],
+\]
+interpreted as empty for an inverted interval. Reflect this rectangle
+into each quadrant in turn and measure its intersection with the first
+quadrant arc. For a reflected rectangle $[l,u]\times[j,k]$ at radius $r$,
+write $s(v)=\arcsin(\max(0,\min(1,v/r)))$. A lower bound on its
+angular contribution is
+\[
+ \max\bigl(0,\min(\pi/2-s(l),s(k))-\max(\pi/2-s(u),s(j))\bigr).
+\]
+For an inverted coordinate interval this expression vanishes.
+These contributions give a lower bound for the weighted fraction.
+Accept if the target is met, otherwise subdivide. Reaching depth 20
+without a decision is a failure.
+
+Coordinates have denominator $100000\cdot2^{22}$. The angles in this test
+are measured in units of $10^{-5}$ radians. The Machin identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with the first ten and eleven
+alternating terms bounds $\pi$ between $3.141592653$ and $3.141592654$.
+For the subtracted term $4\arctan(1/239)$ use its upper bound
+when computing the lower bound on $\pi$, and conversely.
+The angular quarter turn is thus between $157079$ and $157080$ units.
+Sine on the table from 0 through 157079 is enclosed by its degree 19
+and degree 17 Taylor sums with a common integer denominator.
+Checking that consecutive intervals are disjoint and ordered permits
+outward binary search for each inverse sine. In particular the full-turn
+denominator used for a lower bound is rounded up.
+\end{proof}

@@ -1,0 +1,71 @@
+224 independent replay, target radius 221386685/100000000
+Compiler g++.EXE (Rev6, Built by MSYS2 project) 16.2.0
+Python 3.14.8 on Windows AMD64
+Worker limit 1
+source a749d2b17d9801f9f96a626317b4bf1e56693e1f7e29eadc7bb875abf659e475  ../reduct.py
+source 3a22eba5ad361ef527bd716a356c1e2a379e2ada398fd0983eec7fe3c0fdbebe  ../outer_gap.cpp
+source b5525f96cdc23edcefeac5fb22daeb0b500fb1398692d2e3225770b97fcb39bd  ../arc224.cpp
+source 83f538175c9feab108f31cc7f21ce8c94df6873dd93b412fefe501f2b5d7ce21  ../chain.hpp
+source 88a74d709c0fe45bf9234101dbc630388d2c29d5c134dde0c2f74b62e904592e  ../four.cpp
+source 544b16eafffd3df15402863163c5d8940560c7a4b98fd169b33580f8a87a32c5  ../sparse.cpp
+source 379b72c4265cec5fbd0b29400222d2e807fd14f4071a1f675f10eee30dce37ac  ../angles.hpp
+source 222083fe0238e297d16e4b988f9bb8acdf1554a3623b4957e6d4bd606d758d77  ../brgeo.hpp
+source 8f293f108c0f60ad1c04371ad388c70be37f3d8b908e7bc5b640b00fbeccfba5  driver.hpp
+source 88665aa77904128aa176f4187cd1b963508c4b7cdc7f81390d5d1a7afee496b4  stress.hpp
+source fb8205026e0b8442d672e4fe1abfbbf53ad06434aedbf159ff7b3811222bcf64  pressure.hpp
+source 2a88373afc62853f23b4b8c48389b10a65d88155ecae151076681d89211b2893  flat224.hpp
+source b433198adf5d1b0691f79438fd65f82d94a4717cb5037e944644bcd6216c3a90  tie224.hpp
+source 8658ed8682b08fcb8bffe33e28182071f4ef55e827d5e6a12cf9b57147dbad3a  deep224.hpp
+source 7d8a94bb93625cf0817ea1fc4217b4461fc5d96e9c5354731aafbee3d1b3bbfe  slope224.hpp
+source c927e0eb0c40e5fadcac661d99c5a447bdebdeb19b1d54d3af8a887d8e8936d7  skew224.hpp
+source bd944f359f5f9eaba0f574991300ce3106471dc3e34b4d6bd01e93ad2676c247  audit224_angles.py
+source e25744dd92e7550cdad81decbaf0fb70a12f7758b32d66a6f803eed662c4270e  coverage224.py
+source 8bb572445423f4376ca78d15cedbc8349dd5b9335ee3993476a8d36d6e299fc3  replay.py
+source 123641c7d1619a90017a25cdce33a87a44b197887b2832d3d7eb1b909a51e8ee  audit224_fast.cpp
+source 7500dc528267997cd83cc47d2872040afa8b86333975783de89b125b8246babc  testcuts.cpp
+source 58ec1c897ef657699683c523f6288f3b3d6f1ef7c7c8cea3099aff53b9f099c1  testslope.cpp
+source 829e30084d780d877bb1f676cfcf6d303a3366cf2460f74c0235a53ecff31760  teststrong.cpp
+source 8c6c2f077fca532a183727f222f9c007dc239278a28d38c44c8dc6e6fa043715  z214.cpp
+source 1e0f3f125e7002e7a6b6feae269173f2892be1377ecc0393d1777296980bee7f  target224.cpp
+source 4e27fb246aae65fc453694c255f6d5207bf300c03867e7313a009a73de327f60  strong224.cpp
+Beginning independent short checks
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS audit224_fast.cpp
+exit 0, expected 0
+PASS rejected early Tilt, accepted initialization after table build
+PASS 2625 anisotropic role cases against direct two-axis subdivision
+PASS incidence identities of both circulation maps
+PASS production grid 19902 fine, 1868 coarse, 587257 admissible lattice points
+0.36s fine 698, coarse 286
+0.81s fine costs
+0.84s outer graph 286 bound 42.2139
+0.85s potential
+PASS all 698 fine / 286 coarse states of the test subgrid, grouped bounds, profiles, bins and row transitions
+PASS 1280 full-pass comparisons against the direct loop (43731 retained, 54189 dropped)
+PASS 512 cyclic witnesses with 102 negative inner frame gaps
+exit 0, expected 0
+PASS Machin bounds and all 92,161 sine intervals, maximum width 17/1000000000
+exit 0, independent angle verification
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS testcuts.cpp
+exit 0, expected 0
+PASS 2048 comparisons of five-path and subset maxima
+exit 0, expected 0
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS testslope.cpp
+exit 0, expected 0
+PASS 1000 tests of both slope networks
+PASS cap and shared support samples
+exit 0, expected 0
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS teststrong.cpp
+exit 0, expected 0
+1111111 1111111 0111111 0011111 0000110 width=1
+1111111 1111111 0111111 0000110 0000110 width=8
+1111111 1111111 0111111 0000110 0000110 width=32
+1111111 1111111 0111111 0000110 0000110 width=64
+1111111 1111111 0111111 0000110 0000110 width=96
+1111111 1111111 0100110 0000110 0000110 width=128
+1111111 1111111 0100110 0000110 0000110 width=160
+1111111 1111111 0100110 0000110 0000110 width=192
+1111111 1100110 0100110 0000110 0000110 width=224
+1111111 1100110 0100110 0000110 0000110 width=256
+PASS local predicate checks
+exit 0, expected 0
+SHORT CHECKS ONLY. No full 224 replay requested.

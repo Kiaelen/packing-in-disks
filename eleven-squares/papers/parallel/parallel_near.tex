@@ -1,0 +1,143 @@
+% Companion to parallel.tex. Requires amsmath.
+\subsection{Rotations in a short interval}
+\label{sec:parallel-near}
+
+\paragraph{Claim.}
+Eleven unit squares cannot be packed in a disk of radius $\rho=2.214$
+if some common choice of orthogonal axes permits every square to have
+orientation $\theta_i$ with $|\tan\theta_i|\le 1/100$ and
+$|\theta_i|\le\pi/4$. We are free to add quarter turns to the
+orientations before this test.
+
+\paragraph{An auxiliary parallel packing.}
+Put $\varepsilon=1/100$, $\beta=1+\varepsilon$ and
+$c_0=1-\varepsilon^2/2$. Then $\cos\theta_i\ge c_0$ and
+$|\sin\theta_i|\le\varepsilon$. Each tilted square with center $z_i$
+contains the parallel square of side $1/\beta$ centered at $z_i$.
+Consequently unit parallel squares centered at $\beta z_i$ have disjoint
+interiors. We need a bound on their farthest corners. For
+$x=|z_{i,x}|$ and $y=|z_{i,y}|$ the original wall condition implies
+\[
+ x^2+y^2+1/2+c_0(x+y)-\varepsilon|x-y|\le\rho^2.                 \tag{N1}
+\]
+Indeed, in the square's own frame the largest squared corner radius
+is $\|z_i\|^2+1/2$ plus the sum of the absolute center coordinates.
+Testing their signed sum with the signs of the original coordinates
+gives (N1), with either sign allowed at zero. It follows that
+\[
+ \begin{aligned}
+ (\beta x+1/2)^2+(\beta y+1/2)^2
+ &\le \beta^2\rho^2-(\beta^2-1)/2\\
+ &\quad+\beta[1-\beta(c_0-\varepsilon)](x+y)
+ < (2.235)^2 ,
+ \end{aligned}
+\]
+where $x+y\le\sqrt{2}\rho<4$. Thus the auxiliary packing has the
+thirteen increments in (P1). In the original coordinates each
+prescribed gap is at least $1/\beta$.
+
+\paragraph{Transversal bounds.}
+Write $\mathcal J(x,y)=(-y,x)$ and let $n$ be the unit vector along
+the positive axis of a path in (P1). Let $m=\mathcal Jn$.
+For each directed step $i\to j$ put $a=n\cdot(z_j-z_i)$ and
+$b=|m\cdot(z_j-z_i)|$. Then
+\[
+                   a\ge\max(1/\beta,1-\varepsilon b).            \tag{N2}
+\]
+This is immediate for $b\ge1/\beta$. Otherwise if
+$a<1-\varepsilon b$, then $a+\varepsilon b<1$ and
+$b+\varepsilon a<\varepsilon+(1-\varepsilon^2)/\beta=1$.
+All projections of the center difference onto the four edge normals
+of the two squares would have absolute value less than one. No such
+projection can separate them, since every unit square contains the
+disk of radius $1/2$ about its center.
+
+After ordering $I,J$ by increasing horizontal coordinate if necessary,
+we use the following transverse coordinates $p_{ij}$ and positive weights
+$w_{ij}$. A path is read from left to right, with one coordinate per
+step and a common weight on that row. The symbols $s,t,u,v,w$ and the
+weights $\lambda_i$ are those of the parallel optimum.
+\[
+\begin{array}{c|l|r|l}
+ n &\text{path}& 10000\,p_{ij}\ \text{in order} & w_{ij}\\ \hline
+ (1,0)&B,H,G,A & -5470,\ -5470,\ -6400 & s\\
+ (1,0)&D,C     & -14360 &\lambda_C(2-v)\\
+ (1,0)&F,K,E   &10940,\ 10940 &\lambda_F w\\
+ (0,1)&D,B     &11540 &\lambda_D(1+u)\\
+ (0,1)&B,F     &15470 &\lambda_F(2-u)\\
+ (0,1)&A,J,E   &-10744,\ -10744 & t\\
+ (0,1)&C,G,I,E &-4070,\ -2820,\ -3960 & \lambda_C(1+t)
+\end{array}                                                     \tag{N3}
+\]
+The finite check in \texttt{parallel\_near.py} verifies simultaneously
+for each step and each of its endpoints $k$ that
+\[
+                |p_{ij}-m\cdot z_k|\le(c_0-\varepsilon)/2.       \tag{N4}
+\]
+
+Here are details of this check. The program reuses the 544 leaves of
+\texttt{parallel\_cover.py}, maps each leaf into the coordinates of
+its recorded copy of (P1), and takes closed interval hulls.
+If the scaled packing meets a grid line, apply the cover to arbitrarily
+small common translations of the scaled centers. Finiteness gives a
+subsequence with the same labeled leaf, so the untranslated scaled
+centers belong to these closed intervals.
+Each leaf orders $I,J$ horizontally. If their order is reversed, the
+program checks that pairs $A,I$ and $G,J$ have absolute horizontal
+gap strictly less than one in the scaled packing, with $I$ above $A$
+and $J$ above $G$. These pairs must therefore have vertical separation
+at least one. This permits exchanging $I,J$ while retaining (P1).
+
+Returning to the original scale by division by $\beta$, the program
+intersects the boxes with (N1) and (N2) for at most 160 passes.
+For (N2) it uses the largest possible transverse distance in the
+current intervals. For (N1) it takes the least possible absolute value
+of one coordinate and bounds the other by the larger of the two upper
+quadratic roots obtained from $\pm\varepsilon(x-y)$. Both quadratics
+increase in each nonnegative coordinate. Each new endpoint is rounded
+outward on a grid of mesh $10^{-6}$ using integer arithmetic and upper
+bounds for square roots. The check of (N4) leaves margin at least
+$1/15625$.
+
+\paragraph{Summing the cross sections.}
+Put $\tau_i=\tan\theta_i$ and $h_i=\sec\theta_i$.
+By (N4) the line $m\cdot z=p_{ij}$ meets both opposite faces with
+normals $\pm Q_{\theta_k}n$ of each endpoint square $k$,
+where $Q_\theta$ denotes rotation through $\theta$.
+Its section on the line has midpoint coordinate
+$n\cdot z_k-\tau_k(p_{ij}-m\cdot z_k)$ and half-length $h_k/2$.
+The midpoint coordinates are in increasing order by $a\ge1/\beta$
+and (N4), so disjoint interiors imply
+\[
+ n\cdot(z_j-z_i)+\tau_i(p_{ij}-m\cdot z_i)
+          -\tau_j(p_{ij}-m\cdot z_j)\ge(h_i+h_j)/2.             \tag{N5}
+\]
+
+Extend the parallel weights by $\lambda_i=0$ off $A,\ldots,F$.
+For the six wall squares let $p_i$ be their parallel corner vectors
+and $f_i$ the associated offsets with components $\pm1/2$.
+Set $p_i=0$ for the other five squares. By the identities for the
+parallel weights, at each vertex the incoming sum of $w_{ij}n$ minus
+the outgoing sum equals $\lambda_i p_i$.
+Define $\mu_i$ as the outgoing sum of $w_{ij}p_{ij}$ minus the incoming
+sum. The rational interval check gives $\sum_i|\mu_i|<0.4$.
+Summing (N5) with the weights (N3) gives
+\[
+ \sum_i\lambda_i h_i(Q_{\theta_i}p_i)\cdot z_i
+       +\sum_i\mu_i\tau_i
+ \ge \sum_{i\to j}w_{ij}
+ =\sum_{i=A}^{F}\lambda_i(r^2-p_i\cdot f_i),                    \tag{N6}
+\]
+where $r=R_{\parallel}$. The equality follows by using the parallel
+minimizer, where every step has length one. In the left side we used
+$p_i+\tau_i\mathcal J p_i=h_i Q_{\theta_i}p_i$.
+
+Each $z_i+Q_{\theta_i}f_i$ has norm at most $\rho$ for $i=A,\ldots,F$.
+Hence $(Q_{\theta_i}p_i)\cdot z_i\le r\rho-p_i\cdot f_i$ there.
+Since $p_i\cdot f_i>0$ and $1\le h_i\le1+\varepsilon^2/2$, (N6) entails
+\[
+ \bigl(r(r-\rho)-\varepsilon^2r\rho/2\bigr)
+      \sum_{i=A}^{F}\lambda_i \le \varepsilon\sum_i|\mu_i| .
+\]
+The left side exceeds $0.017$ and the right side is less than $0.004$,
+as verified with rational intervals. This proves the claim.

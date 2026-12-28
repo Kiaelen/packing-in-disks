@@ -1,0 +1,50 @@
+== python -I -B checks/eleven/expanded.py --cxx g++
+PASS root box 1e-11, ||I-CJ||_inf < 1e-8
+PASS root box 1e-60, ||I-CJ||_inf < 1e-8
+R [2.2138668461332864488400428868745053500346750672818323711, 2.2138668461332864488400428868745053500346750672818323712]
+slider low [-0.397529509665349917495290054842562747907627344, -0.397529509665349917495290054842562747907627343]
+slider high [-0.319323525986044930884299785383218267354920852, -0.319323525986044930884299785383218267354920851]
+PASS 44 corner constraints, 55 pair constraints over closed slider interval
+Inactive squared wall gap > 0.71913334
+Inactive pair gap > 0.04232472
+PASS tile 7 forced into [-0.50, -0.25] without any prior y bound
+PASS 10 wall, 18 transversal and 5 tilted necessary inequalities
+PASS rank 31 and exact equilibrium within 1e-8 of rounded multipliers
+PASS minimum multiplier > 0.0014 and strict diagonal margin > 0.0014
+PASS local minimum for |coordinate or angle change| <= 1/32, y7 unrestricted
+PASS at R <= 2.213866846134 in that neighborhood, distance to family < 1e-9
+PASS all 15 alternative tilted-pair axes excluded in the full 1/128 box
+PASS C++ centers, nominal angles, tolerances, label order, 19 directed tables and angular conversion factors
+PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00004238
+PASS sign 1 positive weights > 0.00003161 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS sign -1 positive weights > 0.00015017 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00195983
+PASS sign 1 positive weights > 0.00145543 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS sign -1 positive weights > 0.00314034 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS both neighborhoods enter the 1/32 box and all 19 exclusions persist
+PASS 10 wall, 18 transversal and 5 tilted necessary inequalities
+PASS rank 31 and exact equilibrium within 1e-8 of rounded multipliers
+PASS 62 fixed-frame sensitivity matrices, row bound < 72
+PASS fixed-frame error <= 384 Delta
+PASS slider distance <= 960 Delta
+PASS 2.213866850000 errors < 0.000001490000 and 0.000003720000
+PASS 2.213866846134 errors < 0.000000000275 and 0.000000000686
+PASS cross literal widths and identical guard code
+PASS distal literal widths and identical guard code
+PASS directed widths, labels and integer comparisons
+PASS 6 affine contradictions, margin > 0.00011451
+PASS sign 1 weights > 0.00018276 wall sum < 1.26 and matrix lower bounds 0.00001, 0.00007
+PASS sign -1 weights > 0.00086416 wall sum < 1.26 and matrix lower bounds 0.00001, 0.00007
+PASS complementary expanded window through search radius, assuming stability.py
+PASS 5 affine contradictions, margin > 0.00139509
+PASS sign 1 weights > 0.00068660 wall sum < 1.26 and matrix lower bounds 0.00001, 0.00007
+PASS sign -1 weights > 0.00509829 wall sum < 1.26 and matrix lower bounds 0.00001, 0.00007
+PASS further expanded second window, assuming stability.py
+PASS directed case -1 margin > 0.00005821
+PASS directed case 1 margin > 0.00002371
+PASS 294 compile-time boundary checks
+PASS all final supplemental windows

@@ -1,0 +1,126 @@
+\subsection{Enlarged neighborhoods}
+\label{subsec:eleven-expanded}
+
+Both moving-frame neighborhoods admit larger displacements of
+squares 6 and 9. The second also permits larger changes of squares
+2 and 4. For either of the following two complete tables the conclusions
+at $R_*$ and the stability estimates of
+Subsection~\ref{subsec:eleven-uniform-stability} still hold. We use
+the names \texttt{cross} and \texttt{distal} to identify the corresponding
+certificates. Each application requires one table to hold for all labels.
+\[
+\begin{array}{r|rrr|rrr}
+ &\multicolumn{3}{c|}{\texttt{cross}}&
+  \multicolumn{3}{c}{\texttt{distal}}\\
+ i&10^3X_i&10^3Y_i&10^3D_i&10^3X_i&10^3Y_i&10^3D_i\\ \hline
+ 7&45&125&0&45&125&0\\
+ 6&125&190&120&140&210&130\\
+ 9&70&180&95&75&195&105\\
+ 2&45&40&40&55&45&45\\
+ 1&55&100&50&75&145&85\\
+ 3&75&110&60&105&155&105\\
+ 5&40&115&130&35&65&60\\
+ 8&40&85&130&25&50&45\\
+11&90&110&100&145&150&100\\
+ 4&75&95&100&75&135&85\\
+10&40&100&55&45&100&40
+\end{array}
+\]
+
+For the two additional inequalities at $(9,2)$ use the following
+parameters in order.
+\[
+\begin{array}{c|rr|rr}
+ &\lambda_1&b_1&\lambda_2&b_2\\ \hline
+ \texttt{cross}&.45025027287&-.46085880083&.59165013221&0\\
+ \texttt{distal}&.42170207596&-.45518244509&.56394659005&0
+\end{array}
+\]
+In the first case split the pending directed axis $(6,10,2)$
+according to the sign of $\alpha_8-\alpha_{11}$. In each half add
+the sign inequality and the affine relaxations of the listed corner
+on $(11,8)$ over that half-interval. This is valid since the corner
+strip on $(11,8)$ was verified before the pending axis tests.
+In the second case the five original affine systems suffice, with
+the new bounds in the projections.
+
+\paragraph{A rank-two bound.}
+In both cases we sharpen the estimate of $|v^TH_rv|$.
+Each nonzero $H_r$ comes from a single relative angle $\delta=w^Tv$.
+Let $k$ be the index of the positive entry of $w$, let $e_k$ denote
+the $k$th coordinate vector, and set
+\[
+ u=H_re_k-\tfrac12(H_r)_{kk}w,\qquad E=H_r-wu^T-uw^T .
+\]
+This formula recovers the two factors of the symmetric product in
+the projection inequality. For a rational $t>0$ take
+\[
+ G_r=tww^T+t^{-1}uu^T+
+       \operatorname{diag}\Bigl(\sum_b |E_{ab}|\Bigr)_a .
+\]
+Indeed $2|(w^Tv)(u^Tv)|\le t(w^Tv)^2+t^{-1}(u^Tv)^2$,
+and the diagonal term bounds the residual in either sign.
+The verifier takes $t$ to be $\|\operatorname{mid}(u)\|_2/\sqrt2$
+rounded down to a multiple of $10^{-7}$, checks positivity and uses
+interval upper bounds for the diagonal term. This absorbs the
+error of the interval representation of the factors. Take $G_r=0$
+if $H_r=0$.
+
+The files \texttt{cross.py} and \texttt{distal.py} replay
+\texttt{cross.json} and \texttt{distal.json}. Their six and five
+affine contradictions have respective margins greater than $.000114$
+and $.001395$. Both runs use \texttt{affine} in \texttt{cross.py},
+which calls \texttt{bounded\_sum} to check that the sum of the
+nonnegative multipliers, and therefore also the sum over wall rows
+alone, in each affine certificate is below
+$1.01$. The possible loss $1.01\Delta_{\max}$ is less than $10^{-7}$,
+so these contradictions persist at $R_{\rm s}$.
+For all four sign cases the lower bounds on
+$p_i-r_i$ exceed $.00018$, and the ten wall multipliers sum to
+less than $1.26$. Both the first matrix bound $10^{-5}I$ and the
+second bound $7\cdot10^{-5}I$ after restricting the coordinates to
+$.032$ hold. The fixed-frame argument therefore gives the same final
+estimates.
+
+\paragraph{One further eight-square exclusion.}
+Suppose the changes
+$10^3((U_i^Td_i)_1,(U_i^Td_i)_2,\alpha_i)$ lie in the following
+closed intervals for all eight labels. The three omitted labels
+are unrestricted.
+\[
+\begin{array}{r|rrr}
+ i&\text{first coordinate}&\text{second coordinate}&\text{angle}\\ \hline
+ 7&[-45,55]&[-125,125]&[0,0]\\
+ 2&[-55,65]&[-60,40]&[-15,15]\\
+ 1&[-60,55]&[-110,75]&[-20,20]\\
+ 3&[-10,55]&[-90,10]&[-10,10]\\
+ 5&[-60,10]&[65,180]&[-150,-45]\\
+11&[-55,55]&[-50,50]&[-100,-30]\\
+ 4&[-65,-14]&[-50,50]&[-90,-45]\\
+10&[-45,65]&[-150,-64]&[-12,12]
+\end{array}
+\]
+Then the eight squares cannot pack in the disk of radius $R_{\rm s}$.
+To see this, split the second coordinate interval of label 3 at $-40$
+in the displayed units. Apply the asymmetric projection, wall and
+parallel-pair estimates of
+Subsection~\ref{subsec:eleven-additional-windows} with the same eight
+labels and contact lists to each resulting box. The verifier
+\texttt{away.py} checks the requisite corner strips, alternative
+axes and two nonnegative combinations in \texttt{away.json}. The
+respective strict margins at $R_*$ exceed $.000058$ and $.000023$.
+In either case the total weight is below $1.01$, so the contradiction
+persists at $R_{\rm s}$. The two boxes cover the displayed interval
+including the splitting point.
+
+\paragraph{Replay.}
+The script \texttt{expanded.py} first runs the stability checks and
+then verifies these three additional certificates. It also compares
+the C++ tables with the proof parameters. The symmetric tests in
+\texttt{funnel\_cross.hpp} and \texttt{funnel\_distal.hpp}
+use the same comparison code
+as the earlier second table. The directed test in
+\texttt{funnel\_away.hpp} uses the same
+inward rounding as the nineteen earlier exclusions. The optional
+C++ tests include the maximal integer boxes, their quarter-turn
+representatives and outward changes of single endpoints.

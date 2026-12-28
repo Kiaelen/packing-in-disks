@@ -1,0 +1,452 @@
+\section{Exclusion of the pattern 224}
+\label{sec:case224}
+
+\begin{theorem}\label{thm:case224}
+At radius at most $R_{\rm s}=221386685/10^8=2.21386685$ the pattern
+$224$ of Theorem~\ref{thm:three} is impossible. Thus every packing
+of eleven squares at such a radius has pattern $233$.
+\end{theorem}
+
+In addition to the bounds of Sections~\ref{sec:angles11}
+and~\ref{sec:network} we use two \emph{stresses}, positive weighted
+sums of necessary inequalities. They exploit nearly parallel sides
+and nearly coincident rays respectively. Each test verifies its
+hypotheses on the current intervals, without presuming any contacts.
+
+\subsection{The order and the propagated boxes}
+Number the sites $0,\ldots,10$ in center order, allowing ties,
+with $I_j$ inner and $O_s$ outer,
+\[
+ I_0,\ O_0,\ O_1,\ I_1,\ O_2,\ O_3,\ I_2,\ O_4,\ O_5,\ O_6,\ O_7 .
+\]
+Reflection interchanges $I_0,I_2$ and permits $y_{I_1}\ge0$.
+Use (S2) in (S3). The three inner paths and their complements have
+$(2,2,4)$ and $(6,6,4)$ outer centers respectively. For $m$ outer centers, split the min-plus
+bound after $m/2-1$ or $m/2$ predecessors. From $I_j$ to $O_s$ there are
+$k=(s-b_j)\bmod 8$ intervening outer centers, $(b_0,b_1,b_2)=(0,2,4)$.
+The reverse path uses $7-k$. The two middle slots of the long gap
+use splits $(1,2),(2,1)$ within that gap. Test (S1) at each of its
+ends and at the four slots in the short gaps against the adjacent
+inner square. At fine resolution the center-angle bounds
+$kT',(7-k)T'$ also apply.
+
+The endpoint profiles use radii $1.160,1.240,1.300,1.333,1.390,1.498$
+and center separation $T'$. All six circles meet every outer center
+ray inside its square, since $1\le d<1.657$. The later runs also
+use four separable lower bounds on the coarse edge cost $G_{pq}$.
+The first is $G_{pq}\ge v_p+c_q$ by the row and column reduction in
+Section~\ref{sec:network}. For the
+other three choose a nonempty set of columns $W$ and a potential $v$.
+Then
+\[
+ A_p=\min_{q\in W}(G_{pq}+v_q),\qquad
+ B_q=\min_p(G_{pq}-A_p)
+ \quad\Longrightarrow\quad G_{pq}\ge A_p+B_q
+\]
+for all $p,q$. The program chooses $W$ by bands of the center
+correction in the shifted frame. For an incoming last state $\bar p$
+encoded by reflection and an outgoing first state $q$, use
+$A_{\bar p}+B_q$ and its reflection $A_{\bar q}+B_p$.
+Each sum separates into the two endpoint minima. This adds eight
+columns to the seven profiles.
+
+For each state undo the potentials (using the range of group
+offsets) and measure the frame angle relative to $\alpha_{I_0}+2Q$.
+Subtract $kQ$ for the integer $k$ bringing the interval midpoint
+nearest zero, rotating the local center by $kQ$ to preserve the
+square. Write $u_i,\gamma_i$ for the resulting center and angle,
+so the physical center is $R_{\gamma_i}u_i$ with $R_t$ rotation by $t$.
+Take interval hulls at each site. When measuring angles from all
+three inner frames use the same $k$ for each state. Intersect
+the bounds on $\gamma_i-\gamma_j$ obtained by subtraction relative
+to each common frame.
+
+\subsection{The two systems of weighted inequalities}
+Let $J$ be counterclockwise rotation by $Q$. An edge $i\to j$ has
+weight $w>0$ and a coordinate normal $n$, with $m=Jn$.
+Write $X_s=n\cdot u_s$ and $P_s=m\cdot u_s$ at both ends.
+For the first system use the following names for sites,
+\[
+ (A,B,C,D,E,F,G,H,I,J',K)=(4,10,2,1,7,9,3,0,6,5,8).
+\]
+Each step in a listed path has the given weight and positive axis.
+\[
+\begin{array}{c|ccc|cccc}
+\toprule
+ n &\multicolumn{3}{c|}{(1,0)}&\multicolumn{4}{c}{(0,1)}\\
+ \text{path}& BHGA&DC&FKE&DB&BF&AJ'E&CGIE\\
+ w&19048&4050&16324&4993&11545&11317&14291\\
+\bottomrule
+\end{array}                                                    \tag{P1}
+\]
+The second system uses site numbers directly. Put
+$\varepsilon=\pi/(180\cdot1024)$ and let the nominal angles $a_i$
+be zero except
+\[
+ a_6=a_7=-25154\varepsilon,\qquad a_8=a_9=-30169\varepsilon .
+\]
+In the following table the row $(i,j,k,w)$ uses $n=J^k(1,0)$.
+The last column specifies twice a corner offset $f$ at $j$.
+\[
+\begin{array}{rrrr@{\qquad}rrrr@{\qquad}rrrrc}
+\toprule
+\multicolumn{8}{c}{a_i=a_j}&\multicolumn{5}{c}{a_i\ne a_j}\\
+ i&j&k&w&i&j&k&w&i&j&k&w&2f\\
+\midrule
+10&0&0&296097&2&3&1&316831&3&6&1&316831&(1,-1)\\
+0&3&0&296097&4&5&1&155760&7&5&0&181573&(-1,1)\\
+3&4&0&296097&6&7&1&288157&7&8&2&258205&(1,1)\\
+1&2&0&123611&9&8&1&258736&10&9&1&318709&(1,-1)\\
+1&10&1&193021&&&&&&&&&\\
+\bottomrule
+\end{array}                                                    \tag{P2}
+\]
+Let $H_i(g)$ bound $\sup g\cdot u_i$. Any of the following upper
+bounds, or their minimum, suffices. Use the smaller of the
+box bound and $R\|g\|_2-\|g\|_1/2$ from the corner with signs
+matching $g$. For absolute components $a\le b$ with $2Ra\le\|g\|_2$,
+the maximum under (R1) occurs with the smaller center coordinate
+zero, giving $b(\sqrt{R^2-1/4}-1/2)$. A further bound uses the
+interval for the center coordinate with sign matching the first
+force component, increased by $1/2$. On that interval maximize
+$a s+b\sqrt{R^2-s^2}-(a+b)/2$. If $Ra/\|g\|_2$ is outside, take
+the nearer endpoint by concavity. Also interchange the components.
+Use zero for $g=0$.
+
+\subsection{Sections across nearly parallel squares}
+For (P1) rotate the reference axes by any common angle, writing
+$\psi_i,z_i$ for the resulting frame angle and physical center.
+Require $|\psi_i|\le12^\circ$, $|\tau_i|<1/4$ for $\tau_i=\tan\psi_i$,
+and $n\cdot(z_j-z_i)\ge1/4$. Put $h_i=\sec\psi_i$.
+On the line $m\cdot z=p$ the section of square $i$ meets its two
+opposite $n$-faces if
+\[
+ |p-m\cdot z_i|\le(\cos\psi_i-|\sin\psi_i|)/2 .
+\]
+The midpoint along the line is
+$h_i X_i-\tau_i p=n\cdot z_i-\tau_i(p-m\cdot z_i)$
+and the half-length is $h_i/2$. Thus the two midpoints are strictly
+ordered. At angle zero the computed lower bound on the cosine is
+strictly below one, keeping the section off a parallel boundary.
+Otherwise even a section through a corner has its relative interior
+inside the square. Disjoint interiors give
+\[
+ h_j(X_j-1/2)-h_i(X_i+1/2)+p(\tau_i-\tau_j)\ge0.             \tag{P3}
+\]
+Choose $p$ in the intersection of the permissible intervals over
+both boxes. For $g_i$ the incoming minus outgoing sum of $wn$
+and $d_i$ the incident weight, summation gives the necessary bound
+\[
+ 0\le\sum_i C_i h_i+\sum_{i\to j}wp(\tau_i-\tau_j),
+ \qquad C_i=H_i(g_i)-d_i/2 .
+\]
+One test bounds secants and tangents by intervals for fixed section
+positions. Any trial positions in the certified intervals work.
+
+A second test uses $p=L$ for $\tau_i\ge\tau_j$ and $p=U$ otherwise,
+where $[L,U]$ is the common interval. There is another way to obtain
+these two bounds even without a common section. Write $\Delta_n,\Delta_m$
+for the components of $z_j-z_i$. If
+\[
+ |\Delta_m|+|\Delta_n|\max_{s=i,j}|\sin\psi_s|<1,
+\]
+neither transverse face normal separates the two squares, since even
+the inscribed disks have overlapping interiors in projection. Both
+longitudinal projections are positive by the bounds on $\Delta_n$
+and $|\tau_s|$. Hence one of the facing sides supports the other
+square on its far side. Inequality (P3) holds at the transverse
+coordinates of both endpoints of the opposite facing side, by
+comparing the two supporting lines there. The candidate coordinates are
+\[
+ m\cdot z_i+\tfrac12\sin\psi_i\ \pm\tfrac12\cos\psi_i,\qquad
+ m\cdot z_j-\tfrac12\sin\psi_j\ \pm\tfrac12\cos\psi_j .
+\]
+Take $L$ an upper bound on both lower endpoints and $U$ a lower
+bound on both upper endpoints. The indicated choice of $p$ only
+increases the left side, regardless of the order of $L,U$.
+For the angular sum below, majorize $C_i\sqrt{1+\tau_i^2}$ by an
+affine function. For $C_i\ge0$ maximize the residual after subtracting
+a linear term at the two endpoints by convexity. For $C_i<0$
+use a tangent, charging any slope rounding error times $1/4$.
+
+\subsection{Tests in the individual edge frames}
+Now put $a_i=0$ throughout (P1), keep the stated $a_i$ for (P2),
+and write $\eta_i=\gamma_i-a_i$. The respective tests require
+$|\eta_i|\le16^\circ$ (or $22^\circ$ in the refinement) and
+$|\eta_i|\le10^\circ$. Let $t=\eta_i-\eta_j$. For a row with
+$a_i=a_j$ use (S1) on the relative interval to rule out all
+separations except the forward $n$-normal of the source or the
+opposite normal of the target. If this fails, abandon this test.
+At least one of the following two margins is nonnegative,
+\[
+ X_j-X_i-1+P_s\sin t-\tfrac12|\sin t|+B_s(1-\cos t),
+ \qquad B_i=\tfrac12+X_i,\quad B_j=\tfrac12-X_j .            \tag{P4}
+\]
+Here $s=j$ for the source normal and $s=i$ for the target normal,
+by projecting the center difference and subtracting the half-widths.
+
+For $a_i\ne a_j$ put $d=a_j-a_i-t$ and let $r,p$ be the $n,m$
+components of $R_{a_j-a_i}(u_j+f)$. The source normal implies
+\[
+ 0\le n\cdot R_d(u_j+f)-X_i-\tfrac12
+    =r-X_i-\tfrac12+p\sin t-r(1-\cos t).                     \tag{P5}
+\]
+Indeed every target corner lies on the far side.
+Again exclude all other normals by (S1), with one possible exception.
+The margin on the target's opposite normal minus the right side of
+(P5) equals, since $n\cdot f=-1/2$,
+\[
+ (X_i+X_j)(1-\cos d)+(P_j-P_i+m\cdot f)\sin d-\tfrac12|\sin d|.
+\]
+If an upper bound on this expression is nonpositive, the opposite
+normal has margin no greater than the right side of (P5). Thus (P5)
+is still necessary if that normal separates the squares.
+For each possible sign use $(1-\cos d)/|\sin d|=\sin|d|/(1+\cos|d|)$,
+bounded above at the largest $|d|\le\pi/2$ of that sign. The coefficient
+of this ratio may be replaced by its nonnegative part. At $d=0$ the
+difference vanishes.
+
+There is one more row in (P2). Write $u_s=(U_s,V_s)$ for $s=6,7$
+and require $|U_s|<V_s$. The directed gap of their center rays is
+congruent to
+\[
+ \eta_7-\eta_6+\arctan(U_6/V_6)-\arctan(U_7/V_7).
+\]
+The expression has magnitude below $110^\circ$. The gap lies in
+$[0,240^\circ]$ since the other two inner gaps each occupy at least
+$60^\circ$. Hence the displayed value is the gap and is nonnegative,
+including a tie. Give this row weight $86701$. For
+$(b_6,b_7)=(0.658269,1.658269)$ use
+\[
+ \left|\arctan(U_s/V_s)-U_s/b_s\right|
+ \le \frac{|U_s|\,|V_s-b_s|}{V_s b_s}+\frac{|U_s|^3}{3V_s^3}.
+                                                               \tag{P6}
+\]
+This follows by subtracting $U_s/V_s$ and integrating the derivative
+of $\arctan x-x$.
+
+
+\subsection{Eliminating the center coordinates}
+Weight the applicable pair inequalities and, for (P2), the order
+row with (P6). Collect the angle-independent terms into a constant
+plus $\sum_i g_i\cdot u_i$ and the error charges. This includes
+the rotated target vectors in (P5) and both reciprocal coefficients
+in (P6). Bound each dot product by $H_i(g_i)$. At site 7 factor
+$|U_7|$ out of the weighted error in (P6), obtaining a bound
+$c|U_7|$. The support including this charge is at most
+$\max_\pm H_7(g_7\pm(c,0))$.
+
+For an angular term before weighting, bound its sine coefficient
+above by $h$ on $t\ge0$ and below by $l$ on $t\le0$. For (P4)
+these are the upper bound on $P_s$ minus $1/2$ and its lower bound
+plus $1/2$. For (P5) use the bounds on $p$. Let $A$ bound the
+nonnegative part of the coefficient of $1-\cos t$. Using the bound $|t|\le E\le\pi/2$ in radians, we have
+\[
+ 1-E^2/6\le\sin t/t\le1,\qquad 1-\cos t\le E|t|/2 .
+\]
+Thus upper estimates on the two half-intervals are respectively
+\[
+ \bigl(h+\max(0,-h)E^2/6+AE/2\bigr)t,\qquad
+ \bigl(l-\max(0,l)E^2/6-AE/2\bigr)t .
+\]
+Use the limiting ratio at zero. One may use separate $E$ on
+the two sides and take the larger estimate over the two cases
+of (P4). The order term is already linear in the angles.
+
+\paragraph{Using the wall in the sine term.}
+Write a weighted sine term on a fixed half-interval as
+$w(b\cdot u+c)\sin t$. For (P5) this is $wp\sin t$, and for
+(P4) take $b=m$, $c=-\operatorname{sgn}(t)/2$. Allocate a
+fraction $\lambda$ of the endpoint support to this term.
+For $0<|t|\le E$ we have $\sin t=(|t|/E)\xi$, where $\xi$ lies
+between $\operatorname{sgn}(t)\sin E$ and $\operatorname{sgn}(t)E$.
+At either end of this interval evaluate
+\[
+ \lambda H_i(g_i+w\xi b/\lambda)+w\xi c .
+\]
+If $U_1$ is the larger upper bound and $U_0=\lambda H_i(g_i)$,
+then
+\[
+ \lambda g_i\cdot u+w(b\cdot u+c)\sin t
+ \le U_0+(|t|/E)(U_1-U_0).
+\]
+Indeed for fixed $u$ the endpoint expression before bounding the
+support is affine in $\xi$. Interpolate from $t=0$.
+Add $(|t|/E)wA(1-\cos E)$ by convexity on $[0,\pi/2]$.
+The constant at zero is unchanged, so the better slope can be taken.
+
+In (P2) use $\lambda=1$ on the four targets of (P5). These are
+distinct and do not include site 7. In (P1) allocate to each
+incident row the reciprocal of the degree of that vertex. Whichever
+case of (P4) applies, the unused share at the other end retains its
+ordinary bound. Thus no support is spent twice.
+
+\subsection{Bounding the angular sum}
+Write $t=v_i-v_j$, using $v_i=\eta_i$ for (P4)--(P6), or $v_i=\tau_i$
+for (P3). Let the weighted upper estimates on the two sides be
+$p_e t$ for $t\ge0$ and $q_e t$ otherwise. No order between the slopes
+is required. For a height $s$ let $V_s=\{i:v_i\ge s\}$. The piecewise
+estimate is the integral of $p_e$ when the edge leaves $V_s$, $-q_e$
+when it enters, and zero otherwise. Between consecutive endpoints
+of the eleven intervals, maximize the sum over all subsets respecting
+the forced memberships. An affine node term $b_i v_i$ adds $b_i$
+on membership and the constant $b_i$ times the smallest height at
+the start of the integration. The maximizing sets need not be nested
+for this upper bound. A weaker version allows all subsets between
+the two extreme heights. In (P1), fixing the bits of $B,G,E$ leaves
+five paths with disjoint interiors, so two-state recursion along
+each path gives the same maximum as subset enumeration.
+
+\paragraph{A bound using the relative intervals.}
+For the individual-frame tests let $-M_e\le t\le P_e$, enlarging
+to include zero. For any $c_e$ an alternative upper estimate is
+\[
+ c_e t + D_e(c_e),\qquad
+ D_e(c)=\max\{0,P_e(p_e-c),M_e(c-q_e)\}.                     \tag{P7}
+\]
+This follows by testing both ends and zero. A slope for an impossible
+sign can be assigned arbitrarily. Choose $c_e$ with equal incoming
+and outgoing sums at each vertex. Then the linear terms cancel.
+When $p_e\le q_e$ every choice in $[p_e,q_e]$ costs zero.
+Along a path intersect these intervals, negating them on reversed
+steps. For parallel paths add the resulting intervals. A common
+point for all successive stages of a circuit proves that cost zero
+is attainable.
+
+For (P7) measure lengths in coordinate units and angles in units of
+$\varepsilon$, rounding the weighted slopes as specified below.
+Use the following circuits with integer coefficients. A reversed
+step uses $D_e(-c)$.
+In (P1) the three stages $B\to G\to E\to B$ use
+\[
+ (BHG,\ BDCG),\qquad (GAJ'E,\ GIE),\qquad EKFB .
+\]
+Each parenthesis splits the common circuit value between its paths.
+In (P2) the stages $10\to3\to7\to10$ use
+\[
+ \big((10,0,3),(10,1,2,3)\big),\quad
+ \big((3,4,5,7),(3,6,7)\big),\quad (7,8,9,10).
+\]
+The step $6\to7$ splits again between the pair row and the reversed
+order row. The main path coefficients are bounded in magnitude by
+$B_*=100000$ and $500000$ respectively for (P1) and (P2), the circuit
+value by $2B_*$, and the further split by $B_*/2$ on each branch.
+Any such choice with conservation gives an upper bound.
+
+Add costs along a path. For $p_e\le q_e$ the only possible
+bends are at $p_e,q_e$. If $P_e+M_e=0$, both nonnegative widths vanish and (P7)
+is identically zero. Otherwise, for $p_e>q_e$ use the two integers
+bracketing $(P_ep_e+M_eq_e)/(P_e+M_e)$, omitting constant costs. This gives
+runs of equal forward differences, nondecreasing by convexity.
+To minimize $F(u)+G(v)$ at fixed $u+v$, merge the two lists of
+differences in increasing order from the left endpoints. Each prefix
+takes a prefix of each list and thus realizes the cheapest possible
+increments. Sum the stage costs at the same circuit value and minimize.
+
+\begin{proof}[Finite verification of Theorem~\ref{thm:case224}]
+Use coordinate denominator $N=8192$ and angle unit $\varepsilon$.
+Start the three inner boxes on the mesh of side $2^{-4}$ in
+$[0,1]\times[-1,1]$, with the sign restriction on $I_1$ above.
+Clip to necessary conditions using $x\ge|y|$, $x\le0.84$ and norm
+at most one. Subdivide surviving products in both coordinates of
+each square through level eight.
+
+For clarity, the outer mesh is specified here in physical units.
+Use (R1) with $R^2$ rounded up to
+$L=(\lfloor N^2R^2\rfloor+1)/N^2$. Start at $[0,2]^2$ and include
+reflections. Clip using $x\ge y$, norm at least one and the wall,
+rounding square roots outward. In an unclipped dyadic box
+$[a,b]\times[c,d]$ of side $w=2^{-h}$ put
+\[
+ W=L-(b+1/2)^2-(d+1/2)^2,\qquad V=a^2+c^2-1 .
+\]
+Start a group at the first $h\ge4$ satisfying any of
+$h\ge7$, $(h\ge5,\ W\ge3w)$, $(W\ge6w,\ V\ge2w)$.
+Subdivide until a group exists and $h\ge6$, continuing while
+$h<10$ and $W<3w$. At radius $R_{\rm s}$ also continue while
+$h<7$ and $W<5/8$. Empty groups can be dropped.
+
+The first run, \texttt{z214.cpp}, uses $R=2.214$ and
+$16004$ fine boxes in $1864$ groups. It uses the fixed sections
+(P3). The remaining runs rebuild the graph at $R=R_{\rm s}$ with
+$19902$ boxes in $1868$ groups. The extra subdivision for $h<7$ and
+$W<5/8$ accounts for the difference from the $16008$ fine boxes
+of the $233$ search at the same radius. The first of these,
+\texttt{target224.cpp}, adds the signed section bounds,
+(P4)--(P6), the support refinement for (P5) and the height test.
+The last two use \texttt{strong224.cpp}, also applying the restricted
+wall supports, shared supports and (P7) with relative intervals.
+
+For the three programs the initial slot passes have limits $12,6,6$.
+The subsequent passes with all three inner frames have limits
+$20,14,20$ on each of the two outer grids. These are limits on
+tightening only. A failed hypothesis of a stress disables that
+test. A stress discards a product only for a strictly negative
+upper bound. A size cutoff defers the entire surviving product.
+In the first run the three-frame passes start at levels six and seven
+on the coarse and fine grids respectively, with candidate limits
+$1000$ and $2000$.
+When scanning fine transfers the later runs use minima over blocks
+of 32 columns, with previously successful source indices tried first.
+An index is checked against the current list and its value recomputed.
+A block is unnecessary if the sum of the separate block minima for
+the source bounds and edge costs exceeds an admissible upper bound
+in one component, or cannot improve any component after intersection
+with the prior bounds. Block groupings chosen using floating point
+only select sets on which integer minima are taken.
+
+All stress computations use lengths scaled by $N$. Use the sine
+and cosine enclosures of Section~\ref{sec:angles11}, initialized
+before forming any rotated coefficient. Bound secants and tangents
+outward with denominator $10^6$. In the angular tests round a
+weighted slope per angle unit up on the positive side and down on
+the negative side, using the corresponding enclosure of $\varepsilon$.
+For the support refinement bracket $\sin E$ from below and $E$
+in radians from above. When replacing a rotated coefficient by an
+integer, charge the largest absolute error over its enclosure times
+$3N$ for a corner and $2N$ for a center, or bound the signed remainder
+on its coordinate interval. Round support radicals upward by integer
+squaring, with an extra denominator $4096$ for the restricted circle
+height. Weighted sums use signed 64-bit integers and the large products
+use signed 128-bit integers. In particular the support components
+have magnitude below $10^6$, and the radical search with upper limit
+$2^{35}$ compares squares scaled by $10^{16}$, below $2^{127}$.
+
+The table gives products of three inner boxes. Each retained list
+is the entire input for the next row.
+\[
+\begin{array}{lcrr}
+\toprule
+\text{program}&\text{level}&\text{tested}&\text{retained}\\
+\midrule
+\texttt{z214}&4&5\,324\,000&7\,767\\
+             &5&451\,344&32\,505\\
+             &6&1\,978\,368&137\,980\\
+             &7&8\,539\,936&571\,517\\
+\texttt{target224}&8&35\,840\,288&192\,893\\
+\texttt{strong224}&8&192\,893&10\,194\\
+                  &9\ \text{(rectangles)}&166\,512&0\\
+\bottomrule
+\end{array}
+\]
+At the first level-eight pass, $2644$ products were deferred at a
+total of more than $950$ group candidates and $190249$ at more than
+$2000$ fine candidates. Their sum is the whole retained list.
+The second pass on these same boxes and the final pass use cutoffs
+$16000,160000$, larger than the respective eight-slot totals.
+
+Among the $10194$ survivors, $9981$ have $0.3515<y_{I_2}<0.3868$
+and $213$ have $-0.0079<y_{I_2}<0.0040$. Bisect
+$x_{I_0},x_{I_1},y_{I_1},y_{I_2}$ in the former group and also
+$x_{I_2}$ in the latter, retaining the full intervals in the other
+coordinates. This gives $9981\cdot16+213\cdot32=166512$ products.
+The two batches of $163024$ and $3488$ leave respectively $67848$
+and $15$ after the initial chain bounds, then none after the remaining
+checks. The fresh replay recorded in \texttt{logs/224.txt} reproduced
+these counts and all four stages completed successfully.
+The driver \texttt{checks/eleven/224/replay.py} checked coverage and
+the intermediate file digests and verified that the terminal list
+was empty. This excludes every packing in the stated order. Theorem~\ref{thm:three}
+gives the last assertion.
+\end{proof}
+

@@ -1,0 +1,324 @@
+% Fragment for a document with amsmath. The certificate is certify11.py.
+\subsection{An algebraic packing and a certified neighborhood for eleven squares}
+
+Write $J(x,y)=(-y,x)$ and let $Q_\theta$ denote rotation by $\theta$ radians.
+Square $i$ has center $z_i=(x_i,y_i)$ and orthonormal frame $(a_i,b_i)$,
+with $b_i=Ja_i$. Its four corner offsets are
+$c_i(s,t)=(s a_i+t b_i)/2$ for $s,t\in\{-1,1\}$.
+The disk is centered at the origin. We allow boundary contacts.
+
+\paragraph{Local result.}
+There is a family of packings with common radius $R_*$ satisfying
+\[
+ 0<R_* - 2.21386684613328644884004288687450535 <10^{-35}.
+\]
+Only $y_7$ varies in the family. Fix a labeling and a rotation with $a_7=(1,0)$.
+Suppose the other ten orientations differ from those below by at most $1/32$
+radian each, modulo a quarter turn, and each center coordinate except $y_7$
+differs by at most $1/32$. There is no initial restriction on $y_7$.
+Then every packing of radius at most $R_*$ belongs to this family.
+For radius at most $R_{\rm A}=2.213866846134$ in the same neighborhood, each
+of the 31 deviations is less than $3\cdot10^{-10}$ in absolute value, and
+$y_7$ is within $10^{-9}$ of the family interval. All statements here are local.
+
+\paragraph{Exact specification.}
+Use $a_i=((1-u^2)/(1+u^2),2u/(1+u^2))$ with a common $u$ for each group
+$\{4,11\}$ and $\{5,8\}$, and $u=0$ otherwise. There are 24 unknowns,
+namely the 21 center coordinates other than $y_7$, two half-angle tangents
+and $R$. The rational box of radius $10^{-11}$ in the maximum norm is centered
+at the following data, also given in \texttt{SEED} of \texttt{certify11.py}.
+They were obtained by rotating and rounding the coordinates credited to
+Yanis Gomes for Kovacic's arrangement in Packing Arena. The script gives the
+permanent source link and CC BY 4.0 attribution.
+\[
+\begin{array}{r|rr}
+ i&x_i&y_i\\ \hline
+1& 1.47622946170078&-0.49785947262834\\
+2& 0.47622946170077&-0.54018419421900\\
+3& 1.47406199897762& 0.50214052737167\\
+4&-1.46217711594507& 0.77883176404936\\
+5& 0.65322465883696& 1.52244486933781\\
+6&-0.64043332657256&-1.39752950966538\\
+7&-0.52377053829925&\text{free}\\
+8& 0.22864040713916& 0.61645694022499\\
+9& 0.35956667342746&-1.54018419421903\\
+10&-1.52377053829928&-0.39752950966536\\
+11&-0.52567840369510& 1.41301665390910
+\end{array}
+\]
+The initial values for the two half-angle tangents and the radius are
+\[
+       -0.24971819378084,\qquad -0.20547403740664,\qquad
+        2.21386684613330 .
+\]
+
+The following lists specify the equations and their ordering. A sign pair
+denotes the two corner signs, and a signed $a$ or $b$ denotes a signed
+axis of the first square in a pair. For the ten wall contacts impose
+$(R^2-\|z_i+c_i(s,t)\|^2)/2=0$ at
+\[
+ \begin{gathered}
+ (1,{+}{-}), (3,{+}{+}), (4,{-}{-}), (4,{-}{+}), (5,{-}{+}),\\
+ (5,{+}{+}), (6,{-}{-}), (9,{+}{-}), (10,{-}{-}), (11,{-}{+}).
+ \end{gathered}
+\]
+For each of the following triples $(i,j,n)$ put $D=z_j-z_i$ and impose
+$n\cdot D=1$.
+\[
+\begin{gathered}
+ (2,1,+a), (3,1,-b), (7,2,+a), (8,5,+b), (9,2,+b),\\
+ (9,6,-a), (10,6,-b), (10,7,+a), (11,4,-b).
+\end{gathered}
+\]
+For each quadruple $(i,j,n,st)$ below impose $n\cdot(D+c_j(s,t))=1/2$.
+\[
+\begin{gathered}
+ (5,3,+a,{-}{+}), (2,8,+b,{+}{-}), (10,4,+b,{+}{-}),\\
+ (5,11,-a,{+}{+}), (11,8,+a,{-}{+}).
+\end{gathered}
+\]
+Both equations involving square 7 use the horizontal normal, so $y_7$ drops out.
+
+Let $F$ be the 24 left sides with the right sides subtracted.
+The certificate uses exact rational intervals. On a box of radius $\epsilon$
+about $x_0$, it verifies for a rational matrix $C$ approximating the inverse
+of the initial Jacobian that
+\[
+ L=\sup_x\|I-C\,DF(x)\|_\infty<10^{-8},\qquad
+ \|C F(x_0)\|_\infty+L\epsilon<\epsilon .
+\]
+The norm on matrices is the maximum absolute row sum. Thus $C$ and $DF(x)$
+are invertible, and $x\mapsto x-CF(x)$ is a contraction of the box into itself.
+This proves existence and uniqueness there. The test is repeated in a nested
+box of radius $10^{-60}$, which gives the displayed bound for $R_*$.
+The solution is algebraic. Indeed, if its coordinates had positive
+transcendence degree over the rationals, differentiation with respect to one
+element of a transcendence basis would extend to their field by implicit
+differentiation of minimal polynomials in characteristic zero. Applying that
+derivation to $F=0$ would give a nonzero vector in the kernel of $DF$.
+
+\paragraph{Feasibility and the free interval.}
+For a pair of squares the four edge normals suffice to test separation.
+Indeed, the difference of two centered squares is the sum of four segments.
+Its edge normals are among these four directions and a center displacement
+in its interior is equivalent to overlap of interiors. With $e$ a unit axis
+of $i$, the signed separation gap on this axis is
+\[
+ |e\cdot(z_j-z_i)|-\tfrac12(1+|e\cdot a_j|+|e\cdot b_j|).
+\]
+A nonnegative gap on any axis is enough. Put $n=b_8$ and define
+\[
+ L_7=y_6+1,\qquad
+ U_7=y_8+
+ \frac{n_x(x_8-x_7)-(1+n_x+n_y)/2}{n_y}.
+\]
+Numerically these endpoints are
+\[
+ L_7\simeq -0.3975295096653499175,\qquad U_7\simeq-0.3193235259860449309 .
+\]
+Throughout $S=[-0.50,-0.25]$, pairs $(6,7)$
+and $(8,7)$ force precisely $L_7\le y_7\le U_7$.
+For the first pair horizontal separation is impossible, and for the second
+only the $b_8$ direction can separate, with both components of $b_8$ positive.
+The script checks these signs and excluded axes.
+
+Over the closed interval $[L_7,U_7]$, the nine parallel pairs have overlapping
+face segments, and each of the five specified corners minimizes the projection
+on its indicated normal and touches the relative interior of the face.
+For all 39 remaining pairs a separation gap exceeds $0.04232472$.
+The 34 remaining corners have squared radius less than $R_*^2-0.71913334$.
+These checks, together with the equations, establish feasibility.
+
+\paragraph{No assumption on the height of square 7.}
+Let $h=1/32$ and consider any packing in the stated neighborhood with radius
+at most $R_{\rm A}$. The farthest corner of square 7 has squared distance
+$(|x_7|+1/2)^2+(|y_7|+1/2)^2$ using its perturbed coordinates.
+The allowed $x_7$ range implies $|y_7|<1.5$.
+For $y_7\in[-1.5,-0.50]$ every axis gap with square 6 is negative.
+For $y_7\in[-0.25,1.5]$ every axis gap with square 8 is negative.
+The routine \texttt{force\_slider} checks all four gaps in each case, dividing
+the obstructing square's rotation range $[-h,h]$ into 16 equal closed intervals
+and using $1-h^2/2\le\cos\theta\le1$ and
+$|\sin\theta-\theta|\le h^3/6$. Hence $y_7\in S$.
+
+\paragraph{Necessary quadratic inequalities.}
+Use the algebraic coordinates as reference, setting the reference $y_7$
+to the actual height just obtained. The 31 variables in $v$ are the shifts
+$d_i=(d_{ix},d_{iy})$ and angle changes $\alpha_i$, ordered by square and
+then by $x,y,\text{angle}$, with $d_{7y}=\alpha_7=0$ omitted.
+Thus $\|v\|_\infty\le h$. No parallelism is assumed after perturbation.
+For now take the allowed radius to be $R_*$. We establish 33 necessary
+inequalities, indexed by $r$ in the listed order,
+\[
+ 0\le f_r(v)=A_rv+\tfrac12 v^\top(H_r-K_r)v,\qquad K_r\succeq0.
+\]
+Only wall rows have nonzero $K_r$. We use $\|d_i\|\le 3h/2$,
+$|\sin x-x|\le |x|^3/6$ and
+$0\le\cos x-1+x^2/2\le x^4/24$ in the small angle range.
+
+\emph{Wall rows.}
+Write $b=c_i(s,t)$, $n=(z_i+b)/R_*$, $\alpha=\alpha_i$,
+$w=d_i+\alpha Jb$ and $u=d_i+Q_\alpha b-b$.
+Containment gives $0\le -n\cdot u-\|u\|^2/(2R_*)$.
+Here $n\cdot b>0$, $\|u-w\|^2\le\alpha^4/8$ by the integral Taylor
+remainder, and
+$\|u\|^2\ge(19/20)\|w\|^2-19\|u-w\|^2$ by completing the square.
+An upper bound for the right side is
+\[
+ f_r=-n\cdot w+
+ \left(\frac{n\cdot b}{2}+\frac{h|n\cdot Jb|}{6}
+                +\frac{19h^2}{16R_*}\right)\alpha^2
+ -\frac{19}{40R_*}\|w\|^2 .
+\]
+The last term is $-v^\top K_r v/2$.
+
+\emph{Two transverse lines for each parallel pair.}
+Write $t=Jn$, $u_k=t\cdot z_k$ for $k=i,j$ and use the two lines
+$t\cdot x=c$ with
+\[
+ c_-=\max(\sup u_i,\sup u_j)-\tfrac12+\mu,\qquad
+ c_+=\min(\inf u_i,\inf u_j)+\tfrac12-\mu .
+\]
+The extrema use the certified coordinate enclosures and the whole range $S$.
+Here $\mu=0.048$ for the horizontal and vertical group and $0.060$ for
+the other two groups. The script checks $c_-<c_+$.
+Set $\gamma=1-h^2/2$, $g=\|t\|_1 h$, and
+$w_k=|c-u_k|+g$. For both squares it checks
+$w_k+h/2<\gamma/2$ and $g+w_kh/\gamma<1/2$.
+The first inequality ensures the line crosses the relative interior of
+each of the two opposite sides with normals $\pm Q_{\alpha_k}n$.
+Indeed, the $t$ coordinates on such a side range over the projected center
+shifted by $\pm\sin(\alpha_k)/2$ with half-width $\cos(\alpha_k)/2$.
+In the $n$ coordinate the slice is an interval with midpoint and half-width
+\[
+ n\cdot(z_k+d_k)-(c-u_k-t\cdot d_k)\tan\alpha_k,\qquad
+ \tfrac12\sec\alpha_k .
+\]
+By the second check each midpoint moves by less than $1/2$ from its nominal
+value, so their order is preserved. The gap between the intervals must be
+nonnegative. Using $\sec x\ge1+x^2/2$ and
+$|\tan x-x|\le |x|^3/(3\gamma^2)$, obtained by integrating $\tan^2 x$,
+an upper bound on that gap is
+\[
+\begin{split}
+ f_r={}&n\cdot(d_j-d_i)+(c-u_i)\alpha_i+(u_j-c)\alpha_j\\
+       &-(t\cdot d_i)\alpha_i+(t\cdot d_j)\alpha_j
+       +\left(-\tfrac14+\frac{h(1/2+3h/2)}{3\gamma^2}\right)
+        (\alpha_i^2+\alpha_j^2).
+\end{split}
+\]
+The term containing $u_7$ vanishes. These constraints hold for both
+possible choices of the separating square's axis.
+
+\emph{The five corner contacts.}
+Write $b=c_j(s,t)$ for the indicated corner, then use $t=Jn$ for the
+tangent, $D=z_j-z_i$, $d=d_j-d_i$, $\alpha=\alpha_i$,
+$\beta=\alpha_j$, $q=-n\cdot b>0$ and $\tau=t\cdot(D+b)$.
+The corner relative to the perturbed center of $i$ moves by at most
+$(3+3/4)h$ from $D+b$. Its projections on $Q_\alpha t$ and $Q_\alpha n$
+therefore have absolute value at most $|\tau|+(1/2+15/4)h<1/2$ for the
+former and value at least $\gamma/2-(|\tau|+15/4)h>0$ for the latter.
+The two strict checks are part of the certificate.
+If the normal projection were below $1/2$, the corner would be interior
+to square $i$ and the interiors would overlap. Consequently
+\[
+ 0\le (Q_\alpha n)\cdot(D+d)+n\cdot Q_{\beta-\alpha}b-\tfrac12.
+\]
+This argument still applies if another axis also separates the squares.
+Expanding and using $n\cdot D=1/2+q$ gives the upper bound
+\[
+\begin{split}
+ f_r={}& n\cdot d+\tau\alpha+(n\cdot Jb)\beta+(t\cdot d)\alpha\\
+ &+\left(-\frac{n\cdot D}{2}+E\right)\alpha^2
+ +\left(\frac q2+\frac{h|n\cdot Jb|}{3}\right)(\beta-\alpha)^2,\\
+ E={}&\frac{h^2(n\cdot D)}{24}+\frac{h|t\cdot D|}{6}
+             +\frac{3h}{2}+\frac{h^2}{2}.
+\end{split}
+\]
+The last two terms in $E$ bound the errors from
+$(\cos\alpha-1)n\cdot d$ and $(\sin\alpha-\alpha)t\cdot d$.
+The relative angle has absolute value at most $2h$.
+
+\paragraph{A positive multiplier for the whole neighborhood.}
+Stack the rows $A_r$ into $A$. The integer table \texttt{WITNESS}
+in the script specifies a rounded vector $p^0$ and a sparse rational
+$33\times31$ matrix $T$. The table was found by linear programming.
+One may normalize the sum of the ten wall entries of $p$ to one,
+replace each absolute value below by a variable bounding both signs,
+and maximize the common margin in the two final strict inequalities.
+Its verification uses neither an optimizer nor floating-point arithmetic.
+There exists $p$ with
+\[
+ A^\top p=0,\qquad \|p-p^0\|_\infty<10^{-8}.
+\]
+Indeed, remove columns 20 and 22 of $A^\top$ using zero-based numbering,
+giving a square matrix $B$. For its rounded midpoint matrix $B_0$,
+the routine \texttt{equilibrate} verifies
+\[
+ N\|B-B_0\|_\infty<1,\qquad
+ N\|A^\top p^0\|_\infty
+ <10^{-8}(1-N\|B-B_0\|_\infty),\qquad N=\|B_0^{-1}\|_\infty .
+\]
+Thus $B$ is invertible and the correction $-B^{-1}A^\top p^0$ on the
+retained coordinates suffices.
+
+Let $d_r^*=h\sum_j|T_{rj}|$, $\lambda=p+Tv$ and
+\[
+ M=A^\top T+T^\top A+\sum_r\bigl(p_rH_r-(p_r-d_r^*)K_r\bigr).
+\]
+The routine \texttt{local} verifies the following strict rational bounds,
+including all uncertainty in $p$, positions and frames.
+\[
+ \begin{gathered}
+ \min_r(p_r-d_r^*)>0.0014,\\
+ M_{jj}+\sum_{k\ne j}|M_{jk}|+
+ \sum_r d_r^*\sum_k |(H_r)_{jk}|<-0.0014
+ \quad\text{for every }j.
+ \end{gathered}
+\]
+Hence $\lambda_r>0$, and using $K_r\succeq0$ and
+$2|v_jv_k|\le v_j^2+v_k^2$ yields
+\[
+ 2\sum_r\lambda_r f_r(v)
+ \le v^\top Mv+\sum_r d_r^* |v|^\top |H_r| |v|
+ \le -0.0014\,\|v\|_2^2 .
+\]
+Absolute values of matrices and vectors here are entrywise.
+Feasibility forces $v=0$. The height tests now give exactly
+$L_7\le y_7\le U_7$, and the wall equalities require radius $R_*$.
+
+\paragraph{Quantitative consequence at the rounded upper bound.}
+At radius $R_{\rm A}$ the ten wall inequalities become $f_r(v)\ge-\Delta$ with
+$\Delta=(R_{\rm A}^2-R_*^2)/(2R_*)$ and the other inequalities are unchanged.
+The sum of wall multipliers is below $1.1$, so the same estimate gives
+$m=\|v\|_\infty\le\sqrt{2.2\Delta/0.0014}<4\cdot10^{-5}$.
+Put $q_r^*=\tfrac12\sum_{jk}|(H_r)_{jk}|$ and let $e_r$ indicate a wall row.
+Since $K_r\succeq0$, we have $Av\ge-\Delta e-m^2 q^*$ entrywise.
+
+Insert zero columns 20 and 22 in $B_0^{-\top}$ to obtain $C_0$.
+Then $\|C_0A-I\|_\infty<10^{-6}$.
+For either sign of any row $c$ of $C_0$ choose $\kappa\ge0$
+large enough that $w=\kappa p-c^\top\ge0$.
+The routine \texttt{stability} verifies $w^\top e<382$ and
+$w^\top q^*<1605$ for its explicit choices of $\kappa$.
+Since $cAv=-w^\top Av$, this gives
+\[
+ (1-10^{-6})m\le382\Delta+1605m^2 .
+\]
+Substituting the coarse bound into one factor of $m^2$ proves
+$m<3\cdot10^{-10}$. A final four-axis interval check at this scale
+excludes $y_7\le L_7-10^{-9}$ and $y_7\ge U_7+10^{-9}$ within $S$.
+
+There is also a direct check of all 15 alternative axes of the five
+corner contacts. Over the full box of coordinate and angle deviations
+at most $1/128$, the routine \texttt{alternate\_axes} splits each angle
+into eight intervals. Every alternative gap is below $-0.0003$.
+In particular, the stability estimate puts every feasible packing in the
+larger $1/32$ neighborhood at radius at most $R_{\rm A}$ within this smaller box.
+The proof on the larger box used the corner projections directly.
+
+\paragraph{Reproduction.}
+Run \texttt{python -I -B certify11.py} with standard Python 3.
+The script contains the complete rational witness, uses only the standard
+library and rejects a failed inequality even under Python optimization.
+

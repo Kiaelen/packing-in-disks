@@ -1,0 +1,283 @@
+\section{A larger neighborhood in the moving frames of the eleven squares}
+\label{sec:eleven-moving-frames}
+
+We use the algebraic solution, notation $Q_\theta,J,z_i,a_i,b_i,c_i$ and
+three ordered contact lists of the preceding local result. Fix $y_7=-3/8$
+in this reference configuration. Write $U_i$ for the orthogonal matrix
+with columns $Q_{q_i\pi/2}a_i,Q_{q_i\pi/2}b_i$. We specify a perturbed
+square by its center $Q_{\alpha_i}(z_i+d_i)$ and frame $Q_{\alpha_i}U_i$.
+After a common rotation take $\alpha_7=0$. Thus in the square's own frame
+its center has coordinates $U_i^Tz_i+U_i^Td_i$. The angle $\alpha_i$ is
+the change in its frame angle relative to the frame of square 7.
+Quarter-turn choices for an individual frame must always be accompanied
+by the corresponding change of center coordinates.
+
+\paragraph{Proposition.}
+Suppose a packing of radius at most $R_*$ admits the above labeling
+and frame choices, allowing a common reflection. Assume
+\[
+ \bigl|(U_i^Td_i)_1\bigr|\le X_i,\qquad
+ \bigl|(U_i^Td_i)_2\bigr|\le Y_i,\qquad
+ |\alpha_i|\le D_i,
+\]
+where the bounds are given below. Then the radius is $R_*$ and the packing
+belongs to the previously specified one-parameter family. No hypotheses
+on contact directions, parallelism or angular order are needed.
+\[
+\begin{array}{r|r|rrr|rrr}
+i&q_i&\multicolumn{2}{c}{U_i^Tz_i\ \text{(approx.)}}&
+\phi_i\ ({}^\circ)&10^3X_i&10^3Y_i&10^3D_i\\ \hline
+ 7& 2& .523771& .375000& 0&45&125&0\\
+ 6&-1&1.397530&-.640433&90&120&170&100\\
+ 9&-1&1.540184& .359567&90&55&140&70\\
+ 2&-1& .540184& .476229&90&45&40&40\\
+ 1& 0&1.476229&-.497859&180&55&100&50\\
+ 3& 0&1.474062& .502141&180&75&110&60\\
+ 5& 1&1.656666& .000000&246.777622&40&115&130\\
+ 8& 1& .656666& .032953&246.777622&40&85&130\\
+11& 2&1.128253&-1.000000&331.957908&90&110&100\\
+ 4& 2&1.656666& .000000&331.957908&75&95&100\\
+10& 2&1.523771& .397530&360&40&100&55
+\end{array}
+\]
+The middle three columns approximate the unperturbed coordinates and
+frame angle relative to $U_7$. The angle bounds $D_i$ are in radians.
+The script \texttt{verify.py} confirms errors below $10^{-6}$ in the
+displayed coordinates and below $10^{-6}$ degree in the angles, using
+$2\arctan u$ from the local result. It encloses $\arctan$ by the first
+16 terms of the alternating expansion with error at most $|u|^{33}/33$
+and uses $\pi=16\arctan(1/5)-4\arctan(1/239)$.
+The integer test in \texttt{funnel.hpp} subtracts $10^{-6}$ from each
+coordinate tolerance and uses $57.295D_i-10^{-6}$ degrees for $i\ne7$,
+with $57.295\pi<180$. It therefore suffices to apply the test to sound
+enclosures of each of the eleven distinct labels. All frame angles must
+refer to the same choice of square 7's frame.
+
+\paragraph{Basic projection inequalities.}
+For any linear form $v$ in the center and angle changes, let $B(v)$
+be its maximum over the displayed box. This is the sum of the absolute
+coefficients times the respective bounds in local coordinates.
+Put $E_i(n)=B(n\cdot d_i)$. A listed wall corner $b$ of square $i$
+gives
+\[
+ -\frac{z_i+b}{R_*}\cdot d_i-\frac{\|d_i\|^2}{2R_*}\ge 0.
+ \tag{W}
+\]
+For an ordered pair $(i,j)$ take $n$ to be a signed reference
+axis of $i$, set $t=Jn$, $\delta=\alpha_j-\alpha_i$ and $h=D_i+D_j$.
+If the corresponding face of $i$ separates $j$, each corner offset
+$b$ of $j$ satisfies
+\[
+ g=n\cdot Q_\delta(z_j+d_j+b)-n\cdot(z_i+d_i)-\tfrac12\ge0 .
+ \tag{P}
+\]
+Use $a=n\cdot(z_j+b)$, $c=t\cdot(z_j+b)$, $y=t\cdot d_j$ and
+$f=n\cdot(d_j-d_i)-c\delta$. For $|\delta|\le h$ a necessary
+quadratic inequality is
+\[
+ \begin{split}
+ 0&\le a-n\cdot z_i-\tfrac12+f-y\delta+q\delta^2,\\
+ q&=-\frac{a-E_j(n)}2+
+       \frac{(|c|+E_j(t))h}{6}
+       +\frac{\max(0,a+E_j(n))h^2}{24}.
+ \end{split}
+ \tag{Q}
+\]
+Indeed $|\sin\delta-\delta|\le|\delta|^3/6$ and
+$0\le\cos\delta-1+\delta^2/2\le\delta^4/24$.
+For a listed tilted pair and its listed corner, the constant in (Q)
+vanishes. Here and below a tilted pair refers to the reference layout.
+
+We also use an affine relaxation of (Q) on any interval
+$l\le\delta\le r$, replacing $h$ by $\max(|l|,|r|)$.
+For $(x,e)=(l,-E_j(t))$ or $(r,E_j(t))$ we have
+\[
+ -y\delta\le-xy-e\delta+xe.
+\]
+For $q\ge0$ use $\delta^2\le(l+r)\delta-lr$.
+For $q<0$ use $\delta^2\ge2v\delta-v^2$ separately for $v=l,0,r$.
+Combining each choice yields a list of necessary affine inequalities.
+
+\paragraph{Pairs parallel in the reference layout.}
+Let $(i,j,n)$ be a listed parallel pair. Suppose a separating face
+normal comes either from $n$ on $i$ or from $-n$ on $j$, with each
+normal rotated by the angle of its own square. Define
+\[
+\begin{gathered}
+ x=n\cdot(d_j-d_i),\quad z_p'=t\cdot z_p,\quad y_p=t\cdot d_p,\\
+ b_i'=\tfrac12+n\cdot z_i,\quad b_j'=\tfrac12-n\cdot z_j,\quad
+ \epsilon_i=1,\quad\epsilon_j=-1.
+\end{gathered}
+\]
+For $\sigma\in\{-1,1\}$ with $\sigma\delta\ge0$ put
+\[
+ g_p=x-(z_p'+y_p+\sigma/2)\sin\delta+
+       (b_p'+\epsilon_p n\cdot d_p)(1-\cos\delta).
+ \tag{F}
+\]
+Then $\max(g_i,g_j)\ge0$. In fact the face of $i$ gives $g_j\ge0$
+and the face of $j$ gives $g_i\ge0$. Both follow by subtracting the
+required projected distance $(1+\cos\delta+|\sin\delta|)/2$ between
+centers and using $n\cdot(z_j-z_i)=1$. Here $h<\pi/2$.
+
+For all parallel pairs except $(10,6)$ set
+\[
+\begin{split}
+ C_{p,\sigma}&=z_p'+\sigma/2,\\
+ e_{p,\sigma}&= E_p(t)+\tfrac h2\max(0,b_p'+E_p(n))
+                  +\tfrac{h^2}6(|C_{p,\sigma}|+E_p(t)),\\
+ c_-&=\max_{p=i,j}(C_{p,-1}+e_{p,-1}),\qquad
+ c_+=\min_{p=i,j}(C_{p,1}-e_{p,1}).
+\end{split}
+\]
+Using $0\le 1-\cos\delta\le\delta^2/2$ and the sine bound
+in (F) gives $x-c_\sigma\delta\ge0$. The script checks
+$c_-\le c_+$ in all eight cases, so both inequalities hold
+regardless of the sign of $\delta$.
+
+
+\paragraph{Excluding alternative faces.}
+We now justify the hypotheses used for the displayed inequalities.
+A directed axis is specified by $(i,j,k)$, where
+$k=0,1,2,3$ means $a_i,b_i,-a_i,-b_i$, respectively,
+rotated with $i$. There are eight choices per unordered pair.
+For each of the nine parallel pairs the two faces used in (F)
+suffice, apart from two pending alternatives
+$(10,6,0),(6,10,2)$. For $(5,3)$ the face in (P) suffices apart
+from $(3,5,1),(3,5,2)$. Indeed every other choice has an affine
+inequality $v+\beta\ge0$ from the four corners with
+$B(v)+\beta<0$. These are finite rational interval checks.
+
+For each of the four remaining tilted pairs it suffices to prove
+(P) for its single listed corner. Apply the affine test with
+$-n,t,-t$ in place of $n$ to this corner. In each case a strict
+negative upper bound is verified. Thus the corner lies strictly
+between the two transverse face lines of $i$ and strictly beyond
+its opposite face toward $n$. If (P) failed, that corner would
+be interior to $i$ and the two interiors would intersect.
+
+For the pending alternatives use the ten linear parts of (W),
+the sixteen affine inequalities from the eight parallel pairs
+other than $(10,6)$, and the affine relaxations for these four tilted
+corners. Add all four corner tests for one of $(3,5,1),(3,5,2)$
+at a time. Both systems are infeasible. This gives (P) for the listed
+$(5,3)$ corner as well. Include its affine relaxation and test
+$(6,10,2)$, then $(10,6,0)$ for each sign of $\alpha_6-\alpha_{10}$,
+restricting $[l,r]$ to the indicated half-interval and including
+the sign inequality. All three systems are infeasible.
+The five witnesses in \texttt{witness.json} give nonnegative
+combinations of inequalities, in units of $10^{-10}$. Each resulting
+$v+\beta$ has $B(v)+\beta<-0.00004238$ as checked by
+\texttt{linear\_cases} and \texttt{verify\_linear}.
+This completes the justification without choosing any extra contact
+hypotheses.
+
+\paragraph{The short overlap and two additional inequalities.}
+For $(i,j)=(10,6)$ the verifier checks
+\[
+ (z_j'-z_i'-E_i(t)-E_j(t))(1-h^2/6)
+ >
+ \tfrac h2\bigl(|n\cdot(z_i+z_j)|+E_i(n)+E_j(n)\bigr).
+\]
+Subtracting the expressions in (F) now shows that $g_i\ge g_j$
+for $\delta\ge0$ and $g_j\ge g_i$ for $\delta\le0$.
+Let $p=i$ for $\sigma=1$ and $p=j$ for $\sigma=-1$.
+The two necessary inequalities in this case are $\sigma\delta\ge0$
+and
+\[
+ x-C_{p,\sigma}\delta-y_p\delta+
+       \left(\frac{b_p'}{2}+\frac{E_p(n)}{2}
+       +\frac{(|C_{p,\sigma}|+E_p(t))h}{6}
+       +\frac{|b_p'|h^2}{24}\right)\delta^2\ge0.
+\]
+Here the term with $n\cdot d_p$ is bounded directly by
+$E_p(n)\delta^2/2$. The same estimate in (Q) for the five listed
+tilted corners uses $|a|$ in the last term instead of
+$\max(0,a+E_j(n))$ by treating $n\cdot d_j$ separately.
+
+For $(i,j)=(9,2)$ we retain some transverse displacement information.
+Use each of the two choices
+\[
+ (\lambda,b)=(.50783239086,-.47371455273),\quad
+ (.65257850419,0).
+\]
+Set $y=\lambda y_i+(1-\lambda)y_j$ and
+\[
+\begin{split}
+ b_p'' &= (b_p'+E_p(n))/2+
+       (|z_p'|+1/2+E_p(t))h/6+
+       \max(0,-b_p'+E_p(n))h^2/24,\\
+ e_p &= B(y-y_p)+h\max(0,b_p''-b),\\
+ c &= \max_{p=i,j}(z_p'-1/2+e_p).
+\end{split}
+\]
+Taylor's bounds give
+$g_p\le x-C_{p,\sigma}\delta-y_p\delta+b_p''\delta^2$.
+The verifier checks $c\le\min_{p=i,j}(z_p'+1/2-e_p)$.
+Consequently for either sign of $\delta$ and either separating face,
+\[
+ x-c\delta-y\delta+b\delta^2\ge0.
+\]
+
+\paragraph{Proof by two positive definite matrices.}
+The preceding inequalities involve neither $(U_7^Td_7)_2$
+nor $\alpha_7$. Denote the other 31 variables by $v$, ordered by
+increasing square index and then by the two coordinates in the
+moving frame and the angle. Write $L_j$ for the box bound of $v_j$.
+In each sign case for the short overlap, use the 35 inequalities
+\[
+ f_r(v)=A_r v+\tfrac12 v^T(H_r-K_r)v\ge0
+\]
+ordered as ten wall inequalities (W), two per parallel pair,
+five tilted corner inequalities, then the two additional inequalities.
+The short overlap uses its quadratic inequality first. The other
+parallel pairs use $c_-$ then $c_+$. The matrices are symmetric.
+Put the negative quadratic parts of (W) and the negative
+$b\delta^2$ term of the first additional inequality in $-K_r/2$
+in quadratic form notation. All $K_r$ are positive semidefinite.
+Put every other quadratic term in $H_r/2$.
+
+For each sign, the data file gives approximate weights $p^0$
+and a matrix $T$ by rows. Each row starts with the weight in
+units of $10^{-12}$, followed by pairs of a zero-based column index
+and a coefficient in units of $10^{-9}$. The omitted coefficients
+vanish. For the indicated 31 columns of $A^T$ let $B_0$ be the matrix
+of their midpoints rounded to $10^{-12}$, with $B_1$ the exact
+submatrix. The verifier checks
+\[
+ u\|B_1-B_0\|_\infty<1/2,\qquad
+ 2u\|A^Tp^0\|_\infty<10^{-7},\qquad
+ u=\|B_0^{-1}\|_\infty.
+\]
+Hence one may correct the indicated weights to obtain $A^Tp=0$
+with $\|p-p^0\|_\infty<10^{-7}$. Put
+\[
+ r_i=\sum_j |T_{ij}|L_j,\qquad
+ G_i=\operatorname{diag}\left(\sum_k |(H_i)_{jk}|\right)_j.
+\]
+The exact interval checks give $p_i-r_i>10^{-5}$ and
+\[
+ M= -A^TT-T^TA
+   +\sum_i\bigl((p_i-r_i)K_i-p_iH_i-r_iG_i\bigr)
+   \ \succ\ 10^{-5} I .
+\]
+For the matrix check, round the midpoint to a multiple of $10^{-11}$
+entrywise and subtract an upper bound for each row's sum of
+absolute errors from its diagonal. The resulting matrix is a
+lower bound in quadratic form order by $2|v_jv_k|\le v_j^2+v_k^2$.
+After subtracting $10^{-5}I$ and clearing denominators, the verifier
+tests positivity of all leading principal minors by fraction-free
+elimination.
+
+Finally $p_i+(Tv)_i>0$ and $|v^TH_i v|\le v^TG_i v$.
+Using the exact equilibrium gives
+\[
+ 0\le 2\sum_i(p_i+(Tv)_i)f_i(v)\le -v^TMv.
+\]
+Thus $v=0$. Since the unchanged wall corners reach radius $R_*$,
+the disk cannot be smaller. The remaining height of square 7 is in
+$[-1/2,-1/4]$ by the assumed box and hence lies in $[L_7,U_7]$
+by the previously verified two-neighbor test. Conversely the whole
+reference family meets the displayed bounds. This proves the
+proposition, including its equality statement.
+

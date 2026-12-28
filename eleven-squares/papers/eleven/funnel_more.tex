@@ -1,0 +1,141 @@
+\subsection{A second choice of widths and nineteen eight-square exclusions}
+\label{subsec:eleven-additional-windows}
+
+All bounds in this subsection use the same reference solution and the
+same moving coordinates as Section~\ref{sec:eleven-moving-frames}.
+We give two further tests. The first allows larger deviations of some
+squares when others are more tightly localized. The second excludes
+a collection of boxes disjoint from the reference family.
+
+\paragraph{A second neighborhood with equality.}
+The proposition of Section~\ref{sec:eleven-moving-frames} holds also
+when the entire table of widths is replaced by the following one.
+The listed order follows the circle for convenience.
+\[
+\begin{array}{r|rrr}
+ i&10^3X_i&10^3Y_i&10^3D_i\\ \hline
+ 7&45&125&0\\
+ 6&110&160&105\\
+ 9&60&160&80\\
+ 2&55&45&30\\
+ 1&75&145&85\\
+ 3&105&155&105\\
+ 5&35&65&60\\
+ 8&25&50&45\\
+11&145&150&100\\
+ 4&75&110&85\\
+10&45&100&40
+\end{array}
+\]
+For this table take the two choices
+\[
+ (\lambda,b)=(.50628094634,-.47084536523),\qquad
+ (.63260531263,0).
+\]
+The same argument works with the new bounds. The script
+\texttt{variant.py} checks \texttt{wide.json} and gives five affine
+contradictions with margin greater than $.00195$.
+The minimum weight bounds for the two sign cases are greater than
+$.00145$ and $.00314$, respectively. Both matrix bounds
+$M\succ 10^{-5}I$ hold. This proves the claimed result for the new
+widths. Each application must use a single table for all eleven labels.
+Taking the larger bound from the two tables separately for each
+coordinate would require a further proof.
+
+\paragraph{Exclusions using only eight squares.}
+Let $k\in\{50,60,\ldots,230\}$ and let $[l,r]$ denote a closed interval.
+For a fixed $k$, suppose the changes
+$10^3((U_i^Td_i)_1,(U_i^Td_i)_2,\alpha_i)$
+are in the three respective intervals in row $i$ of the next table.
+\[
+\begin{array}{r|rrr}
+ i&\text{first coordinate}&\text{second coordinate}&\text{angle}\\ \hline
+ 7&[-45,55]&[-125,125]&[0,0]\\
+ 2&[-55,65]&[-60,40]&[-15,15]\\
+ 1&[-60,55]&[-110,75]&[-20,20]\\
+ 3&[-75,75]&[-110,90]&[-10,10]\\
+ 5&[-60,10]&[k/2,k]&[-k-14,-k]\\
+11&[-65,65]&[-75,75]&[-\lfloor17k/20\rfloor,-2k/5]\\
+ 4&[-65,-11]&[-50,50]&[-7k/10,-2k/5]\\
+10&[-45,65]&[-150,-k/2]&[-7,7]
+\end{array}
+\]
+Then these eight squares alone cannot pack in a disk of radius $R_*$.
+There are no conditions on labels $6,8,9$. In particular this test
+can be used before checking the remaining three squares.
+
+Here $B(v)$ denotes the maximum of a linear form $v$ on the selected
+box, with the factor $10^{-3}$ restored. Each summand is the larger
+of the values at the two endpoints of its coordinate interval.
+Write $\mathcal I(v)=[-B(-v),B(v)]$. We describe the modifications
+for an asymmetric box, preserving the definitions of $n,t,\delta$
+from the preceding proof. Use $[l,r]=\mathcal I(\delta)$ and
+$h=\max(|l|,|r|)$.
+
+For a projection (P), put $N=n\cdot d_j$, $y=t\cdot d_j$,
+$[L,U]=\mathcal I(y)$ and $[A_-,A_+]=a+\mathcal I(N)$.
+The affine bounds following (Q) still hold with
+\[
+ q=-A_-/2+\max(|c+L|,|c+U|)h/6
+            +\max(0,A_+)h^2/24
+\]
+and the two choices $(x,e)=(l,L),(r,U)$. This follows from
+the same trigonometric remainder bounds and
+$(\delta-x)(y-e)\ge0$. For a parallel pair put
+\[
+ \begin{split}
+ h_\sigma&=\max(0,B(\sigma\delta)),\\
+ m_{p,\sigma}&=z_p'+\sigma/2-\sigma B(-\sigma y_p),\\
+ u_p&=b_p'+B(\epsilon_p n\cdot d_p),\\
+ C^*_{p,\sigma}
+ &=m_{p,\sigma}
+   -\sigma\left(\tfrac12h_\sigma\max(0,u_p)
+     +\tfrac16 h_\sigma^2\max(0,\sigma m_{p,\sigma})\right).
+ \end{split}
+\]
+Indeed $\sigma\delta\ge0$ implies
+$-(z_p'+y_p+\sigma/2)\sin\delta\le-m_{p,\sigma}\sin\delta$.
+Replacing $\sin\delta$ by $\delta$ costs at most
+$\max(0,\sigma m_{p,\sigma})|\delta|^3/6$ in the upper bound.
+Consequently (F) implies the same two affine inequalities with
+$c_-=\max_p C^*_{p,-1}$ and $c_+=\min_p C^*_{p,1}$,
+once $c_-\le c_+$ is checked. Finally, in (W) we keep a constant
+lower bound for $\|d_i\|^2$, namely the sum of the squared distances
+from zero to the two local coordinate intervals.
+
+For each $k$ the routine \texttt{rows} in \texttt{offset.py} uses
+the four listed wall corners on $1,3,10,11$, the five parallel pairs
+\[
+ (2,1),\ (3,1),\ (7,2),\ (10,7),\ (11,4)
+\]
+and the three tilted corners on pairs $(5,3),(10,4),(5,11)$.
+For each parallel pair every other directed face fails at least
+one corner test by a strict affine upper bound. For each tilted pair
+the three strict tests in directions $-n,t,-t$ force the listed
+projection as before. The verifier also checks $c_-\le c_+$.
+The weights in \texttt{offset.json}, indexed from zero in the order
+of the generated rows and scaled by $10^{-10}$, are nonnegative.
+For every $k$ their combined inequality $v+\beta\ge0$ satisfies
+$B(v)+\beta<-0.000062$ by rational interval arithmetic.
+This proves all nineteen exclusions.
+
+\paragraph{Integer implementation.}
+The second test uses \texttt{funnel\_wide.hpp}.
+The eight-square test in \texttt{funnel\_offset.hpp}
+converts an angle interval $[a,b]$ in the last table
+to the following bounds in millionths of a degree,
+\[
+ [1+\max(57295a,57296a),\
+  -1+\min(57295b,57296b)].
+\]
+The fixed angle of label 7 is checked separately. This rounding is
+inward because $57295<180000/\pi<57296$, with one extra unit for
+the reference angle error. Local coordinates are rounded inward
+by one millionth as well. A bit numbered $r$ in the returned mask
+represents $k=50+10r$. Intersecting masks ensures the same $k$ applies
+to every required square. The script \texttt{verify\_all.py} replays
+all three proofs and compares the header constants with the proof
+parameters. Its optional C++ checks test all maximal integer boxes,
+their quarter-turn representatives and expansion by one unit at
+each individual endpoint.
+

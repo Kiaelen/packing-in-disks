@@ -1,0 +1,29 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Building SquareGrid
+Building GridBounds
+'SquareGrid.grid_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareGrid.nested_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building IntegerGrid
+'SquareGrid.W_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareGrid.integer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareGrid.integer_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareGrid.monotone_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building GridCutoff
+'SquareGrid.rectangular_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareGrid.bounded_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareGrid.gap_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareGrid.all_dyadic_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ElevenData
+'Eleven.all_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.all_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Eleven
+'Eleven.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eleven.strict_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SquareGrid (82 declarations)
+PASS GridBounds (24 declarations)
+PASS IntegerGrid (34 declarations)
+PASS GridCutoff (11 declarations)
+PASS ElevenData (37 declarations)
+PASS Eleven (21 declarations)
+PASS kernel replay: 209 declarations, no skips
+PASS offline rebuild and replay

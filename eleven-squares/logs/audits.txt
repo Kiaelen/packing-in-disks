@@ -1,0 +1,72 @@
+Python 3.14.8
+g++ (Rev6, Built by MSYS2 project) 16.2.0
+Suite audits
+source a749d2b17d9801f9f96a626317b4bf1e56693e1f7e29eadc7bb875abf659e475 reduct.py
+source 3a22eba5ad361ef527bd716a356c1e2a379e2ada398fd0983eec7fe3c0fdbebe outer_gap.cpp
+source b5525f96cdc23edcefeac5fb22daeb0b500fb1398692d2e3225770b97fcb39bd arc224.cpp
+source 379b72c4265cec5fbd0b29400222d2e807fd14f4071a1f675f10eee30dce37ac angles.hpp
+source 222083fe0238e297d16e4b988f9bb8acdf1554a3623b4957e6d4bd606d758d77 brgeo.hpp
+source 83f538175c9feab108f31cc7f21ce8c94df6873dd93b412fefe501f2b5d7ce21 chain.hpp
+source 544b16eafffd3df15402863163c5d8940560c7a4b98fd169b33580f8a87a32c5 sparse.cpp
+source 88a74d709c0fe45bf9234101dbc630388d2c29d5c134dde0c2f74b62e904592e four.cpp
+source 1ee2cb975d4de4c64962c716c4f016abd72c38eda33ef3fdb8cf1e43ef49ac8d cert233.cpp
+source bdd1981a173b82263d1c4384f5315b793fac7e73f81030f7535bc7158217a5fe audit_terminal.py
+source 3df1f62ae97595e91d9de6805688b9df0dc9a53a811d1c1be84c569894e4efa3 audit_terminal.cpp
+source 308203fe7dec97db1284501f17d0f991418548a4ebf14e34316a015b83756bc8 verify_all.py
+source 0ae57b2658713cba71638935abac9ee135a462bf94a66a7dcd227cf1940ad072 expanded.py
+source 8bb572445423f4376ca78d15cedbc8349dd5b9335ee3993476a8d36d6e299fc3 224/replay.py
+== python -I -B checks/eleven/stability.py
+PASS root box 1e-11, ||I-CJ||_inf < 1e-8
+PASS root box 1e-60, ||I-CJ||_inf < 1e-8
+R [2.2138668461332864488400428868745053500346750672818323711, 2.2138668461332864488400428868745053500346750672818323712]
+slider low [-0.397529509665349917495290054842562747907627344, -0.397529509665349917495290054842562747907627343]
+slider high [-0.319323525986044930884299785383218267354920852, -0.319323525986044930884299785383218267354920851]
+PASS 44 corner constraints, 55 pair constraints over closed slider interval
+Inactive squared wall gap > 0.71913334
+Inactive pair gap > 0.04232472
+PASS tile 7 forced into [-0.50, -0.25] without any prior y bound
+PASS 10 wall, 18 transversal and 5 tilted necessary inequalities
+PASS rank 31 and exact equilibrium within 1e-8 of rounded multipliers
+PASS minimum multiplier > 0.0014 and strict diagonal margin > 0.0014
+PASS local minimum for |coordinate or angle change| <= 1/32, y7 unrestricted
+PASS at R <= 2.213866846134 in that neighborhood, distance to family < 1e-9
+PASS all 15 alternative tilted-pair axes excluded in the full 1/128 box
+PASS C++ centers, nominal angles, tolerances, label order, 19 directed tables and angular conversion factors
+PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00004238
+PASS sign 1 positive weights > 0.00003161 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS sign -1 positive weights > 0.00015017 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00195983
+PASS sign 1 positive weights > 0.00145543 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS sign -1 positive weights > 0.00314034 and eigenvalue lower bound 0.00001
+PASS wall multiplier total < 1.26, narrowed matrix > 0.00007 I
+PASS both neighborhoods enter the 1/32 box and all 19 exclusions persist
+PASS 10 wall, 18 transversal and 5 tilted necessary inequalities
+PASS rank 31 and exact equilibrium within 1e-8 of rounded multipliers
+PASS 62 fixed-frame sensitivity matrices, row bound < 72
+PASS fixed-frame error <= 384 Delta
+PASS slider distance <= 960 Delta
+PASS 2.213866850000 errors < 0.000001490000 and 0.000003720000
+PASS 2.213866846134 errors < 0.000000000275 and 0.000000000686
+exit 0
+== python -I -B checks/eleven/audit_windows.py
+PASS tilt 0 0 rows 305 duals 587 guard margin 0.014937320241328583 dual margin 7.956575583416795e-07
+PASS tilt 0 1 rows 165 duals 22 guard margin 0.014937320241328583 dual margin 2.0316060205974317e-05
+PASS side 0 0 rows 226 duals 8 guard margin 0.020712 dual margin 2.1447008199808172e-05
+PASS side 1 0 rows 146 duals 1 guard margin 0.03383306 dual margin 0.00046139983497913144
+PASS side 2 0 rows 146 duals 1 guard margin 0.12422353200837317 dual margin 0.0009056610255339839
+PASS fringe 0 0 rows 337 duals 142 guard margin 0.06085927413675735 dual margin 1.023130516197168e-06
+PASS fringe 0 1 rows 129 duals 1 guard margin 0.06085927413675735 dual margin 0.004406366619455189
+PASS independently bounded inequalities and exact signed sums [1454, 762]
+exit 0
+== g++ -O2 -std=c++17 -Wall -Wextra -D_GLIBCXX_ASSERTIONS -ftrapv checks/eleven/audit_adapters.cpp -o <temp>\audit_adapters.exe
+exit 0
+== <temp>\audit_adapters.exe
+PASS scales 8192 1024, tests 165450, accepted 112254
+PASS scales 1000000 1000000, tests 66450, accepted 45056
+PASS scales 1000 1000, tests 66450, accepted 44924
+PASS scales 11393 1739, tests 66450, accepted 44877
+exit 0
+PASS audits

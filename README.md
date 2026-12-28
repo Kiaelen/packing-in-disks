@@ -2,6 +2,10 @@
 
 The [twelve-square release v1.0.0](https://github.com/Kiaelen/packing-in-disks/releases/tag/twelve-squares-v1.0.0) includes the revised paper, Lean project, complete review bundle and SHA-256 checksums.
 
+## Eleven unit squares
+
+The [research snapshot](eleven-squares/) includes a Lean proof of $R_{11}<2.213866846134$, a [paper on local rigidity and global optimality](eleven-squares/papers/eleven/main.pdf), and companion papers on parallel squares and general packing bounds. The four-stage check excludes the (2,2,4) case. **Global optimality remains conditional** on the (2,3,3) calculation. The snapshot includes the verifier and reproduction instructions.
+
 ## Ten unit squares
 
 The [ten-square paper](ten-squares/paper/main.pdf) gives a computer-assisted proof of the radius $3/\sqrt{2}$ for freely rotating squares and classifies a **continuous family of optima**. Four corners are forced. The remaining six squares can slide subject to explicit constraints. The capacity at this radius is ten.

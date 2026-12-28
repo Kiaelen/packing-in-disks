@@ -1,0 +1,796 @@
+\section{An angular network for the three inner squares}\label{sec:network}
+
+Theorem~\ref{thm:three} reduces the global search at radius at most $2.214$
+to packings with exactly three inner centers and eight outer centers in
+cyclic gap pattern $224$ or $233$. In this section we develop a general
+signed-potential angular network for cyclic outer chains around inner
+squares and specialize it to an integer verification procedure for the
+$233$ branch, implemented in \texttt{cert233.cpp}. Throughout this section
+we assume the radius bound
+\[
+ R_{\rm s} = \frac{221386685}{10^8} > \Rs
+\]
+and the outer angular constants $T'=(38328/1024)^\circ$ and
+$M'=(40730/1024)^\circ$ from~(S2), together with the inner coordinate
+bound $x<0.84$ for three inner squares from Lemma~\ref{lem:radial11}.
+Every angular quantity is expressed in units of $1/1024$ degree, with
+$Q=90\cdot 1024$, $H=Q/2$, and $D=4Q$.
+
+\subsection{General signed potentials and the outer transition graph}
+
+Consider any finite subdivision of the outer domain into closed boxes
+organized in mirror pairs. Each outer square has center norm $r$
+satisfying $1\le r<1.657$ because $r^2+r+\half\le R_{\rm s}^2<2.214^2$.
+In its own positively oriented edge frame, we normalize the local center
+$(x,y)$ to satisfy $x\ge\abs{y}$. Reflection across the local horizontal
+axis sends $(x,y)$ to $(x,-y)$ and reverses cyclic order around the
+origin. We index the fine outer boxes so that every box $p$ and its
+reflection $\bar p$ form an adjacent pair with $\bar p=p\oplus 1$, where
+even indices satisfy $y\ge 0$ and odd indices satisfy $y\le 0$.
+Fine boxes are grouped into coarse boxes $P$ in matched mirror pairs
+$(P,\bar P)$ with $p\in P$ if and only if $\bar p\in\bar P$. Every fine
+box in $P$ is contained in the clipped geometric enclosure of $P$.
+
+For a lifted cyclic ordering of all square centers, let $\theta_p$ be the
+lifted center angle, $\beta_p=\arg(x_p,y_p)\in[-H,H]$, and
+$\alpha_p=\theta_p-\beta_p$ the lifted frame angle. For any directed pair
+of outer boxes $(p,q)$ in cyclic order, let $g_{pq}$ be a sound integer
+lower bound on $\alpha_q-\alpha_p$ obtained from~(S1) with center-gap
+lower bound $T'$ and initial frame bound $e_p^+ + e_{\bar q}^+$, where
+$e_p^+$ lower-bounds the counterclockwise endpoint of the outer arc of $p$
+at radius $1.333$ relative to $\alpha_p$. Because reflection reverses
+cyclic order and negates every angle, the same value $g_{pq}$ is a valid
+lower bound for the reflected reverse edge $\bar q\to\bar p$.
+
+Directly propagating frame angles along raw boxes suffers from spread in
+local center angles $\beta_p$ across a coarse group. To compress this
+spread while retaining exact integer arithmetic, we introduce antisymmetric
+vertex potentials. An integer array $u$ on fine or coarse indices is called
+antisymmetric when $u_{\bar p}=-u_p$ for every index $p$. Adding an
+antisymmetric potential $u_p$ to the lifted frame angle defines a shifted
+frame coordinate $\tilde\alpha_p=\alpha_p+u_p$ whose differences satisfy
+\[
+ \tilde\alpha_q-\tilde\alpha_p = (\alpha_q-\alpha_p)-u_p+u_q .
+\]
+Reflection negates both $\alpha_p$ and $u_p$, so it negates
+$\tilde\alpha_p$ and preserves exact reflection-reversal symmetry of all
+edge lower bounds.
+
+\begin{lemma}\label{lem:potentials}
+Let $b_p$ be an antisymmetric integer shift on fine indices and set
+$B_0=20\cdot 1024$. Suppose each packed cost
+\[
+ C_{pq} = \min\bigl(65535,\, g_{pq}-b_p+b_q-B_0\bigr)
+\]
+satisfies $g_{pq}-b_p+b_q-B_0\ge 0$. Let $a_p$ be any antisymmetric fine
+integer vector, let $d_P$ be antisymmetric on coarse groups, and set
+$\epsilon_p = a_p - d_P$ for $p\in P$. Define the virtual frame angle
+$\psi_p=\alpha_p+\epsilon_p$ and the coarse edge matrix
+\[
+ G_{PQ} = \min_{p\in P,\, q\in Q}
+          \bigl(C_{pq}+b_p-b_q+B_0-\epsilon_p+\epsilon_q\bigr).
+\]
+Then $\epsilon_{\bar p}=-\epsilon_p$, $G_{\bar Q\bar P}=G_{PQ}$, and
+every realized directed pair $p\in P$, $q\in Q$ satisfies
+$\psi_q-\psi_p\ge G_{PQ}$. If moreover $v_P$ is an antisymmetric coarse
+potential, $c_Q$ satisfies $c_Q\le\min_P(G_{PQ}-v_P)$ for every $Q$, and
+$V_p=v_P+\epsilon_p$ for $p\in P$, then the reduced coarse costs
+$H_{PQ}=G_{PQ}-v_P-c_Q$ are nonnegative, the final shifted frame
+$\eta_p=\alpha_p+V_p=\psi_p+v_P$ is antisymmetric under reflection, and
+whenever
+\[
+ C'_{pq} = \min\bigl(65535,\, C_{pq}+b_p-b_q-V_p+V_q\bigr)
+\]
+is computed from a nonnegative second argument, every realized pair
+satisfies $\eta_q-\eta_p\ge C'_{pq}+B_0$ and $C'_{\bar q\bar p}=C'_{pq}$.
+\end{lemma}
+
+\begin{proof}
+Since $C_{pq}\le g_{pq}-b_p+b_q-B_0$ regardless of saturation at $65535$,
+we have $C_{pq}+b_p-b_q+B_0\le g_{pq}\le\alpha_q-\alpha_p$. Subtracting
+$\epsilon_p-\epsilon_q$ gives a lower bound on $\psi_q-\psi_p$ for every
+$p\in P$ and $q\in Q$, so taking the minimum over $P\times Q$ yields
+$G_{PQ}\le\psi_q-\psi_p$. Antisymmetry of $a_p$ and $d_P$ implies
+$\epsilon_{\bar p}=-\epsilon_p$, and combining this with
+$C_{\bar q\bar p}=C_{pq}$ and $b_{\bar p}=-b_p$ gives
+$G_{\bar Q\bar P}=G_{PQ}$. For the second potential, nonnegativity of
+$H_{PQ}$ follows directly from the hypothesis on $c_Q$. Similarly
+$C'_{pq}+B_0\le C_{pq}+b_p-b_q+B_0-V_p+V_q\le g_{pq}-V_p+V_q\le\eta_q-\eta_p$.
+Because $V_{\bar p}=-V_p$, the identity $C'_{\bar q\bar p}=C'_{pq}$ is
+preserved before and after saturation.
+\end{proof}
+
+Notice that the proof of Lemma~\ref{lem:potentials} does not depend on
+how the antisymmetric integers $b_p$, $a_p$, $d_P$, and $v_P$ are chosen.
+In \texttt{cert233.cpp}, $b_p$ for even $p$ is the midpoint of the local angle
+range $[\beta_p^-,\beta_p^+]$ truncated toward zero and the reflected
+index has shift $-b_p$. Twenty damped minimum-cost passes compute
+$a_p$, each $d_P$ is the midpoint of the minimum and maximum of $a_p$ on
+$P$, and twelve coarse min-plus passes compute $v_P$. Antisymmetrization
+is enforced once after the twenty fine passes and once after the twelve
+coarse passes, and $c_{\bar P}$ is set to
+$\min_Q(G_{PQ}+v_Q)=\min_Q(G_{\bar Q\bar P}-v_{\bar Q})$, which is
+$\min_R(G_{R\bar P}-v_R)$ after substituting $R=\bar Q$. The program
+asserts nonnegativity of every $H_{PQ}$ and of every pre-saturation entry
+of $C$ and $C'$.
+
+Under the virtual gauge $\psi_p=\alpha_p+\epsilon_p$, each coarse group
+$P$ carries adjusted envelopes
+\[
+ \epsilon_P^- = \min_{p\in P}\epsilon_p,\qquad
+ \epsilon_P^+ = \max_{p\in P}\epsilon_p,\qquad
+ \tilde\beta_P^- = \min_{p\in P}(\beta_p^--\epsilon_p),\qquad
+ \tilde\beta_P^+ = \max_{p\in P}(\beta_p^+-\epsilon_p),
+\]
+together with shifted arc bounds
+$e_P^+=\min_{p\in P}(e_p^+-\epsilon_p)$ and
+$e_P^-=\min_{p\in P}(e_{\bar p}^++\epsilon_p)$. Every realization $p\in P$
+then satisfies $\theta_p-\psi_p=\beta_p-\epsilon_p\in[\tilde\beta_P^-,\tilde\beta_P^+]$
+and $\alpha_p\in[\psi_p-\epsilon_P^+,\psi_p-\epsilon_P^-]$.
+
+To evaluate direct separation bounds on a prescribed frame-difference
+interval $[l,h]$, we restrict~(S1) to the quadrants $z\in\{-1,0,1,2,3,4,5\}$
+intersecting $[l,h]$. Because any lifted center difference
+$\Delta=\theta_j-\theta_i$ in one full turn satisfies $0\le\Delta\le D$
+and $\abs{\beta_i},\abs{\beta_j}\le H$, every realized frame difference
+$\delta_{ij}=\Delta+\beta_i-\beta_j$ lies in $[-Q,5Q]$. Testing each
+quadrant $z$ from $\max(-1,\lfloor (l+Q)/Q\rfloor-1)$ up to $5$ with
+local subinterval $[\max(0,l-zQ),\min(Q,h-zQ)]$ via the routine
+\texttt{first} returns a sound lower bound $\mathrm{jump}(i,j,l,h)$ on
+the smallest feasible $\delta_{ij}\in[l,h]$, or the sentinel $2D$ if no
+quadrant contains a feasible angle. For a coarse outer box $P$ and an
+inner box $i$, an incoming virtual interval $\psi_p-\alpha_i\in[l,h]$
+implies $\alpha_p-\alpha_i\in[l-\epsilon_P^+,h-\epsilon_P^-]$, so
+\[
+ \mathrm{advance}(i,P,l,h)
+  = \max\bigl(l,\ \mathrm{jump}(i,P,l-\epsilon_P^+,h-\epsilon_P^-)+\epsilon_P^-\bigr)
+\]
+is a sound tightened lower bound on $\psi_p-\alpha_i$. Similarly an
+outgoing virtual interval $\alpha_i-\psi_p\in[l,h]$ implies
+$\alpha_i-\alpha_p\in[l+\epsilon_P^-,h+\epsilon_P^+]$, so
+\[
+ \mathrm{retreat}(i,P,l,h)
+  = \max\bigl(l,\ \mathrm{jump}(P,i,l+\epsilon_P^-,h+\epsilon_P^+)-\epsilon_P^+\bigr)
+\]
+is a sound tightened lower bound on $\alpha_i-\psi_p$. Both routines invoke
+\texttt{jump} with the unshifted geometric box of $P$, never with the
+shifted angle field $\tilde\beta_P$.
+
+For an inner box $i$ and a coarse outer group $P$, let
+$F_0(i,P)=\min_{p\in P}(g_{ip}+\epsilon_p)$, where $g_{ip}$ is computed
+by~(S1). For $s\ge 1$, define $F_s(i,P)$ recursively by min-plus
+composition with $G$, taking the componentwise maximum with $F_{s-1}(i,P)$,
+\[
+ F_s(i,P) = \max\Bigl(F_{s-1}(i,P),\ \min_{Q}\bigl(F_{s-1}(i,Q)+G_{QP}\bigr)\Bigr),
+\]
+where the min-plus composition may be capped above by $3D+c_P$.
+
+\begin{lemma}\label{lem:transition}
+For every inner box $i$, coarse outer group $P$, and integer $s\ge 0$, if
+an outer square $p\in P$ follows $i$ along a directed cyclic path with at
+least $s$ other outer centers strictly between $i$ and $p$, then
+$\psi_p-\alpha_i\ge F_s(i,P)$. Moreover the bucketed transition routine
+using $H_{QP}=G_{QP}-v_Q-c_P\ge 0$ computes exact capped min-plus
+compositions.
+\end{lemma}
+
+\begin{proof}
+For $s=0$ the claim holds because $g_{ip}\le\alpha_p-\alpha_i$ for every
+$p\in P$. Suppose it holds for $s-1$. Omitting one intervening outer
+center leaves at least $s-1$ intervening outer centers, so
+$\psi_p-\alpha_i\ge F_{s-1}(i,P)$. On the other hand, letting $q\in Q$ be
+the immediately preceding outer center on the path, there are at least
+$s-1$ outer centers between $i$ and $q$, whence
+$\psi_p-\alpha_i=(\psi_q-\alpha_i)+(\psi_p-\psi_q)\ge F_{s-1}(i,Q)+G_{QP}$.
+Capping the minimum at $3D+c_P$ can only decrease the lower bound.
+
+For the bucketed evaluation at fixed row $i$, put $x_Q=F_{s-1}(i,Q)+v_Q$
+and $x_{\min}=\min_Q x_Q$. We need $\min(3D,\min_Q(x_Q+H_{QP}))$ before
+adding $c_P$. Partition the targets $P$ into contiguous blocks of size
+$128$ and maintain for each block $t$ an upper bound $m_t$ on its current
+entries $y_P$, initialized to $3D$, together with $M_{\max}=\max_t m_t$.
+Process sources $Q$ in increasing half-open buckets
+$[x_{\min}+\mathrm{cut},\, x_{\min}+\mathrm{next})$ with
+$\mathrm{next}=1$ at the first step and $\mathrm{next}=128\cdot 2^{w-1}$
+at step $w\ge 1$. Since $H_{QP}\ge 0$, no source with $x_Q\ge m_t$ can
+strictly decrease any entry in block $t$, and once
+$x_{\min}+\mathrm{cut}>M_{\max}$ no remaining bucket can improve any entry.
+After each bucket, only blocks with $m_t\ge x_{\min}+\mathrm{cut}$ could
+have been updated, so recomputing $m_t$ on those blocks preserves the
+invariant $m_t=\max_{P\in t} y_P$. Thus the final vector equals the exact
+capped min-plus product plus $c_P$.
+\end{proof}
+
+From $F_s$ we obtain inner-to-inner directed path bounds analogous to~(S3).
+If a directed path from inner box $i$ to inner box $j$ passes through $m$
+outer centers, splitting at the $u$-th outer square $p\in P$ (with
+$0\le u\le m-1$) gives $\psi_p-\alpha_i\ge F_u(i,P)$ forward and
+$\alpha_j-\psi_p=\psi_{\bar p}-\alpha_{\bar j}\ge F_{m-1-u}(\bar j,\bar P)$
+by reflection, so the virtual shift $\epsilon_p$ cancels in the sum
+\[
+ \alpha_j-\alpha_i
+  \ge \min_P\bigl(F_u(i,P)+F_{m-1-u}(\bar j,\bar P)\bigr).
+\]
+In \texttt{cert233.cpp}, for each required $m\in\{2,3,5,6\}$, we take the
+maximum of this split bound at $u=\lfloor m/2\rfloor$ and (when $m$ is
+even) $u=m-1-\lfloor m/2\rfloor$, together with the two endpoint sums from
+(S2) and~(S3), namely
+$g_i^+ + g_{\bar j}^+ + (m-1)T'$ using
+$g_i^+=\min_P(F_0(i,P)+\tilde\beta_P^-)$, and
+$h_i^+ + h_{\bar j}^+ + (m-2)M'$ using
+$h_i^+=\min_P(F_0(i,P)+e_P^+)$.
+These two formulas omit optional maxima with the inner center-ray
+bound and the first outer center-ray bound in (S3). Dropping them
+only weakens the lower bounds.
+Finally we strengthen this lower bound using~(S1) on the inner pair $(i,j)$
+with the center-angle lower bound $\mathrm{orient}(i,j)$ obtained from the
+squared-norm cosine bound capped at one and floored at $60^\circ$.
+Reflection invariance guarantees the identical shortest-path array for the
+reflected reverse pair $(\bar j,\bar i)$.
+
+\subsection{Six-radius endpoint arms and prefix profiles}
+
+To tighten lower bounds on two-gap sums around an inner square, we pair
+the last outer square before an inner anchor with the first outer square
+after it. Every outer center norm $r$ satisfies $1\le r<1.657$, and the
+six radii
+\[
+ r_0=1.160,\quad r_1=1.240,\quad r_2=1.300,\quad
+ r_3=1.333,\quad r_4=1.390,\quad r_5=1.498
+\]
+all lie strictly within distance $1/2$ of the entire interval $[1,1.657)$.
+Indeed $1.657-1.160=0.497<0.5$ and $1.498-1=0.498<0.5$. Hence for each
+$s\in\{0,\dots,5\}$ the point at radius $r_s$ on every outer center ray
+lies in the interior of that square. Because $x\ge 1/\sqrt{2}>1/2$, the
+connected component of the circle of radius $r_s$ intersected with the
+closed square containing that ray point lies in the open right semicircle
+of its own edge frame. Applying the exact endpoint formula of
+Section~\ref{sec:angles11} at radius $r_s$ yields a conservative lower
+bound $\mathrm{arm}(p,r_s)$ on the counterclockwise endpoint $e_{s,p}^+$
+relative to $\alpha_p$. Here \texttt{arm} omits the optional maximum
+with the lower endpoint of the local angle interval.
+Because disjoint open interiors of squares cannot
+overlap on a nontrivial interval of the circle of radius $r_s$ and the
+components follow the cyclic order of outer center rays, any consecutive
+outer squares $q,p$ (even with an inner center ray between them) satisfy
+$(\alpha_q+e_{s,q}^+)\le (\alpha_p-e_{s,\bar p}^+)$.
+
+For each coarse group $P$ we define a nine-component vector
+$E_P\in\mathbb Z^9$ by
+\[
+ E_{P,s} = \min_{p\in P}\bigl(\mathrm{arm}(\bar p,r_s)+\epsilon_p\bigr)
+           \quad (0\le s\le 5),
+\]
+\[
+ E_{P,6} = \frac{T'}{2}-\tilde\beta_P^+,\qquad
+ E_{P,7} = -v_P,\qquad
+ E_{P,8} = c_P .
+\]
+Note that $T'=38328$ is even, so $T'/2=19164$ is exact. For a directed
+segment $i\to j$ containing $m$ outer squares and a prescribed upper bound
+$U_{\max}$ on $\alpha_j-\alpha_i$, every admissible first coarse group
+$P$ must satisfy $h_P = F_0(i,P)+F_{m-1}(\bar j,\bar P)\le U_{\max}$.
+Sort all candidate groups $P$ with $h_P\le U_{\max}$ in nondecreasing
+order of $h_P$. For any threshold $U\le U_{\max}$ define the prefix
+profile $\Pi_{i,j,m}(U)\in\mathbb Z^9$ by taking the componentwise minimum
+\[
+ \Pi_{i,j,m}(U)_s
+  = \min_{\substack{P\\ h_P\le U}}
+    \bigl(F_{m-1}(\bar j,\bar P)+E_{P,s}\bigr)
+    \qquad (0\le s\le 8),
+\]
+with every component set to the sentinel $3D$ when the index set is empty.
+
+\begin{lemma}\label{lem:profile}
+Suppose an inner center $b$ sits between an incoming segment $a\to b$ of
+$m_1$ outer squares with $\alpha_b-\alpha_a\le U_1$ and an outgoing
+segment $b\to c$ of $m_2$ outer squares with $\alpha_c-\alpha_b\le U_2$,
+where $U_1,U_2$ do not exceed the respective build ceilings $U_{\max}$.
+Let $\pi^{\mathrm{in}}=\Pi_{\bar b,\bar a,m_1}(U_1)$ and
+$\pi^{\mathrm{out}}=\Pi_{b,c,m_2}(U_2)$. Then the combined two-gap
+frame angle satisfies
+\[
+ \alpha_c-\alpha_a
+  \ge \max\Bigl(
+       \max_{0\le s\le 6}\bigl(\pi^{\mathrm{in}}_s+\pi^{\mathrm{out}}_s\bigr),\ 
+       \pi^{\mathrm{in}}_7+\pi^{\mathrm{out}}_8,\ 
+       \pi^{\mathrm{in}}_8+\pi^{\mathrm{out}}_7
+      \Bigr).
+\]
+Furthermore, storing only the indices where a componentwise running
+minimum strictly decreases and querying the last stored entry with
+threshold at most $U$ evaluates $\Pi_{i,j,m}(U)$ exactly, even when
+distinct candidates share the same value of $h_P$.
+\end{lemma}
+
+\begin{proof}
+Let $q\in Q$ be the last outer square on $a\to b$ and $p\in P$ the first
+outer square on $b\to c$. In the reflected reversal $\bar b\to\bar a$, the
+first outer square is $\bar q\in\bar Q$, and both segments satisfy
+$h_{\bar Q}\le\alpha_b-\alpha_a\le U_1$ and
+$h_P\le\alpha_c-\alpha_b\le U_2$. Hence $\bar Q$ enters the minimum
+defining $\pi^{\mathrm{in}}$ and $P$ enters the minimum defining
+$\pi^{\mathrm{out}}$. By Lemma~\ref{lem:transition} and reflection,
+$F_{m_1-1}(a,Q)\le\alpha_{\bar a}-\psi_{\bar q}=\psi_q-\alpha_a$ and
+$F_{m_2-1}(\bar c,\bar P)\le\alpha_c-\psi_p$.
+
+For each radius index $0\le s\le 5$, the reflection of $\bar q$ is $q$ and
+$\epsilon_{\bar q}=-\epsilon_q$, whence
+\[
+ \pi^{\mathrm{in}}_s+\pi^{\mathrm{out}}_s
+  \le (\psi_q-\alpha_a)+e_{s,q}^+-\epsilon_q
+      +(\alpha_c-\psi_p)+e_{s,\bar p}^++\epsilon_p
+  = (\alpha_c-\alpha_a)
+    -\bigl[(\alpha_p-e_{s,\bar p}^+)-(\alpha_q+e_{s,q}^+)\bigr].
+\]
+The bracketed quantity is nonnegative because the $r_s$-arc of $q$ ends
+before that of $p$ begins, proving the bound for $0\le s\le 5$.
+For $s=6$, we have $\tilde\beta_{\bar Q}^+\ge -\beta_q+\epsilon_q$ and
+$\tilde\beta_P^+\ge \beta_p-\epsilon_p$, so
+\[
+ \pi^{\mathrm{in}}_6+\pi^{\mathrm{out}}_6
+  \le (\psi_q-\alpha_a)+\frac{T'}{2}+\beta_q-\epsilon_q
+      +(\alpha_c-\psi_p)+\frac{T'}{2}-\beta_p+\epsilon_p
+  = (\alpha_c-\alpha_a)-\bigl[(\theta_p-\theta_q)-T'\bigr],
+\]
+which is at most $\alpha_c-\alpha_a$ by~(S2). For the two potential
+components, Lemma~\ref{lem:potentials} gives
+$\psi_p-\psi_q\ge G_{QP}\ge v_Q+c_P=-v_{\bar Q}+c_P$ and, by reflection
+$G_{QP}=G_{\bar P\bar Q}$, also
+$\psi_p-\psi_q\ge v_{\bar P}+c_{\bar Q}=-v_P+c_{\bar Q}$. Adding
+$(\psi_q-\alpha_a)+(\alpha_c-\psi_p)$ yields both cross-pair bounds
+$\pi^{\mathrm{in}}_7+\pi^{\mathrm{out}}_8\le\alpha_c-\alpha_a$ and
+$\pi^{\mathrm{in}}_8+\pi^{\mathrm{out}}_7\le\alpha_c-\alpha_a$. Notice
+that each component is proved independently, so the componentwise minimum
+is valid even when different components are attained by different
+candidate groups.
+
+Finally, because the candidate list is sorted in nondecreasing order of
+$h_P$, the running componentwise minimum is nonincreasing. Recording a
+cut entry $(h_P,\text{prev})$ whenever at least one component strictly
+decreases means that the last cut entry with bound at most $U$ contains
+the effect of every candidate with $h_P\le U$, including all ties at
+$h_P=U$. The binary search invariant $\mathrm{cuts}[l].\mathrm{bound}\le U<\mathrm{cuts}[r].\mathrm{bound}$
+terminates with $r=l+1$, so $\mathrm{cuts}[l]$ is indeed that last entry.
+\end{proof}
+
+\subsection{Common-frame angular networks and two-layer packed pruning}
+
+We now formulate the general angular network for three inner centers
+$I_0,I_1,I_2$ with cyclic frame gaps $F_0,F_1,F_2$ satisfying
+$F_0+F_1+F_2=D$ and eight outer slots $0,\dots,7$ partitioned among the
+three gaps. In the $233$ pattern, slot $u$ lies in gap
+$f=\mathrm{which}[u]$ given by $(0,0,1,1,1,2,2,2)$, with next anchor
+$t=(f+1)\bmod 3$ and third anchor $s=(f+2)\bmod 3$, and the first slot
+after anchor $j\in\{0,1,2\}$ is $\mathrm{pos}[j]\in\{0,2,5\}$.
+
+Fix a single cyclic lift of the inner frames $A_0,A_1,A_2$ (with
+$A_1-A_0=F_0$, $A_2-A_1=F_1$, and $A_0+D-A_2=F_2$) and of the eight outer
+frames $\alpha_0,\dots,\alpha_7$ in cyclic order beginning after $A_0$.
+The solver maintains two progressively stronger representations of the
+admissible outer states at each slot.
+
+\paragraph{Stage one (local lengths and compressed transfer).}
+For a coarse state $P$ at slot $u$ in gap $f$, write $x=\psi_u-A_f$ and
+$y=A_{f+1}-\psi_u$ (using $A_0+D$ when $f=2$), so $x+y=F_f$. Each state
+stores lower bounds $l_u\le x+v_P$ and $r_u\le y-v_P$, initialized from
+the candidate lists of Lemma~\ref{lem:profile} at the six anchor-adjacent
+slots $u\in\{0,1,2,4,5,7\}$ and from the symmetric splits
+$(F_1(I_1,P),F_1(\bar I_2,\bar P))$ and
+$(F_1(I_2,P),F_1(\bar I_0,\bar P))$ at the two middle slots $u\in\{3,6\}$.
+For any anchor $a\in\{0,1,2\}$, letting $d=(u-\mathrm{pos}[a])\bmod 8$,
+the forward and backward virtual distances $P_a=F_d(I_a,P)$ and
+$\widehat P_a=F_{7-d}(\bar I_a,\bar P)$ lower-bound $(x,D-x)$ for $a=f$,
+$(D-y,y)$ for $a=t$, and $(F_s+x,F_t+y)$ for $a=s$. Consequently every
+realizable state satisfies $P_a+\widehat P_a\le D$ for all $a$, together with
+\[
+ \begin{aligned}
+ P_f+\widehat P_t &\le F_f \le 2D-P_t-\widehat P_f,\\
+ P_t+\widehat P_s-D &\le F_t \le D-P_s-\widehat P_t,\\
+ P_s+\widehat P_f-D &\le F_s \le D-P_f-\widehat P_s.
+ \end{aligned}
+\]
+Intersecting these with the current gap intervals $[L_f,H_f]$,
+$[L_t,H_t]$, $[L_s,H_s]$ yields refined state bounds
+\[
+ x \ge \max(P_f,\, P_s-K,\, P_t+L-D),\qquad
+ y \ge \max(\widehat P_t,\, \widehat P_s-J,\, \widehat P_f+L-D),
+\]
+where $[L,H]$, $[M,J]$, $[N,K]$ denote the intersected intervals for
+$F_f,F_t,F_s$. Tightening $x$ by \texttt{advance} and $y$ by
+\texttt{retreat} preserves every realized state. Moreover, on the six
+anchor-adjacent slots, contracting the complementary direction eliminates
+forbidden angular gaps even when the feasible angle set is disconnected.
+Specifically, with $L_0=\max(L,D-J-K)$ and $H_0=\min(H,D-M-N)$, on a
+first slot $u\in\{0,2,5\}$ we have
+$D-x=D-F_f+y\in[D-H_0+y_{\lo},\,D-x_{\lo}]$, so
+$z=\mathrm{retreat}(I_f,P,D-H_0+y_{\lo},D-x_{\lo})$ lower-bounds $D-x$
+and implies $y=F_f+(D-x)-D\ge L_0+z-D$. On a last slot $u\in\{1,4,7\}$,
+analogously $z=\mathrm{advance}(I_t,P,D-H_0+x_{\lo},D-y_{\lo})$
+lower-bounds $D-y$ and implies $x\ge L_0+z-D$. Taking hulls over all
+surviving states at slot $u$ updates the global gap intervals without
+dropping any feasible triple.
+
+Between successive slots $u\to (u+1)\bmod 8$, coarse states are grouped
+into buckets by coarse local angle midpoint and three exact integer
+squared-corner-norm thresholds (evaluated in $128$-bit arithmetic) with
+compressed bucket transition cost
+$W_{g_1,g_2}=\min_{P\in g_1,\,Q\in g_2}(G_{PQ}-v_P+v_Q)$.
+Because this minimum is taken over all pairs in the two buckets, any
+sound bucket assignment yields a valid relaxation. Forward transfer from
+slot $i$ to $j=(i+1)\bmod 8$ computes
+$B(Q)=\min_{g_1}(\min_{P\in g_1} l_P + W_{g_1,g(Q)})$, which lower-bounds
+$\eta_j-A_{\mathrm{which}[i]}$. Within the same gap $B(Q)$ tightens
+$l_Q$, whereas across anchor $t=\mathrm{which}[j]$ subtracting
+$H_{\mathrm{which}[i]}$ tightens $l_Q$ and $B(Q)+r_Q$ lower-bounds
+$F_{\mathrm{which}[i]}+F_t=D-F_{3-\mathrm{which}[i]-t}$. Reverse transfer
+applies the reflected dual to $r_P$ using $W_{g(\bar P),g(\bar Q)}$.
+Each round also calls \texttt{inner}, which tightens every $F_t$ by
+forward and reverse \texttt{jump} on $(I_t,I_{(t+1)\bmod 3})$ and enforces
+$F_0+F_1+F_2=D$.
+
+\paragraph{Stage two (common-frame intervals and fine expansion).}
+To couple all three anchors simultaneously, each coarse state $P$ (and
+later each fine state $p$) at slot $u$ is promoted to a node storing
+closed intervals $[L_{u,j},U_{u,j}]$ for the three shifted common-frame
+differences
+\[
+ Y_{u,j} = \eta_u - A_j = \alpha_u + V_u - A_j \qquad (j=0,1,2).
+\]
+At initialization from Stage one, accounting for the wrap of the cyclic
+lift across $A_0$ gives
+\[
+ F_d(I_j,P)+v_P-D\cdot\mathbf 1_{f<j}
+  \ \le\ Y_{u,j}\ \le\ 
+ D\cdot\mathbf 1_{f\ge j}+v_P-F_{7-d}(\bar I_j,\bar P),
+\]
+intersected with $Y_{u,f}\ge l_u$ and $Y_{u,t}\le D\cdot\mathbf 1_{f=2}-r_u$.
+Writing $g^{\lo}_{ij}$ for the lower bound on $A_j-A_i$, namely
+$g^{\lo}_{i,i+1}=L_i-D\cdot\mathbf 1_{i=2}$ and
+$g^{\lo}_{i+1,i}=D\cdot\mathbf 1_{i=2}-H_i$ (indices modulo $3$), the
+exact identity $Y_{u,i}=Y_{u,j}+(A_j-A_i)$ justifies the triangle closure
+in \texttt{project},
+\[
+ L'_{u,i}=\max_{j}(L_{u,j}+g^{\lo}_{ij}),\qquad
+ U'_{u,i}=\min_{j}(U_{u,j}-g^{\lo}_{ji}).
+\]
+On the six anchor-adjacent slots, \texttt{project} also converts
+$[L_{u,a},U_{u,a}]$ to the unshifted frame difference relative to anchor
+$a\in\{f,t\}$, subtracting $V_q$ at fine resolution (or $v_P$ at coarse
+resolution, where \texttt{advance} and \texttt{retreat} handle
+$[\epsilon_P^-,\epsilon_P^+]$), shifting by $D$ when $a=t$ and subtracting
+$D$ when $a=0$ and $f=2$ to cancel the cycle wrap, and applies forward
+and reverse \texttt{jump}. Taking the hull of
+$Y_{u,i}-Y_{u,(i+1)\bmod 3}+D\cdot\mathbf 1_{i=2}$ over all surviving
+nodes at slot $u$ then tightens every $[L_i,H_i]$.
+
+During fine expansion (\texttt{expand}), each coarse node $(P,L,U)$ at
+slot $u$ is replaced by the fine nodes $(p,L,U)$ for all $p\in P$,
+followed immediately by \texttt{project} on slot $u$. Because the common
+frame coordinate is already $Y_{u,j}=\alpha_u+\epsilon_u+v_P-A_j$ at both
+resolutions, the intervals $[L,U]$ are inherited verbatim without adding
+any second shift.
+
+\paragraph{Two-layer packed propagation and witness caching.}
+Along an outer edge $e$ from slot $e$ to $(e+1)\bmod 8$, every realized
+pair of states satisfies
+\[
+ Y_{(e+1)\bmod 8,\,j} \ge Y_{e,j} + C_{e} - D\cdot\mathbf 1_{e=7}
+ \qquad (j=0,1,2),
+\]
+where $C_e$ is $G_{PQ}-v_P+v_Q$ at coarse resolution and $C'_{pq}+B_0$ at
+fine resolution. Forward propagation keeps a target node $y$ only if at
+least one source node $x$ satisfies $L_{x,j}+C_e-D\cdot\mathbf 1_{e=7}\le U_{y,j}$
+simultaneously for all $j\in\{0,1,2\}$, and replaces $L_{y,j}$ by the
+maximum of $L_{y,j}$ and the minimum of $L_{x,j}+C_e-D\cdot\mathbf 1_{e=7}$
+over all compatible sources $x$. Reverse propagation is identical with
+every coordinate negated and the roles of $L,U$ exchanged, using the
+reflected transposed edge. Notice that distinct coordinates $j$ may attain
+their minima at distinct compatible sources, which only enlarges the
+retained box and is therefore sound.
+
+At fine resolution, each fine index $q$ occurs at most once in any source
+slot because coarse slots contain distinct coarse groups and the fine
+lists of distinct coarse groups are disjoint. For each row $q$ of the
+packed $16$-bit matrix $C'$, \texttt{packRows} precomputes two layers of
+parity-preserving column minima, namely microblocks of $16$ same-parity
+columns indexed by $h(p)=2\lfloor p/32\rfloor+(p\bmod 2)$ and macroblocks
+of $8$ same-parity microblocks ($128$ same-parity columns) indexed by
+$g(p)=2\lfloor p/256\rfloor+(p\bmod 2)$. In \texttt{packedpass}, forward
+propagation accesses row $\bar y$ and source columns $\bar x$ (recovering
+$C'_{\bar y\bar x}=C'_{xy}$), whereas reverse propagation accesses row $y$
+and source columns $x$ (recovering $C'_{yx}$ directly).
+
+\begin{lemma}\label{lem:packed}
+Assume that every live node in the source and target slots satisfies
+$L_j\le U_j$ for $j\in\{0,1,2\}$ and that all active target upper bounds
+and negated lower bounds are strictly less than the sentinel $3D$. Then
+\texttt{packedpass} produces the exact same surviving target states and
+tightened intervals as an exhaustive scan over all source nodes.
+\end{lemma}
+
+\begin{proof}
+For each live source column $p$, \texttt{packedpass} records its shifted
+$3$-vector $s(p)$ in lanes $1,2,3$ of a $128$-bit register, sets its
+unique bit in microblock $h(p)$ and macroblock $g(p)$ under a fresh
+$64$-bit epoch stamp (asserting no duplicate column bit in the current
+epoch), and updates the componentwise minimum $z_h$ and $z_g$ over all
+live columns in those blocks. For a target row $q$ with required lower
+vector $w$, upper limit vector $u$ (satisfying $w_j\le u_j<3D$), and
+running best compatible vector $c$ initialized to $(3D,3D,3D)$, the bit
+mask $14=2+4+8$ restricts every SIMD comparison strictly to lanes
+$1,2,3$, ignoring lane $0$.
+
+Before scanning blocks, the cache probes at most six column identifiers
+from the thread-local row cache for edge $e$ and the previous target row.
+Although the row cache for edge $e$ is shared across forward and reverse
+passes and across successive networks on the same thread, every stored
+identifier is either $-1$ or a valid fine column index from a prior live
+visit. Each candidate identifier $p$ is visited only if $p\ge 0$, its
+microblock carries the current epoch stamp, and its exact live bit is set.
+Whenever visited, $p$ is tested against the current exact row entry
+$C'_{qp}$ and current limit $u$. Hence cached hints can only discover
+genuine live compatible sources early and can never introduce stale
+bounds or false witnesses. If the running
+best satisfies $c_j\le w_j$ in all three lanes, then every target lower
+bound is already supported by compatible live sources without needing
+tightening, so stopping immediately is exact.
+
+Otherwise set $\mathrm{bar}_j=\max(w_j,c_j)$ and consider any live
+macroblock $g$ (or microblock $h$) with live-source minimum $z$ and
+precomputed edge minimum $e_{\min}$. Since $e_{\min}\le C'_{qp}$ and
+$z_j\le s(p)_j$ for every live column $p$ in the block, the lower bound
+$\mathrm{low}_j=z_j+e_{\min}+B_0-D\cdot\mathbf 1_{e=7}$ satisfies
+$\mathrm{low}_j\le s(p)_j+C'_{qp}+B_0-D\cdot\mathbf 1_{e=7}$ for every
+live $p$ in the block. Thus if $\mathrm{low}_j>u_j$ for some lane $j$,
+every source in the block fails compatibility and the block is safely
+skipped. If instead $\mathrm{low}_j\ge\mathrm{bar}_j$ for all three lanes
+$j$, then no source in the block can improve $\max(w_j,c_j)$ in any lane,
+and because $u_j<3D$, if no compatible source has been found yet
+($c_j=3D$) the condition $\mathrm{low}_j\ge 3D$ already implies
+$\mathrm{low}_j>u_j$. Hence skipping the block leaves both survival and
+the final value $\max(w,c)$ unchanged. Finally, the index reconstructions
+$h=(g\bmod 2)+16\lfloor g/2\rfloor+2b_1$ and
+$p=(h\bmod 2)+32\lfloor h/2\rfloor+2b_2$ invert $g(p)$ and $h(p)$
+bijectively on every set bit, so every unskipped live source is visited.
+\end{proof}
+
+Note that the invariant $L_j\le U_j$ holds whenever \texttt{packedpass} is
+invoked because \texttt{expand} calls \texttt{project} (which runs
+triangle closure on every node) on all eight slots, and every subsequent
+pass preserves $L_j\le U_j$.
+
+\subsection{Specialization to the 233 branch and batching}
+
+We now detail the complete exhaustive search over the $233$ branch in
+\texttt{cert233.cpp}. Since the cyclic gap multiplicities $(2,3,3)$ have
+a unique gap of size two, we label its starting inner square $A$, its
+ending inner square $B$, and the remaining inner square $C$. Reflecting
+the packing across a line reverses the cyclic order, swaps the roles of
+$A$ and $B$ while preserving the unique gap of size two from new $A$ to
+new $B$, preserves the role of $C$, and negates the local vertical
+coordinate $y_C$ of $C$. Restricting the search to $y_C\ge 0$ (even index
+for $C$) therefore covers every $233$ packing up to global reflection.
+
+The outer subdivision begins with the positive-quadrant square
+$[0,2]^2$ at coordinate denominator $N=8192$ ($2^{13}$) and recursively
+forms fine cells at depths $6$ through $10$, clipping each box to $x\ge y\ge 0$,
+$x^2+y^2\ge 1$, and $(x+\half)^2+(y+\half)^2\le R_{\rm s}^2$ using outward
+integer square roots \texttt{floor\_rt} and \texttt{ceil\_rt}. Coarse
+groups are formed at depth $4$ to $7$ according to clearance from the
+outer wall and unit circle, and fine leaves are created in matched mirror
+pairs. After compaction of empty group pairs, \texttt{cert233.cpp} checks
+that the resulting outer mesh has exactly $16008$ fine states and $1868$
+coarse groups, with every fine state appearing in a unique coarse group.
+
+Inner boxes start at level $4$ covering $[0,1]^2$ with side $1/16$,
+paired with their reflections to cover $[0,1]\times[-1,1]$ and clipped to
+$x\ge\abs{y}$, $x^2+y^2\le 1$, and $x\le 0.84$ with outward rounding. At
+each level from $4$ through $13$, surviving inner triples $(a,b,c)$
+(always carrying pattern bit $1$ and even $c$) are subdivided into child
+triples. In \texttt{childset}, a parent box is normally split into four
+equal sub-squares. However, when role $A$ has $y\ge 0$ (or role $B$ has
+$y\le 0$) and its reflected positive box lies in $[1/2,9/16]\times[1/4,7/16]$
+(enclosing the vertical slider region of square $7$ in the reference
+family), vertical splitting is skipped whenever the box height is at most
+$1/32$ and its width exceeds $1/1024$. In that case the two horizontal
+halves retain the full parent height, so the union of the generated
+children still equals the entire parent box exactly. All midpoints are
+checked to be exact integers before subdivision.
+
+To bound memory use during levels $9$ through $13$, the driver
+\texttt{advance\_level} partitions the surviving parent triples of the
+previous level into consecutive disjoint batches. A batch can add
+another triple while it has fewer than $60000$ triples and fewer than
+$845$ distinct parent boxes counted separately for each role. The final
+triple introduces at most three more boxes, giving at most
+$844+3=847$ in total. Each gives at most four children and their
+reflections, hence at most $6776$ child boxes per batch.
+Every parent triple belongs to exactly one batch. Within
+each batch, \texttt{mark} records every required ordered inner pair and
+its reflected reversal for $m\in\{2,3,5,6\}$, \texttt{calc} computes the
+transition matrices $F_0,\dots,F_7$ and shortest-path arrays, and
+\texttt{process} tests every child triple against the three complementary
+bounds and the cycle sum $F_0+F_1+F_2\le D$. Surviving child triples are
+passed to \texttt{strengthen}. When a batch produces more than $85000$
+child triples, \texttt{process} chunks them into consecutive slices of at
+most $72000$ triples before calling \texttt{strengthen}. Because the
+profile table for any job $(i,j,m)$ returns exact prefix minima for every
+query threshold up to its build ceiling, chunking changes neither the
+mathematical validity nor the set of surviving triples. All surviving
+triples across batches are remapped into the next level's deduplicated
+inner box table while preserving box parity.
+
+Inside \texttt{strengthen}, each triple first iterates up to $16$ rounds
+of inner \texttt{jump} tightening combined with the six profile queries
+of Lemma~\ref{lem:profile}, rejecting a triple whenever any lower bound
+exceeds its upper bound, the sum of lower bounds exceeds $D$, the sum of
+upper bounds falls below $D$, or the sum of the three two-gap lower
+bounds exceeds $2D$. Surviving triples build a Stage-one network and run
+up to $16$ rounds of \texttt{run}. The width $w=N2^{-h}$ is the untrimmed horizontal width of
+box $A$ in integer units. Only when this width satisfies $w\le N/64$ does the procedure proceed to Stage two
+(\texttt{full} for up to $16$ rounds and window closure), and only when
+either $w\le N/1024$ or the sum of adjacent fine-state pair counts falls
+below the level-dependent cap ($20000$ generally, $160000$ for
+$w\le N/128$, $425000$ for $w\le N/256$, and $15000000$ for $w\le N/512$)
+does it expand to fine states and attempt fine propagation and
+conditional window closure. Crucially, these width caps, pair-count
+gates, and iteration limits are keep-only guards. Whenever a gate is not
+triggered or an iteration limit is reached without proving emptiness or
+window closure, the triple is retained for further subdivision.
+
+\subsection{Unified window bitmasks and conditional branching}
+
+A branch that survives Stage two can still be closed if every eleven-square
+packing represented by its network is already covered by a previously
+proved exclusion or rigidity theorem. In \texttt{cert233.cpp}, each
+external window theorem is assigned a distinct bit in a $32$-bit unsigned
+bitmask. The lower bits encode the two moving-frame rigidity windows
+(\texttt{cross11} and \texttt{distal11}), the tilt window, the side and
+extended-side families, the away exclusion window, the eight-square
+tilted ring, and the fringe exclusion window, with total count
+$\mathrm{nwin}=6+s_1+s_2<12$, where $s_1$ and $s_2$ are the counts of
+side and extended-side windows.
+The remaining upper bits encode the offset-window mask, checked at compile
+time to fit cleanly inside $32$ bits without overlap.
+
+The test \texttt{covered} checks both the direct gauge (using inner
+square $A$ as label $7$, $B$ as label $2$, $C$ as label $8$, and outer
+slots $0,\dots,7$ as labels $6,9,1,3,5,11,4,10$) and the reflected gauge
+(reflecting every local box and negating every angle interval, so that
+old $B,A,C$ become labels $7,2,8$ relative to $A_1$, and outer slots
+$(9-j)\bmod 8$ map to the $j$-th outer label). In the direct gauge the
+three inner angle enclosures relative to $A_0$ are $[0,0]$, $[L_0,H_0]$,
+and $[D-H_2,D-L_2]$, whereas before reflection in the reflected gauge the
+enclosures relative to $A_1$ are $[-H_0,-L_0]$, $[0,0]$, and $[L_1,H_1]$.
+For each outer node $x$, subtracting $V_q$ at fine resolution (or
+subtracting $v_P+\epsilon_P^+$ for the lower bound and
+$v_P+\epsilon_P^-$ for the upper bound at coarse resolution) yields a
+sound enclosure of the unshifted frame angle relative to the reference
+anchor.
+
+\begin{lemma}\label{lem:windows}
+Suppose \texttt{covered} returns true in either the direct or reflected
+gauge, or \texttt{conditional} returns true for one of the two target
+moving-frame windows. Then every eleven-square packing of radius at most
+$R_{\rm s}$ represented by the network lies, up to global rotation,
+reflection, and relabeling, inside at least one of the invoked terminal
+window theorems.
+\end{lemma}
+
+\begin{proof}
+In \texttt{covered}, start with the full bitmask $W$ of all available
+theorems. For all three inner squares and for the first seven outer slots
+processed (every outer label except label $3$), every state in the slot
+is tested and $W$ is replaced by the subset of bits that succeed on that
+state. Thus any bit remaining in $W$ before the final slot corresponds to
+a single theorem that covers every possible placement of those ten
+squares. The slot assigned to outer label $3$ is processed last. For each
+individual state $x$ in that slot, \texttt{covered} requires at least one
+bit in $W$ to pass on $x$, without intersecting $W$ across different
+states of label $3$. Since any actual packing realizes a single state $x$
+of label $3$, choosing a surviving bit for that $x$ gives one theorem
+covering all eleven squares simultaneously.
+
+In \texttt{conditional}, fix a target window $T$ (either \texttt{cross11}
+or \texttt{distal11}) in the direct gauge and verify first that all three
+inner boxes fit $T$. Consider any realized packing in the network. Either
+all eight realized outer states fit $T$, in which case the packing is
+covered by $T$, or at least one outer slot $m$ realizes a state that fails
+$T$. For each outer slot $m$ whose domain is not wholly contained in $T$,
+\texttt{conditional} copies the unmodified network, restricts slot $m$ to
+the nonempty subset of states that fail $T$ (aborting and retaining the
+branch if no state of slot $m$ fits $T$), and runs \texttt{project},
+adjacent \texttt{sparsepass} updates, \texttt{full}, \texttt{closeBranch},
+and when still coarse also \texttt{expand}, \texttt{full}, and
+\texttt{closeBranch}. It continues past slot $m$ only if this failure
+sub-network is proved empty or closed by \texttt{covered}. Because the
+failure sub-networks are not conditioned on earlier slots passing $T$,
+their union together with $T$ itself covers every realization in the
+network.
+\end{proof}
+
+\subsection{Integer bounds, sentinels, and conclusion of a complete run}
+
+Every arithmetic step in \texttt{cert233.cpp} and its companion angle and
+geometry headers uses exact integer arithmetic with outward-directed
+rounding, and every potential overflow or sentinel truncation is ruled out
+by checked invariants.
+
+\begin{lemma}\label{lem:integer}
+With $N=8192$, $Q=92160$, $D=368640$, and the checked invariants of
+\texttt{cert233.cpp}, no arithmetic operation overflows its integer type
+and no sentinel value truncates a realized angular state.
+\end{lemma}
+
+\begin{proof}
+The integer wall cutoff is
+$\lfloor R_{\rm s}^2 N^2\rfloor +1=328914396$.
+All raw local coordinates satisfy $\abs{x},\abs{y}\le 2N=16384$, so
+coordinates shifted by $N/2=4096$ have magnitude at most $20480$. In
+\texttt{first}, the norm test $a^2+b^2<t^2$ has sum at most
+$2\cdot 20480^2=838\,860\,800<2^{31}-1$. In \texttt{orient}, the product
+$4mn$ of capped squared norms is at most $4N^4<2^{55}$. In \texttt{ac\_lo}
+and \texttt{arm}, the squared radius denominator is at most
+$(1498N)^2<1.6\cdot 10^{14}$, and the $128$-bit comparison products scale
+by $S^2=10^{18}$ to at most $1.6\cdot 10^{32}<2^{127}$. In
+\texttt{init\_trig}, Taylor numerators remain below $4\cdot 10^{27}<2^{127}$.
+All projection sums in \texttt{upper} lie below $4.1\cdot 10^{13}<2^{63}$.
+Matrix sizes satisfy $m<18000$, $n<16000$, and $I\le 12600$, so every
+row-stride index product fits in signed $32$-bit integers and every
+coarse candidate index fits in $16$-bit unsigned integers.
+
+For the angular potentials and sentinels, \texttt{cert233.cpp} explicitly
+asserts $\abs{\epsilon_p}\le Q$, $\abs{v_P}\le Q$, and $\abs{V_p}\le Q$.
+Every packed fine edge satisfies $0\le C_{pq},C'_{pq}\le 65535<Q$, and
+every coarse edge satisfies $-3Q<G_{PQ}<4Q$ because $\abs{b_p}\le H$ and
+$\abs{\epsilon_p}\le Q$. Hence $-4Q<c_Q<5Q$ and every reduced cost
+$H_{PQ}$ lies below $9Q$. Since every unshifted directed frame difference
+lies in $[-Q,5Q]$, we have $F_0\in[-2Q,4Q]$ and therefore
+$-2Q\le F_s\le 17Q$ under the transition cap $3D+c_P$. Consequently every
+initial node interval produced from $F_s$ satisfies $L_{u,j}\ge -7Q$ and
+$U_{u,j}\le 7Q$, and because all subsequent updates only tighten live
+intervals while maintaining $L_{u,j}\le U_{u,j}$, every consistent live
+common-frame interval satisfies $\abs{L_{u,j}},\abs{U_{u,j}}\le 7Q$,
+strictly below the sentinel $3D=12Q$ required by Lemma~\ref{lem:packed}.
+Likewise the bucket shift $128\cdot 2^{w-1}$ with asserted $w\le 20$
+stays below $2^{27}$, so all bucket additions and intermediate sums fit
+comfortably in signed $32$-bit integers.
+Initializing the build ceiling of a profile job at zero can only retain
+extra candidates when every requested upper bound is negative, and both
+\texttt{at} and \texttt{addend} filter strictly at the active upper bound.
+Every valid profile entry exceeds $-6Q$ (since $F_s\ge -2Q$,
+$\mathrm{arm}\ge -2Q$, $\abs{\epsilon_p},\abs{v_P}\le Q$, and
+$c_Q>-4Q$). Adding the empty-profile sentinel $3D=12Q$ therefore gives a
+two-gap lower bound $x>6Q$, forcing the complementary upper bound
+$D-x<-2Q<-Q\le i$ and guaranteeing rejection without overflow. Finally,
+in the driver, any thrown \texttt{require} check or memory cap exit
+aborts with a nonzero status.
+\end{proof}
+
+Combining Lemmas~\ref{lem:potentials} through~\ref{lem:integer} with the
+reduction in Theorem~\ref{thm:three} establishes the conditional soundness
+statement for the $233$ verification program.
+
+\begin{proposition}\label{prop:cert233}
+Assume the external geometric certificates for the invoked terminal
+windows, the outer separation and arc bounds~(S2), the radial inner bound
+$x<0.84$, and the $\pi$ enclosure used in \texttt{init\_trig}. If
+\texttt{cert233.cpp} completes with normal exit status zero, meaning that
+its frontier becomes empty at or before level $13$, then every packing of
+eleven unit squares in a disk of radius at most $R_{\rm s}=221386685/10^8$
+with cyclic outer-gap pattern $233$ belongs, up to global rotation,
+reflection, and relabeling, to at least one of the invoked terminal
+exclusion or rigidity windows.
+\end{proposition}
+
+The common radius in this proposition is important. Of the thirty
+windows, nineteen are the eight-square exclusions extended to
+$R_{\rm s}$ by the stability argument in Section~\ref{sec:local}.
+The additional eight-square exclusion verified by \texttt{away.py}
+also holds at $R_{\rm s}$. The other eight exclusions hold even at
+$1107/500>R_{\rm s}$. The two remaining windows have both the rigidity
+conclusion at radius at most $\Rs$ and quantitative estimates up to
+$R_{\rm s}$. Here the radius bounds come from the rational inequalities,
+including their wall terms. The C++ membership tests only check
+coordinates and angles.

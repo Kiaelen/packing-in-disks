@@ -1,0 +1,37 @@
+% Supplement to tilt_a.tex and side.tex. Requires amsmath.
+\subsection{Two exclusions from eight sites alone}
+\label{sec:shifted-eight}
+In two further windows an eight-site cycle suffices for a contradiction
+at $\rho=1107/500$. There are no conditions on sites $6,8,9$.
+The argument therefore applies to any larger packing containing these
+eight labeled sites with the indicated restrictions.
+
+Use the coordinate and angle convention of Section~\ref{sec:shifted-windows}.
+The two arrays in \texttt{WINDOWS} of \texttt{side\_extended.py}
+specify the bounds, with the all-zero rows for $6,8,9$ ignored.
+The parameters $(\beta,\gamma)$ are $(-217,-262)/1000$ and
+$(-278,-281)/1000$. The cycle of sites in order is
+\[
+ 7,\ 2,\ 1,\ 3,\ 5,\ 11,\ 4,\ 10,\ 7.
+\]
+The common-frame triples in (A1) are
+\[
+ (2,1,1),\quad(3,1,-2),\quad(7,2,1),\quad(10,7,1),\quad(11,4,-2).
+\]
+The three corner tests in (A2) use
+\[
+ (5,3,1,-1,1),\qquad(10,4,2,1,-1),\qquad(5,11,-1,1,1).
+\]
+All projection tests hold directly on the boxes, so no alternative
+separating direction is needed. Retain the wall inequalities for
+$1,3,4,5,10,11$ and use the full interval
+$[-D_i-D_j,D_i+D_j]$ for every angle difference. No interval
+subdivision is needed.
+
+The file \texttt{side\_extended.cert} supplies one nonnegative
+integer linear combination for each window. The upper bound for the sum in
+Section~\ref{sec:tilted-competitor}, divided by the sum of the
+multipliers, is strictly less than $-0.00022$ in the first case and
+$-0.00018$ in the second. Thus the eight sites cannot coexist.
+The replay command \texttt{python -I -B side\_extended.py --header}
+also checks the rounded bounds in \texttt{side\_extended.hpp}.

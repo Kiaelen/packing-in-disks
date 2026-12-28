@@ -1,0 +1,30 @@
+== g++ -O3 -std=c++17 -Wall -Wextra -ftrapv -D_GLIBCXX_ASSERTIONS checks/eleven/outer_gap.cpp -o ../n11-lab/check_outer_gap.exe
+== ..\n11-lab\check_outer_gap.exe
+PASS 38328/1024 degrees. Boxes checked 648299 leaves 589977 maxdepth 14
+== g++ -O3 -std=c++17 -Wall -Wextra -ftrapv -D_GLIBCXX_ASSERTIONS checks/eleven/arc224.cpp -o ../n11-lab/check_arc224.exe
+== ..\n11-lab\check_arc224.exe
+PASS 40730/1024 degrees. Checked 1571, discarded 1150, depth 14
+== g++ -O3 -std=c++17 -Wall -Wextra -ftrapv -D_GLIBCXX_ASSERTIONS checks/eleven/sparse.cpp -o ../n11-lab/check_sparse.exe
+== ..\n11-lab\check_sparse.exe
+patterns 008 017 026 035 044 116 125 134
+level 1 tested 216 retained 204 counts 28 95 150 166 166 178 204 204
+level 2 tested 5712 retained 1817 counts 0 28 74 143 176 538 1286 1772
+level 3 tested 65750 retained 4051 counts 0 0 0 0 0 474 2528 3397
+level 4 tested 216713 retained 773 counts 0 0 0 0 0 0 694 425
+level 5 tested 39536 retained 433 counts 0 0 0 0 0 0 409 202
+level 6 tested 25712 retained 0 counts 0 0 0 0 0 0 0 0
+PASS 3+8: all patterns with a gap count below two excluded, 353639 products tested
+== g++ -O3 -std=c++17 -Wall -Wextra -ftrapv -D_GLIBCXX_ASSERTIONS checks/eleven/four.cpp -o ../n11-lab/check_four.exe
+== ..\n11-lab\check_four.exe
+patterns 0007 0016 0025 0034 0106 0115 0124 0133 0142 0151 0205 0214 0223 0232 0304 0313 1114 1123 1213 1222
+level 1 tested 1296 retained 1296 counts 185 486 675 727 587 926 1076 1102 1068 859 903 1157 1218 1210 1039 1207 1221 1284 1288 1296
+level 2 tested 104976 retained 39248 counts 1 35 214 669 106 1427 4335 5448 2664 810 253 4268 9344 6802 512 6247 10717 22439 26919 34724
+level 3 tested 6084188 retained 208457 counts 0 0 0 0 0 5 656 455 0 0 0 0 883 0 0 52 3282 50364 14188 167183
+level 4 tested 39106761 retained 441202 counts 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25899 0 415306
+level 5 tested 87904532 retained 896120 counts 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 78130 0 817990
+level 6 tested 192432087 retained 358706 counts 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 358706 0 0
+level 7 tested 61173616 retained 236968 counts 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 236968 0 0
+level 8 tested 38994720 retained 232033 counts 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 232033 0 0
+level 9 tested 37785568 retained 68440 counts 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 68440 0 0
+level 10 tested 8168928 retained 0 counts 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+PASS 4+7: all patterns excluded at R <= 2.214, 471756672 products tested

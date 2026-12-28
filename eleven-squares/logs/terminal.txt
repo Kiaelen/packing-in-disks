@@ -1,0 +1,43 @@
+Python 3.14.8
+g++ (Rev6, Built by MSYS2 project) 16.2.0
+Suite terminal
+source a749d2b17d9801f9f96a626317b4bf1e56693e1f7e29eadc7bb875abf659e475 reduct.py
+source 3a22eba5ad361ef527bd716a356c1e2a379e2ada398fd0983eec7fe3c0fdbebe outer_gap.cpp
+source b5525f96cdc23edcefeac5fb22daeb0b500fb1398692d2e3225770b97fcb39bd arc224.cpp
+source 379b72c4265cec5fbd0b29400222d2e807fd14f4071a1f675f10eee30dce37ac angles.hpp
+source 222083fe0238e297d16e4b988f9bb8acdf1554a3623b4957e6d4bd606d758d77 brgeo.hpp
+source 83f538175c9feab108f31cc7f21ce8c94df6873dd93b412fefe501f2b5d7ce21 chain.hpp
+source 544b16eafffd3df15402863163c5d8940560c7a4b98fd169b33580f8a87a32c5 sparse.cpp
+source 88a74d709c0fe45bf9234101dbc630388d2c29d5c134dde0c2f74b62e904592e four.cpp
+source 1ee2cb975d4de4c64962c716c4f016abd72c38eda33ef3fdb8cf1e43ef49ac8d cert233.cpp
+source bdd1981a173b82263d1c4384f5315b793fac7e73f81030f7535bc7158217a5fe audit_terminal.py
+source 3df1f62ae97595e91d9de6805688b9df0dc9a53a811d1c1be84c569894e4efa3 audit_terminal.cpp
+source 308203fe7dec97db1284501f17d0f991418548a4ebf14e34316a015b83756bc8 verify_all.py
+source 0ae57b2658713cba71638935abac9ee135a462bf94a66a7dcd227cf1940ad072 expanded.py
+source 8bb572445423f4376ca78d15cedbc8349dd5b9335ee3993476a8d36d6e299fc3 224/replay.py
+== python -I -B checks/eleven/audit_terminal.py
+PASS seven terminal headers parsed and exact rational bounds verified
+PASS cert233.cpp 30-bit wiring and exact rational disjunction/non-3/offset18 witnesses
+PASS root box 1e-11, ||I-CJ||_inf < 1e-8
+PASS root box 1e-60, ||I-CJ||_inf < 1e-8
+R [2.2138668461332864488400428868745053500346750672818323711, 2.2138668461332864488400428868745053500346750672818323712]
+PASS funnel.hpp centers and angles verified within 1e-6 against certify11.root()
+PASS audit_terminal.py all checks passed
+exit 0
+== g++ -O2 -std=c++17 -Wall -Wextra -D_GLIBCXX_ASSERTIONS -msse4.1 -fsanitize=undefined -fsanitize-undefined-trap-on-error checks/eleven/audit_terminal.cpp -o <temp>\audit_terminal.exe
+exit 0
+== <temp>\audit_terminal.exe
+PASS label tables and radian-to-degree conversion bounds
+PASS 7 families N=8192 D=1024 tests=133843 accepted=89081
+PASS 7 families N=1000000 D=1000000 tests=42843 accepted=27014
+PASS 7 families N=1000 D=1000 tests=42843 accepted=27017
+PASS 7 families N=11393 D=1739 tests=42843 accepted=27031
+PASS offset11::mask N=8192 D=1024 tests=45845 nonzero=22961
+PASS offset11::mask N=1000000 D=1000000 tests=24565 nonzero=8427
+PASS offset11::mask N=1000 D=1000 tests=24565 nonzero=8456
+PASS offset11::mask N=11393 D=1739 tests=24565 nonzero=8441
+PASS real cert::Network::covered<flip>() disjunction, unified non-3, reflection, offset11[18], and side_extended11[1]
+PASS conditional<false/true> both widths, inner and outer rejection, coarse residual pruning
+PASS audit_terminal.cpp all checks passed
+exit 0
+PASS terminal

@@ -1,0 +1,162 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,array,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.18in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Eleven parallel unit squares in a disk},pdfauthor={},pdfsubject={An exact packing radius, minimizers and an angle exclusion}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\half}{\tfrac12}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Rs}{R_{\!*}}
+\newcommand{\ar}{\mathcal A}
+\newcommand{\qt}{\tfrac{\pi}{2}}
+\newcommand{\et}{\tfrac{\pi}{4}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\title[Eleven parallel squares in a disk]{Eleven parallel unit squares in a disk\\
+and an exclusion for small rotations}
+\date{December 28, 2026}
+\subjclass[2020]{52C15, 52C17}
+\keywords{Square packing, minimum enclosing disk, contact inequalities}
+\begin{document}
+\begin{abstract}
+The least radius of a disk containing eleven interior-disjoint
+parallel unit squares is $2.21564940329523679\ldots$.
+Its square has degree seven over the rationals. Up to orthogonal
+transformations and relabeling, a triangle times an interval
+parametrizes all equality cases. The proof combines a finite enumeration
+in thirteen cells with an inequality on six supporting corners.
+We also show that in a packing of radius at most $2.214$, the eleven
+orientations cannot all lie within $\arctan(1/100)$ of a common direction
+modulo right angles.
+\end{abstract}
+\maketitle
+\section{The problem and the contact pattern}
+
+An arrangement due to Milan Kovacic, recorded in Friedman's collection
+\cite{friedman}, fits eleven unit squares in a disk of radius below $2.214$.
+See also the explicit data in~\cite{arena}. It uses more than one orientation.
+Here we quantify the advantage of rotations by solving the parallel problem
+and proving a lower bound in a neighborhood of that class. As background
+on rigorous computations for freely rotated squares, see~\cite{montanher}.
+
+All center coordinates are relative to the disk center. With horizontal and
+vertical sides, a pair must be separated by at least one in some coordinate.
+The key is to select a short list of such separations. Figure~\ref{fig:p}
+shows the pattern. Equality in the resulting bound fixes eight centers and
+one coordinate of each of the remaining three.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.31,line cap=round,line join=round]
+\coordinate (A) at (1.404831,-0.631690);
+\coordinate (B) at (-1.595169,-0.220672);
+\coordinate (C) at (0.104152,-1.631690);
+\coordinate (D) at (-0.895848,-1.220672);
+\coordinate (E) at (0.691016,1.368310);
+\coordinate (F) at (-1.308984,0.779328);
+\coordinate (G) at (0.404831,-0.631690);
+\coordinate (H) at (-0.595169,-0.220672);
+\coordinate (I) at (0.449359,0.368310);
+\coordinate (J) at (1.493888,0.368310);
+\coordinate (K) at (-0.308984,1.465495);
+\draw[navy,line width=.7pt] (0,0) circle (2.2156494);
+\foreach \k in {A,B,C,D,E,F} {
+ \draw[sea,fill=fog,line width=.6pt] (\k) ++(-.5,-.5) rectangle ++(1,1);
+}
+\foreach \k in {G,H,I,J,K} {
+ \draw[sea,fill=sea!3,line width=.6pt] (\k) ++(-.5,-.5) rectangle ++(1,1);
+}
+\foreach \k in {I,J} { \draw[rust,<->,>=stealth,line width=.7pt] (\k) ++(-.24,-.185) -- ++(.48,0); }
+\draw[rust,<->,>=stealth,line width=.7pt] (K) ++(.235,-.25) -- ++(0,.5);
+\foreach \k in {A,B,C,D,E,F,G,H,I,J,K} {
+ \node[font=\small,text=navy] at (\k) {$\k$};
+}
+\foreach \k/\x/\y in {A/.5/-.5,B/-.5/-.5,C/.5/-.5,D/-.5/-.5,E/.5/.5,F/-.5/.5} {
+  \fill[rust] (\k) ++(\x,\y) circle (1.6pt);
+}
+\node[font=\small,navy] at (0,2.47) {(a) An extremizer};
+\end{tikzpicture}\hspace{.025\linewidth}%
+\begin{tikzpicture}[scale=1.31,line cap=round,line join=round]
+\coordinate (A) at (1.404831,-0.631690);
+\coordinate (B) at (-1.595169,-0.220672);
+\coordinate (C) at (0.104152,-1.631690);
+\coordinate (D) at (-0.895848,-1.220672);
+\coordinate (E) at (0.691016,1.368310);
+\coordinate (F) at (-1.308984,0.779328);
+\coordinate (G) at (0.404831,-0.631690);
+\coordinate (H) at (-0.595169,-0.220672);
+\coordinate (I) at (0.449359,0.368310);
+\coordinate (J) at (1.493888,0.368310);
+\coordinate (K) at (-0.308984,1.465495);
+\draw[navy!45,line width=.5pt] (0,0) circle (2.2156494);
+\foreach \k/\l in {B/H,H/G,G/A,D/C,F/K,K/E}
+    \draw[sea,line width=1pt,->,>=stealth,shorten <=7pt,shorten >=8pt] (\k)--(\l);
+\foreach \k/\l in {D/B,B/F,A/J,J/E,C/G,G/I,I/E}
+    \draw[rust,line width=1pt,->,>=stealth,shorten <=7pt,shorten >=8pt] (\k)--(\l);
+\foreach \k in {A,B,C,D,E,F,G,H,I,J,K}
+    \node[font=\small,text=navy] at (\k) {$\k$};
+\node[font=\small,navy] at (0,2.47) {(b) The thirteen inequalities};
+\end{tikzpicture}
+\caption{Six corners touch the wall in (a). Arrows within squares indicate
+the free coordinates. In (b) a teal arrow requires a horizontal increment
+of at least one and an orange arrow a vertical increment of at least
+one. Each arrow joins the centers of the two indicated squares.}
+\label{fig:p}\end{figure}
+\section{Exact solution for parallel squares}
+\input{parallel}
+
+\section{When the orientations are allowed to vary}
+\input{parallel_near}
+
+\section{Verification}
+The programs use only standard Python. From the
+\texttt{checks/parallel} directory run
+\begin{verbatim}
+python -I -B parallel_cover.py
+python -I -B parallel_root.py
+python -I -B parallel_near.py
+\end{verbatim}
+The first script enumerates the cell assignments, the second checks
+the algebraic formulas, signs and slack inequalities, and the third
+reuses the assignments for the tilted cross sections.
+All thresholds in those checks are rational. No claim about the
+exact unrestricted optimum is needed for either result.
+
+\subsection*{Provenance}
+The project maintainer is \texttt{Kiaelen}. OpenAI Codex agents derived
+the proofs, wrote the verification programs and drafted the paper.
+A Gemini agent reviewed the arguments and the program logic.
+We make no priority claim.
+This is a computer-assisted research note without independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{friedman} E.~Friedman, \emph{Squares in Circles}, entry for
+$n=11$, construction attributed to M.~Kovacic, May 2006.
+\url{https://erich-friedman.github.io/packing/squincir/}.
+\bibitem{arena} Y.~Gomes, \emph{Eleven unit squares in a circle},
+Packing Arena verification record, \href{https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/11.json}{\texttt{squincir/11.json} at commit \texttt{5b9f3a5}}.
+Data under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{montanher} T.~Montanher, A.~Neumaier, M.~C.~Mark\'ot,
+F.~Domes and H.~Schichl, \emph{Rigorous packing of unit squares into
+a circle}, J. Global Optim. \textbf{73} (2019), 547--565.
+\url{https://doi.org/10.1007/s10898-018-0711-5}.
+\end{thebibliography}
+\end{document}

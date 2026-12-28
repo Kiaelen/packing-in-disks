@@ -1,0 +1,71 @@
+== python -I -B checks/parallel/parallel_cover.py
+PASS 29114 nodes, 544 surviving leaves, every leaf has the 13 directed edges
+== python -I -B checks/parallel/parallel_root.py
+PASS three polynomial identities and irreducibility of Q over Q
+PASS unique root of P in (0.411,0.412), six corner signs and positive weights
+PASS 2.2156494032952367916109689041895055712459640714607 < R_parallel < 2.2156494032952367916109689041895055712459640714608
+PASS forced height of H, domain bounds, G and H walls, 52 pair checks plus three domain inequalities
+== python -I -B checks/parallel/parallel_near.py
+PASS expanded-center radius strictly less than 2.235
+PASS unique root of P in (0.411,0.412), six corner signs and positive weights
+PASS 2.2156494032952367916109689041895055712459640714607 < R_parallel < 2.2156494032952367916109689041895055712459640714608
+PASS available margin > 0.017, angular error < 0.004
+PASS 29114 nodes, 544 leaves, 544 boxes after refinement
+PASS thirteen common transversals, minimum margin 1/15625
+== python -I -B checks/eleven/certify11.py
+PASS root box 1e-11, ||I-CJ||_inf < 1e-8
+PASS root box 1e-60, ||I-CJ||_inf < 1e-8
+R [2.2138668461332864488400428868745053500346750672818323711, 2.2138668461332864488400428868745053500346750672818323712]
+slider low [-0.397529509665349917495290054842562747907627344, -0.397529509665349917495290054842562747907627343]
+slider high [-0.319323525986044930884299785383218267354920852, -0.319323525986044930884299785383218267354920851]
+PASS 44 corner constraints, 55 pair constraints over closed slider interval
+Inactive squared wall gap > 0.71913334
+Inactive pair gap > 0.04232472
+PASS tile 7 forced into [-0.50, -0.25] without any prior y bound
+PASS 10 wall, 18 transversal and 5 tilted necessary inequalities
+PASS rank 31 and exact equilibrium within 1e-8 of rounded multipliers
+PASS minimum multiplier > 0.0014 and strict diagonal margin > 0.0014
+PASS local minimum for |coordinate or angle change| <= 1/32, y7 unrestricted
+PASS at R <= 2.213866846134 in that neighborhood, distance to family < 1e-9
+PASS all 15 alternative tilted-pair axes excluded in the full 1/128 box
+== python -I -B checks/eleven/verify_all.py --cxx g++
+PASS root box 1e-11, ||I-CJ||_inf < 1e-8
+PASS root box 1e-60, ||I-CJ||_inf < 1e-8
+R [2.2138668461332864488400428868745053500346750672818323711, 2.2138668461332864488400428868745053500346750672818323712]
+PASS C++ centers, nominal angles, tolerances, label order, 19 directed tables and angular conversion factors
+PASS 1677 compile-time endpoint, rejection and quarter-turn tests
+PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00004238
+PASS sign 1 positive weights > 0.00003161 and eigenvalue lower bound 0.00001
+PASS sign -1 positive weights > 0.00015017 and eigenvalue lower bound 0.00001
+PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00195983
+PASS sign 1 positive weights > 0.00145543 and eigenvalue lower bound 0.00001
+PASS sign -1 positive weights > 0.00314034 and eigenvalue lower bound 0.00001
+PASS wide window at R_*
+PASS 19 eight-square exclusions, margin > 0.00006217
+PASS all three window proofs
+== python -I -B checks/eleven/rival_witness.py
+PASS 44 corners and 55 pairs, radius strictly below 2215208923/1000000000
+== python -I -B checks/eleven/tilt_a.py --header
+PASS all flat and tilted projection tests
+PASS axis 0 leaves 587 minimum weighted contradiction > 99457/125000000000
+PASS axis 1 leaves 22 minimum weighted contradiction > 20316059/1000000000000
+PASS tilt.hpp data, including rational angle enclosures
+PASS excluded closed tilted window at R <= 1107/500
+== python -I -B checks/eleven/side.py --header
+PASS window 0 leaves 8 minimum weighted contradiction > 21447007/1000000000000
+PASS window 1 leaves 1 minimum weighted contradiction > 461399833/1000000000000
+PASS window 2 leaves 1 minimum weighted contradiction > 28301907/31250000000
+PASS side.hpp data and angle enclosures
+PASS excluded shifted windows at R <= 1107/500
+== python -I -B checks/eleven/fringe.py --header
+PASS axis 0 leaves 142 minimum weighted contradiction > 1023129/1000000000000
+PASS axis 1 leaves 1 minimum weighted contradiction > 2203183309/500000000000
+PASS fringe.hpp data and angle enclosures
+PASS excluded complementary tilted window at R <= 1107/500
+== python -I -B checks/eleven/reduct.py
+1 O 111130 per million proved 903 discarded 775 maximum depth 11
+2 I 144000 per million proved 603 discarded 193 maximum depth 9
+2 A 48000 per million proved 81 discarded 106 maximum depth 7
+3 O 110400 per million proved 443 discarded 542 maximum depth 12
+3 B 117000 per million proved 186 discarded 274 maximum depth 9
+PASS at least 3 and at most 4 inner, x < .84 for each inner in case of 3.

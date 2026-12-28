@@ -1,0 +1,236 @@
+% Self-contained fragment, requiring amsmath. The two companion programs use standard Python.
+\subsection{The radius and the family of minimizers}
+\label{sec:parallel-eleven}
+
+Here we impose the extra hypothesis that all eleven squares are parallel.
+We determine the exact radius and every extremal packing in this class.
+The answer exceeds the radius of the tilted construction. Angles are
+understood modulo a quarter turn, and boundary contact is allowed.
+
+\paragraph{Statement.}
+Let $d$ be the unique root in $(0.411,0.412)$ of
+\[
+ \begin{split}
+ P(d)={}&176d^7-882d^6+4335d^5-9294d^4\\
+        &+18129d^3-11776d^2+4800d-1024.
+ \end{split}
+\]
+Set
+\[
+ \begin{aligned}
+ H(d)&=68d^4-172d^3+628d^2-256d+128,\\
+ K(d)&=37d^4-92d^3+344d^2-128d+64,\\
+ h&=H(d)/K(d),\quad t=(h+d)/2,\quad u=(h-d)/2,\\
+ s&=2-dh/8,\quad v=1+d(h+2)/4,\quad
+ w=3/2+(1-d)(5-h)/6.
+ \end{aligned}
+\]
+The least radius $R_{\parallel}$ in the common-orientation class has
+\[
+ R_{\parallel}^2=q=s^2+t^2,\qquad
+ 2.21564940329523679161<R_{\parallel}<2.21564940329523679162.
+\]
+The squared radius has degree seven over the rationals.
+Up to orthogonal transformations and relabeling, all minimizers have the
+following centers, with edges parallel to the coordinate axes.
+\[
+\begin{array}{c|rr@{\qquad}c|rr}
+ A&s-1/2&1/2-t & G&s-3/2&1/2-t\\
+ B&s-7/2&1/2-u & H&s-5/2&1/2-u\\
+ C&3/2-v&-1/2-t & I&\xi&3/2-t\\
+ D&1/2-v&-1/2-u & J&\eta&3/2-t\\
+ E&5/2-w&5/2-t & K&3/2-w&\zeta\\
+ F&1/2-w&3/2-u &&&
+\end{array}
+\]
+Here the labels $H,K$ denote squares. The parameters occupy the product
+of a closed triangle and a closed interval given by
+\[
+ \begin{gathered}
+ s-3/2\le \xi,\qquad \xi+1\le\eta\le L,\qquad 5/2-t\le\zeta\le T,\\
+ L=\sqrt{q-(2-t)^2}-1/2,\qquad T=\sqrt{q-(w-1)^2}-1/2.
+ \end{gathered}
+\]
+
+\subsection{A finite separation lemma}
+In any parallel packing of radius less than $2.235$, we can choose axes
+and labels so that the following paths have successive coordinate
+increments of at least one in the indicated direction.
+\[
+\begin{array}{c|ccc}
+ x&B,H,G,A & D,C & F,K,E\\
+ y&D,B,F & A,J,E & C,G,I,E
+\end{array}                                                     \tag{P1}
+\]
+Only these thirteen increments will be used.
+
+To prove the lemma, translate the centers by an arbitrarily small common
+vector so that all squares remain inside the open disk of radius $2.235$
+and no coordinate is a half-integer. The increments are unchanged.
+Every center lies in an open unit cell centered at an integer pair $(i,j)$.
+At most one center occupies each cell. Since
+\[
+ (|x|+1/2)^2+(|y|+1/2)^2<(2.235)^2<5,
+\]
+we have $i^2+j^2<5$, leaving thirteen cells with $|i|+|j|\le 2$.
+Choose eleven of the thirteen. Centers separated by at least two cells
+in either coordinate already satisfy the packing constraint. For two
+neighboring cells in the same row, only the horizontal separation in
+increasing column order is possible. The vertical counterpart holds in
+a common column. For diagonal neighbors we branch on the two possible
+separations, each oriented in increasing cell order.
+
+The integer-arithmetic checker \texttt{parallel\_cover.py} performs this enumeration.
+One length unit in the program is $10^{-4}$, so put $D_0=10000$,
+$H_0=D_0/2$ and $R_0=22350$. All endpoints of coordinate boxes are
+strict. For a constraint $z_b-z_a\ge D_0$, raise the lower endpoint of
+$z_b$ to at least the lower endpoint of $z_a$ plus $D_0$, and lower the
+upper endpoint of $z_a$ analogously. Given a coordinate range $(l,r)$
+put $m=\max(0,l,-r)$. The absolute value of the other coordinate must
+be strictly less than
+\[
+ \left\lceil\sqrt{R_0^2-(m+H_0)^2}\right\rceil-H_0 .
+\]
+A nonpositive radicand is impossible. The ceiling uses
+$1+\lfloor\sqrt{n-1}\rfloor$ for an integer $n>0$.
+An empty interval rules out the branch. Stopping these refinements
+early preserves coverage. The program makes at most 96 passes per node.
+At every surviving leaf it examines the eight symmetries of the axes
+and searches for eleven distinct labels satisfying (P1) using the
+recorded directed edges alone. The computation visits 29,114 nodes
+and finds the required paths at all 544 surviving leaves.
+The paths apply equally to the original centers before translation.
+
+\subsection{Six supporting corners}
+The following six vectors all have squared norm $q$.
+\[
+ \begin{array}{lll}
+ p_A=(s,-t),&p_B=(s-4,-u),&p_C=(2-v,-1-t),\\
+ p_D=(-v,-1-u),&p_E=(3-w,3-t),&p_F=(-w,2-u).
+ \end{array}
+\]
+Indeed the three pairwise equalities for $(A,B),(C,D),(E,F)$ follow
+directly from $s,v,w$. The remaining two follow from
+\[
+ \begin{aligned}
+ 64K(d)^2(\|p_C\|^2-q)&=432d^3 P(d),\\
+ 576K(d)^2(\|p_E\|^2-q)&=144d(d-4)(7d-4)P(d).
+ \end{aligned}                                                  \tag{P2}
+\]
+\paragraph{How to find the candidate.}
+Before proving the bound, consider a configuration where all the steps in
+(P1) are one. The six corner positions then take the form just displayed.
+Set $d=t-u$ and $h=t+u$. Equating the two squared norms in each of
+the three pairs $(A,B),(C,D),(E,F)$ first gives $s,v,w$ as in the
+statement. The two further differences of squared norms, multiplied by
+$64$ and $576$, become
+\[
+\begin{aligned}
+ U&=3d^2h^2+(16d^2+64)h+16d^2-128,\\
+ V&=(7d^2-32d+16)h^2+(-160d^2+320d-1600)h\\
+  &\hspace{18mm}+400d^2-1088d+3136 .
+\end{aligned}
+\]
+Eliminating $h^2$ gives $3d^2V-(7d^2-32d+16)U=16(H-Kh)$.
+The resultant in $h$ is $36864dP(d)$. This explains the particular
+algebraic parameters above. The proof only needs one feasible root with
+positive weights, so the other roots need no case analysis.
+
+\paragraph{The weighted inequality.}
+For a packing with (P1), choose the corner $p'_i$ of square $i$
+with the same offset signs as the components of $p_i$.
+In the order $A,\ldots,F$ these signs are
+$(+,-),(-,-),(+,-),(-,-),(+,+),(-,+)$.
+Set $s'=p'_{A,x}$, $t'=3-p'_{E,y}$, $u'=-p'_{B,y}$,
+$v'=-p'_{D,x}$ and $w'=-p'_{F,x}$.
+By (P1), compared with the six formulas for $p_i$ evaluated at the primed
+variables, each $p'_i$ differs only by adding nonnegative slack to some
+components whose prescribed sign is positive and subtracting nonnegative
+slack from some components whose prescribed sign is negative. For example $p'_{B,x}\le s'-4$,
+$p'_{C,x}\ge 2-v'$ and $p'_{C,y}\le-1-t'$.
+
+Choose positive weights via
+\[
+ \begin{aligned}
+ \lambda_A&=1,\qquad \lambda_B=\frac{s}{4-s},\qquad
+ b=\frac{(3-w)(2-u)}{w(3-t)},\\
+ \lambda_C&=\frac{\lambda_Bu-bt}{b(1+t)-(2-v)(1+u)/v},
+ &\lambda_D&=\frac{2-v}{v}\lambda_C,\\
+ \lambda_E&=\frac{t+(1+t)\lambda_C}{3-t},
+ &\lambda_F&=\frac{3-w}{w}\lambda_E .
+ \end{aligned}
+\]
+For these weights the coefficients of
+$s'-s,t'-t,u'-u,v'-v,w'-w$ vanish in
+$\sum_i\lambda_i p_i\cdot(p'_i-p_i)$.
+For instance the two vertical identities are
+\[
+ t+(1+t)\lambda_C=(3-t)\lambda_E,\qquad
+ u\lambda_B+(1+u)\lambda_D=(2-u)\lambda_F .
+\]
+The slack terms are nonnegative. Consequently, for disk radius $R$,
+\[
+ (R^2-q)\sum_i\lambda_i
+ \ \ge\ \sum_i\lambda_i\bigl(\|p'_i\|^2-q\bigr)
+ \ \ge\ \sum_i\lambda_i\|p'_i-p_i\|^2\ \ge\ 0.                 \tag{P3}
+\]
+The sum ranges over $A,\ldots,F$. Since $\sqrt q<2.235$, this gives
+the lower bound for all radii.
+
+\paragraph{Equality and attainability.}
+Equality in (P3) fixes each of the six corners and hence each center
+$A,\ldots,F$. Each path in (P1) then realizes its length exactly, so
+each individual step is one. This fixes both coordinates of $G$,
+the horizontal coordinates of $H,K$, and the heights of $I,J$.
+To determine $y_H$, note that
+\[
+ |x_H-x_D|=|s+v-3|<1,\qquad |x_H-x_F|=|s+w-3|<1 .
+\]
+Hence $H$ must be separated vertically from both $D$ and $F$.
+The wall gives $|y_H|\le\sqrt q-1/2<1.72$. Since
+$y_D-1=-3/2-u<-1.72$ and $y_F+1=5/2-u>1.72$, we must have
+\[
+              1/2-u=y_D+1\le y_H\le y_F-1=1/2-u .
+\]
+This gives the table with three free coordinates.
+The wall restricts $|\xi|,|\eta|\le L$ and $|\zeta|\le T$.
+For clarity, $1.53<L<1.55$ and $1.56<T<1.57$.
+Both $I,J$ are within one unit vertically of $H$, and neither can lie
+a unit to its left, since $s-7/2<-1.55$. Thus both lie at or to the right
+of $x=s-3/2$. Both heights are $3/2-t$, so interchanging $I,J$
+preserves every step of (P1). Name them so that $\xi\le\eta$.
+They require $\eta-\xi\ge1$ and hence $\xi\le L-1<0.55$.
+Square $K$ is within one unit horizontally of $G$, and cannot be a unit
+below it since $-1/2-t<-1.57$. Thus $\zeta\ge3/2-t$.
+Since $s-3/2\le\xi<0.55$ and $-0.31<x_K<-0.30$, square $K$
+is within one unit horizontally of $I$. We already know $\zeta\ge y_I$,
+so $\zeta-y_I\ge1$, i.e., $\zeta\ge5/2-t$.
+
+Conversely these parameter bounds give valid packings. The domain is
+nonempty since $s-1/2<1.53$ and $5/2-t<1.56$. The six specified corners
+are farthest, $G,H$ are strictly inside the disk, and the walls for
+$I,J,K$ follow from $L,T$. Pairs $(I,H),(J,I),(K,I)$ are separated by
+the three lower bounds on the parameters. Direct substitution in the
+table gives a separation of at least one along one coordinate for each
+of the other 52 pairs, as checked by \texttt{parallel\_root.py}.
+
+\paragraph{Exact arithmetic.}
+That script uses rational intervals throughout. It checks the signs of
+$P$ at both endpoints, the positivity of $P'$ and $K$ throughout the
+root interval, and bisects 190 times. This suffices for all signs and
+strict inequalities above. The identities (P2), after clearing
+denominators, have degree at most ten and are checked at eleven integers.
+For the degree statement the script verifies $Q(q)=0$, where
+\[
+\begin{split}
+ Q(X)={}&40144896X^7+33966458208X^6+225095998407604X^5\\
+        &-3486301356918576X^4+22572256632327929X^3\\
+        &-76104082396454775X^2+132546186938709375X\\
+        &-104546703751953125 .
+\end{split}
+\]
+It substitutes $q$ as a rational function of $d$, clears the denominator,
+and checks divisibility by $P$. Modulo seven, $Q$ is monic, has no root,
+and divides $X^{7^7}-X$. Thus the degrees of all irreducible factors
+divide seven and none is one, so $Q$ is irreducible over the rationals.
+The claim about the degree of $q$ follows.

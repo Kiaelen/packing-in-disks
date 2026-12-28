@@ -1,0 +1,125 @@
+\subsection{Uniform local stability up to the search radius}
+\label{subsec:eleven-uniform-stability}
+
+Let $R_{\rm s}=2.21386685$. For $R_*\le \rho\le R_{\rm s}$ set
+\[
+ \Delta=\frac{\rho^2-R_*^2}{2R_*},\qquad
+ 0\le\Delta<\Delta_{\max}=3.867\cdot10^{-9}.
+\]
+Suppose a packing in the disk of radius $\rho$ satisfies one of the two original
+moving-frame tables in Section~\ref{sec:eleven-moving-frames}.
+The seventh site's row places $y_7'$ in $[-1/2,-1/4]$ directly.
+The enlarged tables below retain this interval.
+Rotate and label it as in that section, and measure the changes of
+the centers in the original fixed coordinates. Let $m$ be the maximum
+absolute value of the 21 center coordinate changes other than the
+height of square 7 and the ten angular changes. Write $y_7'$ for the
+actual height. Then
+\[
+ m\le384\Delta,\qquad
+ \operatorname{dist}(y_7',[L_7,U_7])\le960\Delta .
+\]
+In addition, all nineteen eight-square exclusions remain valid at
+$R_{\rm s}$. These claims are restricted to the stated boxes.
+The file \texttt{stability.py} verifies the constants below.
+
+\paragraph{From moving coordinates to fixed coordinates.}
+Only the wall inequalities change when the radius increases.
+Each normalized wall inequality (W) may have right hand side
+$-\Delta$. The total weight in every nonnegative affine combination
+used to exclude an alternative face or an eight-square box is below
+$1.01$. Hence the increase in its upper bound is less than
+$1.01\Delta_{\max}<10^{-7}$, below every certified margin.
+All these contradictions persist.
+
+For each of the two sign cases in each neighborhood the sum of the
+ten wall multipliers $p_i+(Tv)_i$ is less than $1.26$, by direct
+absolute row bounds. Thus
+\[
+ 10^{-5}\|v\|_2^2\le v^TMv\le2.52\Delta,
+ \qquad \|v\|_2<.032.
+\]
+Recompute $r_i$ with $\min(L_j,.032)$ in place of $L_j$,
+keeping the inequalities, $p$ and $T$ unchanged. The matrix test then
+gives $M\succ7\cdot10^{-5}I$, whence $\|v\|_2<.012$.
+Since $\|z_i\|^2<3$, for $i\ne7$ the fixed-coordinate center shift
+satisfies
+\[
+ \|Q_{\alpha_i}(z_i+d_i)-z_i\|
+ \le\|d_i\|+|\alpha_i|\|z_i\|
+ \le\sqrt{1+\|z_i\|^2}\,\|v\|_2<.024 .
+\]
+The shift of $x_7$ is at most $\|v\|_2$, and $y_7'$ is in
+$[-1/2,-1/4]$ by either moving-frame table. We have reached the
+fixed-coordinate neighborhood of radius $1/32$.
+
+\paragraph{A sharper estimate in fixed coordinates.}
+Return to the 33 fixed-coordinate inequalities of the earlier local
+result. In this paragraph let $u$ be the vector of 31 fixed-coordinate
+and angular changes, with $\|u\|_\infty=m$, and use $A,H_i,K_i,p,C_0$
+from that result. Its wall multiplier sum is below $1.1$, so
+\[
+ .0014\|u\|_2^2\le2.2\Delta .
+\]
+For either sign of each row $c$ of the approximate left inverse $C_0$,
+use the same nonnegative vector $w=\kappa p-c^T$ as in the local
+result. Here $w^Te<382$ for the wall indicator $e$, and
+$cAu=-w^TAu$. Keep the quadratic forms together by writing
+\[
+ B_c=\tfrac12\sum_i w_i(H_i-K_i).
+\]
+The verifier checks for all 62 matrices that
+\[
+ \max_j\left((B_c)_{jj}+\sum_{k\ne j}|(B_c)_{jk}|\right)<72 .
+\]
+It follows that $cAu\le382\Delta+72\|u\|_2^2$.
+Using $\|C_0A-I\|_\infty<10^{-6}$ gives
+\[
+ (1-10^{-6})m\le382\Delta+72\|u\|_2^2,\qquad
+ m\le113525\Delta.
+\]
+The earlier entrywise estimate also gives
+$(1-10^{-6})m\le382\Delta+1605m^2$.
+Given $m\le b\Delta$, use $m^2\le b\Delta_{\max}m$.
+Starting at $b=113525$, the new coefficient
+$382/(1-10^{-6}-1605b\Delta_{\max})$ can be rounded up successively
+to $1294$, $386$ and $384$. All denominators are positive.
+In particular $m<1.5\cdot10^{-6}$.
+
+\paragraph{Height of square 7.}
+Write primes for the actual centers and axes in the fixed frame.
+At the last bound on $m$ the direct axis test for $(6,7)$ leaves
+only the two upward normals $n'=b_6'$ and $n'=b_7'$.
+Both satisfy $n_y'>.99$ and $|n_x'|\le m$. Since
+$|x_7'-x_6'|<.12$ and the required projected distance is at least one,
+\[
+ y_7'\ge y_6'+1-.12m/.99
+      \ge L_7-(1+.12/.99)m.
+\]
+For $(8,7)$ the only remaining normal is $n'=b_8'$ pointing toward
+square 8 and having positive components. Put
+$w=z_8-(x_7,U_7)-(1/2,1/2)$.
+The defining equation of $U_7$ gives $b_8\cdot w=1/2$, and
+$\|w\|<.51$. Indeed the support of square 8 along its own unit normal
+is $1/2$, while that of the axis-aligned square 7 is
+$(n'_x+n'_y)/2$. Non-overlap therefore requires
+\[
+ n'\cdot\bigl(z_8'-z_7'-(1/2,1/2)\bigr)\ge 1/2.
+\]
+Subtracting $b_8\cdot w=1/2$ cancels the two constant terms. Thus
+\[
+ n_y'(y_7'-U_7)
+ \le (n'-b_8)\cdot w+(2n_x'+n_y')m
+ \le (.51+2n_x'+n_y')m\le2.5n_y'm .
+\]
+This proves the claimed height bound. The numerical consequences are
+\[
+\begin{array}{r|cc}
+ \rho &\text{upper bound on }m&
+ \text{upper bound on }\operatorname{dist}(y_7',[L_7,U_7])\\ \hline
+ 2.21386685     &1.49\cdot10^{-6}&3.72\cdot10^{-6}\\
+ R_{\rm A}=2.213866846134 &2.75\cdot10^{-10}&6.86\cdot10^{-10}
+\end{array}
+\]
+with both bounds strict in each row.
+

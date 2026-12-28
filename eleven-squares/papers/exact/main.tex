@@ -1,0 +1,438 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,array,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.18in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Exact disk packing for a fixed family of polygons},pdfauthor={},pdfsubject={A contact graph bound and an algebraic algorithm}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\half}{\tfrac12}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Rs}{R_{\!*}}
+\newcommand{\ar}{\mathcal A}
+\newcommand{\qt}{\tfrac{\pi}{2}}
+\newcommand{\et}{\tfrac{\pi}{4}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\title[Exact disk packing]{Exact disk packing for a fixed family\\of convex polygons}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 52C15, Secondary 14P10, 68U05}
+\keywords{Packing, planar graphs, algebraic optimization, critical points}
+\begin{document}
+\begin{abstract}
+Fix a finite family of convex polygons with rational vertices and
+nonempty interiors. Given multiplicities totaling $n>0$, we give a
+deterministic algorithm using $2^{O(n)}$ bit operations to compute a
+smallest enclosing disk and an optimal packing, with independent rotations
+and boundary contact allowed. The radius, translations, and rotation
+matrices of one optimum belong to a common real number field of degree
+at most $5^{4n-1}$. A deformation reduces the search to selected polynomial
+gradients. Only touching pairs can contribute pair terms at the limit.
+An encoding by plane graphs bounds the number of relevant gradients up
+to permutations. A univariate projection that varies with a parameter
+recovers a limiting optimum even when the set of minimizers is infinite.
+\end{abstract}
+\maketitle
+
+\section{Scope}
+
+Let $\mathcal P$ be a fixed nonempty finite set of compact convex
+polygons of positive area with rational vertices in the plane.
+An input specifies a positive total of $n$ copies by their multiplicities
+in $\mathcal P$. We allow translations and rotations of the copies.
+Interiors must be disjoint. The containing disk is closed, with center
+at the origin. Its radius is to be minimized. Throughout, constants in
+the running time may depend on $\mathcal P$, and the parameter $n$
+counts individual copies, even when the multiplicities are written
+in binary.
+
+\begin{theorem}\label{thm:exact}
+There is a deterministic algorithm using $2^{O(n)}$ bit operations
+that returns the minimum radius and a packing attaining it.
+The radius, both translation coordinates of each copy and all entries of the rotation
+matrices can be given by rational functions of one real algebraic number
+of degree at most $5^{4n-1}$. This number is specified by an integer
+polynomial and a rational isolating interval.
+\end{theorem}
+
+In particular the theorem applies to $n$ unit squares for every positive
+integer $n$. Angles themselves need no algebraic representation.
+The estimate is an upper bound on worst-case complexity. Even the
+matrix dimension used below is too large for the small packing
+instances that motivate the question.
+
+Existence of algebraic solutions follows more generally from real
+algebraic geometry. Background on critical points and rational univariate
+representations is given by Basu~\cite{basu}. For a broader account of
+packing problems and their computational complexity see
+Abrahamsen, Miltzow and Seiferth~\cite{ams}. Our argument concerns the
+fixed finite family and the round container above. The direct formulation
+has quadratically many pair restrictions. We avoid choosing one
+separating face in advance for every pair. Even enumerating all possible
+bounded-degree graphs on \emph{labeled} copies would lose a factor in
+the exponent.
+
+\section{The penalty and its limiting contact pairs}
+
+Choose a rational interior reference point in each polygon, for instance
+the average of its vertices. Use it as the local origin. There are fixed
+radii $0<r_0<r_1$, which may be taken rational, such that every polygon
+contains the disk of radius $r_0$ about this point and is contained in
+the concentric disk of radius $r_1$. Let $p_i$ be its world position and
+let
+\[
+        A_i=\begin{pmatrix}c_i&-s_i\\s_i&c_i\end{pmatrix},
+        \qquad c_i^2+s_i^2=1 .
+\]
+Use a common rotation to set $A_1=I$. Designate this distinguished
+polygon before the computation. With $r$ the enclosing radius there
+are $k=4n-1$ variables
+\[
+     X=(r,p_1,\ldots,p_n,c_2,s_2,\ldots,c_n,s_n)
+       \in\RR^k .
+\]
+The first entry will also be denoted by $X_1$. Our constraints are the
+circle equations just given, $r\ge0$, and the wall inequalities
+\[
+         r^2-\|p_i+A_i v\|^2\ge0
+         \quad\text{for each vertex }v\text{ of copy }i .
+\]
+For each pair choose either polygon $i$ as source and a face of that
+polygon. Let $a$ be a point of this face, chosen to be a vertex, and
+$\nu$ a nonzero rational outward normal. The tests for this choice are
+\begin{equation}\label{eq:faceall}
+      g_v(X)=(A_i\nu)\cdot(p_j+A_jv-p_i-A_i a)\ge0
+               \quad\text{for every vertex }v\text{ of }j .
+\end{equation}
+Require at least one face choice to pass. For rotations this condition
+is necessary and sufficient. Indeed, the difference of the two rotated
+polygons has edges parallel to edges of the summands. Interior overlap
+is equivalent to the displacement lying in the interior of this
+difference polygon. A point outside the closed difference polygon
+strictly violates a supporting edge inequality. In particular for two
+disjoint \emph{closed} polygons there is a choice with every test strict.
+
+All conditions have degree at most two. Clear denominators by fixed
+positive integers. For an equation $f=0$ use the penalty $f^2$ and for
+a weak inequality $g\ge0$ use $g_-^2$ where $g_-=\min(g,0)$.
+For a given pair take the \emph{minimum} over face choices of the
+\emph{sum} of their vertex penalties. Sum all equation, individual
+inequality and pair penalties. Finally add $(B-\|X\|^2)_-^2$ for an
+integer $B$ as follows. Placing the reference points at intervals
+$2r_1$ in a row gives a packing inside radius $U=2nr_1$.
+Take $B>(n+1)U^2+n$ with $O(\log(n+1))$ bits, since at radius $r$
+every reference point has norm at most $r$. This includes all optima
+strictly within the auxiliary bound. Compactness for $0\le r\le U$
+ensures attainment.
+
+Let $F$ be the resulting continuous function and, for $e>0$, minimize
+over \emph{all} $X\in\RR^k$ the function
+\begin{equation}\label{eq:pert}
+              F(X)+e X_1+e^2\sum_{\ell=1}^k X_\ell^6 .
+\end{equation}
+For $e\le1$ the function is bounded below by
+$(B-\|X\|^2)_-^2-\|X\|$. Thus minimizers exist and comparing with a
+fixed optimum $X^*$ puts all minimizers for $0<e\le1$ in a common
+bounded set. Choose a sequence $e\downarrow0$ along which minimizers
+$X(e)$ converge to $z$. The comparison
+\[
+  F(X(e))+e X_1(e)
+       \le e X^*_1+e^2\sum_{\ell=1}^k(X^*_\ell)^6
+\]
+implies $F(z)=0$ and $z_1\le X^*_1$. Hence $z$ is optimal.
+In particular $z_1\ge r_0>0$, so the radius sign test is eventually inactive.
+
+\begin{lemma}\label{lem:grad}
+For some polynomial $P$ of degree at most four with integer coefficients,
+along an infinite subsequence we have
+\begin{equation}\label{eq:grad}
+     6e^2 X_\ell(e)^5+\partial_\ell P(X(e))
+             + e\,\mathbf 1_{\ell=1}=0,\qquad 1\le\ell\le k.
+\end{equation}
+The polynomial consists of the equation squares and a selection of
+squares of inequality polynomials, with pair terms only from pairs
+that touch at $z$.
+\end{lemma}
+\begin{proof}
+At each minimizer choose one face attaining the minimum for each
+pair. With these choices held fixed and the negative parts still
+present, the resulting function majorizes \eqref{eq:pert} everywhere
+and agrees there. The point is therefore a global minimizer of a
+continuously differentiable function. The derivative of $g_-^2$ is
+zero at $g=0$. In writing the gradient equation retain the square of
+$g$ only where $g<0$ at the specified point. There are finitely many
+such selections, so one recurs along a subsequence.
+
+The auxiliary bound is eventually strict. For a pair with no contact
+at $z$, a strictly separating face remains strictly separating by
+continuity, even if nearby $A_i$ are not rotations. Its pair penalty
+is zero. Each minimizing face then has no negative vertex test.
+Thus the gradient contains no term for this pair. This last step is
+why we took the minimum \emph{inside} the penalty.
+\end{proof}
+
+
+\section{How many gradients?}
+
+\begin{lemma}\label{lem:planar}
+Up to a renaming of the copies preserving the polygon types and
+the distinguished copy, a list containing every $P$ needed in
+Lemma~\ref{lem:grad} can be generated in $2^{O(n)}$ bit operations.
+\end{lemma}
+\begin{proof}
+At a packing, the reference points of copies touching copy $i$ are
+within $2r_1$ of $p_i$. The open radius-$r_0$ disks around these points
+are disjoint and lie inside radius $2r_1+r_0$ about $p_i$. The number
+of neighbors is bounded by a constant, so there are $O(n)$ contact
+pairs. At a single common boundary point the number of incident copies
+is also bounded. For example $M_0=1+\lceil(2r_1/r_0+1)^2\rceil$ bounds
+both the neighbor count and the number at a common point.
+
+For each pair contributing to $P$, choose one common point of its
+boundaries, even when they share a segment. Merge coincident chosen
+points. Draw one vertex at each reference point and one at each chosen
+point. Join each chosen point to the reference points of all participants
+of the pairs assigned to it, suppressing duplicate edges. The open part
+of each such segment lies in the interior of its own polygon. Segments
+from a given reference point to distinct boundary points meet only at
+the reference point, since each ray has a unique boundary point.
+Consequently this is a plane graph with $O(n)$ vertices and edges.
+This argument allows, for example, four squares meeting at a corner
+without drawing both diagonals of a complete graph on their centers.
+
+Here are details of the enumeration. Give each connected component
+with at least two vertices a rooted ordered spanning tree, with a
+designated starting corner. Its contour is encoded by a balanced
+parenthesis word of length twice its edge count. At each successive
+corner of the contour record in unary how many ends of non-tree edges
+occur there, in their local order. A sufficiently thin closed neighborhood
+of the tree is a disk on the sphere. Outside it, non-tree edges connect
+the marked ends in the complementary disk without crossing. Their
+pairing is specified by another balanced parenthesis word, taking the
+first occurrence of each pair as an opening parenthesis. This is
+decodable by a stack, because interlaced pairs would cross. Isolated
+vertices use a separate symbol. Component separators and length
+delimiters cost $O(n)$ symbols in all, for example by unary lengths.
+
+Use a fixed alphabet to mark polygon and contact vertices, polygon
+types, the distinguished vertex and active wall tests. At a contact
+vertex the list of incidences has bounded length. In its cyclic order
+starting at the first corner visited in the tree contour, specify the participating pairs, their directed
+faces and the subsets of vertex tests contributing squares. The alphabet
+can also record the single radius inequality. Each label costs only a
+constant number of bits. Reject malformed codes, edges not joining a
+contact to a polygon, degrees exceeding $M_0$, repeated pairs and
+incorrect multiplicities. Assign the vertices of each type to input copies
+in traversal order, respecting the distinguished vertex. A renaming
+preserves the objective and the sixth-power perturbation, so for the
+correct code we may use the renamed sequence in \eqref{eq:grad}.
+The size bounds just proved give an effective linear bound on the
+code length. Enumerating all words and performing polynomial work per
+word suffices. No geometric realization test for the codes is required.
+\end{proof}
+
+\section{An algebraic description of a limit}
+
+Fix any polynomial $P$ from this list. We construct a nonzero polynomial
+$B_P(t,T)\in\mathbb Z[t,T]$. If $P$ gives \eqref{eq:grad} for a convergent
+sequence as above, then
+\begin{equation}\label{eq:graph}
+         B_P(t,Z(t))\equiv0,\qquad
+         Z(t)=\sum_{\ell=1}^k z_\ell t^{\ell-1}.
+\end{equation}
+The parameter $t$ is independent of $e$. Use the $D=5^k$ monomials
+$X^\gamma$ with all $0\le\gamma_\ell<5$, including $1$. For each such
+monomial and each $\ell$, reduce $X_\ell X^\gamma$ by repeatedly
+replacing any factor $X_j^5$ by
+\[
+          -(\partial_j P+e\,\mathbf 1_{j=1})/(6e^2).
+\]
+A fixed choice such as the first available index suffices.
+Each step drops total degree by at least two. Initial degree is at most
+$4k+1$, so taking $L=2k+1$ and $a=(6e^2)^L$ clears all denominators.
+Let $M_\ell(e)$ have as its row indexed by $\gamma$ the coefficients
+of the reduction multiplied by $a$. For any solution at $e\ne0$,
+the column $v$ of monomial values is nonzero and
+\[
+                    M_\ell(e)v=aX_\ell v .
+\]
+No claim about independence of the monomials in a quotient, commutation
+of the matrices, or uniqueness of the reduction is needed.
+
+Form the integer polynomial
+\[
+  \Phi(e,t,T)=\det\left(aT I_D-\sum_{\ell=1}^k t^{\ell-1}M_\ell(e)\right).
+\]
+Its leading coefficient in $T$ is $a^D$, so it is nonzero. Write
+$\Phi=e^b(B_P(t,T)+e\,C(e,t,T))$ using the smallest exponent $b$
+with a nonzero coefficient polynomial. Thus $B_P$ is nonzero, of
+degree at most $D$ in $T$ and at most $(k-1)D$ in $t$.
+For the sequence of Lemma~\ref{lem:grad}, substitute
+$T=\sum X_\ell(e)t^{\ell-1}$. The eigenvector above makes the determinant
+zero. Divide by $e^b$ and take the limit for each fixed real $t$.
+This proves \eqref{eq:graph}. In particular the lowest coefficient is
+taken before specializing $t$.
+
+\begin{lemma}\label{lem:recover}
+One can list real vectors including every $z$ satisfying
+\eqref{eq:graph} by univariate real-root isolation and rational operations.
+Every listed vector is given over one real number field of degree at most
+$D$.
+\end{lemma}
+\begin{proof}
+Write $B=B_P$. If there is such a vector, factor over $\mathbb R[t,T]$
+as $B=(T-Z(t))^m G(t,T)$ with $m$ maximal. This factorization is for
+the proof only. Monic division gives $m\ge1$ and
+$G(t,Z(t))\not\equiv0$. Its degree is at most $2(k-1)D$, since
+$\deg_tG\le\deg_t B$ by additivity of degree in $(\mathbb R[T])[t]$,
+and $\deg_T G\le D$.
+For at least one integer $t_0$ in $[0,2(k-1)D]$, that value is nonzero.
+Put $H=\partial_T^{m-1}B$. The number $\tau=Z(t_0)$ is a simple root
+of $H(t_0,T)$, and $H(t,Z(t))$ vanishes identically.
+
+Try all the indicated integers $t_0$, all $1\le m\le D$, and all simple
+real roots $\tau$ of the resulting nonzero specializations.
+Specifically, for $H_0(T)=H(t_0,T)$ of positive degree, isolate
+the roots of its square-free part
+$S=H_0/\gcd(H_0,H_0')$ over $\mathbb Q$ and retain those at which
+$H_0'\ne0$. Use the original $H$ for the next step.
+For each such root determine $b_1,\ldots,b_{k-1}$ successively by
+\[
+  H\left(t_0+s,\tau+\sum_{i=1}^{k-1}b_i s^i\right)
+                           \equiv0\pmod {s^k}.
+\]
+At step $i$ the coefficient of $s^i$ is
+$H_T(t_0,\tau)b_i$ plus a known quantity. The nonzero multiplier gives
+a unique coefficient by rational operations in $\tau$. Expand
+$\tau+\sum b_i(t-t_0)^i$ in powers of $t$ and read off its $k$
+coefficients as a candidate vector. For the successful choice above,
+this recovers $Z$ exactly since its degree is at most $k-1$.
+The root polynomial has degree at most $D$, as claimed.
+\end{proof}
+
+
+\section{Bit complexity and conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+For each code of Lemma~\ref{lem:planar}, run the preceding construction,
+then check the original wall, rotation, radius and pair conditions on
+every candidate. These checks include \emph{all} pairs, regardless of
+the selected code. Keep the feasible candidate with least radius.
+Lemmas~\ref{lem:grad}--\ref{lem:recover} show that some candidate is
+a genuine optimum. Translation back to the input reference points uses
+only rational data and the recovered rotation matrices. This proves
+the degree claim.
+
+We give bit bounds to spell out the dependence on $n$. All uses of
+polynomial time in the rest of this proof refer to bit operations.
+The number of monomials of total degree at most $4k+1$ in $k$ variables
+is $\binom{5k+1}{k}\le 2^{5k+1}$. Store the reductions in increasing
+order of total degree. For example a monomial of degree $d$ can use
+the common denominator $(6e^2)^{\lfloor d/2\rfloor}$, with multiplication
+by missing factors after substituting smaller degrees.
+For a polynomial let its norm be the sum of the absolute values of
+its coefficients. The norms of $P$ and its derivatives are polynomial
+in $n$, since the shapes are fixed and the code contributes $O(n)$
+bounded terms. Each substituted numerator before clearing the denominators
+has norm at most $1+\max_j\|\partial_jP\|_1$.
+With at most $L$ substitutions along each path, the cleared entries
+have norm at most $(7+\max_j\|\partial_jP\|_1)^L$ and $e$-degree at most
+$2L$. Thus their bit lengths and degrees are polynomial in $n$.
+
+There are just three indeterminates $e,t,T$ in the determinant.
+Its respective degrees are at most $2LD,(k-1)D,D$. The permutation
+expansion bounds its norm by $D!$ times the $D$th power of the largest
+entry norm. In particular coefficient bit lengths are polynomial in
+$k,D$. The determinant can be computed by evaluation on a rectangular
+grid of consecutive integers and interpolation in each variable.
+The grid size is polynomial in $k,D$ and the bit lengths of the evaluated
+entries and determinants are polynomial in $k,D$ by these same bounds.
+Exact integer determinants and rational interpolation take polynomial
+time in these parameters, for instance by fraction-free elimination
+and the minor bounds for intermediate entries.
+
+For completeness the Taylor recovery also has polynomial cost in $k,D$.
+Treat $\tau$ temporarily as an indeterminate $U$ and write
+\[
+   H(t_0+s,U+v)=\sum c_{pq}(U)s^pv^q,\qquad
+   A(U)=c_{01}(U).
+\]
+The degrees and coefficient bit lengths of all $c_{pq}$ are polynomial
+in $k,D$. The denominator of $b_i$ can be taken to be $A^{2i-1}$.
+Indeed a contribution with factor $c_{pq}$ is divided by $A$ and uses
+$q$ earlier coefficients with positive indices summing to $i-p$.
+If $q=0$ the denominator exponent is one. Otherwise the exponent is
+at most $1+2(i-p)-q\le2i-1$, since $(p,q)=(0,1)$ is omitted.
+Equivalently a fully expanded term is encoded by a rooted ordered
+tree of at most $2i-1$ nodes, one for each division by $A$.
+Its polynomial numerator after clearing uses at most $2i-1$ factors
+from the $c_{pq}$, including factors $A$.
+There are at most $(C(i+1)^2)^{2i}$ such decorated trees for an absolute
+constant $C$, by parenthesis encoding and $0\le p,q\le i$.
+Submultiplicativity of the norm now bounds the degrees and coefficient
+bit lengths by polynomials in $k,D$. Use truncated polynomial products
+to implement the recurrence, retaining only orders through $k-1$.
+For intermediate products of $q$ series at order $j$, the same
+argument with a forest of $q$ trees gives common denominator
+$A^{2j-q}$ for $q>0$. In particular these products need no enumeration
+of the trees. The final shift $s=t-t_0$ preserves the polynomial bounds.
+
+There are at most $(2(k-1)D+1)D^2$ candidates per code.
+We use polynomial-time bit algorithms for square-free univariate real
+root isolation, sign evaluation at a real algebraic number, and comparison
+in isolating-interval representation
+\cite[Theorem~19 and Lemmas~24--25]{et}. Polynomial gcds and resultants
+also take polynomial time by subresultants or exact linear algebra.
+Clear denominators in tests by their squares, since they do not vanish
+at the chosen root. To compare radii write one as $N(\tau)/E(\tau)$,
+remove $\gcd(S,E)$ from $S$ to obtain $S_1$, and form
+\[
+          \operatorname{Res}_U(S_1(U),E(U)T-N(U)).
+\]
+This polynomial is nonzero by coprimality with $E$. Isolate the roots
+of its square-free part and identify the indicated radius by univariate
+sign tests at $\tau$ against the interval endpoints. Use nonroot
+endpoints. Two radii can then be compared in the same representation.
+The resultant size bound follows from the Sylvester determinant,
+and taking primitive factors preserves polynomial bit bounds, for
+example by the elementary root bound and symmetric functions.
+All these polynomials still have degrees and coefficient bit lengths
+polynomial in $k,D$. Thus the cost per code is polynomial in $k,D$.
+Since $D=5^k$ and $k=4n-1$, the cost over all codes is $2^{O(n)}$.
+\end{proof}
+
+\subsection*{Provenance}
+The project maintainer is \texttt{Kiaelen}. OpenAI Codex agents developed
+the argument and drafted the manuscript. A Gemini agent independently
+reviewed the argument and suggested clarifications. This algorithm
+is independent of the finite geometric checks for eleven squares.
+The manuscript has not undergone peer review and makes no priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ams} M.~Abrahamsen, T.~Miltzow and N.~Seiferth,
+\emph{Framework for $\exists\mathbb R$-completeness of two-dimensional
+packing problems}. \url{https://arxiv.org/abs/2004.07558}.
+\bibitem{basu} S.~Basu, \emph{Algorithms in real algebraic geometry:
+a survey}. \url{https://arxiv.org/abs/1409.1534}.
+\bibitem{et} I.~Z.~Emiris and E.~P.~Tsigaridas, \emph{Computations
+with one and two real algebraic numbers}.
+\url{https://arxiv.org/abs/cs/0512072}.
+\end{thebibliography}
+\end{document}

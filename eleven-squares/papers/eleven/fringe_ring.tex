@@ -1,0 +1,32 @@
+% Supplement to tilt_a.tex, side.tex, fringe.tex, and side_extended.tex.
+\subsection{The eight-site cycle with site 3 tilted}
+\label{sec:tilted-eight}
+Take $\beta=-0.202$ and $\gamma=-0.255$. Use the frames and
+quarter turns from Section~\ref{sec:tilted-asymmetric}. The eight
+sites in Section~\ref{sec:shifted-eight} again suffice, this time
+with $3$ tilted. The integer array \texttt{WINDOW} in
+\texttt{fringe\_ring.py} specifies the bounds. There are no conditions
+on sites $6,8,9$.
+
+Use the cycle and wall tests of Section~\ref{sec:shifted-eight}.
+For the three-entry rows replace $(3,1,-2)$ by $(5,3,1)$. For the
+corner tests substitute $(1,3,2,1,-1)$ for $(5,3,1,-1,1)$.
+The projection checks exclude all reverse and transverse separations
+of pairs sharing a reference frame. They also place the three
+specified corners in the required transverse strips. Bisect the angle
+differences $d$ for these corner tests using the tree in
+\texttt{fringe\_ring.cert}. On each of its $31$ leaves the upper
+bound for the weighted sum, divided by the sum of its multipliers,
+is strictly less than $-0.0000024$. This excludes the window at
+$\rho=1107/500$. The following command verifies the certificate and
+the rounded bounds in \texttt{fringe\_ring.hpp}.
+\begin{center}
+\texttt{python -I -B fringe\_ring.py --header}
+\end{center}
+
+The file \texttt{fringe\_obstruction.py} gives eight rational squares
+satisfying the original bounds of Section~\ref{sec:tilted-asymmetric}
+on those sites. All $32$ corners lie strictly inside radius $2.21384$
+and all $28$ pairs are strictly separated. Hence dropping sites
+$6,8,9$ while keeping the original bounds on the eight remaining
+sites cannot give the same exclusion.

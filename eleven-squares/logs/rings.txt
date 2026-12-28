@@ -1,0 +1,17 @@
+== python -I -B checks/eleven/side_extended.py --header
+PASS eight-site window 0 weighted contradiction > 113558183/500000000000
+PASS eight-site window 1 weighted contradiction > 181387131/1000000000000
+PASS side_extended.hpp data and angle enclosures
+PASS excluded shifted windows at R <= 1107/500
+== python -I -B checks/eleven/side_extended_audit.py
+PASS window 0 checked rows 112 guard 0.09222411507694571 gap 0.00022711636785379866
+PASS window 1 checked rows 112 guard 0.12720061392281556 gap 0.00018138713284722555
+== python -I -B checks/eleven/fringe_ring.py --header
+PASS tilted eight-site ring, leaves 31 minimum weighted contradiction > 2447/1000000000
+PASS fringe_ring.hpp data and angle enclosures
+PASS excluded tilted eight-site window at R <= 1107/500
+== python -I -B checks/eleven/fringe_ring_audit.py
+PASS inequalities 266 leaves 31 guard 0.10945395500161968 gap 2.447001248348475e-06
+== python -I -B checks/eleven/fringe_obstruction.py
+PASS fringe.hpp data and angle enclosures
+PASS eight retained labels in original fringe, all 32 corners and 28 pairs below 27673/12500

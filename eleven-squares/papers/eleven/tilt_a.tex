@@ -1,0 +1,206 @@
+% Self-contained amsart fragment. Requires amsmath.
+\subsection{Exclusion of a tilted competitor for eleven squares}
+\label{sec:tilted-competitor}
+
+A second numerical packing has three squares in a common tilted frame
+at sites $3,5,8$. A rational example verified by
+\texttt{rival\_witness.py} fits strictly inside radius $2.215208923$.
+We exclude a closed neighborhood of this example at the smaller radius
+$\rho=1107/500$. Our argument uses the positions and angles only through
+box constraints and necessary inequalities. In particular, the pairs
+used in the proof need not be in contact.
+
+\paragraph{Statement.}
+Write $J(x,y)=(-y,x)$ and let $R_\delta$ be rotation by $\delta$.
+With $\beta=-1985325/10^7$ and $\gamma=-2432664/10^7$, set
+\[
+ u_i=\frac{(1-t_i^2,2t_i)}{1+t_i^2},\qquad v_i=Ju_i.
+\]
+The following table specifies the reference frames and centers.
+\[
+\begin{array}{c|r|rr@{\qquad}c|r|rr}
+ i&t_i&10^5 x_i^0&10^5 y_i^0&i&t_i&10^5 x_i^0&10^5 y_i^0\\ \hline
+ 1&0&148132&-49072&7&0&-51868&-35500\\
+ 2&0&48132&-53220&8&\beta&-3336&65804\\
+ 3&\beta&100000&113008&9&0&38165&-153220\\
+ 4&\gamma&-165804&0&10&0&-151868&-41218\\
+ 5&\beta&0&165804&11&\gamma&-113008&100000\\
+ 6&0&-61835&-141218&&&&
+\end{array}
+\]
+Consider squares with axes $R_{\delta_i}u_i,R_{\delta_i}v_i$ and
+centers $z_i=R_{\delta_i}Y_i$, where
+$Y_i=x_i u_i+y_i v_i$. Let $T=1/10$. Assume
+\[
+ \delta_7=0,\qquad |\delta_i|\le\arctan T,\qquad |x_i-x_i^0|\le T,
+ \qquad |y_i-y_i^0|\le
+ \begin{cases}
+  9/50 & i=7,\\
+  T & i\ne7 .
+ \end{cases}
+\]
+There is no such packing in the closed disk of radius $\rho$ centered
+at the origin, even allowing boundary contacts. This statement also
+applies after any common rotation or reflection and any relabeling.
+The angle at site $7$ fixes the global rotation.
+
+\paragraph{Proof.}
+Use $\tau_i=\tan\delta_i$ as angular variables. For a directed pair
+$i\to j$ write $\phi=\delta_j-\delta_i$, $d=\tau_j-\tau_i$, and
+$h_i=\sqrt{1+\tau_i^2}$. Then
+\[
+ \sin\phi=\frac{d}{h_i h_j},\qquad
+ \cos\phi=\frac{1+\tau_i\tau_j}{h_i h_j},\qquad
+ 1-2T^2\le\cos\phi\le1,\qquad |\sin\phi|\le 2T.
+\]
+An axis code $1$ means $u_i$, and $2$ means $v_i$. A negative code
+reverses the axis. Denote the chosen axis by $n$ and put $m=Jn$.
+
+\paragraph{Pairs with a common reference frame.}
+We use the following triples $(i,j,\text{axis code})$.
+\[
+\begin{array}{ccccc}
+ (2,1,1)&(5,3,1)&(7,2,1)&(8,5,2)&(9,2,2)\\
+ (9,6,-1)&(10,6,-2)&(10,7,1)&(11,4,-2)&(6,7,2)
+\end{array}
+\]
+The separating axis theorem for two squares gives an axis normal to
+a side of one of them. The required center separation on any such axis
+is $(1+\cos\phi+|\sin\phi|)/2\ge1$. For these pairs only $R_{\delta_i}n$
+or $R_{\delta_j}n$ can give this separation in the forward direction,
+with a single exception. For $(10,6,-2)$ the forward normals from
+$m$ must also be considered. We treat this second possibility by using
+the triple $(10,6,1)$ in a separate branch.
+
+Here and below the projection tests are exact rational comparisons in
+\texttt{guards} of \texttt{tilt\_a.py}. In the frame of $i$, projection
+on $e$ of the relative center is
+\[
+ (\cos\phi)e\cdot Y_j-(\sin\phi)Je\cdot Y_j-e\cdot Y_i.
+\]
+Its range is enclosed by testing both endpoints of the displayed sine
+and cosine bounds and the vertices of the two center boxes. Interchange
+$i,j$ and reverse $e$ for the other frame. Taking $e=n,m$ rules out
+all reverse separations by a strict lower bound of $-1$ and, except
+for the indicated pair, transverse separations by a strict upper bound
+of $1$.
+
+Write $X_r=n\cdot Y_r$ and $P_r=m\cdot Y_r$. For the two remaining
+choices of separating normal the projection inequality gives
+\[
+ X_j-X_i-1\ \ge\ 
+ \tfrac12|\sin\phi|+P_r\sin\phi+B_r(1-\cos\phi),
+ \qquad
+ B_i=-X_i-\tfrac12,\quad B_j=X_j-\tfrac12,               \tag{A1}
+\]
+where $r=j$ for the normal of $i$ and $r=i$ for the normal of $j$.
+Let $\underline f$ be the least value of an affine expression $f$
+on the original coordinate box. Take $g=T$ and $\ell=1/(1+T^2)$.
+For pairs involving $7$ use $g=T/2$ and $\ell=1-T^2/2$. In both cases
+\[
+ |\tan(\phi/2)|\le g,\qquad \ell\le(h_i h_j)^{-1}\le1.
+\]
+The improvement follows from $\delta_7=0$ and
+$|\tan(\delta/2)|=|\tan\delta|/(1+\sqrt{1+\tan^2\delta})$.
+For $s\in\{-1,1\}$ define
+\[
+ a_s=\min_{r=i,j}
+ \bigl(\tfrac12+\underline{sP_r}+g\min(0,\underline{B_r})\bigr),
+ \qquad p_s=\min(a_s,\ell a_s).
+\]
+Since $1-\cos\phi=|\sin\phi|\,|\tan(\phi/2)|$, the right side of
+(A1) is at least $f(d)=p_1\max(d,0)+p_{-1}\max(-d,0)$.
+If $p_1+p_{-1}\ge0$, this is the maximum of two affine forms and
+we impose both. Otherwise the chord of $f$ on the current interval
+for $d$ gives a valid affine lower bound.
+
+\paragraph{Pairs with distinct reference frames.}
+For a sign pair $(a,b)$ let $c=(a u_j+b v_j)/2$. The five rows
+$(i,j,\text{axis code},a,b)$ are
+\[
+ \begin{array}{ccc}
+ (1,3,2,1,-1)&(2,8,2,1,-1)&(10,4,2,1,-1)\\
+ (5,11,-1,1,1)&(11,8,1,-1,1)&
+ \end{array}
+\]
+Put $X=n\cdot(Y_j+c)$, $P=m\cdot(Y_j+c)$. The corner of $j$ in the
+frame of $i$ is $R_\phi(Y_j+c)$. Relative to $Y_i$, its $m$ coordinate
+lies strictly between $-1/2$ and $1/2$, and its $n$ coordinate is
+strictly greater than $-1/2$. The same projection tests apply with
+$Y_j+c$ in place of $Y_j$. For $10\to4$ use also
+$m\cdot Y_{10}<1.56$. Indeed $m=(-1,0)$ and
+$n\cdot Y_{10}\le-0.31218$, so the corner in direction $m-n$
+would otherwise have squared norm at least
+$2.06^2+0.81218^2>\rho^2$. Since no corner of $j$ may be strictly
+inside $i$, we obtain
+\[
+ X-n\cdot Y_i-\tfrac12\ \ge\ P\sin\phi+X(1-\cos\phi).     \tag{A2}
+\]
+
+Let $L\le P\le U$ be its original box range and
+$\sigma=T^2\max(|L|,|U|)$. The right side of (A2) is at least
+$dP-\sigma|d|+A d^2$, where
+\[
+ A=\begin{cases}
+ \underline X(1-T^2)^2/2 & \underline X\ge0,\\
+ \underline X/(2(1-T^2)) & \underline X<0 .
+ \end{cases}
+\]
+This follows from $1-T^2\le(h_i h_j)^{-1}\le1$ and
+$1-\cos\phi=\sin^2\phi/(1+\cos\phi)$. On a current interval
+$l\le d\le u$ we use the two McCormick inequalities
+\[
+ dP\ge v(P-z)+zd,\qquad (v,z)=(l,L),(u,U).
+\]
+Each is just $(d-v)(P-z)\ge0$. Replace $|d|$ by its upper chord.
+For $A<0$ use the lower chord of $Ad^2$, and for $A\ge0$ use
+the five tangents at $l+k(u-l)/4$, $0\le k\le4$. All resulting
+affine lower bounds give necessary inequalities.
+
+\paragraph{The disk and finite certificate.}
+For each site $i$ use the following corner signs in its own frame.
+\[
+ \begin{array}{c|cccccccc}
+ i&1&3&4&5&6&9&10&11\\ \hline
+ (a,b)&(+,-)&(+,+)&(-,\pm)&(\pm,+)&(-,-)&(+,-)&(-,-)&(-,+)
+ \end{array}
+\]
+With $c=(a u_i+b v_i)/2$ and $w=x_i^0u_i+y_i^0v_i+c$ use the
+nine supporting inequalities
+\[
+ b'\cdot(Y_i+c)\le\rho\|b'\|,\quad b'=w+tJw,\quad
+ 1000t\in\{0,\pm10,\pm22,\pm36,\pm52\}.
+\]
+The checker replaces $\|b'\|$ by a rational upper bound verified
+by squaring.
+
+Start each of the two normal choices for $10\to6$ with the six
+angle differences $d$ for this pair and the five rows of (A2) in
+$[-2T,2T]$. The two trees in \texttt{tilt\_a.cert} bisect one such
+interval at each internal node, retaining both closed children.
+The respective trees have $587$ and $22$ leaves. On each leaf the
+checker builds the inequalities above and the interval constraints.
+Write each as $c_r+\sum_k a_{rk}q_k\ge0$, where $q$ collects the
+centered coordinates $x_i-x_i^0,y_i-y_i^0$ and $\tau_i$.
+Write $|q_k|\le b_k$ for the original box. The supplied nonnegative
+integer multipliers $\lambda_r$ satisfy the strict rational test
+\[
+ \sum_r\lambda_rc_r+\sum_k b_k
+       \left|\sum_r\lambda_ra_{rk}\right|<0.
+\]
+The left side bounds the weighted sum from above on the whole box.
+This contradicts feasibility at every leaf and proves the claim.
+\hfill\qedsymbol
+
+\paragraph{Reproduction.}
+Run \texttt{python -I -B tilt\_a.py --header} beside
+\texttt{tilt\_a.cert} and \texttt{tilt.hpp}. This uses only integer
+and rational arithmetic. The optional header check converts the
+reference coordinates to frames rotated globally by $180^\circ$
+and locally by multiples of $90^\circ$. It bounds the angular
+rounding error by the alternating series for $\arctan$ and Machin's
+identity for $\pi$. The header accepts a conservative angular
+half-width of $5.70^\circ$ away from the fixed site. A separate
+floating-point linear program in \texttt{tilt\_generate.py} searches
+for multipliers and split choices. The proof requires only replay of
+the recorded integers.

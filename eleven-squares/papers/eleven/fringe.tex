@@ -1,0 +1,26 @@
+% Supplement to tilt_a.tex and side.tex. Requires amsmath.
+\subsection{An asymmetric window with site 3 tilted}
+\label{sec:tilted-asymmetric}
+The same test excludes another closed window at $\rho=1107/500$.
+The integer array \texttt{WINDOW} in \texttt{fringe.py} specifies
+the bounds in the convention of Section~\ref{sec:shifted-windows},
+with the sole change $q_3=1$. Now take
+$(\beta,\gamma)=(-205,-255)/1000$, with $t_i=\beta$ on
+$\{3,5,8\}$ and $t_i=\gamma$ on $\{4,11\}$. Set all other
+$t_i$ to zero. In particular the coordinate ranges at site $7$
+are $[0.505,0.540]$ and $[0.300,0.440]$ in its recorded frame.
+
+Use the lists in Section~\ref{sec:shifted-windows} with two changes.
+Replace $(3,1,-2)$ by $(5,3,1)$ in the list of common-frame pairs.
+Replace $(5,3,1,-1,1)$ by $(1,3,2,1,-1)$ in the corner tests.
+For $10\to6$ allow either axis choice from
+Section~\ref{sec:tilted-competitor}. All other transverse separations
+and all reverse separations for common-frame pairs fail the projection
+tests. Each of the six corner tests again follows from the box bounds
+and disjointness of interiors. Use the angle bounds, affine estimates,
+and six possible intervals for bisection from
+Section~\ref{sec:shifted-windows}. The two trees in
+\texttt{fringe.cert} have $142$ and $1$ leaves. Each leaf passes
+the strict weighted inequality of Section~\ref{sec:tilted-competitor}.
+Run \texttt{python -I -B fringe.py --header} to replay the proof
+and verify the integer data in \texttt{fringe.hpp}.

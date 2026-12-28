@@ -1,0 +1,920 @@
+224 independent replay, target radius 221386685/100000000
+Compiler g++.EXE (Rev6, Built by MSYS2 project) 16.2.0
+Python 3.14.8 on Windows AMD64
+Worker limit 3
+source 379b72c4265cec5fbd0b29400222d2e807fd14f4071a1f675f10eee30dce37ac  ../angles.hpp
+source 222083fe0238e297d16e4b988f9bb8acdf1554a3623b4957e6d4bd606d758d77  ../brgeo.hpp
+source 8f293f108c0f60ad1c04371ad388c70be37f3d8b908e7bc5b640b00fbeccfba5  driver.hpp
+source 88665aa77904128aa176f4187cd1b963508c4b7cdc7f81390d5d1a7afee496b4  stress.hpp
+source fb8205026e0b8442d672e4fe1abfbbf53ad06434aedbf159ff7b3811222bcf64  pressure.hpp
+source 2a88373afc62853f23b4b8c48389b10a65d88155ecae151076681d89211b2893  flat224.hpp
+source b433198adf5d1b0691f79438fd65f82d94a4717cb5037e944644bcd6216c3a90  tie224.hpp
+source 8658ed8682b08fcb8bffe33e28182071f4ef55e827d5e6a12cf9b57147dbad3a  deep224.hpp
+source 7d8a94bb93625cf0817ea1fc4217b4461fc5d96e9c5354731aafbee3d1b3bbfe  slope224.hpp
+source c927e0eb0c40e5fadcac661d99c5a447bdebdeb19b1d54d3af8a887d8e8936d7  skew224.hpp
+source bd944f359f5f9eaba0f574991300ce3106471dc3e34b4d6bd01e93ad2676c247  audit224_angles.py
+source e25744dd92e7550cdad81decbaf0fb70a12f7758b32d66a6f803eed662c4270e  coverage224.py
+source cbfa086eecadb8c910e52a8763273f8216aa549d5b20de60f8a5fead2adf1b93  replay.py
+source 123641c7d1619a90017a25cdce33a87a44b197887b2832d3d7eb1b909a51e8ee  audit224_fast.cpp
+source 7500dc528267997cd83cc47d2872040afa8b86333975783de89b125b8246babc  testcuts.cpp
+source 58ec1c897ef657699683c523f6288f3b3d6f1ef7c7c8cea3099aff53b9f099c1  testslope.cpp
+source 829e30084d780d877bb1f676cfcf6d303a3366cf2460f74c0235a53ecff31760  teststrong.cpp
+source 8c6c2f077fca532a183727f222f9c007dc239278a28d38c44c8dc6e6fa043715  z214.cpp
+source 1e0f3f125e7002e7a6b6feae269173f2892be1377ecc0393d1777296980bee7f  target224.cpp
+source 4e27fb246aae65fc453694c255f6d5207bf300c03867e7313a009a73de327f60  strong224.cpp
+Beginning independent short checks
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS audit224_fast.cpp
+exit 0, expected 0
+PASS rejected early Tilt, accepted initialization after table build
+PASS 2625 anisotropic role cases against direct two-axis subdivision
+PASS incidence identities of both circulation maps
+PASS production grid 19902 fine, 1868 coarse, 587257 admissible lattice points
+0.39s fine 698, coarse 286
+0.88s fine costs
+0.92s outer graph 286 bound 42.2139
+0.92s potential
+PASS all 698 fine / 286 coarse states of the test subgrid, grouped bounds, profiles, bins and row transitions
+PASS 1280 full-pass comparisons against the direct loop (43731 retained, 54189 dropped)
+PASS 512 cyclic witnesses with 102 negative inner frame gaps
+exit 0, expected 0
+PASS Machin bounds and all 92,161 sine intervals, maximum width 17/1000000000
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS testcuts.cpp
+exit 0, expected 0
+PASS 2048 comparisons of five-path and subset maxima
+exit 0, expected 0
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS testslope.cpp
+exit 0, expected 0
+PASS 1000 tests of both slope networks
+PASS cap and shared support samples
+exit 0, expected 0
+compile -std=c++17 -pthread -O2 -ftrapv -D_GLIBCXX_ASSERTIONS teststrong.cpp
+exit 0, expected 0
+1111111 1111111 0111111 0011111 0000110 width=1
+1111111 1111111 0111111 0000110 0000110 width=8
+1111111 1111111 0111111 0000110 0000110 width=32
+1111111 1111111 0111111 0000110 0000110 width=64
+1111111 1111111 0111111 0000110 0000110 width=96
+1111111 1111111 0100110 0000110 0000110 width=128
+1111111 1111111 0100110 0000110 0000110 width=160
+1111111 1111111 0100110 0000110 0000110 width=192
+1111111 1100110 0100110 0000110 0000110 width=224
+1111111 1100110 0100110 0000110 0000110 width=256
+PASS local predicate checks
+exit 0, expected 0
+compile -std=c++17 -pthread -O3 -DCERT224_THREADS=3 -march=native z214.cpp
+exit 0, expected 0
+Checked argument rejection in z214
+Beginning stage 1: z214
+0.05s fine 16004, coarse 1864
+24.11s fine costs
+24.97s outer graph 1864 bound 42.1201
+24.99s potential
+24.99s 220 centers, 1864 states
+active links 48400
+new rows 220
+26.00s transitions
+26.02s edges
+26.04s tested 5324000, left 23487
+Cut jobs 10023
+pre 7789 coarse 0 31.43s cuts 23487 => 7767, iterations 31212
+capped 0 ops 0
+  pattern 224 count 7767 ranges [0.3750,0.6875] [-0.5625,0.5625](51) [0.4375,0.6875] [0.2500,0.5625](18) [0.2500,0.6875] [-0.5625,0.5625](72) slack 37.764 example  (0.65625,-0.03125) (0.59375,0.53125) (0.34375,0.34375)
+level 4 parents 0/0 cumulative 7767
+31.45s 328 centers, 1864 states
+active links 63136
+new rows 328
+33.29s transitions
+33.32s edges
+33.32s tested 451344, left 52761
+Cut jobs 18678
+pre 32836 coarse 0 50.22s cuts 52761 => 32505, iterations 78542
+capped 0 ops 0
+  pattern 224 count 32505 ranges [0.4062,0.6875] [-0.5000,0.5000](103) [0.4688,0.6875] [0.3125,0.5625](33) [0.3125,0.6875] [-0.5000,0.5000](156) slack 21.797 example  (0.67188,-0.01562) (0.64062,0.45312) (0.32812,0.32812)
+level 5 parents 7767/7767 cumulative 32505
+50.26s 980 centers, 1864 states
+active links 358720
+new rows 980
+54.11s transitions
+54.19s edges
+54.22s tested 1978368, left 328284
+Cut jobs 39252
+pre 38907 coarse 14111 82.68s cuts 115000 => 36560, iterations 174374
+capped 0 ops 0
+batch 0 left 36560
+Cut jobs 39262
+pre 49800 coarse 18172 119.92s cuts 115000 => 47678, iterations 182735
+capped 0 ops 0
+batch 115000 left 84238
+Cut jobs 39778
+pre 59910 coarse 31466 153.02s cuts 98284 => 53742, iterations 146850
+capped 0 ops 0
+batch 230000 left 137980
+  pattern 224 count 137980 ranges [0.4531,0.6719] [-0.4844,0.4844](232) [0.4844,0.6719] [0.3438,0.5312](63) [0.3281,0.6719] [-0.4844,0.4844](320) slack 10.811 example  (0.66406,-0.00781) (0.66406,0.39844) (0.33594,0.32031)
+level 6 parents 32505/32505 cumulative 137980
+153.14s 2458 centers, 1864 states
+active links 763392
+new rows 2458
+163.36s transitions
+163.57s edges
+163.61s tested 3044816, left 851461
+Cut jobs 65864
+pre 13159 coarse 8759 177.72s cuts 115000 => 10068, iterations 156067
+capped 0 ops 0
+batch 0 left 10068
+Cut jobs 34806
+pre 18653 coarse 14402 189.51s cuts 115000 => 14638, iterations 150323
+capped 0 ops 0
+batch 115000 left 24706
+Cut jobs 40182
+pre 29640 coarse 22694 202.71s cuts 115000 => 20274, iterations 151633
+capped 0 ops 0
+batch 230000 left 44980
+Cut jobs 26846
+pre 18939 coarse 13098 213.47s cuts 115000 => 16044, iterations 152864
+capped 0 ops 0
+batch 345000 left 61024
+Cut jobs 39258
+pre 22003 coarse 16521 224.93s cuts 115000 => 16602, iterations 156459
+capped 0 ops 0
+batch 460000 left 77626
+Cut jobs 51794
+pre 9758 coarse 7650 229.62s cuts 115000 => 5075, iterations 135469
+capped 0 ops 0
+batch 575000 left 82701
+Cut jobs 34160
+pre 43092 coarse 29947 261.82s cuts 115000 => 35305, iterations 172351
+capped 0 ops 0
+batch 690000 left 118006
+Cut jobs 17384
+pre 7092 coarse 5111 266.80s cuts 46461 => 5740, iterations 63001
+capped 0 ops 0
+batch 805000 left 123746
+  pattern 224 count 123746 ranges [0.4688,0.6641] [-0.0156,0.4453](440) [0.5078,0.6562] [0.3672,0.5234](118) [0.3438,0.6641] [-0.4531,0.4375](594) slack 4.930 example  (0.51172,0.36328) (0.56641,0.48047) (0.65234,-0.01172)
+level 7 parents 50000/137980 cumulative 123746
+266.84s 2378 centers, 1864 states
+active links 660528
+new rows 176
+267.68s transitions
+267.81s edges
+267.87s tested 3090368, left 1130963
+Cut jobs 43260
+pre 21228 coarse 15471 290.46s cuts 115000 => 14848, iterations 176260
+capped 0 ops 0
+batch 0 left 14848
+Cut jobs 32640
+pre 22781 coarse 16572 308.43s cuts 115000 => 17968, iterations 175167
+capped 0 ops 0
+batch 115000 left 32816
+Cut jobs 40230
+pre 34520 coarse 23156 336.92s cuts 115000 => 25835, iterations 190572
+capped 0 ops 0
+batch 230000 left 58651
+Cut jobs 40548
+pre 47070 coarse 32919 366.67s cuts 115000 => 37766, iterations 181690
+capped 0 ops 0
+batch 345000 left 96417
+Cut jobs 24384
+pre 35489 coarse 22889 391.13s cuts 115000 => 29009, iterations 181289
+capped 0 ops 0
+batch 460000 left 125426
+Cut jobs 33090
+pre 61645 coarse 43510 425.40s cuts 115000 => 50325, iterations 172556
+capped 0 ops 0
+batch 575000 left 175751
+Cut jobs 35174
+pre 35056 coarse 21948 446.93s cuts 115000 => 22866, iterations 179051
+capped 0 ops 0
+batch 690000 left 198617
+Cut jobs 39784
+pre 55954 coarse 41238 477.46s cuts 115000 => 38394, iterations 199801
+capped 0 ops 0
+batch 805000 left 237011
+Cut jobs 29052
+pre 46329 coarse 33626 514.45s cuts 115000 => 37097, iterations 191862
+capped 0 ops 0
+batch 920000 left 274108
+Cut jobs 24648
+pre 26633 coarse 19990 534.53s cuts 95963 => 22900, iterations 143417
+capped 0 ops 0
+batch 1035000 left 297008
+  pattern 224 count 297008 ranges [0.4688,0.6641] [0.0000,0.4531](447) [0.5078,0.6641] [0.3594,0.5234](106) [0.3438,0.6641] [-0.0703,0.4375](262) slack 4.538 example  (0.63672,0.08203) (0.62109,0.44922) (0.37891,0.37891)
+level 7 parents 100000/137980 cumulative 420754
+534.61s 2608 centers, 1864 states
+active links 709776
+new rows 312
+536.26s transitions
+536.46s edges
+536.50s tested 2404752, left 456835
+Cut jobs 41228
+pre 38048 coarse 27625 554.66s cuts 115000 => 24536, iterations 177450
+capped 0 ops 0
+batch 0 left 24536
+Cut jobs 42576
+pre 52994 coarse 36984 580.13s cuts 115000 => 37255, iterations 170397
+capped 0 ops 0
+batch 115000 left 61791
+Cut jobs 52460
+pre 65271 coarse 49816 603.47s cuts 115000 => 45098, iterations 142738
+capped 0 ops 0
+batch 230000 left 106889
+Cut jobs 52178
+pre 66323 coarse 46047 627.74s cuts 111835 => 43874, iterations 146700
+capped 0 ops 0
+batch 345000 left 150763
+  pattern 224 count 150763 ranges [0.5000,0.6641] [0.0000,0.4375](427) [0.5078,0.6641] [0.3594,0.5234](130) [0.3594,0.6641] [0.0000,0.4453](311) slack 4.608 example  (0.51172,0.36328) (0.56641,0.48047) (0.65234,0.00391)
+level 7 parents 137980/137980 cumulative 571517
+completed 224 checkpoint stage 1
+exit 1, expected 1
+checked z214-10-4.dat: 1 batches, 5324000 tested, 23487 after chains, 7767 retained
+SHA-256 ca88e28faa57208b7d6a9e0bf8548833db79ba38a920eebbca32e51586dfe9b0
+checked z214-10-5.dat: 1 batches, 451344 tested, 52761 after chains, 32505 retained
+SHA-256 62b01a46ddd7c283445b17b3b8bb684158978b83122ec92fd1cbb79c25e5c7b5
+checked z214-10-6.dat: 1 batches, 1978368 tested, 328284 after chains, 137980 retained
+SHA-256 ad31e6baa37803b0f6d3e5c9db93e3def64114e91c8abead1e671c1b9c6845ca
+checked z214-10-7.dat: 3 batches, 8539936 tested, 2439259 after chains, 571517 retained
+SHA-256 f8ec5f70d71618488e8560354aad0e46ff9ff3ee3745b621949e6a4582ba1a91
+exit 0, expected 0
+Verified stage 1, elapsed 677.9 seconds
+compile -std=c++17 -pthread -O3 -DCERT224_THREADS=3 -march=native target224.cpp
+exit 0, expected 0
+Checked argument rejection in target224
+Beginning stage 2: target224
+0.19s fine 19902, coarse 1868
+38.21s fine costs
+39.35s outer graph 1868 bound 42.1123
+39.37s potential
+39.90s 3140 centers, 1868 states
+active links 339232
+new rows 3140
+58.27s transitions
+58.40s edges
+58.41s tested 374784, left 64722
+Cut jobs 67050
+pre 336 coarse 217 kept 0/89 59.31s cuts 64722 => 89, iterations 68784
+capped 0 ops 0
+  pattern 224 count 89 ranges [0.6562,0.6602] [-0.0039,0.0000](1) [0.5977,0.6367] [0.4102,0.4492](12) [0.3594,0.3984] [-0.3789,0.3789](55) slack 1.443 example  (0.65820,-0.00195) (0.59961,0.44727) (0.39648,-0.35742)
+level 8 parents 6069/571517 cumulative 89
+59.40s 3140 centers, 1868 states
+active links 572352
+new rows 1712
+69.45s transitions
+69.59s edges
+69.62s tested 1804208, left 512020
+Cut jobs 32402
+pre 114 coarse 58 kept 0/0 71.20s cuts 115000 => 0, iterations 130215
+capped 0 ops 0
+batch 0 left 0
+Cut jobs 41738
+pre 2448 coarse 331 kept 0/0 72.09s cuts 115000 => 0, iterations 120605
+capped 0 ops 0
+batch 115000 left 0
+Cut jobs 36106
+pre 2618 coarse 193 kept 0/0 73.39s cuts 115000 => 0, iterations 132948
+capped 0 ops 0
+batch 230000 left 0
+Cut jobs 43454
+pre 3304 coarse 90 kept 0/8 74.31s cuts 115000 => 8, iterations 125331
+capped 0 ops 0
+batch 345000 left 8
+Cut jobs 31060
+pre 4884 coarse 1083 kept 0/492 75.86s cuts 52020 => 492, iterations 68803
+capped 0 ops 0
+batch 460000 left 500
+  pattern 224 count 500 ranges [0.5859,0.6562] [0.0039,0.2500](46) [0.5820,0.6406] [0.4062,0.4375](15) [0.3594,0.4141] [-0.4141,-0.3594](17) slack 1.437 example  (0.64258,0.06445) (0.62305,0.42773) (0.37305,-0.36914)
+level 8 parents 37073/571517 cumulative 589
+75.91s 1770 centers, 1868 states
+active links 425840
+new rows 408
+78.38s transitions
+78.52s edges
+78.56s tested 2283584, left 791301
+Cut jobs 39672
+pre 2483 coarse 833 kept 0/207 79.81s cuts 115000 => 207, iterations 125576
+capped 0 ops 0
+batch 0 left 207
+Cut jobs 30836
+pre 136 coarse 58 kept 0/26 80.71s cuts 115000 => 26, iterations 120999
+capped 0 ops 0
+batch 115000 left 233
+Cut jobs 36212
+pre 777 coarse 375 kept 0/53 81.42s cuts 115000 => 53, iterations 117710
+capped 0 ops 0
+batch 230000 left 286
+Cut jobs 33488
+pre 1946 coarse 635 kept 0/3 82.60s cuts 115000 => 3, iterations 123639
+capped 0 ops 0
+batch 345000 left 289
+Cut jobs 34266
+pre 329 coarse 84 kept 0/8 83.38s cuts 115000 => 8, iterations 121000
+capped 0 ops 0
+batch 460000 left 297
+Cut jobs 38912
+pre 3433 coarse 1616 kept 0/399 85.61s cuts 115000 => 399, iterations 133016
+capped 0 ops 0
+batch 575000 left 696
+Cut jobs 39106
+pre 2339 coarse 854 kept 0/129 86.93s cuts 101301 => 129, iterations 110608
+capped 0 ops 0
+batch 690000 left 825
+  pattern 224 count 825 ranges [0.6328,0.6602] [0.0000,0.0938](42) [0.5977,0.6406] [0.4062,0.4492](25) [0.3555,0.3984] [-0.3789,-0.3555](49) slack 1.624 example  (0.65039,0.03320) (0.60742,0.44336) (0.38867,-0.36523)
+level 8 parents 75073/571517 cumulative 1414
+86.99s 3146 centers, 1868 states
+active links 364864
+new rows 1980
+97.91s transitions
+98.04s edges
+98.05s tested 750752, left 165573
+Cut jobs 53106
+pre 3297 coarse 347 kept 0/0 99.00s cuts 115000 => 0, iterations 122310
+capped 0 ops 0
+batch 0 left 0
+Cut jobs 23472
+pre 9596 coarse 5500 kept 0/2641 102.79s cuts 50573 => 2641, iterations 70801
+capped 0 ops 0
+batch 115000 left 2641
+  pattern 224 count 2641 ranges [0.5234,0.5586] [0.2930,0.3125](26) [0.5352,0.5898] [0.4375,0.4922](53) [0.6445,0.6602] [-0.0352,0.0000](32) slack 1.871 example  (0.53320,0.31055) (0.56836,0.46289) (0.65820,-0.00195)
+level 8 parents 87321/571517 cumulative 4055
+102.85s 2056 centers, 1868 states
+active links 497152
+new rows 688
+106.60s transitions
+106.71s edges
+106.75s tested 2432000, left 752394
+Cut jobs 32932
+pre 15396 coarse 10865 kept 30/4676 118.05s cuts 115000 => 4706, iterations 160858
+capped 0 ops 0
+batch 0 left 4706
+Cut jobs 23330
+pre 18276 coarse 12968 kept 0/3976 131.98s cuts 115000 => 3976, iterations 168973
+capped 0 ops 0
+batch 115000 left 8682
+Cut jobs 32012
+pre 30911 coarse 15147 kept 0/7887 142.57s cuts 115000 => 7887, iterations 169404
+capped 0 ops 0
+batch 230000 left 16569
+Cut jobs 43564
+pre 29691 coarse 15025 kept 6/7587 158.75s cuts 115000 => 7593, iterations 187478
+capped 0 ops 0
+batch 345000 left 24162
+Cut jobs 39924
+pre 26013 coarse 13580 kept 0/6208 170.83s cuts 115000 => 6208, iterations 170513
+capped 0 ops 0
+batch 460000 left 30370
+Cut jobs 32226
+pre 8298 coarse 5822 kept 0/2103 175.85s cuts 115000 => 2103, iterations 142760
+capped 0 ops 0
+batch 575000 left 32473
+Cut jobs 24980
+pre 0 coarse 0 kept 0/0 176.58s cuts 62394 => 0, iterations 68402
+capped 0 ops 0
+batch 690000 left 32473
+  pattern 224 count 32473 ranges [0.5000,0.5586] [0.3125,0.4062](262) [0.5352,0.5898] [0.4375,0.4961](57) [0.6289,0.6602] [-0.0352,0.0000](50) slack 2.176 example  (0.51758,0.32617) (0.55664,0.47852) (0.65820,-0.00195)
+level 8 parents 125321/571517 cumulative 36528
+176.63s 3176 centers, 1868 states
+active links 446736
+new rows 2008
+188.66s transitions
+188.79s edges
+188.81s tested 1146208, left 391765
+Cut jobs 45630
+pre 85 coarse 43 kept 0/4 190.11s cuts 115000 => 4, iterations 131113
+capped 0 ops 0
+batch 0 left 4
+Cut jobs 40696
+pre 16643 coarse 3610 kept 0/0 196.63s cuts 115000 => 0, iterations 191273
+capped 0 ops 0
+batch 115000 left 4
+Cut jobs 36162
+pre 13860 coarse 1754 kept 0/0 203.49s cuts 115000 => 0, iterations 196994
+capped 0 ops 0
+batch 230000 left 4
+Cut jobs 23514
+pre 4614 coarse 0 kept 0/0 204.61s cuts 46765 => 0, iterations 71099
+capped 0 ops 0
+batch 345000 left 4
+  pattern 224 count 4 ranges [0.4961,0.5000] [0.3242,0.3398](4) [0.5312,0.5352] [0.4961,0.5000](1) [0.6562,0.6602] [0.0000,0.0039](1) slack 1.727 example  (0.49805,0.33789) (0.53320,0.49805) (0.65820,0.00195)
+level 8 parents 143247/571517 cumulative 36532
+204.64s 3164 centers, 1868 states
+active links 445648
+new rows 1444
+213.52s transitions
+213.67s edges
+213.69s tested 1489168, left 460086
+Cut jobs 37678
+pre 1994 coarse 625 kept 0/0 214.80s cuts 115000 => 0, iterations 120460
+capped 0 ops 0
+batch 0 left 0
+Cut jobs 33044
+pre 244 coarse 28 kept 0/0 215.77s cuts 115000 => 0, iterations 124886
+capped 0 ops 0
+batch 115000 left 0
+Cut jobs 44326
+pre 53 coarse 3 kept 0/0 216.41s cuts 115000 => 0, iterations 118911
+capped 0 ops 0
+batch 230000 left 0
+Cut jobs 44746
+pre 29595 coarse 9330 kept 0/6116 225.42s cuts 115000 => 6116, iterations 179378
+capped 0 ops 0
+batch 345000 left 6116
+Cut jobs 168
+pre 0 coarse 0 kept 0/0 225.48s cuts 86 => 0, iterations 162
+capped 0 ops 0
+batch 460000 left 6116
+  pattern 224 count 6116 ranges [0.5742,0.6211] [0.1445,0.2500](149) [0.6211,0.6250] [0.3945,0.4258](8) [0.3828,0.5000] [0.3711,0.3750](30) slack 2.095 example  (0.58008,0.24023) (0.62305,0.41992) (0.42773,0.37305)
+level 8 parents 166858/571517 cumulative 42648
+225.49s 2864 centers, 1868 states
+active links 584704
+new rows 520
+228.80s transitions
+229.01s edges
+229.06s tested 2432000, left 1047883
+Cut jobs 35446
+pre 46676 coarse 10069 kept 0/832 243.01s cuts 115000 => 832, iterations 203941
+capped 0 ops 0
+batch 0 left 832
+Cut jobs 28310
+pre 51837 coarse 10989 kept 0/1405 257.31s cuts 115000 => 1405, iterations 198875
+capped 0 ops 0
+batch 115000 left 2237
+Cut jobs 32390
+pre 75972 coarse 25852 kept 10/8600 277.01s cuts 115000 => 8610, iterations 191473
+capped 0 ops 0
+batch 230000 left 10847
+Cut jobs 36406
+pre 49153 coarse 17206 kept 40/4984 291.93s cuts 115000 => 5024, iterations 200419
+capped 0 ops 0
+batch 345000 left 15871
+Cut jobs 29742
+pre 45099 coarse 1794 kept 0/672 299.53s cuts 115000 => 672, iterations 194678
+capped 0 ops 0
+batch 460000 left 16543
+Cut jobs 32604
+pre 66586 coarse 8601 kept 0/4753 307.75s cuts 115000 => 4753, iterations 183449
+capped 0 ops 0
+batch 575000 left 21296
+Cut jobs 32786
+pre 64999 coarse 15178 kept 424/5064 321.77s cuts 115000 => 5488, iterations 191978
+capped 0 ops 0
+batch 690000 left 26784
+Cut jobs 37118
+pre 58908 coarse 24428 kept 358/15017 339.05s cuts 115000 => 15375, iterations 193535
+capped 0 ops 0
+batch 805000 left 42159
+Cut jobs 43070
+pre 54529 coarse 19068 kept 40/13644 348.20s cuts 115000 => 13684, iterations 177004
+capped 0 ops 0
+batch 920000 left 55843
+Cut jobs 6924
+pre 0 coarse 0 kept 0/0 348.34s cuts 12883 => 0, iterations 13402
+capped 0 ops 0
+batch 1035000 left 55843
+  pattern 224 count 55843 ranges [0.5664,0.6250] [0.1289,0.2500](184) [0.6250,0.6523] [0.3789,0.4297](38) [0.3789,0.5000] [0.3438,0.3750](245) slack 2.820 example  (0.57227,0.22852) (0.62695,0.42773) (0.43945,0.37305)
+level 8 parents 204858/571517 cumulative 98491
+348.36s 1652 centers, 1868 states
+active links 459728
+new rows 500
+351.42s transitions
+351.59s edges
+351.64s tested 2367776, left 951982
+Cut jobs 37560
+pre 9835 coarse 2901 kept 0/32 355.85s cuts 115000 => 32, iterations 139617
+capped 0 ops 0
+batch 0 left 32
+Cut jobs 27174
+pre 38510 coarse 12395 kept 2/737 365.86s cuts 115000 => 739, iterations 160906
+capped 0 ops 0
+batch 115000 left 771
+Cut jobs 22278
+pre 51595 coarse 16930 kept 10/1464 377.53s cuts 115000 => 1474, iterations 176001
+capped 0 ops 0
+batch 230000 left 2245
+Cut jobs 38778
+pre 1898 coarse 476 kept 0/0 379.73s cuts 115000 => 0, iterations 134766
+capped 0 ops 0
+batch 345000 left 2245
+Cut jobs 24224
+pre 2841 coarse 738 kept 0/0 382.64s cuts 115000 => 0, iterations 140953
+capped 0 ops 0
+batch 460000 left 2245
+Cut jobs 28172
+pre 8601 coarse 2235 kept 0/0 387.47s cuts 115000 => 0, iterations 166652
+capped 0 ops 0
+batch 575000 left 2245
+Cut jobs 38808
+pre 1153 coarse 120 kept 0/0 389.23s cuts 115000 => 0, iterations 130953
+capped 0 ops 0
+batch 690000 left 2245
+Cut jobs 27996
+pre 17657 coarse 1800 kept 0/372 394.47s cuts 115000 => 372, iterations 171834
+capped 0 ops 0
+batch 805000 left 2617
+Cut jobs 12282
+pre 3935 coarse 196 kept 0/9 395.35s cuts 31982 => 9, iterations 46436
+capped 0 ops 0
+batch 920000 left 2626
+  pattern 224 count 2626 ranges [0.5898,0.6211] [0.1445,0.1875](30) [0.6055,0.6250] [0.4062,0.4375](18) [0.3828,0.4688] [0.3750,0.3906](53) slack 2.583 example  (0.59961,0.18555) (0.62305,0.43164) (0.40430,0.37695)
+level 8 parents 242858/571517 cumulative 101117
+395.37s 2174 centers, 1868 states
+active links 554400
+new rows 618
+398.92s transitions
+399.11s edges
+399.14s tested 2376176, left 1032366
+Cut jobs 37074
+pre 11519 coarse 18 kept 0/6 400.92s cuts 115000 => 6, iterations 143220
+capped 0 ops 0
+batch 0 left 6
+Cut jobs 31274
+pre 2132 coarse 359 kept 0/0 403.26s cuts 115000 => 0, iterations 141012
+capped 0 ops 0
+batch 115000 left 6
+Cut jobs 32962
+pre 28198 coarse 12614 kept 420/1808 412.85s cuts 115000 => 2228, iterations 155027
+capped 0 ops 0
+batch 230000 left 2234
+Cut jobs 24948
+pre 67785 coarse 30685 kept 767/12483 431.44s cuts 115000 => 13250, iterations 178181
+capped 0 ops 0
+batch 345000 left 15484
+Cut jobs 26294
+pre 63429 coarse 19934 kept 54/5310 443.16s cuts 115000 => 5364, iterations 177002
+capped 0 ops 0
+batch 460000 left 20848
+Cut jobs 34222
+pre 34803 coarse 6938 kept 10/3195 450.13s cuts 115000 => 3205, iterations 165259
+capped 0 ops 0
+batch 575000 left 24053
+Cut jobs 31832
+pre 10986 coarse 4293 kept 49/24 454.12s cuts 115000 => 73, iterations 155050
+capped 0 ops 0
+batch 690000 left 24126
+Cut jobs 29682
+pre 7570 coarse 2541 kept 0/0 456.96s cuts 115000 => 0, iterations 151363
+capped 0 ops 0
+batch 805000 left 24126
+Cut jobs 32920
+pre 14349 coarse 3154 kept 11/889 463.84s cuts 112366 => 900, iterations 161178
+capped 0 ops 0
+batch 920000 left 25026
+  pattern 224 count 25026 ranges [0.5625,0.6094] [0.1836,0.2500](145) [0.5820,0.6250] [0.3984,0.4414](53) [0.3906,0.4844] [0.3750,0.4141](107) slack 2.935 example  (0.57617,0.22852) (0.61914,0.43945) (0.42773,0.38086)
+level 8 parents 280858/571517 cumulative 126143
+463.88s 2352 centers, 1868 states
+active links 510576
+new rows 296
+465.87s transitions
+466.09s edges
+466.14s tested 2423936, left 1024376
+Cut jobs 28994
+pre 37344 coarse 10539 kept 121/6003 478.62s cuts 115000 => 6124, iterations 191110
+capped 0 ops 0
+batch 0 left 6124
+Cut jobs 28170
+pre 37217 coarse 6806 kept 0/5572 484.20s cuts 115000 => 5572, iterations 176849
+capped 0 ops 0
+batch 115000 left 11696
+Cut jobs 30160
+pre 35988 coarse 5068 kept 0/3466 490.04s cuts 115000 => 3466, iterations 172529
+capped 0 ops 0
+batch 230000 left 15162
+Cut jobs 32778
+pre 35525 coarse 3170 kept 0/2811 494.12s cuts 115000 => 2811, iterations 164663
+capped 0 ops 0
+batch 345000 left 17973
+Cut jobs 31778
+pre 9019 coarse 549 kept 1/331 497.29s cuts 115000 => 332, iterations 143722
+capped 0 ops 0
+batch 460000 left 18305
+Cut jobs 30278
+pre 5789 coarse 1917 kept 16/4 501.62s cuts 115000 => 20, iterations 158473
+capped 0 ops 0
+batch 575000 left 18325
+Cut jobs 38406
+pre 2728 coarse 877 kept 0/0 503.79s cuts 115000 => 0, iterations 146812
+capped 0 ops 0
+batch 690000 left 18325
+Cut jobs 36988
+pre 21237 coarse 3055 kept 0/18 510.45s cuts 115000 => 18, iterations 162239
+capped 0 ops 0
+batch 805000 left 18343
+Cut jobs 28900
+pre 45981 coarse 7028 kept 0/284 520.84s cuts 104376 => 284, iterations 159647
+capped 0 ops 0
+batch 920000 left 18627
+  pattern 224 count 18627 ranges [0.5625,0.6211] [0.1445,0.2500](144) [0.5820,0.6328] [0.3984,0.4414](54) [0.3828,0.5000] [0.3750,0.4141](117) slack 2.846 example  (0.57227,0.22461) (0.61914,0.43945) (0.43945,0.38086)
+level 8 parents 318858/571517 cumulative 144770
+520.87s 3152 centers, 1868 states
+active links 610656
+new rows 1424
+530.16s transitions
+530.42s edges
+530.45s tested 1661520, left 585290
+Cut jobs 36326
+pre 27358 coarse 6043 kept 0/366 538.49s cuts 115000 => 366, iterations 179046
+capped 0 ops 0
+batch 0 left 366
+Cut jobs 29762
+pre 48073 coarse 859 kept 0/285 543.67s cuts 115000 => 285, iterations 169632
+capped 0 ops 0
+batch 115000 left 651
+Cut jobs 35112
+pre 54270 coarse 16506 kept 165/4291 558.79s cuts 115000 => 4456, iterations 182613
+capped 0 ops 0
+batch 230000 left 5107
+Cut jobs 46324
+pre 43192 coarse 7403 kept 3/4090 566.11s cuts 115000 => 4093, iterations 181481
+capped 0 ops 0
+batch 345000 left 9200
+Cut jobs 52114
+pre 43325 coarse 6706 kept 0/3333 572.03s cuts 115000 => 3333, iterations 172834
+capped 0 ops 0
+batch 460000 left 12533
+Cut jobs 6894
+pre 1650 coarse 0 kept 0/0 572.74s cuts 10290 => 0, iterations 17459
+capped 0 ops 0
+batch 575000 left 12533
+  pattern 224 count 12533 ranges [0.5664,0.6602] [0.0000,0.2500](191) [0.6211,0.6484] [0.3906,0.4297](33) [0.3555,0.5000] [0.3477,0.3945](131) slack 2.650 example  (0.57227,0.22852) (0.62695,0.42773) (0.43555,0.37695)
+level 8 parents 345366/571517 cumulative 157303
+572.77s 1970 centers, 1868 states
+active links 569584
+new rows 256
+574.58s transitions
+574.76s edges
+574.80s tested 2402960, left 716826
+Cut jobs 37914
+pre 7678 coarse 2686 kept 0/681 579.94s cuts 115000 => 681, iterations 184090
+capped 0 ops 0
+batch 0 left 681
+Cut jobs 50910
+pre 10749 coarse 1757 kept 0/153 584.14s cuts 115000 => 153, iterations 176690
+capped 0 ops 0
+batch 115000 left 834
+Cut jobs 28164
+pre 26221 coarse 7022 kept 0/667 592.91s cuts 115000 => 667, iterations 209403
+capped 0 ops 0
+batch 230000 left 1501
+Cut jobs 29458
+pre 46888 coarse 6805 kept 0/8 604.40s cuts 115000 => 8, iterations 194386
+capped 0 ops 0
+batch 345000 left 1509
+Cut jobs 37734
+pre 22027 coarse 0 kept 0/0 607.93s cuts 115000 => 0, iterations 190937
+capped 0 ops 0
+batch 460000 left 1509
+Cut jobs 34182
+pre 2548 coarse 137 kept 0/49 608.88s cuts 115000 => 49, iterations 129255
+capped 0 ops 0
+batch 575000 left 1558
+Cut jobs 11302
+pre 140 coarse 35 kept 0/3 609.16s cuts 26826 => 3, iterations 28304
+capped 0 ops 0
+batch 690000 left 1561
+  pattern 224 count 1561 ranges [0.6250,0.6602] [0.0000,0.1250](71) [0.6172,0.6484] [0.4023,0.4336](22) [0.3750,0.4219] [0.3477,0.3789](47) slack 1.454 example  (0.64258,0.06445) (0.62695,0.42383) (0.37695,0.36914)
+level 8 parents 383366/571517 cumulative 158864
+609.18s 1702 centers, 1868 states
+active links 478592
+new rows 676
+613.38s transitions
+613.52s edges
+613.56s tested 2333216, left 967287
+Cut jobs 36928
+pre 0 coarse 0 kept 0/0 615.12s cuts 115000 => 0, iterations 133571
+capped 0 ops 0
+batch 0 left 0
+Cut jobs 27852
+pre 0 coarse 0 kept 0/0 615.93s cuts 115000 => 0, iterations 125121
+capped 0 ops 0
+batch 115000 left 0
+Cut jobs 41766
+pre 2 coarse 0 kept 0/0 616.62s cuts 115000 => 0, iterations 117406
+capped 0 ops 0
+batch 230000 left 0
+Cut jobs 36278
+pre 1841 coarse 494 kept 0/39 617.61s cuts 115000 => 39, iterations 121613
+capped 0 ops 0
+batch 345000 left 39
+Cut jobs 34128
+pre 10195 coarse 3138 kept 0/0 621.25s cuts 115000 => 0, iterations 140121
+capped 0 ops 0
+batch 460000 left 39
+Cut jobs 28348
+pre 72 coarse 0 kept 0/0 622.36s cuts 115000 => 0, iterations 128463
+capped 0 ops 0
+batch 575000 left 39
+Cut jobs 34368
+pre 871 coarse 14 kept 0/0 624.02s cuts 115000 => 0, iterations 133200
+capped 0 ops 0
+batch 690000 left 39
+Cut jobs 37746
+pre 324 coarse 24 kept 0/0 625.09s cuts 115000 => 0, iterations 127377
+capped 0 ops 0
+batch 805000 left 39
+Cut jobs 17674
+pre 73 coarse 8 kept 0/1 625.42s cuts 47287 => 1, iterations 49873
+capped 0 ops 0
+batch 920000 left 40
+  pattern 224 count 40 ranges [0.6328,0.6523] [0.0273,0.0938](14) [0.6172,0.6289] [0.4180,0.4336](8) [0.3750,0.3789] [0.3750,0.3789](1) slack 1.436 example  (0.64258,0.06445) (0.61914,0.43164) (0.37695,0.37695)
+level 8 parents 421366/571517 cumulative 158904
+625.44s 3158 centers, 1868 states
+active links 584480
+new rows 1578
+636.92s transitions
+637.15s edges
+637.19s tested 1754080, left 455173
+Cut jobs 42024
+pre 1330 coarse 385 kept 0/15 638.75s cuts 115000 => 15, iterations 135134
+capped 0 ops 0
+batch 0 left 15
+Cut jobs 41936
+pre 23181 coarse 2119 kept 0/3 643.85s cuts 115000 => 3, iterations 162191
+capped 0 ops 0
+batch 115000 left 18
+Cut jobs 39556
+pre 29929 coarse 2695 kept 0/0 649.06s cuts 115000 => 0, iterations 154045
+capped 0 ops 0
+batch 230000 left 18
+Cut jobs 51582
+pre 11972 coarse 1588 kept 0/133 652.37s cuts 110173 => 133, iterations 146097
+capped 0 ops 0
+batch 345000 left 151
+  pattern 224 count 151 ranges [0.5586,0.6523] [0.0312,0.3086](36) [0.5820,0.6406] [0.4023,0.4375](13) [0.3750,0.5000] [0.3555,0.4141](38) slack 1.551 example  (0.58008,0.25195) (0.62305,0.41602) (0.43164,0.37305)
+level 8 parents 449309/571517 cumulative 159055
+652.42s 2348 centers, 1868 states
+active links 590448
+new rows 908
+659.36s transitions
+659.60s edges
+659.64s tested 2418608, left 806668
+Cut jobs 34372
+pre 7365 coarse 2585 kept 0/14 664.06s cuts 115000 => 14, iterations 161506
+capped 0 ops 0
+batch 0 left 14
+Cut jobs 43868
+pre 49706 coarse 17233 kept 32/8622 674.98s cuts 115000 => 8654, iterations 176170
+capped 0 ops 0
+batch 115000 left 8668
+Cut jobs 40542
+pre 32604 coarse 8561 kept 7/965 680.87s cuts 115000 => 972, iterations 159298
+capped 0 ops 0
+batch 230000 left 9640
+Cut jobs 26494
+pre 44153 coarse 11670 kept 2/7003 690.64s cuts 115000 => 7005, iterations 181698
+capped 0 ops 0
+batch 345000 left 16645
+Cut jobs 37462
+pre 47859 coarse 4735 kept 0/3393 695.40s cuts 115000 => 3393, iterations 173283
+capped 0 ops 0
+batch 460000 left 20038
+Cut jobs 41638
+pre 20911 coarse 3755 kept 1/93 699.83s cuts 115000 => 94, iterations 164317
+capped 0 ops 0
+batch 575000 left 20132
+Cut jobs 43030
+pre 7921 coarse 3037 kept 0/1 702.65s cuts 115000 => 1, iterations 162863
+capped 0 ops 0
+batch 690000 left 20133
+Cut jobs 2556
+pre 128 coarse 0 kept 0/0 702.80s cuts 1668 => 0, iterations 2233
+capped 0 ops 0
+batch 805000 left 20133
+  pattern 224 count 20133 ranges [0.5547,0.5977] [0.2500,0.3086](100) [0.5820,0.6250] [0.3984,0.4414](59) [0.3984,0.5000] [0.3750,0.4141](170) slack 2.647 example  (0.56445,0.25195) (0.61523,0.43945) (0.43945,0.38477)
+level 8 parents 487309/571517 cumulative 179188
+702.83s 2360 centers, 1868 states
+active links 652736
+new rows 1736
+714.64s transitions
+714.96s edges
+714.99s tested 2432000, left 388544
+Cut jobs 41752
+pre 69251 coarse 724 kept 0/503 719.00s cuts 115000 => 503, iterations 145033
+capped 0 ops 0
+batch 0 left 503
+Cut jobs 33658
+pre 89920 coarse 1496 kept 0/438 723.49s cuts 115000 => 438, iterations 144968
+capped 0 ops 0
+batch 115000 left 941
+Cut jobs 43080
+pre 96162 coarse 3724 kept 0/2568 728.81s cuts 115000 => 2568, iterations 129158
+capped 0 ops 0
+batch 230000 left 3509
+Cut jobs 15804
+pre 38142 coarse 192 kept 0/147 730.20s cuts 43544 => 147, iterations 46759
+capped 0 ops 0
+batch 345000 left 3656
+  pattern 224 count 3656 ranges [0.5742,0.6211] [0.1406,0.2500](118) [0.6055,0.6445] [0.3906,0.4258](33) [0.5000,0.5391] [0.3516,0.3906](62) slack 1.481 example  (0.58789,0.23633) (0.62695,0.40820) (0.50195,0.36914)
+level 8 parents 525309/571517 cumulative 182844
+730.23s 3200 centers, 1868 states
+active links 711744
+new rows 1312
+738.90s transitions
+739.28s edges
+739.30s tested 2172032, left 255493
+Cut jobs 46180
+pre 80920 coarse 270 kept 0/198 742.20s cuts 115000 => 198, iterations 135397
+capped 0 ops 0
+batch 0 left 198
+Cut jobs 52540
+pre 40218 coarse 11474 kept 59/6167 751.19s cuts 115000 => 6226, iterations 151220
+capped 0 ops 0
+batch 115000 left 6424
+Cut jobs 11536
+pre 7351 coarse 4366 kept 0/2180 754.46s cuts 25493 => 2180, iterations 36938
+capped 0 ops 0
+batch 230000 left 8604
+  pattern 224 count 8604 ranges [0.5000,0.6016] [0.2031,0.3750](265) [0.5352,0.6328] [0.4023,0.4961](73) [0.5000,0.6602] [0.0000,0.3828](15) slack 2.278 example  (0.51758,0.33398) (0.55664,0.47852) (0.65820,0.00195)
+level 8 parents 559247/571517 cumulative 191448
+754.48s 2176 centers, 1868 states
+active links 358720
+new rows 592
+758.16s transitions
+758.29s edges
+758.30s tested 785280, left 99870
+Cut jobs 53940
+pre 50321 coarse 1994 kept 6/1439 760.77s cuts 99870 => 1445, iterations 111702
+capped 0 ops 0
+  pattern 224 count 1445 ranges [0.5000,0.5938] [0.2500,0.4062](103) [0.5352,0.6250] [0.4062,0.4961](51) [0.5000,0.6602] [0.0000,0.3906](37) slack 1.892 example  (0.52148,0.37695) (0.55664,0.47461) (0.65820,0.00195)
+level 8 parents 571517/571517 cumulative 192893
+completed 224 checkpoint stage 2
+exit 1, expected 1
+checked target224-0-10-8.dat: 19 batches, 35840288 tested, 11469619 after chains, 192893 retained
+SHA-256 24524796e44bb1672a3e5f2ff450833b8e69a364baf4fb1d2c47f2ff08bd0122
+exit 0, expected 0
+Verified stage 2, elapsed 1458.3 seconds
+compile -std=c++17 -pthread -O3 -DCERT224_THREADS=3 -march=native strong224.cpp
+exit 0, expected 0
+Checked argument rejection in strong224
+Beginning stage 3: strong224 same
+0.11s fine 19902, coarse 1868
+40.93s fine costs
+42.32s outer graph 1868 bound 42.1123
+42.37s potential
+42.95s 1940 centers, 1868 states
+active links 113292
+new rows 1940
+56.32s transitions
+56.38s edges
+56.39s tested 90000, left 90000
+Cut jobs 56662
+pre 90000 coarse 89995 kept 0/0 405.56s cuts 90000 => 5339, iterations 136797
+capped 0 ops 0
+  pattern 224 count 5339 ranges [0.5273,0.6094] [0.1719,0.3906](115) [0.5469,0.6445] [0.3867,0.4688](22) [0.3867,0.6602] [-0.0078,0.3750](141) slack 1.788 example  (0.58398,0.23633) (0.62305,0.41602) (0.41992,0.37305)
+level 8 parents 90000/192893 cumulative 5339
+405.62s 1712 centers, 1868 states
+active links 103268
+new rows 782
+410.69s transitions
+410.72s edges
+410.72s tested 90000, left 90000
+Cut jobs 51634
+pre 90000 coarse 90000 kept 0/0 725.39s cuts 90000 => 4721, iterations 125402
+capped 0 ops 0
+  pattern 224 count 4721 ranges [0.5703,0.6094] [0.1875,0.2773](81) [0.6094,0.6406] [0.3906,0.4258](24) [0.3984,0.5039] [0.3555,0.3867](118) slack 1.802 example  (0.58398,0.24414) (0.61914,0.41992) (0.42383,0.37695)
+level 8 parents 180000/192893 cumulative 10060
+725.43s 1052 centers, 1868 states
+active links 32216
+new rows 676
+728.78s transitions
+728.79s edges
+728.79s tested 12893, left 12893
+Cut jobs 16108
+pre 12893 coarse 12893 kept 0/0 753.70s cuts 12893 => 134, iterations 17982
+capped 0 ops 0
+  pattern 224 count 134 ranges [0.5195,0.5391] [0.3086,0.3984](80) [0.5430,0.5625] [0.4570,0.4766](6) [0.6484,0.6602] [0.0000,0.0039](3) slack 0.598 example  (0.52148,0.39648) (0.54492,0.47461) (0.65820,0.00195)
+level 8 parents 192893/192893 cumulative 10194
+completed 224 checkpoint stage 3
+exit 1, expected 1
+checked strong224-0-10-8.dat: 3 batches, 192893 tested, 192893 after chains, 10194 retained
+SHA-256 763c62099b2a5ace75c39488859c4ab4730b37d1c6c5b75bc63142c2a26f1184
+exit 0, expected 0
+Verified stage 3, elapsed 2236.0 seconds
+Beginning stage 4: strong224 split
+0.06s fine 19902, coarse 1868
+39.16s fine costs
+40.84s outer graph 1868 bound 42.1123
+40.91s potential
+41.48s 1764 centers, 1868 states
+active links 120288
+new rows 1764
+53.71s transitions
+53.75s edges
+53.75s tested 163024, left 67848
+Cut jobs 37618
+pre 62689 coarse 26391 kept 0/0 126.60s cuts 67848 => 0, iterations 95295
+capped 0 ops 0
+level 9 parents 10085/10194 cumulative 0
+126.64s 324 centers, 1868 states
+active links 6816
+new rows 144
+127.61s transitions
+127.62s edges
+127.62s tested 3488, left 15
+Cut jobs 62
+pre 0 coarse 0 kept 0/0 127.67s cuts 15 => 0, iterations 15
+capped 0 ops 0
+level 9 parents 10194/10194 cumulative 0
+completed 224 checkpoint stage 4
+exit 0, expected 0
+checked strong224-1-10-9.dat: 2 batches, 166512 tested, 67863 after chains, 0 retained
+SHA-256 af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+exit 0, expected 0
+Verified stage 4, elapsed 2364.1 seconds
+PASS 224 at R <= 221386685/100000000. All four stages checked, final cover empty.
