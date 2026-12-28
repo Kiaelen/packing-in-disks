@@ -4,7 +4,7 @@ The [twelve-square release v1.0.0](https://github.com/Kiaelen/packing-in-disks/r
 
 ## Eleven unit squares
 
-The [research snapshot](eleven-squares/) includes a Lean proof of $R_{11}<2.213866846134$, a [paper on local rigidity and global optimality](eleven-squares/papers/eleven/main.pdf), and companion papers on parallel squares and general packing bounds. The four-stage check excludes the (2,2,4) case. **Global optimality remains conditional** on the (2,3,3) calculation. The snapshot includes the verifier and reproduction instructions.
+The [research snapshot](eleven-squares/) includes a Lean proof of $R_{11}<2.213866846134$, a [paper on local rigidity and global optimality](eleven-squares/papers/eleven/main.pdf), and companion papers on parallel squares and general packing bounds. The four-stage check excludes the (2,2,4) case. The [updated (2,3,3) verifier and proof supplement](eleven-squares/233-supplement/) report an empty frontier. Independent review is pending. Lean covers the upper bound only.
 
 ## Ten unit squares
 

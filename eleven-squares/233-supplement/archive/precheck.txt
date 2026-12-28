@@ -1,0 +1,5 @@
+PASS eight-site window 0 weighted contradiction > 113558183/500000000000
+PASS eight-site window 1 weighted contradiction > 181387131/1000000000000
+PASS eight-site window 2 weighted contradiction > 50014333/500000000000
+PASS side_extended.hpp data and angle enclosures
+PASS excluded shifted windows at R <= 1107/500

@@ -1,0 +1,2490 @@
+0.03s fine 16008, coarse 1868
+3.83s fine costs
+4.20s outer graph 1868 bound 42.1240
+4.22s potential
+4.29s 220 centers, 1868 states
+4.48s transitions
+4.50s edges
+4.51s tested 5324000, left 19070
+Cut jobs 10108
+5.41s cuts 19070 => 9376, iterations 28177
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 118
+level 4 parents 0/0 cumulative 9376
+LEVEL 4 TESTED 5324000 RETAINED 9376
+5.42s 328 centers, 1868 states
+5.69s transitions
+5.70s edges
+5.71s tested 557680, left 70253
+Cut jobs 25453
+7.94s cuts 70253 => 28469, iterations 113143
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 801
+level 5 parents 9376/9376 cumulative 28469
+LEVEL 5 TESTED 557680 RETAINED 28469
+7.98s 1060 centers, 1868 states
+8.82s transitions
+8.85s edges
+8.87s tested 1541728, left 395539
+Cut jobs 27339
+13.23s cuts 72000 => 16157, iterations 114522
+Extra 0
+Closed 18 direct, 0 reflected
+round limit 114
+batch 0 left 16157
+Cut jobs 29501
+17.37s cuts 72000 => 15020, iterations 116009
+Extra 0
+Closed 45 direct, 0 reflected
+round limit 52
+batch 72000 left 31177
+Cut jobs 31785
+21.43s cuts 72000 => 11344, iterations 123607
+Extra 0
+Closed 140 direct, 0 reflected
+round limit 18
+batch 144000 left 42521
+Cut jobs 34620
+25.56s cuts 72000 => 17189, iterations 115780
+Extra 0
+Closed 0 direct, 11 reflected
+round limit 9
+batch 216000 left 59710
+Cut jobs 28792
+28.52s cuts 72000 => 8146, iterations 117195
+Extra 0
+Closed 0 direct, 2 reflected
+round limit 17
+batch 288000 left 67856
+Cut jobs 15128
+29.47s cuts 35539 => 4951, iterations 52848
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 10
+batch 360000 left 72807
+level 6 parents 28469/28469 cumulative 72807
+LEVEL 6 TESTED 1541728 RETAINED 72807
+29.52s 2514 centers, 1868 states
+31.52s transitions
+31.60s edges
+31.65s tested 3955952, left 1455649
+Cut jobs 28980
+33.43s cuts 72000 => 12413, iterations 106698
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 1
+batch 0 left 12413
+Cut jobs 26164
+35.95s cuts 72000 => 13795, iterations 111754
+Extra 0
+Closed 105 direct, 0 reflected
+round limit 0
+batch 72000 left 26208
+Cut jobs 23994
+39.14s cuts 72000 => 12341, iterations 112513
+Extra 0
+Closed 466 direct, 0 reflected
+round limit 40
+batch 144000 left 38549
+Cut jobs 28640
+41.34s cuts 72000 => 7554, iterations 108705
+Extra 0
+Closed 201 direct, 0 reflected
+round limit 6
+batch 216000 left 46103
+Cut jobs 21842
+44.32s cuts 72000 => 9663, iterations 113248
+Extra 0
+Closed 606 direct, 0 reflected
+round limit 62
+batch 288000 left 55766
+Cut jobs 27625
+45.59s cuts 72000 => 5743, iterations 105918
+Extra 0
+Closed 17 direct, 0 reflected
+round limit 0
+batch 360000 left 61509
+Cut jobs 38354
+48.61s cuts 72000 => 16027, iterations 104435
+Extra 0
+Closed 351 direct, 0 reflected
+round limit 34
+batch 432000 left 77536
+Cut jobs 30084
+52.40s cuts 72000 => 24181, iterations 115792
+Extra 0
+Closed 696 direct, 0 reflected
+round limit 83
+batch 504000 left 101717
+Cut jobs 38802
+55.43s cuts 72000 => 19132, iterations 107150
+Extra 0
+Closed 2187 direct, 0 reflected
+round limit 36
+batch 576000 left 120849
+Cut jobs 24358
+57.34s cuts 72000 => 870, iterations 128037
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 648000 left 121719
+Cut jobs 27500
+60.09s cuts 72000 => 10152, iterations 116447
+Extra 0
+Closed 115 direct, 506 reflected
+round limit 0
+batch 720000 left 131871
+Cut jobs 23368
+64.43s cuts 72000 => 6666, iterations 132441
+Extra 0
+Closed 0 direct, 189 reflected
+round limit 6
+batch 792000 left 138537
+Cut jobs 30854
+66.29s cuts 72000 => 14873, iterations 109172
+Extra 0
+Closed 0 direct, 205 reflected
+round limit 1
+batch 864000 left 153410
+Cut jobs 33478
+67.28s cuts 72000 => 12145, iterations 94760
+Extra 0
+Closed 7 direct, 0 reflected
+round limit 0
+batch 936000 left 165555
+Cut jobs 22096
+68.51s cuts 72000 => 5918, iterations 99566
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 1008000 left 171473
+Cut jobs 28034
+69.33s cuts 72000 => 3986, iterations 94018
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 1
+batch 1080000 left 175459
+Cut jobs 23190
+72.17s cuts 72000 => 8074, iterations 130039
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 1
+batch 1152000 left 183533
+Cut jobs 25724
+74.10s cuts 72000 => 3001, iterations 120737
+Extra 0
+Closed 0 direct, 76 reflected
+round limit 0
+batch 1224000 left 186534
+Cut jobs 28522
+75.20s cuts 72000 => 6019, iterations 97653
+Extra 0
+Closed 0 direct, 121 reflected
+round limit 6
+batch 1296000 left 192553
+Cut jobs 25064
+75.80s cuts 72000 => 1966, iterations 93200
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 2
+batch 1368000 left 194519
+Cut jobs 7282
+75.93s cuts 15649 => 742, iterations 18128
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 1440000 left 195261
+level 7 parents 72807/72807 cumulative 195261
+LEVEL 7 TESTED 3955952 RETAINED 195261
+75.99s 5404 centers, 1868 states
+80.20s transitions
+80.46s edges
+80.60s tested 10037760, left 4594262
+Cut jobs 29552
+81.85s cuts 72000 => 7108, iterations 110269
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 0 left 7108
+Cut jobs 23908
+83.33s cuts 72000 => 4008, iterations 115345
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 72000 left 11116
+Cut jobs 28496
+84.39s cuts 72000 => 4953, iterations 111821
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 144000 left 16069
+Cut jobs 27280
+85.90s cuts 72000 => 2729, iterations 118168
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 216000 left 18798
+Cut jobs 21488
+87.23s cuts 72000 => 1225, iterations 112616
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 288000 left 20023
+Cut jobs 28650
+88.43s cuts 72000 => 4334, iterations 113064
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 360000 left 24357
+Cut jobs 27452
+89.86s cuts 72000 => 5625, iterations 116578
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 432000 left 29982
+Cut jobs 30684
+91.91s cuts 72000 => 6654, iterations 119905
+Extra 0
+Closed 456 direct, 0 reflected
+round limit 10
+batch 504000 left 36636
+Cut jobs 30328
+92.98s cuts 72000 => 1686, iterations 102399
+Extra 0
+Closed 1246 direct, 0 reflected
+round limit 66
+batch 576000 left 38322
+Cut jobs 23628
+98.35s cuts 72000 => 16397, iterations 128067
+Extra 0
+Closed 4516 direct, 0 reflected
+round limit 17
+batch 648000 left 54719
+Cut jobs 22836
+102.27s cuts 72000 => 13058, iterations 121887
+Extra 0
+Closed 8880 direct, 0 reflected
+round limit 104
+batch 720000 left 67777
+Cut jobs 25872
+104.52s cuts 72000 => 4448, iterations 110358
+Extra 0
+Closed 2000 direct, 0 reflected
+round limit 0
+batch 792000 left 72225
+Cut jobs 15128
+107.15s cuts 72000 => 3974, iterations 116302
+Extra 0
+Closed 624 direct, 0 reflected
+round limit 0
+batch 864000 left 76199
+Cut jobs 38630
+108.89s cuts 72000 => 7595, iterations 105912
+Extra 0
+Closed 2259 direct, 0 reflected
+round limit 63
+batch 936000 left 83794
+Cut jobs 30076
+109.36s cuts 72000 => 0, iterations 92159
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 1008000 left 83794
+Cut jobs 25214
+113.43s cuts 72000 => 10398, iterations 121167
+Extra 0
+Closed 3256 direct, 0 reflected
+round limit 18
+batch 1080000 left 94192
+Cut jobs 25076
+117.78s cuts 72000 => 10704, iterations 131573
+Extra 0
+Closed 9288 direct, 0 reflected
+round limit 74
+batch 1152000 left 104896
+Cut jobs 23452
+120.57s cuts 72000 => 8903, iterations 115433
+Extra 21
+Closed 7122 direct, 0 reflected
+round limit 40
+batch 1224000 left 113799
+Cut jobs 28746
+122.47s cuts 72000 => 1323, iterations 106908
+Extra 0
+Closed 1647 direct, 0 reflected
+round limit 0
+batch 1296000 left 115122
+Cut jobs 16644
+124.53s cuts 72000 => 4322, iterations 113548
+Extra 0
+Closed 953 direct, 0 reflected
+round limit 0
+batch 1368000 left 119444
+Cut jobs 16044
+126.59s cuts 72000 => 1400, iterations 115944
+Extra 0
+Closed 591 direct, 0 reflected
+round limit 0
+batch 1440000 left 120844
+Cut jobs 33096
+127.16s cuts 72000 => 1250, iterations 98264
+Extra 0
+Closed 261 direct, 0 reflected
+round limit 0
+batch 1512000 left 122094
+Cut jobs 27090
+128.31s cuts 72000 => 800, iterations 114685
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 1584000 left 122894
+Cut jobs 38754
+129.07s cuts 72000 => 2094, iterations 98796
+Extra 0
+Closed 482 direct, 0 reflected
+round limit 0
+batch 1656000 left 124988
+Cut jobs 43104
+131.55s cuts 72000 => 35147, iterations 114202
+Extra 0
+Closed 2685 direct, 0 reflected
+round limit 5
+batch 1728000 left 160135
+Cut jobs 43342
+135.87s cuts 72000 => 30660, iterations 113722
+Extra 0
+Closed 5224 direct, 0 reflected
+round limit 47
+batch 1800000 left 190795
+Cut jobs 30740
+140.49s cuts 72000 => 32751, iterations 118644
+Extra 0
+Closed 8865 direct, 0 reflected
+round limit 39
+batch 1872000 left 223546
+Cut jobs 28518
+142.93s cuts 72000 => 24027, iterations 115933
+Extra 0
+Closed 9920 direct, 0 reflected
+round limit 4
+batch 1944000 left 247573
+Cut jobs 30106
+144.80s cuts 72000 => 24063, iterations 114838
+Extra 2
+Closed 10209 direct, 0 reflected
+round limit 29
+batch 2016000 left 271636
+Cut jobs 29544
+147.34s cuts 72000 => 17559, iterations 114776
+Extra 0
+Closed 5023 direct, 0 reflected
+round limit 37
+batch 2088000 left 289195
+Cut jobs 27074
+149.13s cuts 72000 => 7556, iterations 115463
+Extra 0
+Closed 2388 direct, 0 reflected
+round limit 19
+batch 2160000 left 296751
+Cut jobs 38758
+150.45s cuts 72000 => 6189, iterations 107774
+Extra 1
+Closed 589 direct, 0 reflected
+round limit 12
+batch 2232000 left 302940
+Cut jobs 35414
+153.98s cuts 72000 => 22424, iterations 123608
+Extra 11
+Closed 7109 direct, 0 reflected
+round limit 13
+batch 2304000 left 325364
+Cut jobs 32452
+156.70s cuts 72000 => 25204, iterations 127984
+Extra 2
+Closed 11937 direct, 0 reflected
+round limit 60
+batch 2376000 left 350568
+Cut jobs 38826
+160.42s cuts 72000 => 24944, iterations 114583
+Extra 0
+Closed 9062 direct, 0 reflected
+round limit 33
+batch 2448000 left 375512
+Cut jobs 44280
+162.11s cuts 72000 => 15361, iterations 105739
+Extra 0
+Closed 15367 direct, 0 reflected
+round limit 16
+batch 2520000 left 390873
+Cut jobs 38590
+163.64s cuts 72000 => 5000, iterations 108735
+Extra 0
+Closed 5695 direct, 0 reflected
+round limit 12
+batch 2592000 left 395873
+Cut jobs 39498
+166.32s cuts 72000 => 3644, iterations 127030
+Extra 0
+Closed 70 direct, 2233 reflected
+round limit 0
+batch 2664000 left 399517
+Cut jobs 15846
+170.29s cuts 72000 => 14424, iterations 127625
+Extra 0
+Closed 0 direct, 10704 reflected
+round limit 0
+batch 2736000 left 413941
+Cut jobs 27816
+172.94s cuts 72000 => 8625, iterations 121986
+Extra 0
+Closed 0 direct, 8313 reflected
+round limit 0
+batch 2808000 left 422566
+Cut jobs 29632
+175.54s cuts 72000 => 776, iterations 130384
+Extra 0
+Closed 0 direct, 1067 reflected
+round limit 0
+batch 2880000 left 423342
+Cut jobs 21242
+178.71s cuts 72000 => 0, iterations 142344
+Extra 0
+Closed 0 direct, 7 reflected
+round limit 0
+batch 2952000 left 423342
+Cut jobs 25670
+184.00s cuts 72000 => 2329, iterations 136956
+Extra 0
+Closed 0 direct, 3094 reflected
+round limit 0
+batch 3024000 left 425671
+Cut jobs 19968
+189.78s cuts 72000 => 1907, iterations 142455
+Extra 0
+Closed 0 direct, 4981 reflected
+round limit 0
+batch 3096000 left 427578
+Cut jobs 24596
+192.25s cuts 72000 => 1104, iterations 119391
+Extra 0
+Closed 0 direct, 2355 reflected
+round limit 0
+batch 3168000 left 428682
+Cut jobs 25722
+192.56s cuts 72000 => 1264, iterations 94380
+Extra 0
+Closed 49 direct, 0 reflected
+round limit 0
+batch 3240000 left 429946
+Cut jobs 27838
+193.04s cuts 72000 => 2500, iterations 101398
+Extra 0
+Closed 303 direct, 0 reflected
+round limit 0
+batch 3312000 left 432446
+Cut jobs 27414
+193.67s cuts 72000 => 5552, iterations 99051
+Extra 2
+Closed 268 direct, 0 reflected
+round limit 0
+batch 3384000 left 437998
+Cut jobs 31836
+194.10s cuts 72000 => 2066, iterations 91378
+Extra 0
+Closed 346 direct, 0 reflected
+round limit 0
+batch 3456000 left 440064
+Cut jobs 30688
+195.01s cuts 72000 => 3603, iterations 103880
+Extra 31
+Closed 1085 direct, 0 reflected
+round limit 0
+batch 3528000 left 443667
+Cut jobs 28288
+196.07s cuts 72000 => 2854, iterations 102778
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 3600000 left 446521
+Cut jobs 18328
+198.18s cuts 72000 => 5101, iterations 120957
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 3672000 left 451622
+Cut jobs 24880
+199.45s cuts 72000 => 1915, iterations 110695
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 3744000 left 453537
+Cut jobs 25442
+201.00s cuts 72000 => 688, iterations 116745
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 3816000 left 454225
+Cut jobs 33614
+201.53s cuts 72000 => 186, iterations 99724
+Extra 0
+Closed 0 direct, 17 reflected
+round limit 0
+batch 3888000 left 454411
+Cut jobs 25750
+203.82s cuts 72000 => 1897, iterations 123202
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 3960000 left 456308
+Cut jobs 29914
+206.75s cuts 72000 => 1575, iterations 137120
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 4032000 left 457883
+Cut jobs 17634
+208.83s cuts 72000 => 33, iterations 131291
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 4104000 left 457916
+Cut jobs 31204
+211.65s cuts 72000 => 1156, iterations 137200
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 4176000 left 459072
+Cut jobs 36608
+214.32s cuts 72000 => 1355, iterations 129742
+Extra 0
+Closed 0 direct, 2758 reflected
+round limit 0
+batch 4248000 left 460427
+Cut jobs 26168
+215.77s cuts 72000 => 3685, iterations 114090
+Extra 0
+Closed 0 direct, 7147 reflected
+round limit 0
+batch 4320000 left 464112
+Cut jobs 24646
+216.68s cuts 72000 => 2595, iterations 97368
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 4392000 left 466707
+Cut jobs 30076
+217.71s cuts 72000 => 743, iterations 103787
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 4464000 left 467450
+Cut jobs 30416
+218.03s cuts 58262 => 0, iterations 71727
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 4536000 left 467450
+level 8 parents 195261/195261 cumulative 467450
+LEVEL 8 TESTED 10037760 RETAINED 467450
+218.13s 4110 centers, 1868 states
+221.41s transitions
+221.52s edges
+221.57s tested 3790368, left 1761134
+Cut jobs 29654
+222.73s cuts 72000 => 0, iterations 124350
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 29400
+224.06s cuts 72000 => 0, iterations 130018
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 72000 left 0
+Cut jobs 24576
+225.90s cuts 72000 => 0, iterations 128955
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 144000 left 0
+Cut jobs 30102
+226.78s cuts 72000 => 0, iterations 118821
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 216000 left 0
+Cut jobs 32912
+227.90s cuts 72000 => 0, iterations 126319
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 288000 left 0
+Cut jobs 32180
+229.49s cuts 72000 => 0, iterations 132281
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 360000 left 0
+Cut jobs 37254
+230.62s cuts 72000 => 0, iterations 122009
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 432000 left 0
+Cut jobs 28870
+231.87s cuts 72000 => 0, iterations 132654
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 504000 left 0
+Cut jobs 28934
+233.12s cuts 72000 => 0, iterations 133281
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 576000 left 0
+Cut jobs 37460
+234.24s cuts 72000 => 0, iterations 125463
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 648000 left 0
+Cut jobs 37952
+238.35s cuts 72000 => 69, iterations 130397
+Extra 9
+Closed 6585 direct, 0 reflected
+round limit 0
+batch 720000 left 69
+Cut jobs 33340
+244.46s cuts 72000 => 64, iterations 115717
+Extra 0
+Closed 21979 direct, 0 reflected
+round limit 0
+batch 792000 left 133
+Cut jobs 20700
+251.48s cuts 72000 => 24, iterations 122231
+Extra 2
+Closed 24556 direct, 0 reflected
+round limit 0
+batch 864000 left 157
+Cut jobs 19696
+256.43s cuts 72000 => 110, iterations 121165
+Extra 13
+Closed 23717 direct, 0 reflected
+round limit 0
+batch 936000 left 267
+Cut jobs 29182
+261.33s cuts 72000 => 212, iterations 121518
+Extra 20
+Closed 15323 direct, 0 reflected
+round limit 0
+batch 1008000 left 479
+Cut jobs 17470
+269.71s cuts 72000 => 0, iterations 139066
+Extra 0
+Closed 19523 direct, 0 reflected
+round limit 0
+batch 1080000 left 479
+Cut jobs 18852
+276.29s cuts 72000 => 4, iterations 133511
+Extra 0
+Closed 26440 direct, 0 reflected
+round limit 0
+batch 1152000 left 483
+Cut jobs 20570
+281.23s cuts 72000 => 0, iterations 123848
+Extra 0
+Closed 20487 direct, 0 reflected
+round limit 0
+batch 1224000 left 483
+Cut jobs 18000
+289.21s cuts 72000 => 0, iterations 141642
+Extra 0
+Closed 20606 direct, 0 reflected
+round limit 0
+batch 1296000 left 483
+Cut jobs 19328
+296.01s cuts 72000 => 0, iterations 134977
+Extra 0
+Closed 25050 direct, 0 reflected
+round limit 0
+batch 1368000 left 483
+Cut jobs 21624
+301.38s cuts 72000 => 0, iterations 120526
+Extra 0
+Closed 25498 direct, 0 reflected
+round limit 0
+batch 1440000 left 483
+Cut jobs 17700
+304.77s cuts 72000 => 18, iterations 112116
+Extra 6
+Closed 22118 direct, 0 reflected
+round limit 0
+batch 1512000 left 501
+Cut jobs 21206
+306.85s cuts 72000 => 0, iterations 104206
+Extra 0
+Closed 21883 direct, 0 reflected
+round limit 0
+batch 1584000 left 501
+Cut jobs 18260
+309.35s cuts 72000 => 0, iterations 107156
+Extra 0
+Closed 19921 direct, 0 reflected
+round limit 0
+batch 1656000 left 501
+Cut jobs 11616
+310.53s cuts 33134 => 0, iterations 51070
+Extra 0
+Closed 12735 direct, 0 reflected
+round limit 0
+batch 1728000 left 501
+level 9 parents 60000/467450 cumulative 501
+310.57s 2890 centers, 1868 states
+313.00s transitions
+313.09s edges
+313.15s tested 3815568, left 2191805
+Cut jobs 23308
+316.14s cuts 72000 => 11, iterations 116340
+Extra 0
+Closed 17276 direct, 0 reflected
+round limit 0
+batch 0 left 11
+Cut jobs 21194
+321.74s cuts 72000 => 152, iterations 131472
+Extra 0
+Closed 16910 direct, 0 reflected
+round limit 0
+batch 72000 left 163
+Cut jobs 36964
+328.52s cuts 72000 => 0, iterations 132756
+Extra 0
+Closed 40285 direct, 0 reflected
+round limit 0
+batch 144000 left 163
+Cut jobs 30984
+329.75s cuts 72000 => 64, iterations 98149
+Extra 32
+Closed 14786 direct, 0 reflected
+round limit 0
+batch 216000 left 227
+Cut jobs 22938
+330.93s cuts 72000 => 20, iterations 107770
+Extra 0
+Closed 329 direct, 0 reflected
+round limit 0
+batch 288000 left 247
+Cut jobs 22520
+332.27s cuts 72000 => 0, iterations 113132
+Extra 0
+Closed 198 direct, 0 reflected
+round limit 0
+batch 360000 left 247
+Cut jobs 27070
+332.92s cuts 72000 => 0, iterations 97490
+Extra 0
+Closed 350 direct, 0 reflected
+round limit 0
+batch 432000 left 247
+Cut jobs 27520
+333.91s cuts 72000 => 0, iterations 105126
+Extra 0
+Closed 173 direct, 0 reflected
+round limit 0
+batch 504000 left 247
+Cut jobs 31580
+335.25s cuts 72000 => 80, iterations 101675
+Extra 0
+Closed 2626 direct, 0 reflected
+round limit 0
+batch 576000 left 327
+Cut jobs 31390
+340.11s cuts 72000 => 71, iterations 117904
+Extra 0
+Closed 26644 direct, 0 reflected
+round limit 0
+batch 648000 left 398
+Cut jobs 25882
+344.71s cuts 72000 => 0, iterations 126354
+Extra 0
+Closed 9495 direct, 0 reflected
+round limit 0
+batch 720000 left 398
+Cut jobs 16656
+352.68s cuts 72000 => 0, iterations 141456
+Extra 0
+Closed 27321 direct, 0 reflected
+round limit 0
+batch 792000 left 398
+Cut jobs 14920
+357.24s cuts 72000 => 0, iterations 128923
+Extra 0
+Closed 28174 direct, 0 reflected
+round limit 0
+batch 864000 left 398
+Cut jobs 23582
+362.62s cuts 72000 => 0, iterations 130480
+Extra 0
+Closed 16626 direct, 0 reflected
+round limit 0
+batch 936000 left 398
+Cut jobs 20832
+369.02s cuts 72000 => 0, iterations 135651
+Extra 0
+Closed 29567 direct, 0 reflected
+round limit 0
+batch 1008000 left 398
+Cut jobs 21416
+372.19s cuts 72000 => 0, iterations 117980
+Extra 0
+Closed 26450 direct, 0 reflected
+round limit 0
+batch 1080000 left 398
+Cut jobs 16702
+374.72s cuts 72000 => 0, iterations 114041
+Extra 0
+Closed 25443 direct, 0 reflected
+round limit 0
+batch 1152000 left 398
+Cut jobs 24068
+375.47s cuts 72000 => 0, iterations 96494
+Extra 0
+Closed 17009 direct, 0 reflected
+round limit 0
+batch 1224000 left 398
+Cut jobs 18120
+377.34s cuts 72000 => 0, iterations 114961
+Extra 0
+Closed 27878 direct, 0 reflected
+round limit 0
+batch 1296000 left 398
+Cut jobs 23588
+379.98s cuts 72000 => 8, iterations 115961
+Extra 0
+Closed 18653 direct, 0 reflected
+round limit 0
+batch 1368000 left 406
+Cut jobs 21198
+384.21s cuts 72000 => 136, iterations 129847
+Extra 0
+Closed 22027 direct, 0 reflected
+round limit 0
+batch 1440000 left 542
+Cut jobs 40932
+389.52s cuts 72000 => 62, iterations 132854
+Extra 15
+Closed 38395 direct, 0 reflected
+round limit 0
+batch 1512000 left 604
+Cut jobs 21802
+395.10s cuts 72000 => 0, iterations 133346
+Extra 0
+Closed 22483 direct, 0 reflected
+round limit 0
+batch 1584000 left 604
+Cut jobs 21994
+397.87s cuts 72000 => 0, iterations 123169
+Extra 0
+Closed 21997 direct, 0 reflected
+round limit 0
+batch 1656000 left 604
+Cut jobs 25624
+399.17s cuts 72000 => 0, iterations 109993
+Extra 0
+Closed 19639 direct, 0 reflected
+round limit 0
+batch 1728000 left 604
+Cut jobs 27184
+400.23s cuts 72000 => 8, iterations 104353
+Extra 0
+Closed 14566 direct, 0 reflected
+round limit 0
+batch 1800000 left 612
+Cut jobs 32550
+402.46s cuts 72000 => 134, iterations 115602
+Extra 0
+Closed 19478 direct, 0 reflected
+round limit 0
+batch 1872000 left 746
+Cut jobs 27776
+403.23s cuts 72000 => 0, iterations 101509
+Extra 0
+Closed 4810 direct, 0 reflected
+round limit 0
+batch 1944000 left 746
+Cut jobs 27014
+403.61s cuts 72000 => 0, iterations 93549
+Extra 0
+Closed 883 direct, 0 reflected
+round limit 0
+batch 2016000 left 746
+Cut jobs 25556
+404.43s cuts 72000 => 80, iterations 105045
+Extra 0
+Closed 1617 direct, 0 reflected
+round limit 0
+batch 2088000 left 826
+Cut jobs 14920
+404.68s cuts 31805 => 0, iterations 43392
+Extra 0
+Closed 346 direct, 0 reflected
+round limit 0
+batch 2160000 left 826
+level 9 parents 120000/467450 cumulative 1327
+404.72s 4654 centers, 1868 states
+408.07s transitions
+408.15s edges
+408.18s tested 2037952, left 1056344
+Cut jobs 34234
+408.66s cuts 72000 => 78, iterations 98093
+Extra 0
+Closed 1678 direct, 0 reflected
+round limit 0
+batch 0 left 78
+Cut jobs 41264
+415.80s cuts 72000 => 7524, iterations 108917
+Extra 35
+Closed 9582 direct, 0 reflected
+round limit 4
+batch 72000 left 7602
+Cut jobs 35424
+428.31s cuts 72000 => 14603, iterations 111154
+Extra 174
+Closed 22316 direct, 0 reflected
+round limit 0
+batch 144000 left 22205
+Cut jobs 37672
+433.34s cuts 72000 => 4015, iterations 119472
+Extra 122
+Closed 13424 direct, 0 reflected
+round limit 1
+batch 216000 left 26220
+Cut jobs 28628
+439.55s cuts 72000 => 5496, iterations 111919
+Extra 184
+Closed 18927 direct, 0 reflected
+round limit 1
+batch 288000 left 31716
+Cut jobs 37336
+445.97s cuts 72000 => 5115, iterations 104258
+Extra 50
+Closed 19505 direct, 0 reflected
+round limit 0
+batch 360000 left 36831
+Cut jobs 46864
+449.28s cuts 72000 => 3171, iterations 115491
+Extra 71
+Closed 7837 direct, 0 reflected
+round limit 12
+batch 432000 left 40002
+Cut jobs 41174
+454.19s cuts 72000 => 5234, iterations 125941
+Extra 234
+Closed 15945 direct, 0 reflected
+round limit 0
+batch 504000 left 45236
+Cut jobs 35180
+458.75s cuts 72000 => 5851, iterations 126742
+Extra 240
+Closed 17146 direct, 0 reflected
+round limit 0
+batch 576000 left 51087
+Cut jobs 39304
+463.77s cuts 72000 => 6757, iterations 117356
+Extra 263
+Closed 25720 direct, 0 reflected
+round limit 0
+batch 648000 left 57844
+Cut jobs 41000
+469.06s cuts 72000 => 2403, iterations 114536
+Extra 219
+Closed 17292 direct, 0 reflected
+round limit 0
+batch 720000 left 60247
+Cut jobs 37746
+481.21s cuts 72000 => 199, iterations 101755
+Extra 1388
+Closed 29092 direct, 0 reflected
+round limit 1
+batch 792000 left 60446
+Cut jobs 38560
+497.53s cuts 72000 => 44, iterations 122623
+Extra 1327
+Closed 38025 direct, 0 reflected
+round limit 0
+batch 864000 left 60490
+Cut jobs 29014
+511.14s cuts 72000 => 27, iterations 127629
+Extra 1751
+Closed 46710 direct, 0 reflected
+round limit 0
+batch 936000 left 60517
+Cut jobs 23316
+521.25s cuts 48344 => 4, iterations 87423
+Extra 1005
+Closed 33896 direct, 0 reflected
+round limit 0
+batch 1008000 left 60521
+level 9 parents 180000/467450 cumulative 61848
+521.29s 2076 centers, 1868 states
+522.79s transitions
+522.83s edges
+522.86s tested 1920000, left 1349358
+Cut jobs 41688
+541.24s cuts 72000 => 327, iterations 121668
+Extra 3295
+Closed 38895 direct, 0 reflected
+round limit 6
+batch 0 left 327
+Cut jobs 30706
+551.25s cuts 72000 => 4, iterations 124016
+Extra 608
+Closed 44850 direct, 0 reflected
+round limit 0
+batch 72000 left 331
+Cut jobs 36348
+566.36s cuts 72000 => 56, iterations 130641
+Extra 1711
+Closed 44365 direct, 0 reflected
+round limit 0
+batch 144000 left 387
+Cut jobs 25278
+573.21s cuts 72000 => 1, iterations 108468
+Extra 34
+Closed 24948 direct, 0 reflected
+round limit 0
+batch 216000 left 388
+Cut jobs 47574
+583.51s cuts 72000 => 25, iterations 121721
+Extra 383
+Closed 37065 direct, 0 reflected
+round limit 0
+batch 288000 left 413
+Cut jobs 31112
+596.52s cuts 72000 => 0, iterations 121363
+Extra 860
+Closed 39007 direct, 0 reflected
+round limit 0
+batch 360000 left 413
+Cut jobs 32892
+604.77s cuts 72000 => 0, iterations 131884
+Extra 180
+Closed 46468 direct, 0 reflected
+round limit 0
+batch 432000 left 413
+Cut jobs 44002
+617.50s cuts 72000 => 5, iterations 125373
+Extra 591
+Closed 44882 direct, 0 reflected
+round limit 0
+batch 504000 left 418
+Cut jobs 30506
+625.45s cuts 72000 => 1, iterations 117678
+Extra 86
+Closed 46661 direct, 0 reflected
+round limit 0
+batch 576000 left 419
+Cut jobs 37550
+637.62s cuts 72000 => 493, iterations 120769
+Extra 467
+Closed 47196 direct, 0 reflected
+round limit 6
+batch 648000 left 912
+Cut jobs 33436
+644.74s cuts 72000 => 507, iterations 110783
+Extra 1199
+Closed 36427 direct, 0 reflected
+round limit 0
+batch 720000 left 1419
+Cut jobs 34220
+654.57s cuts 72000 => 692, iterations 101060
+Extra 1832
+Closed 45417 direct, 0 reflected
+round limit 0
+batch 792000 left 2111
+Cut jobs 30880
+659.89s cuts 72000 => 186, iterations 118481
+Extra 223
+Closed 36894 direct, 0 reflected
+round limit 0
+batch 864000 left 2297
+Cut jobs 29364
+667.60s cuts 72000 => 30, iterations 132909
+Extra 552
+Closed 45750 direct, 0 reflected
+round limit 0
+batch 936000 left 2327
+Cut jobs 35938
+668.48s cuts 72000 => 94, iterations 123615
+Extra 1
+Closed 11132 direct, 0 reflected
+round limit 0
+batch 1008000 left 2421
+Cut jobs 32908
+675.45s cuts 72000 => 770, iterations 106346
+Extra 617
+Closed 35997 direct, 0 reflected
+round limit 0
+batch 1080000 left 3191
+Cut jobs 30704
+685.01s cuts 72000 => 301, iterations 119877
+Extra 686
+Closed 41884 direct, 0 reflected
+round limit 0
+batch 1152000 left 3492
+Cut jobs 35078
+687.62s cuts 72000 => 429, iterations 115367
+Extra 37
+Closed 24081 direct, 0 reflected
+round limit 0
+batch 1224000 left 3921
+Cut jobs 30656
+692.69s cuts 53358 => 251, iterations 79580
+Extra 746
+Closed 27796 direct, 0 reflected
+round limit 0
+batch 1296000 left 4172
+level 9 parents 240000/467450 cumulative 66020
+692.73s 4418 centers, 1868 states
+696.00s transitions
+696.06s edges
+696.09s tested 1917504, left 1208466
+Cut jobs 38148
+703.61s cuts 72000 => 582, iterations 105071
+Extra 1007
+Closed 52187 direct, 0 reflected
+round limit 0
+batch 0 left 582
+Cut jobs 32986
+706.84s cuts 72000 => 7, iterations 119063
+Extra 29
+Closed 37911 direct, 0 reflected
+round limit 0
+batch 72000 left 589
+Cut jobs 37630
+712.62s cuts 72000 => 27, iterations 125871
+Extra 210
+Closed 45600 direct, 0 reflected
+round limit 0
+batch 144000 left 616
+Cut jobs 32408
+718.09s cuts 72000 => 88, iterations 109360
+Extra 141
+Closed 44850 direct, 0 reflected
+round limit 0
+batch 216000 left 704
+Cut jobs 36832
+722.98s cuts 72000 => 20, iterations 117210
+Extra 59
+Closed 43576 direct, 0 reflected
+round limit 0
+batch 288000 left 724
+Cut jobs 32674
+725.58s cuts 72000 => 15, iterations 112047
+Extra 63
+Closed 28528 direct, 0 reflected
+round limit 0
+batch 360000 left 739
+Cut jobs 43638
+728.97s cuts 72000 => 28, iterations 113268
+Extra 277
+Closed 31155 direct, 0 reflected
+round limit 0
+batch 432000 left 767
+Cut jobs 40426
+732.77s cuts 72000 => 143, iterations 109682
+Extra 466
+Closed 32837 direct, 0 reflected
+round limit 0
+batch 504000 left 910
+Cut jobs 33664
+739.31s cuts 72000 => 303, iterations 101972
+Extra 671
+Closed 40160 direct, 0 reflected
+round limit 0
+batch 576000 left 1213
+Cut jobs 40794
+742.88s cuts 72000 => 387, iterations 97956
+Extra 620
+Closed 31195 direct, 0 reflected
+round limit 0
+batch 648000 left 1600
+Cut jobs 35438
+746.68s cuts 72000 => 9, iterations 105653
+Extra 151
+Closed 28363 direct, 0 reflected
+round limit 0
+batch 720000 left 1609
+Cut jobs 22278
+750.76s cuts 72000 => 6, iterations 127586
+Extra 2
+Closed 20551 direct, 0 reflected
+round limit 1
+batch 792000 left 1615
+Cut jobs 28964
+754.07s cuts 72000 => 13, iterations 123459
+Extra 1
+Closed 20766 direct, 0 reflected
+round limit 1
+batch 864000 left 1628
+Cut jobs 25380
+757.60s cuts 72000 => 0, iterations 123598
+Extra 0
+Closed 22398 direct, 0 reflected
+round limit 0
+batch 936000 left 1628
+Cut jobs 31170
+760.09s cuts 72000 => 103, iterations 120333
+Extra 1
+Closed 16144 direct, 0 reflected
+round limit 0
+batch 1008000 left 1731
+Cut jobs 30722
+761.31s cuts 72000 => 245, iterations 108957
+Extra 0
+Closed 3251 direct, 0 reflected
+round limit 0
+batch 1080000 left 1976
+Cut jobs 34322
+762.00s cuts 56466 => 164, iterations 82221
+Extra 0
+Closed 1635 direct, 0 reflected
+round limit 0
+batch 1152000 left 2140
+level 9 parents 300000/467450 cumulative 68160
+762.05s 4272 centers, 1868 states
+765.48s transitions
+765.56s edges
+765.59s tested 1920000, left 1325674
+Cut jobs 39058
+767.65s cuts 72000 => 7156, iterations 110107
+Extra 15
+Closed 2298 direct, 0 reflected
+round limit 63
+batch 0 left 7156
+Cut jobs 54154
+770.57s cuts 72000 => 669, iterations 114939
+Extra 1
+Closed 20645 direct, 0 reflected
+round limit 0
+batch 72000 left 7825
+Cut jobs 37406
+777.11s cuts 72000 => 1035, iterations 127423
+Extra 146
+Closed 41285 direct, 0 reflected
+round limit 0
+batch 144000 left 8860
+Cut jobs 34636
+779.09s cuts 72000 => 522, iterations 122357
+Extra 31
+Closed 29911 direct, 0 reflected
+round limit 0
+batch 216000 left 9382
+Cut jobs 33546
+781.60s cuts 72000 => 2329, iterations 130713
+Extra 56
+Closed 22060 direct, 0 reflected
+round limit 0
+batch 288000 left 11711
+Cut jobs 40276
+790.48s cuts 72000 => 1582, iterations 125039
+Extra 198
+Closed 42405 direct, 0 reflected
+round limit 2
+batch 360000 left 13293
+Cut jobs 36876
+793.84s cuts 72000 => 596, iterations 116062
+Extra 48
+Closed 41161 direct, 0 reflected
+round limit 0
+batch 432000 left 13889
+Cut jobs 36630
+796.95s cuts 72000 => 2614, iterations 128595
+Extra 13
+Closed 31402 direct, 0 reflected
+round limit 1
+batch 504000 left 16503
+Cut jobs 37496
+801.17s cuts 72000 => 258, iterations 126967
+Extra 113
+Closed 32829 direct, 0 reflected
+round limit 0
+batch 576000 left 16761
+Cut jobs 45500
+806.04s cuts 72000 => 1618, iterations 123759
+Extra 184
+Closed 39183 direct, 0 reflected
+round limit 0
+batch 648000 left 18379
+Cut jobs 40960
+812.52s cuts 72000 => 1168, iterations 120272
+Extra 146
+Closed 50526 direct, 0 reflected
+round limit 2
+batch 720000 left 19547
+Cut jobs 41214
+817.91s cuts 72000 => 91, iterations 130114
+Extra 124
+Closed 40828 direct, 0 reflected
+round limit 0
+batch 792000 left 19638
+Cut jobs 37226
+820.37s cuts 72000 => 643, iterations 116112
+Extra 1
+Closed 47539 direct, 0 reflected
+round limit 0
+batch 864000 left 20281
+Cut jobs 39512
+824.78s cuts 72000 => 4426, iterations 123165
+Extra 33
+Closed 33848 direct, 0 reflected
+round limit 33
+batch 936000 left 24707
+Cut jobs 37716
+828.25s cuts 72000 => 4522, iterations 124136
+Extra 51
+Closed 30613 direct, 0 reflected
+round limit 24
+batch 1008000 left 29229
+Cut jobs 41416
+832.72s cuts 72000 => 1268, iterations 110243
+Extra 116
+Closed 50498 direct, 0 reflected
+round limit 5
+batch 1080000 left 30497
+Cut jobs 28632
+836.97s cuts 72000 => 2074, iterations 113146
+Extra 0
+Closed 15608 direct, 0 reflected
+round limit 0
+batch 1152000 left 32571
+Cut jobs 42560
+845.10s cuts 72000 => 13, iterations 109646
+Extra 16
+Closed 34842 direct, 0 reflected
+round limit 0
+batch 1224000 left 32584
+Cut jobs 18500
+848.22s cuts 29674 => 0, iterations 53350
+Extra 0
+Closed 17259 direct, 0 reflected
+round limit 0
+batch 1296000 left 32584
+level 9 parents 360000/467450 cumulative 100744
+848.28s 3318 centers, 1868 states
+851.05s transitions
+851.13s edges
+851.17s tested 1969968, left 1357326
+Cut jobs 32812
+859.55s cuts 72000 => 0, iterations 122058
+Extra 3
+Closed 45316 direct, 0 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 44254
+866.87s cuts 72000 => 0, iterations 127786
+Extra 0
+Closed 46333 direct, 0 reflected
+round limit 0
+batch 72000 left 0
+Cut jobs 34236
+873.25s cuts 72000 => 0, iterations 113039
+Extra 9
+Closed 50885 direct, 0 reflected
+round limit 0
+batch 144000 left 0
+Cut jobs 38892
+881.02s cuts 72000 => 9, iterations 122133
+Extra 8
+Closed 39660 direct, 0 reflected
+round limit 0
+batch 216000 left 9
+Cut jobs 45750
+886.65s cuts 72000 => 11, iterations 109447
+Extra 15
+Closed 33991 direct, 0 reflected
+round limit 0
+batch 288000 left 20
+Cut jobs 61000
+890.08s cuts 72000 => 11, iterations 101491
+Extra 26
+Closed 48524 direct, 0 reflected
+round limit 0
+batch 360000 left 31
+Cut jobs 55848
+892.97s cuts 72000 => 0, iterations 101776
+Extra 3
+Closed 47937 direct, 0 reflected
+round limit 0
+batch 432000 left 31
+Cut jobs 45734
+895.76s cuts 72000 => 7, iterations 107339
+Extra 17
+Closed 32535 direct, 0 reflected
+round limit 0
+batch 504000 left 38
+Cut jobs 27804
+897.82s cuts 72000 => 0, iterations 118254
+Extra 0
+Closed 26559 direct, 0 reflected
+round limit 0
+batch 576000 left 38
+Cut jobs 37504
+899.68s cuts 72000 => 3, iterations 114218
+Extra 1
+Closed 18747 direct, 0 reflected
+round limit 0
+batch 648000 left 41
+Cut jobs 38178
+903.30s cuts 72000 => 0, iterations 122315
+Extra 0
+Closed 255 direct, 12077 reflected
+round limit 0
+batch 720000 left 41
+Cut jobs 26622
+906.90s cuts 72000 => 0, iterations 130851
+Extra 0
+Closed 0 direct, 18521 reflected
+round limit 0
+batch 792000 left 41
+Cut jobs 32652
+911.26s cuts 72000 => 0, iterations 126562
+Extra 0
+Closed 0 direct, 28403 reflected
+round limit 0
+batch 864000 left 41
+Cut jobs 29684
+916.68s cuts 72000 => 0, iterations 128873
+Extra 0
+Closed 0 direct, 28727 reflected
+round limit 0
+batch 936000 left 41
+Cut jobs 37400
+920.10s cuts 72000 => 0, iterations 126670
+Extra 0
+Closed 0 direct, 25874 reflected
+round limit 0
+batch 1008000 left 41
+Cut jobs 33724
+921.94s cuts 72000 => 0, iterations 130063
+Extra 0
+Closed 0 direct, 21433 reflected
+round limit 0
+batch 1080000 left 41
+Cut jobs 36456
+924.39s cuts 72000 => 0, iterations 123125
+Extra 0
+Closed 0 direct, 27474 reflected
+round limit 0
+batch 1152000 left 41
+Cut jobs 28990
+927.27s cuts 72000 => 0, iterations 128510
+Extra 0
+Closed 0 direct, 25240 reflected
+round limit 0
+batch 1224000 left 41
+Cut jobs 28446
+929.96s cuts 61326 => 0, iterations 109730
+Extra 0
+Closed 0 direct, 16317 reflected
+round limit 0
+batch 1296000 left 41
+level 9 parents 420000/467450 cumulative 100785
+930.04s 5878 centers, 1868 states
+934.82s transitions
+934.91s edges
+934.94s tested 2254432, left 1010236
+Cut jobs 33278
+937.52s cuts 72000 => 0, iterations 125409
+Extra 0
+Closed 0 direct, 27237 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 32818
+943.41s cuts 72000 => 0, iterations 134644
+Extra 0
+Closed 0 direct, 12874 reflected
+round limit 0
+batch 72000 left 0
+Cut jobs 26358
+951.95s cuts 72000 => 0, iterations 140029
+Extra 0
+Closed 0 direct, 19016 reflected
+round limit 0
+batch 144000 left 0
+Cut jobs 23724
+958.66s cuts 72000 => 0, iterations 140818
+Extra 0
+Closed 0 direct, 12876 reflected
+round limit 0
+batch 216000 left 0
+Cut jobs 41248
+959.31s cuts 72000 => 16, iterations 100113
+Extra 0
+Closed 89 direct, 481 reflected
+round limit 0
+batch 288000 left 16
+Cut jobs 31658
+959.47s cuts 72000 => 0, iterations 91983
+Extra 0
+Closed 2 direct, 0 reflected
+round limit 0
+batch 360000 left 16
+Cut jobs 33138
+959.76s cuts 72000 => 28, iterations 101560
+Extra 0
+Closed 166 direct, 0 reflected
+round limit 0
+batch 432000 left 44
+Cut jobs 35152
+959.97s cuts 72000 => 26, iterations 103617
+Extra 0
+Closed 139 direct, 0 reflected
+round limit 0
+batch 504000 left 70
+Cut jobs 33614
+961.19s cuts 72000 => 18, iterations 125141
+Extra 0
+Closed 60 direct, 0 reflected
+round limit 0
+batch 576000 left 88
+Cut jobs 36146
+963.26s cuts 72000 => 0, iterations 138218
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 648000 left 88
+Cut jobs 34922
+965.27s cuts 72000 => 0, iterations 141426
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 720000 left 88
+Cut jobs 28756
+967.31s cuts 72000 => 0, iterations 141826
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 792000 left 88
+Cut jobs 40546
+969.51s cuts 72000 => 0, iterations 139367
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 864000 left 88
+Cut jobs 35232
+972.52s cuts 72000 => 0, iterations 138008
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 936000 left 88
+Cut jobs 4990
+972.73s cuts 2236 => 0, iterations 4472
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 1008000 left 88
+level 9 parents 457783/467450 cumulative 100873
+972.76s 2942 centers, 1868 states
+975.05s transitions
+975.09s edges
+975.09s tested 478464, left 261091
+Cut jobs 49110
+977.59s cuts 72000 => 0, iterations 132009
+Extra 0
+Closed 0 direct, 10476 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 33070
+979.51s cuts 72000 => 17, iterations 122516
+Extra 0
+Closed 0 direct, 32974 reflected
+round limit 0
+batch 72000 left 17
+Cut jobs 33086
+980.34s cuts 72000 => 0, iterations 109315
+Extra 0
+Closed 0 direct, 716 reflected
+round limit 0
+batch 144000 left 17
+Cut jobs 27572
+981.09s cuts 45091 => 0, iterations 78534
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 216000 left 17
+level 9 parents 467450/467450 cumulative 100890
+LEVEL 9 TESTED 20104256 RETAINED 100890
+981.16s 6688 centers, 1868 states
+986.61s transitions
+986.70s edges
+986.73s tested 1407808, left 794986
+Cut jobs 48082
+996.32s cuts 72000 => 3871, iterations 104140
+Extra 1469
+Closed 16038 direct, 0 reflected
+round limit 0
+batch 0 left 3871
+Cut jobs 34404
+1003.71s cuts 72000 => 3356, iterations 123965
+Extra 605
+Closed 12474 direct, 0 reflected
+round limit 0
+batch 72000 left 7227
+Cut jobs 34138
+1023.28s cuts 72000 => 21701, iterations 92554
+Extra 1826
+Closed 18533 direct, 0 reflected
+round limit 0
+batch 144000 left 28928
+Cut jobs 39494
+1040.02s cuts 72000 => 28801, iterations 91213
+Extra 368
+Closed 18815 direct, 0 reflected
+round limit 0
+batch 216000 left 57729
+Cut jobs 48716
+1043.77s cuts 72000 => 3866, iterations 104886
+Extra 97
+Closed 3781 direct, 0 reflected
+round limit 0
+batch 288000 left 61595
+Cut jobs 37282
+1055.07s cuts 72000 => 7059, iterations 97583
+Extra 1011
+Closed 14586 direct, 0 reflected
+round limit 0
+batch 360000 left 68654
+Cut jobs 38950
+1067.58s cuts 72000 => 8650, iterations 96156
+Extra 134
+Closed 20533 direct, 0 reflected
+round limit 0
+batch 432000 left 77304
+Cut jobs 44468
+1078.34s cuts 72000 => 6004, iterations 88186
+Extra 146
+Closed 28767 direct, 0 reflected
+round limit 0
+batch 504000 left 83308
+Cut jobs 53984
+1082.75s cuts 72000 => 1948, iterations 101794
+Extra 10
+Closed 7895 direct, 0 reflected
+round limit 0
+batch 576000 left 85256
+Cut jobs 51234
+1091.33s cuts 72000 => 8255, iterations 92174
+Extra 63
+Closed 21389 direct, 0 reflected
+round limit 0
+batch 648000 left 93511
+Cut jobs 49628
+1093.60s cuts 72000 => 1097, iterations 131436
+Extra 89
+Closed 13971 direct, 0 reflected
+round limit 1
+batch 720000 left 94608
+Cut jobs 4200
+1093.70s cuts 2986 => 0, iterations 4230
+Extra 0
+Closed 267 direct, 0 reflected
+round limit 0
+batch 792000 left 94608
+level 10 parents 42589/100890 cumulative 94608
+1093.76s 6512 centers, 1868 states
+1099.15s transitions
+1099.22s edges
+1099.24s tested 815328, left 476221
+Cut jobs 54880
+1107.04s cuts 72000 => 7930, iterations 114957
+Extra 404
+Closed 17975 direct, 0 reflected
+round limit 0
+batch 0 left 7930
+Cut jobs 47212
+1111.22s cuts 72000 => 3091, iterations 118345
+Extra 231
+Closed 6022 direct, 0 reflected
+round limit 0
+batch 72000 left 11021
+Cut jobs 47924
+1114.78s cuts 72000 => 2643, iterations 118498
+Extra 175
+Closed 7958 direct, 0 reflected
+round limit 0
+batch 144000 left 13664
+Cut jobs 42564
+1120.92s cuts 72000 => 6326, iterations 92230
+Extra 878
+Closed 11098 direct, 0 reflected
+round limit 0
+batch 216000 left 19990
+Cut jobs 60130
+1124.42s cuts 72000 => 1833, iterations 107080
+Extra 171
+Closed 9202 direct, 0 reflected
+round limit 0
+batch 288000 left 21823
+Cut jobs 60296
+1128.61s cuts 72000 => 35, iterations 92418
+Extra 409
+Closed 32567 direct, 0 reflected
+round limit 0
+batch 360000 left 21858
+Cut jobs 42784
+1131.19s cuts 44221 => 27, iterations 53433
+Extra 367
+Closed 20173 direct, 0 reflected
+round limit 0
+batch 432000 left 21885
+level 10 parents 68068/100890 cumulative 116493
+1131.28s 6632 centers, 1868 states
+1137.13s transitions
+1137.20s edges
+1137.22s tested 741344, left 543948
+Cut jobs 47560
+1139.11s cuts 72000 => 2885, iterations 111351
+Extra 19
+Closed 5212 direct, 0 reflected
+round limit 1
+batch 0 left 2885
+Cut jobs 48698
+1141.00s cuts 72000 => 3846, iterations 101031
+Extra 19
+Closed 9104 direct, 0 reflected
+round limit 0
+batch 72000 left 6731
+Cut jobs 43058
+1143.61s cuts 72000 => 1303, iterations 129828
+Extra 117
+Closed 31964 direct, 0 reflected
+round limit 0
+batch 144000 left 8034
+Cut jobs 47404
+1146.25s cuts 72000 => 2540, iterations 118941
+Extra 449
+Closed 15084 direct, 0 reflected
+round limit 0
+batch 216000 left 10574
+Cut jobs 47720
+1148.79s cuts 72000 => 3235, iterations 119100
+Extra 63
+Closed 27011 direct, 0 reflected
+round limit 0
+batch 288000 left 13809
+Cut jobs 49222
+1150.78s cuts 72000 => 1634, iterations 121936
+Extra 109
+Closed 26249 direct, 0 reflected
+round limit 0
+batch 360000 left 15443
+Cut jobs 54802
+1153.83s cuts 72000 => 1932, iterations 113655
+Extra 457
+Closed 28649 direct, 0 reflected
+round limit 0
+batch 432000 left 17375
+Cut jobs 25612
+1154.73s cuts 39948 => 2226, iterations 65288
+Extra 0
+Closed 7519 direct, 0 reflected
+round limit 0
+batch 504000 left 19601
+level 10 parents 91235/100890 cumulative 136094
+1154.79s 2732 centers, 1868 states
+1157.04s transitions
+1157.06s edges
+1157.07s tested 311776, left 188471
+Cut jobs 39266
+1159.28s cuts 72000 => 5462, iterations 114851
+Extra 2
+Closed 9658 direct, 0 reflected
+round limit 3
+batch 0 left 5462
+Cut jobs 41150
+1162.15s cuts 72000 => 6610, iterations 108611
+Extra 142
+Closed 14163 direct, 0 reflected
+round limit 9
+batch 72000 left 12072
+Cut jobs 27046
+1163.14s cuts 44471 => 3655, iterations 62542
+Extra 0
+Closed 1524 direct, 0 reflected
+round limit 0
+batch 144000 left 15727
+level 10 parents 100890/100890 cumulative 151821
+LEVEL 10 TESTED 3276256 RETAINED 151821
+1163.18s 4856 centers, 1868 states
+1167.24s transitions
+1167.34s edges
+1167.39s tested 3840000, left 1405037
+Cut jobs 43490
+1172.08s cuts 72000 => 0, iterations 84498
+Extra 0
+Closed 51753 direct, 0 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 47296
+1173.83s cuts 72000 => 0, iterations 108101
+Extra 0
+Closed 60804 direct, 0 reflected
+round limit 0
+batch 72000 left 0
+Cut jobs 44834
+1181.28s cuts 72000 => 0, iterations 90437
+Extra 0
+Closed 64610 direct, 0 reflected
+round limit 0
+batch 144000 left 0
+Cut jobs 49664
+1189.26s cuts 72000 => 0, iterations 73111
+Extra 0
+Closed 66575 direct, 0 reflected
+round limit 0
+batch 216000 left 0
+Cut jobs 36902
+1192.09s cuts 72000 => 0, iterations 85283
+Extra 0
+Closed 67628 direct, 0 reflected
+round limit 0
+batch 288000 left 0
+Cut jobs 43442
+1193.62s cuts 72000 => 0, iterations 79811
+Extra 0
+Closed 63831 direct, 0 reflected
+round limit 0
+batch 360000 left 0
+Cut jobs 29812
+1195.30s cuts 72000 => 0, iterations 77200
+Extra 0
+Closed 66087 direct, 0 reflected
+round limit 0
+batch 432000 left 0
+Cut jobs 41726
+1197.71s cuts 72000 => 0, iterations 100767
+Extra 0
+Closed 55888 direct, 0 reflected
+round limit 0
+batch 504000 left 0
+Cut jobs 49676
+1200.72s cuts 72000 => 0, iterations 110262
+Extra 0
+Closed 61473 direct, 0 reflected
+round limit 0
+batch 576000 left 0
+Cut jobs 43770
+1204.16s cuts 72000 => 0, iterations 92926
+Extra 0
+Closed 51669 direct, 0 reflected
+round limit 0
+batch 648000 left 0
+Cut jobs 36190
+1206.82s cuts 72000 => 0, iterations 117576
+Extra 0
+Closed 57572 direct, 0 reflected
+round limit 0
+batch 720000 left 0
+Cut jobs 30738
+1208.01s cuts 72000 => 0, iterations 107719
+Extra 0
+Closed 68097 direct, 0 reflected
+round limit 0
+batch 792000 left 0
+Cut jobs 38104
+1209.56s cuts 72000 => 1, iterations 79037
+Extra 5
+Closed 66819 direct, 0 reflected
+round limit 0
+batch 864000 left 1
+Cut jobs 32542
+1211.05s cuts 72000 => 77, iterations 73605
+Extra 31
+Closed 60120 direct, 0 reflected
+round limit 0
+batch 936000 left 78
+Cut jobs 45602
+1215.98s cuts 72000 => 629, iterations 75290
+Extra 381
+Closed 57651 direct, 0 reflected
+round limit 0
+batch 1008000 left 707
+Cut jobs 32792
+1220.71s cuts 72000 => 1, iterations 88575
+Extra 0
+Closed 40332 direct, 0 reflected
+round limit 0
+batch 1080000 left 708
+Cut jobs 32758
+1225.45s cuts 72000 => 1395, iterations 78971
+Extra 42
+Closed 48055 direct, 0 reflected
+round limit 0
+batch 1152000 left 2103
+Cut jobs 37434
+1227.90s cuts 72000 => 16, iterations 78327
+Extra 83
+Closed 66694 direct, 0 reflected
+round limit 0
+batch 1224000 left 2119
+Cut jobs 32004
+1229.39s cuts 72000 => 225, iterations 85665
+Extra 44
+Closed 63832 direct, 0 reflected
+round limit 0
+batch 1296000 left 2344
+Cut jobs 26216
+1229.82s cuts 37037 => 0, iterations 44673
+Extra 0
+Closed 19331 direct, 0 reflected
+round limit 0
+batch 1368000 left 2344
+level 11 parents 60000/151821 cumulative 2344
+1229.88s 6760 centers, 1868 states
+1235.52s transitions
+1235.60s edges
+1235.63s tested 2173888, left 791159
+Cut jobs 69588
+1236.67s cuts 72000 => 0, iterations 87704
+Extra 0
+Closed 35126 direct, 0 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 28494
+1242.88s cuts 72000 => 0, iterations 98167
+Extra 0
+Closed 53120 direct, 0 reflected
+round limit 0
+batch 72000 left 0
+Cut jobs 27850
+1247.74s cuts 72000 => 0, iterations 75168
+Extra 0
+Closed 67574 direct, 0 reflected
+round limit 0
+batch 144000 left 0
+Cut jobs 38264
+1249.56s cuts 72000 => 0, iterations 78279
+Extra 0
+Closed 69308 direct, 0 reflected
+round limit 0
+batch 216000 left 0
+Cut jobs 35916
+1250.82s cuts 72000 => 0, iterations 72151
+Extra 0
+Closed 67713 direct, 0 reflected
+round limit 0
+batch 288000 left 0
+Cut jobs 48878
+1251.83s cuts 72000 => 0, iterations 73353
+Extra 0
+Closed 54758 direct, 0 reflected
+round limit 0
+batch 360000 left 0
+Cut jobs 25064
+1252.96s cuts 72000 => 0, iterations 77235
+Extra 0
+Closed 65432 direct, 0 reflected
+round limit 0
+batch 432000 left 0
+Cut jobs 34060
+1254.27s cuts 72000 => 0, iterations 80773
+Extra 0
+Closed 57630 direct, 0 reflected
+round limit 0
+batch 504000 left 0
+Cut jobs 24728
+1256.70s cuts 72000 => 0, iterations 83025
+Extra 0
+Closed 65033 direct, 0 reflected
+round limit 0
+batch 576000 left 0
+Cut jobs 40380
+1258.43s cuts 72000 => 0, iterations 73763
+Extra 0
+Closed 57774 direct, 0 reflected
+round limit 0
+batch 648000 left 0
+Cut jobs 47790
+1260.47s cuts 71159 => 583, iterations 106607
+Extra 26
+Closed 45805 direct, 0 reflected
+round limit 0
+batch 720000 left 583
+level 11 parents 93967/151821 cumulative 2927
+1260.56s 6760 centers, 1868 states
+1266.27s transitions
+1266.35s edges
+1266.37s tested 1499584, left 510163
+Cut jobs 60456
+1268.23s cuts 72000 => 16, iterations 115612
+Extra 0
+Closed 43827 direct, 0 reflected
+round limit 0
+batch 0 left 16
+Cut jobs 43844
+1273.23s cuts 72000 => 21, iterations 101766
+Extra 0
+Closed 50918 direct, 0 reflected
+round limit 0
+batch 72000 left 37
+Cut jobs 59130
+1275.68s cuts 72000 => 0, iterations 102092
+Extra 0
+Closed 46363 direct, 0 reflected
+round limit 0
+batch 144000 left 37
+Cut jobs 70542
+1277.38s cuts 72000 => 0, iterations 103480
+Extra 0
+Closed 43626 direct, 0 reflected
+round limit 0
+batch 216000 left 37
+Cut jobs 61138
+1279.99s cuts 72000 => 0, iterations 89690
+Extra 0
+Closed 52187 direct, 0 reflected
+round limit 0
+batch 288000 left 37
+Cut jobs 56814
+1281.52s cuts 72000 => 0, iterations 80801
+Extra 0
+Closed 59926 direct, 0 reflected
+round limit 0
+batch 360000 left 37
+Cut jobs 50416
+1282.77s cuts 72000 => 23, iterations 78773
+Extra 0
+Closed 54283 direct, 0 reflected
+round limit 0
+batch 432000 left 60
+Cut jobs 7374
+1282.97s cuts 6163 => 18, iterations 9706
+Extra 0
+Closed 1212 direct, 0 reflected
+round limit 0
+batch 504000 left 78
+level 11 parents 117398/151821 cumulative 3005
+1283.02s 6760 centers, 1868 states
+1288.72s transitions
+1288.77s edges
+1288.79s tested 816064, left 573246
+Cut jobs 34126
+1290.54s cuts 72000 => 1093, iterations 92721
+Extra 0
+Closed 13365 direct, 0 reflected
+round limit 0
+batch 0 left 1093
+Cut jobs 52398
+1292.03s cuts 72000 => 639, iterations 80235
+Extra 0
+Closed 19842 direct, 0 reflected
+round limit 0
+batch 72000 left 1732
+Cut jobs 36798
+1294.41s cuts 72000 => 2024, iterations 125040
+Extra 47
+Closed 33109 direct, 0 reflected
+round limit 0
+batch 144000 left 3756
+Cut jobs 36616
+1295.92s cuts 72000 => 1455, iterations 128596
+Extra 15
+Closed 12550 direct, 0 reflected
+round limit 0
+batch 216000 left 5211
+Cut jobs 34294
+1296.77s cuts 72000 => 1610, iterations 125933
+Extra 0
+Closed 857 direct, 0 reflected
+round limit 0
+batch 288000 left 6821
+Cut jobs 33966
+1298.30s cuts 72000 => 480, iterations 122424
+Extra 34
+Closed 15936 direct, 0 reflected
+round limit 0
+batch 360000 left 7301
+Cut jobs 37030
+1299.23s cuts 72000 => 3309, iterations 116597
+Extra 0
+Closed 5657 direct, 0 reflected
+round limit 0
+batch 432000 left 10610
+Cut jobs 41554
+1299.78s cuts 69246 => 466, iterations 97643
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 504000 left 11076
+level 11 parents 130149/151821 cumulative 14081
+1299.85s 6760 centers, 1868 states
+1305.59s transitions
+1305.63s edges
+1305.65s tested 757120, left 501145
+Cut jobs 34394
+1306.67s cuts 72000 => 787, iterations 107407
+Extra 27
+Closed 15100 direct, 0 reflected
+round limit 0
+batch 0 left 787
+Cut jobs 38442
+1307.82s cuts 72000 => 921, iterations 100872
+Extra 24
+Closed 16047 direct, 0 reflected
+round limit 0
+batch 72000 left 1708
+Cut jobs 46722
+1308.97s cuts 72000 => 6601, iterations 97804
+Extra 0
+Closed 6628 direct, 0 reflected
+round limit 0
+batch 144000 left 8309
+Cut jobs 45090
+1310.28s cuts 72000 => 3678, iterations 101094
+Extra 0
+Closed 8007 direct, 0 reflected
+round limit 0
+batch 216000 left 11987
+Cut jobs 27424
+1312.45s cuts 72000 => 2664, iterations 118743
+Extra 0
+Closed 5331 direct, 0 reflected
+round limit 4
+batch 288000 left 14651
+Cut jobs 29206
+1314.22s cuts 72000 => 6279, iterations 82753
+Extra 0
+Closed 12858 direct, 0 reflected
+round limit 0
+batch 360000 left 20930
+Cut jobs 40274
+1315.75s cuts 69145 => 1356, iterations 84714
+Extra 7
+Closed 13642 direct, 0 reflected
+round limit 0
+batch 432000 left 22286
+level 11 parents 141979/151821 cumulative 36367
+1315.81s 2632 centers, 1868 states
+1317.97s transitions
+1317.99s edges
+1318.00s tested 629888, left 386449
+Cut jobs 28476
+1320.77s cuts 72000 => 9231, iterations 92026
+Extra 32
+Closed 21311 direct, 0 reflected
+round limit 8
+batch 0 left 9231
+Cut jobs 20012
+1323.11s cuts 72000 => 7478, iterations 72322
+Extra 0
+Closed 29903 direct, 0 reflected
+round limit 0
+batch 72000 left 16709
+Cut jobs 39078
+1325.25s cuts 72000 => 2154, iterations 79914
+Extra 25
+Closed 30200 direct, 0 reflected
+round limit 1
+batch 144000 left 18863
+Cut jobs 45516
+1326.91s cuts 72000 => 1125, iterations 99027
+Extra 0
+Closed 16169 direct, 0 reflected
+round limit 6
+batch 216000 left 19988
+Cut jobs 38806
+1328.32s cuts 72000 => 3217, iterations 87838
+Extra 0
+Closed 8573 direct, 0 reflected
+round limit 0
+batch 288000 left 23205
+Cut jobs 14054
+1328.91s cuts 26449 => 737, iterations 29142
+Extra 0
+Closed 7009 direct, 0 reflected
+round limit 0
+batch 360000 left 23942
+level 11 parents 151821/151821 cumulative 60309
+LEVEL 11 TESTED 9716544 RETAINED 60309
+1328.94s 6760 centers, 1868 states
+1334.52s transitions
+1334.56s edges
+1334.57s tested 459648, left 194427
+Cut jobs 60886
+1335.77s cuts 72000 => 16, iterations 89398
+Extra 0
+Closed 58301 direct, 0 reflected
+round limit 0
+batch 0 left 16
+Cut jobs 50766
+1337.31s cuts 72000 => 96, iterations 103018
+Extra 0
+Closed 22583 direct, 0 reflected
+round limit 0
+batch 72000 left 112
+Cut jobs 29926
+1338.73s cuts 50427 => 0, iterations 97344
+Extra 0
+Closed 21957 direct, 0 reflected
+round limit 0
+batch 144000 left 112
+level 12 parents 7182/60309 cumulative 112
+1338.80s 6760 centers, 1868 states
+1344.52s transitions
+1344.57s edges
+1344.58s tested 371328, left 290966
+Cut jobs 46064
+1345.89s cuts 72000 => 0, iterations 134349
+Extra 0
+Closed 2438 direct, 0 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 41630
+1347.24s cuts 72000 => 0, iterations 138626
+Extra 0
+Closed 59 direct, 0 reflected
+round limit 0
+batch 72000 left 0
+Cut jobs 51240
+1348.41s cuts 72000 => 0, iterations 130373
+Extra 0
+Closed 2512 direct, 0 reflected
+round limit 0
+batch 144000 left 0
+Cut jobs 36056
+1349.52s cuts 72000 => 0, iterations 137329
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 216000 left 0
+Cut jobs 2350
+1349.61s cuts 2966 => 0, iterations 5282
+Extra 0
+Closed 0 direct, 0 reflected
+round limit 0
+batch 288000 left 0
+level 12 parents 12984/60309 cumulative 112
+1349.65s 6760 centers, 1868 states
+1355.48s transitions
+1355.51s edges
+1355.52s tested 242048, left 180034
+Cut jobs 53548
+1356.28s cuts 72000 => 0, iterations 125166
+Extra 0
+Closed 138 direct, 0 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 36310
+1357.64s cuts 72000 => 570, iterations 109362
+Extra 0
+Closed 23853 direct, 0 reflected
+round limit 0
+batch 72000 left 570
+Cut jobs 21590
+1358.13s cuts 36034 => 494, iterations 50729
+Extra 0
+Closed 8932 direct, 0 reflected
+round limit 0
+batch 144000 left 1064
+level 12 parents 16766/60309 cumulative 1176
+1358.20s 6760 centers, 1868 states
+1363.94s transitions
+1364.03s edges
+1364.07s tested 2585472, left 1374867
+Cut jobs 35926
+1365.53s cuts 72000 => 7057, iterations 86049
+Extra 0
+Closed 17735 direct, 0 reflected
+round limit 0
+batch 0 left 7057
+Cut jobs 24564
+1366.75s cuts 72000 => 5653, iterations 88661
+Extra 0
+Closed 10049 direct, 0 reflected
+round limit 0
+batch 72000 left 12710
+Cut jobs 29852
+1367.81s cuts 72000 => 4164, iterations 92938
+Extra 0
+Closed 12115 direct, 0 reflected
+round limit 0
+batch 144000 left 16874
+Cut jobs 37942
+1368.86s cuts 72000 => 2500, iterations 101371
+Extra 0
+Closed 21282 direct, 0 reflected
+round limit 0
+batch 216000 left 19374
+Cut jobs 33880
+1369.73s cuts 72000 => 683, iterations 97659
+Extra 0
+Closed 5524 direct, 0 reflected
+round limit 0
+batch 288000 left 20057
+Cut jobs 40350
+1370.77s cuts 72000 => 216, iterations 112568
+Extra 0
+Closed 6051 direct, 0 reflected
+round limit 0
+batch 360000 left 20273
+Cut jobs 37240
+1372.57s cuts 72000 => 91, iterations 101107
+Extra 0
+Closed 7574 direct, 0 reflected
+round limit 0
+batch 432000 left 20364
+Cut jobs 33802
+1374.04s cuts 72000 => 16, iterations 85918
+Extra 0
+Closed 18126 direct, 0 reflected
+round limit 0
+batch 504000 left 20380
+Cut jobs 34824
+1375.17s cuts 72000 => 0, iterations 72014
+Extra 0
+Closed 23814 direct, 0 reflected
+round limit 0
+batch 576000 left 20380
+Cut jobs 38884
+1376.43s cuts 72000 => 12, iterations 73262
+Extra 0
+Closed 7650 direct, 0 reflected
+round limit 0
+batch 648000 left 20392
+Cut jobs 51138
+1378.12s cuts 72000 => 9, iterations 90179
+Extra 0
+Closed 21259 direct, 0 reflected
+round limit 0
+batch 720000 left 20401
+Cut jobs 27442
+1380.09s cuts 72000 => 6, iterations 72164
+Extra 0
+Closed 37012 direct, 0 reflected
+round limit 0
+batch 792000 left 20407
+Cut jobs 43480
+1382.05s cuts 72000 => 0, iterations 80980
+Extra 0
+Closed 23158 direct, 0 reflected
+round limit 0
+batch 864000 left 20407
+Cut jobs 38266
+1383.72s cuts 72000 => 0, iterations 73101
+Extra 0
+Closed 29716 direct, 0 reflected
+round limit 0
+batch 936000 left 20407
+Cut jobs 37602
+1385.87s cuts 72000 => 2, iterations 72000
+Extra 0
+Closed 51148 direct, 0 reflected
+round limit 0
+batch 1008000 left 20409
+Cut jobs 34666
+1387.83s cuts 72000 => 0, iterations 72000
+Extra 0
+Closed 37953 direct, 0 reflected
+round limit 0
+batch 1080000 left 20409
+Cut jobs 35812
+1389.27s cuts 72000 => 60, iterations 72000
+Extra 0
+Closed 27875 direct, 0 reflected
+round limit 0
+batch 1152000 left 20469
+Cut jobs 42502
+1391.37s cuts 72000 => 12, iterations 72801
+Extra 0
+Closed 46215 direct, 0 reflected
+round limit 0
+batch 1224000 left 20481
+Cut jobs 49370
+1392.64s cuts 72000 => 381, iterations 81253
+Extra 0
+Closed 17461 direct, 0 reflected
+round limit 0
+batch 1296000 left 20862
+Cut jobs 9552
+1392.77s cuts 6867 => 62, iterations 7936
+Extra 0
+Closed 342 direct, 0 reflected
+round limit 0
+batch 1368000 left 20924
+level 12 parents 57164/60309 cumulative 22100
+1392.80s 1824 centers, 1868 states
+1394.27s transitions
+1394.28s edges
+1394.28s tested 201280, left 79090
+Cut jobs 43732
+1395.58s cuts 79090 => 0, iterations 85645
+Extra 0
+Closed 15262 direct, 0 reflected
+round limit 0
+level 12 parents 60309/60309 cumulative 22100
+LEVEL 12 TESTED 3859776 RETAINED 22100
+1395.61s 5272 centers, 1868 states
+1400.09s transitions
+1400.16s edges
+1400.18s tested 1414400, left 646767
+Cut jobs 56982
+1401.79s cuts 72000 => 0, iterations 97142
+Extra 0
+Closed 40816 direct, 0 reflected
+round limit 0
+batch 0 left 0
+Cut jobs 42048
+1403.08s cuts 72000 => 0, iterations 85971
+Extra 0
+Closed 37081 direct, 0 reflected
+round limit 0
+batch 72000 left 0
+Cut jobs 38894
+1404.26s cuts 72000 => 0, iterations 82314
+Extra 0
+Closed 42982 direct, 0 reflected
+round limit 0
+batch 144000 left 0
+Cut jobs 43250
+1405.35s cuts 72000 => 0, iterations 83621
+Extra 0
+Closed 35428 direct, 0 reflected
+round limit 0
+batch 216000 left 0
+Cut jobs 36764
+1406.48s cuts 72000 => 0, iterations 92902
+Extra 0
+Closed 31307 direct, 0 reflected
+round limit 0
+batch 288000 left 0
+Cut jobs 41320
+1407.48s cuts 72000 => 0, iterations 81751
+Extra 0
+Closed 26829 direct, 0 reflected
+round limit 0
+batch 360000 left 0
+Cut jobs 34830
+1408.41s cuts 72000 => 0, iterations 103276
+Extra 0
+Closed 32874 direct, 0 reflected
+round limit 0
+batch 432000 left 0
+Cut jobs 34284
+1409.60s cuts 72000 => 0, iterations 85671
+Extra 0
+Closed 40453 direct, 0 reflected
+round limit 0
+batch 504000 left 0
+Cut jobs 61448
+1410.43s cuts 70767 => 0, iterations 105222
+Extra 0
+Closed 14108 direct, 0 reflected
+round limit 0
+batch 576000 left 0
+level 13 parents 22100/22100 cumulative 0
+LEVEL 13 TESTED 1414400 RETAINED 0
+PASS 233 at R <= 221386685/100000000, level 13, 1410.47s

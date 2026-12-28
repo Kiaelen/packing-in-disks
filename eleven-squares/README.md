@@ -1,10 +1,10 @@
 # Eleven unit squares in a disk
 
-**Research snapshot, 28 December 2026.** The global optimality and classification theorem for freely rotating squares is conditional. This snapshot contains a verified upper bound and a complete run for one of two remaining gap patterns. The other pattern, **(2,3,3)**, has no completed run in this archive.
+**Research snapshot, 28 December 2026.** The [new (2,3,3) supplement](233-supplement/) records a successful full replay with an additional window. The original PDF states a conditional theorem and predates this update. Independent review is pending.
 
 ## What has been checked
 
-* [Eleven unit squares](papers/eleven/main.pdf) gives the contact solution, the local analysis and the reduction to two cyclic gap patterns. At radius at most 2.214, the reduction leaves three centers inside the open unit disk. The labels count the outer centers between successive inner centers. The four-stage run excludes **(2,2,4)** up to 2.21386685. Completing the global argument requires the final (2,3,3) cover in the paper to be empty.
+* [Eleven unit squares](papers/eleven/main.pdf) gives the contact solution, the local analysis and the reduction to two cyclic gap patterns. At radius at most 2.214, the reduction leaves three centers inside the open unit disk. The labels count the outer centers between successive inner centers. The four-stage run excludes **(2,2,4)** up to 2.21386685. The revised (2,3,3) check leaves no unresolved triples.
 * [Lean statements and dependencies](lean/README.md) describe a separate formal proof. `Eleven.certified` supplies a packing at the exact decimal radius 2.213866846133286448840043 with strictly separated closed squares. `Eleven.strict_upper` gives $R_{11}<2.213866846134$. Neither result asserts optimality. The covering arguments use mathematics in the paper and external programs.
 * [Parallel squares](papers/parallel/main.pdf) treats the restricted problem, with optimum about 2.21564940329524, and proves an exclusion for small rotations.
 * [Grid bounds](papers/grid/main.pdf) treats arbitrary $n$ and continuous rotations. Lean proves the dyadic bounds $\sqrt W/M\le R_n\le\sqrt W/(M-1)$ for the integer minimum $W$ defined there. Computing that minimum still involves continuous directions.
@@ -60,7 +60,9 @@ See the [branch guide](checks/eleven/224/README.md) and [complete transcript](lo
 
 The transcript identifies its [original replay driver](logs/224-original-driver.py.txt) as `replay.py`. The distributed driver additionally fingerprints six upstream files and records the successful angle check explicitly. The solver sources are unchanged. Use `--quick` for a [smoke test](logs/224-quick.txt) with no exclusion claim.
 
-### Outstanding (2,3,3) computation
+### Completed (2,3,3) computation
+
+Use the [supplement](233-supplement/) for the successful run. The following commands reproduce only the earlier 30-window version, which left unresolved triples.
 
 ```sh
 g++ -std=c++17 -O3 -march=native -fwrapv -fno-strict-aliasing -Wall -Wextra -Werror checks/eleven/cert233.cpp -o cert233
