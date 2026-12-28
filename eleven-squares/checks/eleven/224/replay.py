@@ -53,8 +53,9 @@ def execute(args,work,log):
         print('Private work directory:',work,flush=True)
 
     def command(cmd,expected=0,raw=None):
-        with subprocess.Popen(cmd,cwd=work,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace') as proc:
+        subenv=dict(os.environ,TMP=str(work),TEMP=str(work),TMPDIR=str(work))
+        with subprocess.Popen(cmd,cwd=work,env=subenv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT,text=True,encoding='utf8') as proc:
             for line in proc.stdout:
                 line=line.rstrip('\r\n')
                 emit(line)

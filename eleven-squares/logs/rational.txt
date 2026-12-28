@@ -12,6 +12,18 @@ PASS 2.2156494032952367916109689041895055712459640714607 < R_parallel < 2.215649
 PASS available margin > 0.017, angular error < 0.004
 PASS 29114 nodes, 544 leaves, 544 boxes after refinement
 PASS thirteen common transversals, minimum margin 1/15625
+== python -I -B checks/cells.py --test
+PASS dependent radicals, seam copies, isolated points and signed cycles
+PASS 5926 exact direction tests across 162 cell pairs
+PASS n=1,2 closed forms for k=1 through 4
+PASS both solvers n = 3 k = 1 W = 2 tested = 1
+PASS both solvers n = 3 k = 2 W = 18 tested = 8
+PASS both solvers n = 3 k = 3 W = 85 tested = 125
+PASS both solvers n = 4 k = 1 W = 2 tested = 2
+PASS both solvers n = 4 k = 2 W = 18 tested = 16
+PASS both solvers n = 5 k = 1 W = 5 tested = 6
+PASS both solvers n = 5 k = 2 W = 25 tested = 290
+PASS closed-form witnesses at k = 4, 8, 16, 32, 64, 128
 == python -I -B checks/eleven/certify11.py
 PASS root box 1e-11, ||I-CJ||_inf < 1e-8
 PASS root box 1e-60, ||I-CJ||_inf < 1e-8
@@ -28,40 +40,8 @@ PASS minimum multiplier > 0.0014 and strict diagonal margin > 0.0014
 PASS local minimum for |coordinate or angle change| <= 1/32, y7 unrestricted
 PASS at R <= 2.213866846134 in that neighborhood, distance to family < 1e-9
 PASS all 15 alternative tilted-pair axes excluded in the full 1/128 box
-== python -I -B checks/eleven/verify_all.py --cxx g++
-PASS root box 1e-11, ||I-CJ||_inf < 1e-8
-PASS root box 1e-60, ||I-CJ||_inf < 1e-8
-R [2.2138668461332864488400428868745053500346750672818323711, 2.2138668461332864488400428868745053500346750672818323712]
-PASS C++ centers, nominal angles, tolerances, label order, 19 directed tables and angular conversion factors
-PASS 1677 compile-time endpoint, rejection and quarter-turn tests
-PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00004238
-PASS sign 1 positive weights > 0.00003161 and eigenvalue lower bound 0.00001
-PASS sign -1 positive weights > 0.00015017 and eigenvalue lower bound 0.00001
-PASS alternative axes, four corner strips and five Farkas exclusions with margin > 0.00195983
-PASS sign 1 positive weights > 0.00145543 and eigenvalue lower bound 0.00001
-PASS sign -1 positive weights > 0.00314034 and eigenvalue lower bound 0.00001
-PASS wide window at R_*
-PASS 19 eight-square exclusions, margin > 0.00006217
-PASS all three window proofs
 == python -I -B checks/eleven/rival_witness.py
 PASS 44 corners and 55 pairs, radius strictly below 2215208923/1000000000
-== python -I -B checks/eleven/tilt_a.py --header
-PASS all flat and tilted projection tests
-PASS axis 0 leaves 587 minimum weighted contradiction > 99457/125000000000
-PASS axis 1 leaves 22 minimum weighted contradiction > 20316059/1000000000000
-PASS tilt.hpp data, including rational angle enclosures
-PASS excluded closed tilted window at R <= 1107/500
-== python -I -B checks/eleven/side.py --header
-PASS window 0 leaves 8 minimum weighted contradiction > 21447007/1000000000000
-PASS window 1 leaves 1 minimum weighted contradiction > 461399833/1000000000000
-PASS window 2 leaves 1 minimum weighted contradiction > 28301907/31250000000
-PASS side.hpp data and angle enclosures
-PASS excluded shifted windows at R <= 1107/500
-== python -I -B checks/eleven/fringe.py --header
-PASS axis 0 leaves 142 minimum weighted contradiction > 1023129/1000000000000
-PASS axis 1 leaves 1 minimum weighted contradiction > 2203183309/500000000000
-PASS fringe.hpp data and angle enclosures
-PASS excluded complementary tilted window at R <= 1107/500
 == python -I -B checks/eleven/reduct.py
 1 O 111130 per million proved 903 discarded 775 maximum depth 11
 2 I 144000 per million proved 603 discarded 193 maximum depth 9

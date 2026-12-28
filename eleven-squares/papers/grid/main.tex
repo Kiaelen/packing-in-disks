@@ -329,8 +329,8 @@ $1/s$ is attained for every $k$.
 \subsection{A five-square example with nonrational directions}
 See Figure~\ref{fig:cells}(b). Take $M=4$. If $w<25$, the possible cells up to transposition are
 $(0,0),(1,0),(1,1),(2,0)$. In the multiplied coordinates each core
-covers at least $\pi/2$ on the circle of radius 2. The first three cover
-the first quadrant and the last covers $[-\pi/6,\pi/3]$.
+covers at least $\pi/2$ on the circle of radius 2. The first three each contain $[0,2]^2$ and thus cover
+the first quadrant, while $K_{2,0}=[1,4]\times[-1,2]$ covers $[-\pi/6,\pi/3]$.
 Five such cores cannot coexist. For equality take five copies of
 $K_{1,2}=[0,3]\times[1,4]$. This rectangle lies in a sector of aperture
 $A=\arctan 3$. Use rotations $0,\pm A,\pm2A$. They have disjoint
@@ -437,7 +437,10 @@ Choose the test radius to satisfy
                     3\beta+u\lambda=\pi/2 .
 \]
 At $r=2t$ the left side is at least $\pi/2$. At $r=1/2$ it is smaller,
-since $\beta\le3/\sqrt{55}<5/12$, $\lambda<1$ and $u<1/4$.
+since $\beta\le3/\sqrt{55}<5/12$ (as $36^2=1296<1375=25\cdot55$),
+$\lambda\le2\bigl(\frac{128}{13\sqrt{55}}-1\bigr)<1$
+(as $39^2\cdot55=83655>65536=256^2$), and $u\le u_0<t<1/4$,
+giving $3\beta+u\lambda<3/2<\pi/2$.
 Here we used $\arcsin v\le v/\sqrt{1-v^2}$ for $0\le v<1$,
 by integrating the increasing derivative. Existence follows by continuity.
 When $u=0$ use $r=2t$ initially.
@@ -545,8 +548,12 @@ python -I -B cells.py --test
 python -I -B cells.py 5 2 --method both
 \end{verbatim}
 The Lean theorem \texttt{SquareGrid.all\_dyadic\_levels} establishes the
-integer minimum, the rectangular cutoff, the two radius bounds and
-existence of an upper packing. Its index starts at $0$ for $M=2$.
+integer minimum, the two radius bounds and existence of an upper packing.
+Its index starts at $0$ for $M=2$. Two other theorems in the
+\texttt{SquareGrid} namespace give the finite search bounds.
+The theorem \texttt{rectangular\_cutoff} bounds the minimum using
+a rectangular packing, and \texttt{bounded\_labels} bounds the two
+coordinates of each admissible label.
 The theorem \texttt{SquareGrid.monotone\_grid} gives nesting of the
 lower endpoints. The formal statements quantify over real directions.
 The finite direction algorithms, complexity estimate, field degree

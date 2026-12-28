@@ -1,7 +1,7 @@
 224 independent replay, target radius 221386685/100000000
 Compiler g++.EXE (Rev6, Built by MSYS2 project) 16.2.0
 Python 3.14.8 on Windows AMD64
-Worker limit 1
+Worker limit 3
 source a749d2b17d9801f9f96a626317b4bf1e56693e1f7e29eadc7bb875abf659e475  ../reduct.py
 source 3a22eba5ad361ef527bd716a356c1e2a379e2ada398fd0983eec7fe3c0fdbebe  ../outer_gap.cpp
 source b5525f96cdc23edcefeac5fb22daeb0b500fb1398692d2e3225770b97fcb39bd  ../arc224.cpp
@@ -20,7 +20,7 @@ source 7d8a94bb93625cf0817ea1fc4217b4461fc5d96e9c5354731aafbee3d1b3bbfe  slope22
 source c927e0eb0c40e5fadcac661d99c5a447bdebdeb19b1d54d3af8a887d8e8936d7  skew224.hpp
 source bd944f359f5f9eaba0f574991300ce3106471dc3e34b4d6bd01e93ad2676c247  audit224_angles.py
 source e25744dd92e7550cdad81decbaf0fb70a12f7758b32d66a6f803eed662c4270e  coverage224.py
-source 8bb572445423f4376ca78d15cedbc8349dd5b9335ee3993476a8d36d6e299fc3  replay.py
+source 353bdb5a2648d7d1de2335e2ee3c48bd96dfac939d91448cf98f686798afe77b  replay.py
 source 123641c7d1619a90017a25cdce33a87a44b197887b2832d3d7eb1b909a51e8ee  audit224_fast.cpp
 source 7500dc528267997cd83cc47d2872040afa8b86333975783de89b125b8246babc  testcuts.cpp
 source 58ec1c897ef657699683c523f6288f3b3d6f1ef7c7c8cea3099aff53b9f099c1  testslope.cpp
@@ -35,10 +35,10 @@ PASS rejected early Tilt, accepted initialization after table build
 PASS 2625 anisotropic role cases against direct two-axis subdivision
 PASS incidence identities of both circulation maps
 PASS production grid 19902 fine, 1868 coarse, 587257 admissible lattice points
-0.36s fine 698, coarse 286
-0.81s fine costs
-0.84s outer graph 286 bound 42.2139
-0.85s potential
+0.24s fine 698, coarse 286
+0.56s fine costs
+0.58s outer graph 286 bound 42.2139
+0.58s potential
 PASS all 698 fine / 286 coarse states of the test subgrid, grouped bounds, profiles, bins and row transitions
 PASS 1280 full-pass comparisons against the direct loop (43731 retained, 54189 dropped)
 PASS 512 cyclic witnesses with 102 negative inner frame gaps

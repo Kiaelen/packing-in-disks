@@ -235,8 +235,8 @@ $(x-y)^2\ge\max(0,2-w^2)$, so
  \frac{1-u}2(w+1)^2+\frac{1+u}2\max(0,2-w^2)
  \ge\frac{r^2}2 .
 \]
-The last expression before the inequality decreases until $w=\sqrt2$
-and then increases. Equality requires $x=y=1/\sqrt2$.
+For $w\ge1$, the last expression before the inequality decreases on $[1,\sqrt2]$
+and increases on $[\sqrt2,\infty)$. Equality requires $x=y=1/\sqrt2$.
 Direct substitution gives the three asserted symmetric arcs.
 \end{proof}
 
@@ -328,11 +328,11 @@ test is conservative. The table records complete leaves of the three
 trees. A failed subdivision or an unresolved box stops the check.
 
 As a shorter check on the five-inner case alone, \texttt{five.py}
-uses radii $(20,55,60,80,120)/100$ with weights $(1,22,17,6,54)$.
-Its scores are at least $90$ radians for $d\le1$ and $37$ for
-$d\ge1$. Both bounds include $d=1$. Five of each require at least
-$635$ radians, exceeding $200\pi$. This check is redundant in the
-proof of Proposition~\ref{prop:four}.
+uses radii $(20,55,60,80,120)/100$ with weights $(1,22,17,6,54)$
+summing to $100$. Its scores are at least $90$ weighted radians for
+$d\le1$ and $37$ for $d\ge1$. Both bounds include $d=1$. Five of each
+require at least $635$ weighted radians, exceeding $200\pi$. This check
+is redundant in the proof of Proposition~\ref{prop:four}.
 
 \section{Angles along a chain of outer squares}\label{sec:angles}
 
@@ -703,15 +703,16 @@ axis-parallel. They cannot be on the same ray or perpendicular rays,
 since $\sqrt2(L-1)<1$. Neither center can be the origin.
 
 Take their common line to be horizontal. The middle row now has
-four squares, all on that axis. Each vertical type $\mathrm A$
-square overlaps a middle square in the interiors of their horizontal
+four squares, all on that axis. Since the two narrow squares lie on opposite
+open half-axes with $|t_i|<1$, each vertical type $\mathrm A$
+square overlaps one of them in the interiors of their horizontal
 projections, so its distance from $O$ is at least one. The resulting
 constraints are exactly those of Theorem~\ref{thm:main}.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:capacity}]
-If eleven squares were present, deleting any one would leave
-exactly two narrow squares. This is impossible, since a ten-square
+If eleven squares were present, by the proof of Theorem~\ref{thm:main}
+deleting any one would leave exactly two narrow squares. This is impossible, since a ten-square
 subset already contains both types and deleting squares of different
 types gives different counts.
 

@@ -3,6 +3,7 @@
 #include "three.cpp"
 #undef main
 #include <string>
+#include <cstdlib>
 #include <random>
 #include <cmath>
 using namespace cert;

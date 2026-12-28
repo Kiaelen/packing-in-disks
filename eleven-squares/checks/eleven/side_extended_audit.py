@@ -118,8 +118,8 @@ class Audit:
     def header(self):
         a = self.a
         data = header_rows(self.name)
-        check(len(data)==24, "header length")
-        p0, q0 = ((-217, -262), (-278, -281))[self.k]
+        check(len(data)==36, "header length")
+        p0, q0 = ((-217, -262), (-278, -281), (-270, -280))[self.k]
         b, g = F(p0,1000), F(q0,1000)
         turns = (0, 0, -1, int(self.tilt), 2, 1, -1, -2, 1, -1, 2, 2)
         for i in range(1, 12):
@@ -301,7 +301,7 @@ def match_nodes(dat, log):
 
 def main():
     lines = (HERE/"side_extended.cert").read_text().splitlines()
-    check(len(lines)==2,"exactly two leaves")
+    check(len(lines)==len(module.WINDOWS)==3,"expected three leaves")
     for k,line in enumerate(lines):
         a=Audit(k)
         gap=a.verify(line)
@@ -312,3 +312,5 @@ def main():
 
 if __name__=="__main__":
     main()
+
+

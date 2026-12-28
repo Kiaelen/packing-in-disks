@@ -1,0 +1,2 @@
+PASS arithmetic for 10 levels, 30 parent groups, 388 cut blocks, 59788352 tested triples across levels
+PASS 9 malformed traces and 4 modified files rejected, changes of elapsed time accepted

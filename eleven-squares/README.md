@@ -1,6 +1,6 @@
 # Eleven unit squares in a disk
 
-**Research snapshot, 28 December 2026.** The [new (2,3,3) supplement](233-supplement/) records a successful full replay with an additional window. The original PDF states a conditional theorem and predates this update. Independent review is pending.
+**Research snapshot, 28 December 2026.** The manuscript and the [new (2,3,3) supplement](233-supplement/) incorporate the completed 31-window verification (`LEVEL 13 TESTED 1414400 RETAINED 0`, `1410.47s`). Global optimality and stability rely on computer-assisted checks outside Lean. Independent review is pending.
 
 ## What has been checked
 
@@ -38,17 +38,21 @@ python -I -B verify.py angles
 python -I -B verify.py windows
 python -I -B verify.py audits
 python -I -B verify.py terminal
+python -I -B verify.py supplement
+python -I -B tests/trace.py
 ```
 
 | Command | Role | Recorded output |
 | --- | --- | --- |
 | `certify11.py`, `rival_witness.py` | Contact equations, enclosures and the auxiliary configuration | [Rational checks](logs/rational.txt) |
 | `angles` | Radial reduction, outer gap and arc bounds, sparse and four-inner cases | [Angle checks](logs/angles.txt) and [reduction](logs/rational.txt) |
-| `windows` | Rebuild the local certificates, expanded windows, tilt, side and fringe checks | [Windows](logs/windows.txt), [expanded](logs/expanded.txt), [rings](logs/rings.txt) |
-| `audits` | Stability, data consistency and adapter checks | [Audits](logs/audits.txt) and [reviewed file names](logs/window-review-hashes.txt) |
+| `windows` | Rebuild the local certificates, expanded windows, tilt, side and fringe checks including all three extended-side windows | [Windows](logs/windows.txt), [expanded](logs/expanded.txt), [rings](logs/rings.txt) |
+| `audits` | Stability, data consistency and adapter checks | [Audits](logs/audits.txt) and [paired source digests](logs/window-review-hashes.txt) |
 | `terminal` | Terminal arithmetic, rejection rules and both template widths of the conditional test | [Terminal tests](logs/terminal.txt) |
+| `supplement` | Compare the 17 pairs of sources, historical driver and logs, window coordinates and both exact weighted inequalities | [Archive checks](logs/supplement.txt) |
+| `tests/trace.py` | Reconcile the arithmetic of the recorded batches and test rejection of malformed traces | [Trace tests](logs/trace.txt) |
 
-These checks do not run either full search. Some historical logs show relative scratch paths for executables. The wrappers build fresh temporary copies. Names in the middle column of the reviewed-file list refer to the review copies. The last column gives the matching distributed source.
+These checks do not run either full search. Some historical logs show relative scratch paths for executables. The wrappers build fresh temporary copies. The paired list records SHA-256, the archived candidate path and the matching source under `checks/eleven/`. Use `--work-dir` with an existing writable parent directory to control temporary builds.
 
 ### Full (2,2,4) replay
 
@@ -62,14 +66,16 @@ The transcript identifies its [original replay driver](logs/224-original-driver.
 
 ### Completed (2,3,3) computation
 
-Use the [supplement](233-supplement/) for the successful run. The following commands reproduce only the earlier 30-window version, which left unresolved triples.
+Use the [supplement](233-supplement/) for the completed 31-window run (3 `side_extended` windows, 9 exclusions up to 2.214, `nwin <= 12`). On 28 December 2026, GCC 16.2.0 on 10 threads exited with status 0 (`LEVEL 13 TESTED 1414400 RETAINED 0`, `PASS 233 at R <= 221386685/100000000, level 13, 1410.47s`; see [receipt](233-supplement/archive/receipt.json) and [log](233-supplement/archive/233.txt)). Full SHA-256 digests are recorded in `233-supplement/archive/receipt.json`.
 
 ```sh
-g++ -std=c++17 -O3 -march=native -fwrapv -fno-strict-aliasing -Wall -Wextra -Werror checks/eleven/cert233.cpp -o cert233
-./cert233 10
+python -I -B 233-supplement/candidate/side_extended.py --header
+python -I -B 233-supplement/fresh.py --threads 10 --out-dir ../run-233
 ```
 
-The argument sets the worker count. Keep stdout and stderr. Check the source hashes before and after the run. The required outcome is a normal zero exit with an empty frontier and the final `PASS 233` line at radius at most 221386685/100000000. An interrupted run, progress counters or an `UNRESOLVED` message cannot be used to infer exclusion. No partial search log is included.
+The two source trees have identical bytes for every file used in the archived run. The [historical driver](233-supplement/archive/fresh.py.txt) matches the receipt's runner digest. The revised driver checks all recorded counters, disregarding times, and requires a new writable output directory. With `--precheck-only` it stops after testing the inputs and compiling. This option produces no search receipt.
+
+For a full replay require a normal zero exit, the final `PASS 233` line at radius 221386685/100000000, an empty frontier and a new receipt with `passed` and `unchanged` both true. The result establishes coverage. The paper treats the two rigidity windows separately.
 
 ### Companion calculations and manuscripts
 

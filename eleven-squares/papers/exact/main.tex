@@ -230,16 +230,20 @@ decodable by a stack, because interlaced pairs would cross. Isolated
 vertices use a separate symbol. Component separators and length
 delimiters cost $O(n)$ symbols in all, for example by unary lengths.
 
-Use a fixed alphabet to mark polygon and contact vertices, polygon
-types, the distinguished vertex and active wall tests. At a contact
-vertex the list of incidences has bounded length. In its cyclic order
-starting at the first corner visited in the tree contour, specify the participating pairs, their directed
+Use a fixed alphabet to mark polygon and contact vertices (attached to
+each vertex's first visit in the tree contour, and to each isolated
+vertex), polygon types, the distinguished vertex and active wall tests.
+At a contact vertex the list of incidences has bounded length. In its
+cyclic order starting at the first corner visited in the tree contour,
+specify the participating pairs of distinct neighbors, their directed
 faces and the subsets of vertex tests contributing squares. The alphabet
 can also record the single radius inequality. Each label costs only a
 constant number of bits. Reject malformed codes, edges not joining a
-contact to a polygon, degrees exceeding $M_0$, repeated pairs and
-incorrect multiplicities. Assign the vertices of each type to input copies
-in traversal order, respecting the distinguished vertex. A renaming
+contact to a polygon, parallel edges, unused edges, degrees exceeding
+$M_0$, repeated pairs, incorrect multiplicities, and codes without a
+unique distinguished vertex matching the designated copy's polygon type.
+Assign the vertices of each type to input copies in traversal order,
+respecting the distinguished vertex. A renaming
 preserves the objective and the sixth-power perturbation, so for the
 correct code we may use the renamed sequence in \eqref{eq:grad}.
 The size bounds just proved give an effective linear bound on the
@@ -349,10 +353,14 @@ by missing factors after substituting smaller degrees.
 For a polynomial let its norm be the sum of the absolute values of
 its coefficients. The norms of $P$ and its derivatives are polynomial
 in $n$, since the shapes are fixed and the code contributes $O(n)$
-bounded terms. Each substituted numerator before clearing the denominators
-has norm at most $1+\max_j\|\partial_jP\|_1$.
-With at most $L$ substitutions along each path, the cleared entries
-have norm at most $(7+\max_j\|\partial_jP\|_1)^L$ and $e$-degree at most
+bounded terms. Write $M=\max_j\|\partial_jP\|_1$. Each substituted numerator before
+clearing denominators has norm at most $1+M$.
+By induction on $d$, clearing to $(6e^2)^{\lfloor d/2\rfloor}$ gives
+norm at most $(7+M)^{\lfloor d/2\rfloor}$ (using
+$6^{\Delta-1}(1+M)\le (7+M)^\Delta$ for
+$\Delta=\lfloor d/2\rfloor-\lfloor d'/2\rfloor\ge1$ and base bound
+$6^{\lfloor d/2\rfloor}$). Clearing further to $a=(6e^2)^L$ gives
+entries of norm at most $(7+M)^L$ and $e$-degree at most
 $2L$. Thus their bit lengths and degrees are polynomial in $n$.
 
 There are just three indeterminates $e,t,T$ in the determinant.
@@ -365,7 +373,8 @@ The grid size is polynomial in $k,D$ and the bit lengths of the evaluated
 entries and determinants are polynomial in $k,D$ by these same bounds.
 Exact integer determinants and rational interpolation take polynomial
 time in these parameters, for instance by fraction-free elimination
-and the minor bounds for intermediate entries.
+with row swaps on zero pivots (returning $0$ if the active part
+of the pivot column vanishes) and the Hadamard minor bounds for intermediate entries.
 
 For completeness the Taylor recovery also has polynomial cost in $k,D$.
 Treat $\tau$ temporarily as an indeterminate $U$ and write
@@ -388,9 +397,9 @@ constant $C$, by parenthesis encoding and $0\le p,q\le i$.
 Submultiplicativity of the norm now bounds the degrees and coefficient
 bit lengths by polynomials in $k,D$. Use truncated polynomial products
 to implement the recurrence, retaining only orders through $k-1$.
-For intermediate products of $q$ series at order $j$, the same
-argument with a forest of $q$ trees gives common denominator
-$A^{2j-q}$ for $q>0$. In particular these products need no enumeration
+For intermediate products of $q$ series at order $j\ge q>0$ (terms with
+$j<q$ vanish identically), the same argument with a forest of $q$ trees
+gives common denominator $A^{2j-q}$. In particular these products need no enumeration
 of the trees. The final shift $s=t-t_0$ preserves the polynomial bounds.
 
 There are at most $(2(k-1)D+1)D^2$ candidates per code.
@@ -405,13 +414,30 @@ remove $\gcd(S,E)$ from $S$ to obtain $S_1$, and form
 \[
           \operatorname{Res}_U(S_1(U),E(U)T-N(U)).
 \]
-This polynomial is nonzero by coprimality with $E$. Isolate the roots
-of its square-free part and identify the indicated radius by univariate
-sign tests at $\tau$ against the interval endpoints. Use nonroot
-endpoints. Two radii can then be compared in the same representation.
-The resultant size bound follows from the Sylvester determinant,
-and taking primitive factors preserves polynomial bit bounds, for
-example by the elementary root bound and symmetric functions.
+This polynomial is nonzero by coprimality of $S_1$ and $E$. Clear
+rational denominators and isolate the real roots of its primitive
+square-free part $R_{\mathrm{sf}}\in\mathbb Z[T]$.
+For a singleton $[q,q]$, test $N(\tau)-qE(\tau)=0$.
+For an open isolating interval $(u,v)$ with nonroot rational endpoints
+write $u=p_u/q_u$, $v=p_v/q_v$ with $q_u,q_v>0$. The two tests are
+\[
+ E(\tau)\bigl(q_uN(\tau)-p_uE(\tau)\bigr)>0,\qquad
+ E(\tau)\bigl(q_vN(\tau)-p_vE(\tau)\bigr)<0 .
+\]
+They follow by clearing denominators with $E(\tau)^2>0$.
+Indeed, the common denominator can be chosen as
+$E=A^{2k-3}$, which need not be positive at $\tau$.
+Two radii can now be compared in the same representation.
+For the resultant size bound, form the Sylvester matrix over
+$\mathbb Z[T]$ after clearing constant denominators. Its dimension is
+$\deg S_1+\max(\deg E,\deg N)$. When interpolating in $T$, specialize
+this matrix before evaluating its determinant. Rebuilding it at a
+specialization where $E(U)T-N(U)$ loses degree in $U$ could drop
+powers of the leading coefficient of $S_1$. To bound factor sizes,
+take primitive integer representatives at each step. By Gauss's lemma
+the leading coefficient of a primitive factor divides that of the
+parent polynomial. The Cauchy root bound and the elementary symmetric
+functions of the roots then give polynomial bit bounds.
 All these polynomials still have degrees and coefficient bit lengths
 polynomial in $k,D$. Thus the cost per code is polynomial in $k,D$.
 Since $D=5^k$ and $k=4n-1$, the cost over all codes is $2^{O(n)}$.

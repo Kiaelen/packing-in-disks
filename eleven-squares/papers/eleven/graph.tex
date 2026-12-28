@@ -244,10 +244,19 @@ $s\in\{0,\dots,5\}$ the point at radius $r_s$ on every outer center ray
 lies in the interior of that square. Because $x\ge 1/\sqrt{2}>1/2$, the
 connected component of the circle of radius $r_s$ intersected with the
 closed square containing that ray point lies in the open right semicircle
-of its own edge frame. Applying the exact endpoint formula of
-Section~\ref{sec:angles11} at radius $r_s$ yields a conservative lower
-bound $\mathrm{arm}(p,r_s)$ on the counterclockwise endpoint $e_{s,p}^+$
-relative to $\alpha_p$. Here \texttt{arm} omits the optional maximum
+of its own edge frame. Write $d=\sqrt{x^2+y^2}$ in this frame.
+When $x+\half<r_s$, we have $x<r_s-\half\le 0.998$, so $d\ge1$
+implies $y\ne0$. The ray point satisfies
+$r_s x/d-x=(r_s-d)x/d<\half$.
+If $y<0$, its angle is therefore strictly below
+$-\arccos((x+\half)/r_s)$. The intervening open arc around angle
+zero lies beyond the far vertical edge, so this negative angle
+bounds the counterclockwise endpoint from above, even if a second
+component exists. If $y>0$, counterclockwise motion from the ray
+point decreases the first coordinate and the far edge gives no such
+restriction. The endpoint formula in Section~\ref{sec:angles11}
+therefore gives a conservative lower bound $\mathrm{arm}(p,r_s)$
+on $e_{s,p}^+$ relative to $\alpha_p$. Here \texttt{arm} omits the optional maximum
 with the lower endpoint of the local angle interval.
 Because disjoint open interiors of squares cannot
 overlap on a nontrivial interval of the circle of radius $r_s$ and the
@@ -373,9 +382,10 @@ admissible outer states at each slot.
 \paragraph{Stage one (local lengths and compressed transfer).}
 For a coarse state $P$ at slot $u$ in gap $f$, write $x=\psi_u-A_f$ and
 $y=A_{f+1}-\psi_u$ (using $A_0+D$ when $f=2$), so $x+y=F_f$. Each state
-stores lower bounds $l_u\le x+v_P$ and $r_u\le y-v_P$, initialized from
-the candidate lists of Lemma~\ref{lem:profile} at the six anchor-adjacent
-slots $u\in\{0,1,2,4,5,7\}$ and from the symmetric splits
+stores lower bounds $l_u\le x+v_P$ and $r_u\le y-v_P$, initialized by
+adding $v_P$ to the $x$-bound and subtracting $v_P$ from the $y$-bound
+obtained from the candidate lists of Lemma~\ref{lem:profile} at the six
+anchor-adjacent slots $u\in\{0,1,2,4,5,7\}$ and from the symmetric splits
 $(F_1(I_1,P),F_1(\bar I_2,\bar P))$ and
 $(F_1(I_2,P),F_1(\bar I_0,\bar P))$ at the two middle slots $u\in\{3,6\}$.
 For any anchor $a\in\{0,1,2\}$, letting $d=(u-\mathrm{pos}[a])\bmod 8$,
@@ -397,12 +407,17 @@ $[L_t,H_t]$, $[L_s,H_s]$ yields refined state bounds
  y \ge \max(\widehat P_t,\, \widehat P_s-J,\, \widehat P_f+L-D),
 \]
 where $[L,H]$, $[M,J]$, $[N,K]$ denote the intersected intervals for
-$F_f,F_t,F_s$. Tightening $x$ by \texttt{advance} and $y$ by
-\texttt{retreat} preserves every realized state. Moreover, on the six
-anchor-adjacent slots, contracting the complementary direction eliminates
-forbidden angular gaps even when the feasible angle set is disconnected.
-Specifically, with $L_0=\max(L,D-J-K)$ and $H_0=\min(H,D-M-N)$, on a
-first slot $u\in\{0,2,5\}$ we have
+$F_f,F_t,F_s$. Here the working bounds in the $\psi$-gauge are obtained from the stored
+values by $x_{\lo}=l_u-v_P$ and $y_{\lo}=r_u+v_P$.
+We first take the maximum with each corresponding lower bound above.
+Any refined bounds
+are stored back as $l_u\leftarrow\max(l_u,x_{\lo}+v_P)$ and
+$r_u\leftarrow\max(r_u,y_{\lo}-v_P)$. Tightening $x$ by \texttt{advance}
+and $y$ by \texttt{retreat} preserves every realized state. Moreover, on
+the six anchor-adjacent slots, contracting the complementary direction
+eliminates forbidden angular gaps even when the feasible angle set is
+disconnected. Specifically, with $L_0=\max(L,D-J-K)$ and
+$H_0=\min(H,D-M-N)$, on a first slot $u\in\{0,2,5\}$ we have
 $D-x=D-F_f+y\in[D-H_0+y_{\lo},\,D-x_{\lo}]$, so
 $z=\mathrm{retreat}(I_f,P,D-H_0+y_{\lo},D-x_{\lo})$ lower-bounds $D-x$
 and implies $y=F_f+(D-x)-D\ge L_0+z-D$. On a last slot $u\in\{1,4,7\}$,
@@ -649,10 +664,12 @@ bitmask. The lower bits encode the two moving-frame rigidity windows
 (\texttt{cross11} and \texttt{distal11}), the tilt window, the side and
 extended-side families, the away exclusion window, the eight-square
 tilted ring, and the fringe exclusion window, with total count
-$\mathrm{nwin}=6+s_1+s_2<12$, where $s_1$ and $s_2$ are the counts of
-side and extended-side windows.
-The remaining upper bits encode the offset-window mask, checked at compile
-time to fit cleanly inside $32$ bits without overlap.
+$\mathrm{nwin}=6+s_1+s_2\le 12$, where $s_1$ and $s_2$ are the counts of
+side and extended-side windows. In the completed thirty-one-window run
+we have $s_1=s_2=3$ and $\mathrm{nwin}=12$, so together with the $19$
+offset windows the mask occupies bits $0,\ldots,30$ of a $32$-bit word.
+Bits $12,\ldots,30$ encode the offset windows. Bit $31$ is unused.
+The size of the shifted mask is checked at compile time.
 
 The test \texttt{covered} checks both the direct gauge (using inner
 square $A$ as label $7$, $B$ as label $2$, $C$ as label $8$, and outer
@@ -745,9 +762,18 @@ asserts $\abs{\epsilon_p}\le Q$, $\abs{v_P}\le Q$, and $\abs{V_p}\le Q$.
 Every packed fine edge satisfies $0\le C_{pq},C'_{pq}\le 65535<Q$, and
 every coarse edge satisfies $-3Q<G_{PQ}<4Q$ because $\abs{b_p}\le H$ and
 $\abs{\epsilon_p}\le Q$. Hence $-4Q<c_Q<5Q$ and every reduced cost
-$H_{PQ}$ lies below $9Q$. Since every unshifted directed frame difference
-lies in $[-Q,5Q]$, we have $F_0\in[-2Q,4Q]$ and therefore
-$-2Q\le F_s\le 17Q$ under the transition cap $3D+c_P$. Consequently every
+$H_{PQ}$ lies below $9Q$. Here $g_{ip}$ denotes the \emph{computed lower bound}, not the
+realized frame difference. In the call to \texttt{gap} from
+\texttt{headgap}, the center and frame defaults are $0$ and $-2Q$.
+The initial candidate is $2Q+L$ with
+$L=\beta_i^--\beta_p^+\in[-Q,Q]$ (Section~\ref{sec:angles11}).
+Each update takes a minimum with a value at least $-Q$, since the
+first quadrant tested has index $-1$ and the local angle is nonnegative.
+Thus $-Q\le g_{ip}\le 3Q$. As each group $P$ is nonempty and
+$\abs{\epsilon_p}\le Q$, the minimum defining $F_0(i,P)$ lies in
+$[-2Q,4Q]$. The recurrence takes a maximum with the preceding bound
+and caps the new term at $3D+c_P<17Q$. Induction therefore gives
+$-2Q\le F_s(i,P)\le17Q$. Consequently every
 initial node interval produced from $F_s$ satisfies $L_{u,j}\ge -7Q$ and
 $U_{u,j}\le 7Q$, and because all subsequent updates only tighten live
 intervals while maintaining $L_{u,j}\le U_{u,j}$, every consistent live
@@ -784,13 +810,59 @@ reflection, and relabeling, to at least one of the invoked terminal
 exclusion or rigidity windows.
 \end{proposition}
 
-The common radius in this proposition is important. Of the thirty
+The common radius in this proposition is important. Of the thirty-one
 windows, nineteen are the eight-square exclusions extended to
 $R_{\rm s}$ by the stability argument in Section~\ref{sec:local}.
 The additional eight-square exclusion verified by \texttt{away.py}
-also holds at $R_{\rm s}$. The other eight exclusions hold even at
-$1107/500>R_{\rm s}$. The two remaining windows have both the rigidity
-conclusion at radius at most $\Rs$ and quantitative estimates up to
-$R_{\rm s}$. Here the radius bounds come from the rational inequalities,
-including their wall terms. The C++ membership tests only check
-coordinates and angles.
+also holds at $R_{\rm s}$. The other nine exclusions (one tilt, three
+side, three extended-side, one fringe, and one fringe-ring window) hold
+even at $1107/500>R_{\rm s}$. The two remaining windows have both the
+rigidity conclusion at radius at most $\Rs$ and quantitative estimates
+up to $R_{\rm s}$. Here the radius bounds come from the rational
+inequalities, including their wall terms. The C++ membership tests only
+check coordinates and angles.
+
+\paragraph{Completed $(2,3,3)$ run.}
+On December~28, 2026 (\texttt{12:14:29}--\texttt{12:38:00\,UTC}), the
+thirty-one-window sources in \texttt{233-supplement/candidate/} were
+compiled with GCC~16.2.0 using
+\texttt{-std=c++17 -O3 -march=native -fwrapv -fno-strict-aliasing
+-Wall -Wextra -Werror} and executed from level~$4$ with no checkpoints
+on $10$ threads. All source and binary hashes remained unchanged across
+the run, which exited with status~$0$ and final line
+\texttt{PASS 233 at R <= 221386685/100000000, level 13, 1410.47s}
+(\texttt{LEVEL 4}--\texttt{13} recorded in
+\texttt{233-supplement/archive/233.txt} and \texttt{receipt.json}):
+\[
+\begin{array}{crr@{\qquad}crr}
+\toprule
+\text{level}&\text{tested}&\text{retained}&
+\text{level}&\text{tested}&\text{retained}\\
+\midrule
+ 4& 5\,324\,000&  9\,376& 9&20\,104\,256&100\,890\\
+ 5&   557\,680& 28\,469&10& 3\,276\,256&151\,821\\
+ 6& 1\,541\,728& 72\,807&11& 9\,716\,544& 60\,309\\
+ 7& 3\,955\,952&195\,261&12& 3\,859\,776& 22\,100\\
+ 8&10\,037\,760&467\,450&13& 1\,414\,400&      0\\
+\bottomrule
+\end{array}
+\]
+Key SHA-256 digests recorded in \texttt{233-supplement/archive/receipt.json}
+(which lists all $17$ source digests):
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}l@{\;}l@{}}
+\texttt{cert233.cpp}        & \texttt{4c4cd56e7b76596dc81a73e5f359d561274ac376cd1584d88ae3d3996b6924d5}\\
+\texttt{side\_extended.cert}& \texttt{5bb8446ee0a5ec7094ce7b509625d5e47995dd02cb079ad3ac33d990840c3180}\\
+\texttt{side\_extended.hpp} & \texttt{b9c51f766b4f59ea099301caca4da88fe8f89ad1a997104bec5cc9b811c1f50e}\\
+\texttt{side\_extended.py}  & \texttt{5487cfcb555a97259a8864adf7db5c52cb8d12776aaeabc09ed8c17be0b71736}\\
+\texttt{fresh.py.txt}       & \texttt{c77d7960266cd8c35ca0daea7b5dbee765b39390f30ce5fb4b917f11bd680596}\\
+\texttt{verify-cycle.exe}   & \texttt{1ca5f2520596255107acae505cf1691ce6a80a71b7941831007213c5742aa459}\\
+\texttt{archive/precheck.txt}&\texttt{a77a01242688d6acd78d48b1698106ae92c0b357640ce6dee23270dbed91baac}\\
+\texttt{archive/233.txt}    & \texttt{9310a733be0c64a63a47ca5beebed65ad01d906bc38b693625c50b0733821751}
+\end{tabular}
+\end{center}
+The original driver is archived as \texttt{archive/fresh.py.txt}.
+The distributed \texttt{fresh.py} adds checks for future runs.
+The binary hash identifies the local GCC~16.2.0 build and may vary
+across toolchains. Independent review of this computation is pending.

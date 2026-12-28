@@ -32,7 +32,7 @@
 
 \usetikzlibrary{calc}
 \title[Eleven unit squares in a disk]{Eleven unit squares in a disk\\
-Local rigidity and a finite test for global optimality}
+Local rigidity, stability, and global optimality}
 \date{December 28, 2026}
 \subjclass[2020]{Primary 52C15, Secondary 65G30}
 \keywords{Square packing, circle, finite verification, stability}
@@ -49,9 +49,12 @@ of outer centers between successive inner ones are $2,2,4$ or $2,3,3$,
 up to order. The proof uses weighted angular measures, inequalities
 for separating axes and finite calculations with integer and rational
 arithmetic. A four-stage verification excludes the $224$ branch up
-to radius $2.21386685$. Our global classification and stability
-theorem is conditional on an empty final frontier in the $233$ branch.
-A separate Lean proof gives the strict bound $R_{11}<2.213866846134$.
+to radius $2.21386685$. At the same radius a finite cover places
+every $233$ packing in one of thirty-one windows. We exclude
+twenty-nine of these and apply the local estimates in the remaining
+two. This gives a computer-assisted proof of global optimality,
+classification and stability. A separate Lean proof gives the strict upper bound
+$R_{11}<2.213866846134$ only.
 \end{abstract}
 \maketitle
 \section{The problem and the construction}
@@ -202,9 +205,9 @@ always taken relative to the disk center.
 \input{case224}
 
 \section{Global conclusion}\label{sec:global11}
-\begin{theorem}[Conditional on the $233$ verification]\label{thm:global11}
-Assume \texttt{cert233.cpp} exits normally with status zero and an
-empty frontier as in Proposition~\ref{prop:cert233}. Then
+\begin{theorem}[Global optimality and stability]\label{thm:global11}
+Subject to the external certificates and finite verifications invoked in
+Theorem~\ref{thm:case224} and Proposition~\ref{prop:cert233},
 \[
  R_{11}=\Rs=2.21386684613328644884004288687450535\ldots .
 \]
@@ -229,10 +232,14 @@ One can choose the symmetries so that
 The algebraic construction gives $R_{11}\le\Rs$. Consider any packing
 at radius at most $R_{\rm s}$. Theorem~\ref{thm:three} gives exactly
 three inner centers and the alternatives $224,233$. The first is
-excluded by Theorem~\ref{thm:case224}. In the second,
-Proposition~\ref{prop:cert233} places the entire configuration
-in one of the thirty windows. Twenty-eight of them are excluded at
-$R_{\rm s}$. The two remaining windows give the estimates of
+excluded by Theorem~\ref{thm:case224}. In the second, the completed
+thirty-one-window run of \texttt{cert233.cpp} recorded in
+Section~\ref{sec:network} exits with status zero at level~$13$
+($1{,}414{,}400$ triples tested, $0$ retained, $1410.47\,\mathrm{s}$).
+Proposition~\ref{prop:cert233} therefore places the entire
+configuration in one of the thirty-one windows. Twenty-nine of them
+are excluded at $R_{\rm s}$ (nine already at $1107/500>R_{\rm s}$).
+The two remaining windows give the estimates of
 Section~\ref{subsec:eleven-uniform-stability} by their enlarged
 versions in Section~\ref{sec:local}. A packing at radius at most
 $\Rs$ can be tested at $\rho=\Rs$. Both errors then vanish,
@@ -249,8 +256,11 @@ same squares by the parallelogram identity.
 \section{Reproduction and scope}
 The attached programs are part of the argument. The directory
 \texttt{checks/eleven} contains the rational verifiers, the finite
-covers and their data. The accompanying guide gives the commands and
-the exact roles of the individual checks.
+covers and their data, and \texttt{233-supplement} archives the
+thirty-one-window $(2,3,3)$ verifier sources, third extended-side
+certificate, execution log and SHA-256 receipt
+(\texttt{archive/receipt.json}). The accompanying guide gives the
+commands and the exact roles of the individual checks.
 
 In Lean 4, \texttt{Eleven.certified} proves that the stated layout
 is a packing of eleven freely oriented squares at radius

@@ -4,8 +4,6 @@ The input angles are bounded by tangents in local coordinates, after the quarter
 """
 from fractions import Fraction as F
 from itertools import product
-from pathlib import Path
-import json
 def require(ok):
     if not ok:raise ArithmeticError("failed inequality or data check")
 R=F(1107,500)
@@ -36,6 +34,7 @@ def corner(i,a,b):return cmul(U[i],(a*H,b*H))
 def axis(i,code):return scale(1 if code>0 else -1,quarter(U[i],abs(code)-1))
 U={};D={};verts={};middle={};variables={}
 for i,x,X,y,Y,d,q,t in data:
+    require(i not in U and x<=X and y<=Y)
     U[i]=chord(t);D[i]=F(d,1000)
     vertices=[quarter((F(a,1000),F(b,1000)),q) for a,b in product((x,X),(y,Y))]
     verts[i]=[cmul(U[i],z) for z in vertices]

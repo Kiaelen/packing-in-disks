@@ -259,7 +259,7 @@ def audit_headers(pi_lo, pi_hi):
     # 7. side_extended.hpp
     t_sext = read_header("side_extended.hpp")
     sext_cnt = parse_const_int(t_sext, "count")
-    check(sext_cnt == 2, "side_extended11 count")
+    check(sext_cnt == 3, "side_extended11 count")
     sext_rows = parse_brace_rows(t_sext, "window[count][12]")
     check(len(sext_rows) == 12 * sext_cnt, "side_extended11 table size")
     check("id==6 || id==8 || id==9" in t_sext, "side_extended11 unconstrained guard")
@@ -303,14 +303,24 @@ def audit_cert233_wiring(tables):
     check("static constexpr unsigned nwin=6+side11::count+side_extended11::count;" in src,
           "nwin formula changed")
     nwin = 6 + side_cnt + tables["side_ext_count"]
-    check(nwin == 11 and nwin < 12 and (19 <= 32 - nwin), "30-bit window mask overflow")
+    check(nwin == 12 and (19 <= 32 - nwin), "31-bit window mask overflow")
     check("for(int j:{7,4,2,5,6,1,0,3})" in src, "outer loop order must keep j=3 (id=3) last")
+    for sn in (
+        "for(int j=0;j<side11::count;j++)if((active&(8u<<j))&&!side11::fits<N,deg>(j,id,r,l,h))active^=8u<<j;",
+        "for(int k=0;k<side_extended11::count;k++){",
+        "unsigned bit=8u<<(k+side11::count);",
+        "if((active&bit)&&!side_extended11::fits<N,deg>(k,id,r,l,h))active^=bit;",
+        "if((active&(extra>>2))&&!away11::fits<N,deg>(id,r,l,h))active^=extra>>2;",
+        "if((active&(extra>>1))&&!fringe_ring11::fits<N,deg>(id,r,l,h))active^=extra>>1;",
+        "if((active&extra)&&!fringe11::fits<N,deg>(id,r,l,h))active^=extra;",
+    ):
+        check(sn in src, f"test() bit wiring changed: {sn}")
     check("if(id!=3)W=good;" in src, "id==3 disjunction guard missing")
     check("int m=flip?(9-j)%8:j;" in src, "reflected outer slot permutation changed")
     check("int id=funnel11::inner_id[flip&&i<2?1-i:i];" in src, "reflected inner swap changed")
     check("if constexpr(flip){r=r.reflect();int t=l;l=-h;h=-t;}" in src, "flip transform changed")
 
-    # Independent exact Python mirror of all 30 bits to verify boundary, +-1,
+    # Independent exact Python mirror of all 31 bits to verify boundary, +-1,
     # id==3 disjunction, and non-3 unified-bit witness configurations.
     N, D = 8192, 1024
     funnel = tables["funnel"]
@@ -364,7 +374,7 @@ def audit_cert233_wiring(tables):
                 y + y0 * 1000 + 1, y + y1 * 1000 - 1,
                 ang + angle_lower(a0), ang + angle_upper(a1), 1_000_000)
 
-    def mask30(site, box, ang):
+    def mask31(site, box, ang):
         m = 0
         for b in range(nwin + 19):
             if exact_contains(spec_of_bit(b, site), site, box, ang, ang, N, D, False):
@@ -385,18 +395,18 @@ def audit_cert233_wiring(tables):
         a = 0 if site == 7 else to_ang(ang) + to_ang(da_mrad * 57296)
         return (gx, gx, gy, gy), a
 
-    # 1. Exact id==3 disjunction witness: upright (bits 0,1) vs tilted (bits 2,9,10).
+    # 1. Exact id==3 disjunction witness: upright (bits 0,1) vs tilted (bits 2,10,11).
     w10 = (1 << (nwin + 19)) - 1
     for i in range(1, 12):
         if i != 3:
-            w10 &= mask30(i, *fpt(i))
-    m_up = mask30(3, *fpt(3))
+            w10 &= mask31(i, *fpt(i))
+    m_up = mask31(3, *fpt(3))
     tx3, ty3, ta3, *_ = tilt[3]
-    m_ti = mask30(3, (to_grid(tx3), to_grid(tx3), to_grid(ty3), to_grid(ty3)), to_ang(ta3))
+    m_ti = mask31(3, (to_grid(tx3), to_grid(tx3), to_grid(ty3), to_grid(ty3)), to_ang(ta3))
     check((w10 & m_up) != 0 and (w10 & m_ti) != 0 and (w10 & m_up & m_ti) == 0,
           "id==3 disjunction witness mismatch")
 
-    # 2. Exact non-3 unified-bit witness: cross11 (bit 0) vs away11 (bit 8) at id=10.
+    # 2. Exact non-3 unified-bit witness: cross11 (bit 0) vs away11 (bit 9 = nwin-3) at id=10.
     base = {i: fpt(i) for i in range(1, 12)}
     base[5] = fpt(5, 0, 90, -70)
     base[11] = fpt(11, 0, 0, -60)
@@ -404,9 +414,9 @@ def audit_cert233_wiring(tables):
     w_other = (1 << (nwin + 19)) - 1
     for i in range(1, 12):
         if i != 10:
-            w_other &= mask30(i, *base[i])
-    m10_c = mask30(10, *fpt(10, 0, 50, 0))
-    m10_a = mask30(10, *fpt(10, 0, -125, 0))
+            w_other &= mask31(i, *base[i])
+    m10_c = mask31(10, *fpt(10, 0, 50, 0))
+    m10_a = mask31(10, *fpt(10, 0, -125, 0))
     check((w_other & m10_c) == 1 and (w_other & m10_a) == (1 << (nwin - 3)),
           "non-3 cross11/away11 witness mismatch")
     check((w_other & m10_c & m10_a) == 0, "non-3 mixed slot must have empty intersection")
@@ -421,10 +431,10 @@ def audit_cert233_wiring(tables):
     }
     w_off = (1 << (nwin + 19)) - 1
     for i in range(1, 12):
-        w_off &= mask30(i, *off18[i])
+        w_off &= mask31(i, *off18[i])
     check(w_off == (1 << (nwin + 18)), "offset11 bit-18 witness mismatch")
 
-    print("PASS cert233.cpp 30-bit wiring and exact rational disjunction/non-3/offset18 witnesses")
+    print("PASS cert233.cpp 31-bit wiring and exact rational disjunction/non-3/offset18 witnesses")
 
 
 def optional_algebraic_check(tables, pi_lo, pi_hi):

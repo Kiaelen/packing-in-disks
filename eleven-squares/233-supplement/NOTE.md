@@ -10,7 +10,7 @@ The new local statement excludes the specified eight sites in a disk of radius a
 
 ## Statement in local coordinates
 
-Put \(J(x,y)=(-y,x)\), \(u(t)=((1-t^2),2t)/(1+t^2)\), \(u_i=u(t_i)\) and \(v_i=Ju_i\). Given local box coordinates \((a_i,b_i)\), let \((x_i,y_i)=J^{q_i}(a_i,b_i)\). Write \(Y_i=x_i u_i+y_i v_i\). Square \(i\) has center \(R_{\delta_i}Y_i\), axes \(R_{\delta_i}(u_i,v_i)\), and \(|\delta_i|\le\arctan D_i\). All sides have length one. The disk is centered at zero. The direct labeling of the graph is obtained by a common half turn and a choice of local quarter turns. In that labeling the recorded direction is \(180^\circ+90^\circ q_i+2\arctan(t_i)+\delta_i\), with angles expressed in the same units.
+Put \(J(x,y)=(-y,x)\), let \(R_\delta w=(\cos\delta)w+(\sin\delta)Jw\) be counterclockwise rotation by \(\delta\), and set \(u(t)=((1-t^2),2t)/(1+t^2)\), \(u_i=u(t_i)\) and \(v_i=Ju_i\). Given center coordinates \((a_i,b_i)\) in square \(i\)'s own recorded axis frame, let \((x_i,y_i)=J^{q_i}(a_i,b_i)\) and \(Y_i=x_i u_i+y_i v_i\). After a common half turn and local quarter turns \(J^{-q_i}\), square \(i\) has center \(R_{\delta_i}Y_i\), axes \(R_{\delta_i}(u_i,v_i)\), and \(|\delta_i|\le\arctan D_i\) (with \(0\le D_i<1/2\)). All sides have length one and the disk is centered at zero. In the direct labeling of the graph the recorded direction is \(\theta_i=180^\circ+90^\circ q_i+2\arctan(t_i)+\delta_i\) (angles in matching units) and the recorded global center is \(R_{\theta_i}(a_i,b_i)\).
 
 Bounds and tangent radii in the next table are in thousandths. The frame parameters are \(A=-27/100\) and \(B=-28/100\).
 
@@ -42,7 +42,7 @@ For an axis code \(k=\pm1,\pm2\) take \(n\) to be respectively the signed \(u_i,
 \]
 follows by expanding \(\|Y_i+c_i-z\|^2\ge0\) and using the disk. For \( (i,a,b,e)\) take \((1,1,-1,0),(3,1,1,0),(10,-1,-1,1),(11,-1,1,-1)\) with weights \(75,35,72,47\).
 
-**Ten parallel-frame inequalities.** For each row below put \(X_r=n\cdot Y_r,\ P_r=m\cdot Y_r,\ B_i=-X_i-1/2,\ B_j=X_j-1/2\). Projection of the center difference in either local frame rules out reverse separation and both transverse directions. The required separation on a side normal is \((1+\cos\phi+|\sin\phi|)/2\ge1\). Thus one of the two forward normals works. Its inequality is
+**Ten parallel-frame inequalities.** Each row below has \(t_i=t_j\) (so \(u_i=u_j\) and \(v_i=v_j\)); put \(X_r=n\cdot Y_r,\ P_r=m\cdot Y_r,\ B_i=-X_i-1/2,\ B_j=X_j-1/2\). Projection of the center difference in either local frame rules out reverse separation and both transverse directions. The required separation on a side normal is \((1+\cos\phi+|\sin\phi|)/2\ge1\). Thus one of the two forward normals works. Its inequality is
 \[
  X_j-X_i-1\ge |\sin\phi|/2+P_r\sin\phi+B_r(1-\cos\phi)
 \]
@@ -74,5 +74,9 @@ The middle step uses \(|\sin\phi-d|\le T^2|d|\), the last uses \((S-d)(U-P)\ge0\
 \[
   -453809073/10^{10} < 0.
 \]
-All slacks would be nonnegative in a packing. This proves the local assertion without subdividing a single angle interval. The pre-existing library uses tighter wall supports and quadratic bounds and gives the stronger upper bound \(-0.10553\) for its own weighted sum. These are distinct certificates for the same box.
+All slacks would be nonnegative in a packing. This proves the local assertion without subdividing a single angle interval. The pre-existing library uses tighter wall supports, the factor \(1-T^2/2\) in place of \(1/(1+T^2)\) on pairs containing site 7, and quadratic bounds, giving the stronger upper bound \(-0.10553\) for its own weighted sum. These are distinct certificates for the same box.
+
+## Checks and scope
+
+See [README.md](README.md) for the replay commands (`short.py`, `candidate/side_extended.py --header`, and `fresh.py`). `cycle.json` records the same third window and 17 `(row, weight)` pairs used in `candidate/side_extended.cert`. The earlier 5,111,876-triple count belongs to the pre-patch frontier (discovery only); the fresh replay reads no checkpoints or group enclosures and tests 1,414,400 triples at level 13, retaining zero.
 

@@ -10,11 +10,12 @@ struct Box {
     Box reflect() const { return {a,b,-d,-c}; }
     Box child(int j) const {
         int x=(a+b)/2,y=(c+d)/2;
-        require(b-a==d-c && b-a>=2 && 2*x==a+b);
+        require(b-a==d-c && b-a>=2 && 2*x==a+b && 2*y==c+d);
         return {j&2?x:a,j&2?b:x,j&1?y:c,j&1?d:y};
     }
     int near_y() const { return max(0,max(c,-d)); }
     int maxnorm2() const { return sq(b)+sq(max(-c,d)); }
+    // Necessary condition for a "narrow" square (d < 1 and x < 0.80657).
     bool inner() const {
         return near_y()<=b && sq(a)+sq(near_y())<=N*N && a*100000<=80657*N;
     }

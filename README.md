@@ -1,18 +1,24 @@
 # Packing in disks
 
-The [twelve-square release v1.0.0](https://github.com/Kiaelen/packing-in-disks/releases/tag/twelve-squares-v1.0.0) includes the revised paper, Lean project, complete review bundle and SHA-256 checksums.
+We study how small a disk can contain freely rotating unit squares or regular hexagons with disjoint interiors. The [28 December 2026 release](https://github.com/Kiaelen/packing-in-disks/releases/tag/disk-squares-2026-12-28) collects five papers, three reproducibility bundles and their checksums. The [verification record](VERIFICATION.md) separates the conclusions supported by Lean from the arguments that use external computation.
 
-## Eleven unit squares
+## Ten and eleven unit squares
 
-The [research snapshot](eleven-squares/) includes a Lean proof of $R_{11}<2.213866846134$, a [paper on local rigidity and global optimality](eleven-squares/papers/eleven/main.pdf), and companion papers on parallel squares and general packing bounds. The four-stage check excludes the (2,2,4) case. The [updated (2,3,3) verifier and proof supplement](eleven-squares/233-supplement/) report an empty frontier. Independent review is pending. Lean covers the upper bound only.
+| Case | Result reported in the manuscript | Reproduce |
+| --- | --- | --- |
+| [Ten squares](ten-squares/paper/main.pdf) | The minimum radius is $3/\sqrt{2}$. Four corners are forced and the other six squares can move subject to explicit constraints. The capacity at this radius is ten. | [Source and finite checks](ten-squares/) · [Prior work](ten-squares/PRIOR.md) |
+| [Eleven squares](eleven-squares/papers/eleven/main.pdf) | The minimum radius is approximately $2.21386684613328644884$. The optimal family has one free height. The paper gives quantitative stability bounds. | [Source and instructions](eleven-squares/) · [31-window computation](eleven-squares/233-supplement/) |
+| [Eleven parallel squares](eleven-squares/papers/parallel/main.pdf) | With a common orientation the minimum radius is approximately $2.21564940329524$. | [Interval and algebraic checks](eleven-squares/checks/parallel/) |
 
-## Ten unit squares
+The full proofs for ten and eleven squares use the geometric arguments in the papers and finite calculations outside Lean. The [ten-square Lean project](ten-squares/lean/) verifies a construction and auxiliary inequalities. The [eleven-square Lean project](eleven-squares/lean/) verifies a feasible packing and the strict bound $R_{11}<2.213866846134$, along with general grid theorems. Independent review of the computer-assisted proofs is welcome.
 
-The [ten-square paper](ten-squares/paper/main.pdf) gives a computer-assisted proof of the radius $3/\sqrt{2}$ for freely rotating squares and classifies a **continuous family of optima**. Four corners are forced. The remaining six squares can slide subject to explicit constraints. The capacity at this radius is ten.
+## Arbitrary numbers of pieces
 
-[Source and instructions](ten-squares/) · [Release v1.0.0](https://github.com/Kiaelen/packing-in-disks/releases/tag/ten-squares-v1.0.0) · [Prior work](ten-squares/PRIOR.md)
+* [Algebraic grid bounds for squares](eleven-squares/papers/grid/main.pdf) gives two-sided bounds with continuous rotations. The [Lean statements](eleven-squares/lean/README.md) include the integer minimum, radius bounds and coordinate cutoff. [Example calculations](eleven-squares/checks/cells.py) are available separately.
+* [Exact disk packing for a fixed family of convex polygons](eleven-squares/papers/exact/main.pdf) gives a theoretical algorithm with $2^{O(n)}$ bit complexity for a fixed finite family of rational polygons. Its proof and complexity analysis are in the [manuscript](eleven-squares/papers/exact/main.tex).
+* [Boundary waste](general-n-probes/01-waste.md) and [row packings](general-n-probes/02-rows.md) are exploratory notes in Chinese. Run [probe.py](general-n-probes/probe.py) to compare row counts with a lattice calculation. The finite experiment does not establish an asymptotic bound.
 
-From `ten-squares/` run `python -I -B verify.py --all` with Python 3.10+ and GCC. The proof combines geometric arguments with deterministic integer calculations in Python and C++. The [Lean modules](ten-squares/lean/) cover the construction and selected inequalities only. Independent review of the general lower bound is welcome.
+Earlier releases remain available for [ten squares](https://github.com/Kiaelen/packing-in-disks/releases/tag/ten-squares-v1.0.0) and [twelve squares](https://github.com/Kiaelen/packing-in-disks/releases/tag/twelve-squares-v1.0.0).
 
 ## Three results with complete Lean proofs
 
@@ -58,6 +64,6 @@ Packing Arena [recorded all three minimum-radius results](https://github.com/Dar
 
 ## Papers and provenance
 
-Run `pdflatex -no-shell-escape -halt-on-error main.tex` three times from the relevant `paper` directory. Each uses `amsart` with the references in the source, vector figures, and no custom class or external programs. The PDFs were checked using TeX Live 2025.
+Run `pdflatex -no-shell-escape -halt-on-error main.tex` three times from the directory containing the relevant `main.tex` file. Each uses `amsart` with the references in the source, vector figures, and no custom class or external programs. The PDFs were checked using TeX Live 2025.
 
-The project maintainer is [Kiaelen](https://github.com/Kiaelen). OpenAI Codex agents searched prior work, devised the arguments, generated the formal proofs and checks, and wrote the manuscripts. A Gemini agent also contributed an exploratory angle test and reviewed the ten-square work. The papers have no personal byline and are shared for review. They have not been submitted to arXiv. No priority or independent peer review is claimed. Specific earlier proofs, related results, mismatches between the stated and intended problems, and reproducibility issues are welcome in [Issues](https://github.com/Kiaelen/packing-in-disks/issues).
+The project maintainer is [Kiaelen](https://github.com/Kiaelen). OpenAI Codex agents searched prior work, devised the arguments, generated the formal proofs and checks, and wrote the manuscripts. Gemini agents contributed exploratory arguments, drafted the angular network section for eleven squares and reviewed manuscripts and implementations. Each paper describes its own provenance. The papers have no personal byline and are shared for review. They have not been submitted to arXiv. No priority or independent peer review is claimed. Specific earlier proofs, related results, mismatches between the stated and intended problems, and reproducibility issues are welcome in [Issues](https://github.com/Kiaelen/packing-in-disks/issues).

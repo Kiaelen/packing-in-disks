@@ -172,6 +172,8 @@ def packing(values, q):
     s, t, u, v, w = values
     half = F(1, 2)
     # L = sqrt(q-(2-t)^2)-1/2 and T = sqrt(q-(w-1)^2)-1/2.
+    check(t.r < F(3, 2), "positive I,J height")
+    check(w.l > F(3, 2), "negative K horizontal center")
     l2 = q-(2-t)*(2-t)
     m2 = q-(w-1)*(w-1)
     check(F("2.03")**2 < l2.l <= l2.r < F("2.05")**2, "1.53 < L < 1.55")

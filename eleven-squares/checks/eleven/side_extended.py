@@ -1,4 +1,4 @@
-"""Two eight-site exclusion certificates for shifted eleven-square boxes."""
+"""Three eight-site exclusion certificates for shifted eleven-square boxes."""
 from fractions import Fraction as F
 from itertools import product
 from math import isqrt
@@ -34,6 +34,19 @@ WINDOWS = [
         (0,0,0,0,0), (1544,1566,306,337,14),
         (1112,1153,-1013,-972,22)])]
 
+
+WINDOWS.append((-270, -280, [
+    (1441, 1463, -562, -526, 13),
+    (572, 590, 441, 457, 8),
+    (1482, 1508, 435, 474, 14),
+    (1623, 1643, -18, 18, 14),
+    (1617, 1635, 60, 143, 32),
+    (0, 0, 0, 0, 0),
+    (543, 559, 314, 350, 0),
+    (0, 0, 0, 0, 0),
+    (0, 0, 0, 0, 0),
+    (1542, 1559, 318, 347, 11),
+    (1116, 1156, -1013, -969, 14)]))
 
 def configure(k):
     global U, V, D, XY, LIMIT, START

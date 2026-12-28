@@ -168,7 +168,7 @@ For instance the two vertical identities are
  t+(1+t)\lambda_C=(3-t)\lambda_E,\qquad
  u\lambda_B+(1+u)\lambda_D=(2-u)\lambda_F .
 \]
-The slack terms are nonnegative. Consequently, for disk radius $R$,
+The slack terms are nonnegative, so $\|p'_i\|^2-q=\|p'_i-p_i\|^2+2p_i\cdot(p'_i-p_i)$ yields, for disk radius $R$,
 \[
  (R^2-q)\sum_i\lambda_i
  \ \ge\ \sum_i\lambda_i\bigl(\|p'_i\|^2-q\bigr)
@@ -193,7 +193,8 @@ $y_D-1=-3/2-u<-1.72$ and $y_F+1=5/2-u>1.72$, we must have
               1/2-u=y_D+1\le y_H\le y_F-1=1/2-u .
 \]
 This gives the table with three free coordinates.
-The wall restricts $|\xi|,|\eta|\le L$ and $|\zeta|\le T$.
+Since $t<3/2$ and $w>3/2$, we have $|y_I|+1/2=|y_J|+1/2=2-t$ and
+$|x_K|+1/2=w-1$, so the wall restricts $|\xi|,|\eta|\le L$ and $|\zeta|\le T$.
 For clarity, $1.53<L<1.55$ and $1.56<T<1.57$.
 Both $I,J$ are within one unit vertically of $H$, and neither can lie
 a unit to its left, since $s-7/2<-1.55$. Thus both lie at or to the right
@@ -229,8 +230,10 @@ For the degree statement the script verifies $Q(q)=0$, where
         &-104546703751953125 .
 \end{split}
 \]
-It substitutes $q$ as a rational function of $d$, clears the denominator,
-and checks divisibility by $P$. Modulo seven, $Q$ is monic, has no root,
-and divides $X^{7^7}-X$. Thus the degrees of all irreducible factors
-divide seven and none is one, so $Q$ is irreducible over the rationals.
+The script checks $P(d)\mid(64K(d)^2)^7 Q(q(d))$ after substitution.
+Since $K>0$ on the isolating interval, $Q(q)=0$ at the chosen root.
+Modulo seven, $Q$ is monic of degree seven, has no root and divides
+$X^{7^7}-X$. Each irreducible factor therefore has degree dividing
+seven but greater than one. There is only one such factor, of degree
+seven. Gauss's lemma gives irreducibility over the rationals.
 The claim about the degree of $q$ follows.

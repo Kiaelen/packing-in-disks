@@ -1,5 +1,19 @@
 # Verification record
 
+## Ten and eleven squares and general bounds
+
+On 28 December 2026 we rebuilt the Lean 4.24.0 sources offline and replayed each module with the Lean kernel. The ten-square project replayed [26 construction and 6 geometry declarations](ten-squares/logs/lean-standalone.txt). The [eleven-square and grid project](eleven-squares/logs/lean.txt) replayed 209 declarations in six modules. No declarations were skipped. The 19 explicit axiom reports listed only `propext`, `Classical.choice` and `Quot.sound`. Counts include auxiliary definitions.
+
+| Claim | Evidence and scope |
+| --- | --- |
+| Ten squares | [Lean](ten-squares/lean/) handles the construction and selected geometric inequalities. The lower bound, classification and capacity also require the [paper](ten-squares/paper/main.pdf) and [finite checks](ten-squares/VERIFICATION.md). The two implementations tested 62,634,168 and 140,223,402 box products across their levels. Both ended with zero unresolved products. |
+| Eleven squares | [Lean](eleven-squares/lean/Eleven.lean) checks a strictly separated witness and the strict upper bound. The [paper](eleven-squares/papers/eleven/main.pdf) uses two computer-assisted branches to prove optimality and classify minimizers. The [four-stage (2,2,4) search](eleven-squares/logs/224.txt) excludes that pattern. An [empty (2,3,3) frontier](eleven-squares/233-supplement/archive/receipt.json) establishes coverage by 31 windows. The paper excludes 29 and analyzes the other two by rigidity and stability. |
+| General grid | [GridCutoff.lean](eleven-squares/lean/GridCutoff.lean) includes the rectangular cutoff, bounds on cell labels and dyadic radius bounds. The algorithmic results in the [grid paper](eleven-squares/papers/grid/main.pdf) and [exact algorithm paper](eleven-squares/papers/exact/main.pdf) require separate mathematical review. |
+
+The long searches retain their original transcripts and source hashes. The updated wrappers, input checks and [trace tests](eleven-squares/tests/trace.py) have been tested separately. Checking a transcript establishes internal consistency and correspondence to archived files. A fresh search uses the full commands in the [reproduction guide](eleven-squares/README.md). Each distributed project has a `SHA256SUMS` file. Verify it before building.
+
+## Three complete formalizations
+
 Checked on 27 December 2026 with Lean 4.24.0. The proof projects pin Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Public theorem reports were checked for exactly `propext`, `Classical.choice` and `Quot.sound`. There are no admitted cases, project axioms or native evaluation axioms in these proofs.
 
 | Project | Modules | Public axiom checks | Declarations replayed | Record |

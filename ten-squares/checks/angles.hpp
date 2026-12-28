@@ -57,7 +57,7 @@ constexpr int impossible=8*Q;
 inline int first(int a,int b,int t,int l,int h) {
     i64 target=i64(t)*S;
     if(upper(a,b,l)>=target) return l;
-    if(t>0 && a*a+b*b<t*t) return impossible;
+    if(t>0 && i64(a)*a+i64(b)*b<i64(t)*t) return impossible;
     bool peak=(a>0 && b>0 && upper(b,-a,l)>=0);
     auto maybe=[&](int m) {
         return upper(a,b,m)>=target || (peak && upper(-b,a,m)>=0);

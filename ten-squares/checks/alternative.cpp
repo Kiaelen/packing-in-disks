@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstdlib>
 #include <deque>
 #include <iostream>
 #include <stdexcept>
@@ -14,7 +15,7 @@ using Big=__int128_t;
 using Mask=uint64_t;
 void check(bool x) { if(!x) throw runtime_error("alternative check failed"); }
 constexpr int unit=10000, quarter=90*unit, roundtrip=4*quarter;
-constexpr int eps=4; // angle table error < 0.0004 degree
+constexpr int eps=4; // 0.0004 deg; bounds atan table + K*b/a + root() + r2 errors (< 1.85 units)
 constexpr int K=1<<20;
 constexpr I scale=1000000000000LL;
 int lookup[K+1];
@@ -70,7 +71,7 @@ int polar(I x,I y) {
 I root(I z) {
     check(z>=0);
     I l=0,h=1;
-    while(h*h<=z) h*=2;
+    while(h<=z/h) h*=2;
     while(h-l>1) {
         I m=(l+h)/2;
         if(m*m<=z)l=m;else h=m;
@@ -232,20 +233,24 @@ int bearing(const Frame& a,const Frame& b) {
 
 // Circle arc, measured directly by a polar vector to the intersection
 // with each bounding side. The radial squared value is scaled by 10^12.
-int cut(int z) {
-    I r2=I(D)*D*1707106781186LL;
+// upper=false encloses acos(z/(D*r)) from below; upper=true from above
+// (up to polar() rounding error, covered by eps).
+int cut(int z,bool upper=false) {
+    if(z==0) return quarter;
+    bool big_y=(z<0)^upper;
+    I r2=I(D)*D*(big_y ? 1707106781187LL : 1707106781186LL);
     I t=I(z)*1000000;
-    if(t*t>=r2)return z<=0?limit:0;
-    return polar(t,root(r2-t*t));
+    if(t*t>=r2)return z<0?limit:0;
+    return polar(t,root(r2-t*t)+(big_y?1:0));
 }
 struct Outside {
     Frame a;
     int plus,minus;
     vector<int> children;
     int arm(int c,int angle) const {
-        int z=min(cut(a.z.r-halfD),quarter-cut(c+halfD));
-        if(c<0 && cut(a.z.l+halfD)>0)
-            z=min(z,-cut(a.z.l+halfD));
+        int z=min(cut(a.z.r-halfD,false),quarter-cut(c+halfD,true));
+        if(c<0 && cut(a.z.l+halfD,true)>0)
+            z=min(z,-cut(a.z.l+halfD,true));
         return max(0,z-angle-2*eps);
     }
     explicit Outside(Tile t):a(t),plus(arm(t.b,a.angle1)),minus(arm(-t.t,-a.angle0)){}
@@ -346,6 +351,7 @@ void exhaustive() {
     fill_outer({0,2*D,0,2*D},forest);
     vector<int> roots;
     make_inner({0,D,-D,0},roots);make_inner({0,D,0,D},roots);
+    check(roots.size()==2);
     for(int i=0;i<=7;i++)for(int j=0;j<=7-i;j++)
         all_words.push_back({i,j,7-i-j});
     check(all_words.size()==36);

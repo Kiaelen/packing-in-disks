@@ -48,3 +48,4 @@ PASS directed case -1 margin > 0.00005821
 PASS directed case 1 margin > 0.00002371
 PASS 294 compile-time boundary checks
 PASS all final supplemental windows
+exit 0

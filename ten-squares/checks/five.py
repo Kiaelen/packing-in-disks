@@ -13,7 +13,7 @@ def sine_bounds(t):
     return a-t**15,a
 
 lo,hi=map(list,zip(*(sine_bounds(t) for t in range(H+1))))
-if not all(a<=b<c for a,b,c in zip(lo,hi,lo[1:])): raise ArithmeticError('sine table')
+if not (lo[-1]<=hi[-1] and all(a<=b<c for a,b,c in zip(lo,hi,lo[1:]))): raise ArithmeticError('sine table')
 WEIGHTS=((20,1),(55,22),(60,17),(80,6),(120,54))
 BUDGET=4*(H+1)*sum(w for _,w in WEIGHTS)
 INNER,OUTER=90000,37000

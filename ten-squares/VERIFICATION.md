@@ -53,6 +53,10 @@ lake env lean -s32768 -j1 --run Audit.lean Geometry
 - [Audit.lean](lean/Audit.lean) 分别读取两个模块并用同一 Lean 内核重放本地声明。Construction 的 26 项和 Geometry 的 6 项均通过，跳过 0 项。这些数字包括辅助声明。列出的五项定理各自只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
 - 目前没有把 C++、Python 计算导入 Lean，也没有在 Lean 中完成任意装填的下界、取等必要性或容量定理。现有内核结果不能用作完整主定理的形式认证。
 
+## 备用程序的舍入方向
+
+在 `alternative.cpp` 的 `Outside::arm` 中，直接取角度下界时使用 `cut(z,false)`。从直角中减去角度或对角度取负时使用 `cut(z,true)`。对固定的横坐标 \(z\)，正纵坐标 \(y\) 增大时，\(\operatorname{atan2}(y,z)\) 在 \(z>0\) 时增大，在 \(z<0\) 时减小。因此半径平方和整数平方根的取整方向都随 \(z\) 的符号及所需界的方向改变。\(z=0\) 时直接返回直角。极角查表仍保留原来的误差余量。两种编译模式都从头重跑，备用枚举第七层留下 1,206 组，第八层归零。
+
 ## 文件一致性
 
 `SHA256SUMS` 按相对路径列出除清单自身以外的全部交付文件。支持 GNU coreutils 的系统可在本目录运行 `sha256sum -c SHA256SUMS`。哈希仅用于核对文件内容。

@@ -1,16 +1,31 @@
 % Supplement to tilt_a.tex and side.tex. Requires amsmath.
-\subsection{Two exclusions from eight sites alone}
+\subsection{Three exclusions from eight sites alone}
 \label{sec:shifted-eight}
-In two further windows an eight-site cycle suffices for a contradiction
+In three further windows an eight-site cycle suffices for a contradiction
 at $\rho=1107/500$. There are no conditions on sites $6,8,9$.
 The argument therefore applies to any larger packing containing these
 eight labeled sites with the indicated restrictions.
 
 Use the coordinate and angle convention of Section~\ref{sec:shifted-windows}.
-The two arrays in \texttt{WINDOWS} of \texttt{side\_extended.py}
+The three entries in \texttt{WINDOWS} of the three-window
+\texttt{side\_extended.py} (in \texttt{233-supplement/candidate/})
 specify the bounds, with the all-zero rows for $6,8,9$ ignored.
-The parameters $(\beta,\gamma)$ are $(-217,-262)/1000$ and
-$(-278,-281)/1000$. The cycle of sites in order is
+For windows $0,1,2$ the parameters $(\beta,\gamma)$ are
+$(-217,-262)/1000$, $(-278,-281)/1000$, and $(-270,-280)/1000$,
+respectively. The third window has the following bounds in thousandths
+(with $q_i$ as in Section~\ref{sec:shifted-windows}, $t_i=\beta$ on
+$\{5\}$, $t_i=\gamma$ on $\{4,11\}$, and $t_i=0$ otherwise):
+\[
+\begin{array}{r|rrr@{\qquad}r|rrr}
+i&10^3x\text{-range}&10^3y\text{-range}&10^3D_i&
+i&10^3x\text{-range}&10^3y\text{-range}&10^3D_i\\ \hline
+1&1441\ldots1463&-562\ldots-526&13&5&1617\ldots1635&60\ldots143&32\\
+2&572\ldots590&441\ldots457&8&7&543\ldots559&314\ldots350&0\\
+3&1482\ldots1508&435\ldots474&14&10&1542\ldots1559&318\ldots347&11\\
+4&1623\ldots1643&-18\ldots18&14&11&1116\ldots1156&-1013\ldots-969&14
+\end{array}
+\]
+The cycle of sites in order is
 \[
  7,\ 2,\ 1,\ 3,\ 5,\ 11,\ 4,\ 10,\ 7.
 \]
@@ -31,7 +46,14 @@ subdivision is needed.
 The file \texttt{side\_extended.cert} supplies one nonnegative
 integer linear combination for each window. The upper bound for the sum in
 Section~\ref{sec:tilted-competitor}, divided by the sum of the
-multipliers, is strictly less than $-0.00022$ in the first case and
-$-0.00018$ in the second. Thus the eight sites cannot coexist.
+multipliers, is strictly less than $-0.00022$ in window~$0$,
+$-0.00018$ in window~$1$, and $-0.00010$ in window~$2$
+(the last using $17$ positive integer weights summing to $1055$).
+Thus the eight sites cannot coexist in any of the three windows.
 The replay command \texttt{python -I -B side\_extended.py --header}
-also checks the rounded bounds in \texttt{side\_extended.hpp}.
+inside \texttt{233-supplement/candidate/} also checks the rounded
+bounds in \texttt{side\_extended.hpp}. A separate root-free $17$-weight
+certificate for window~$2$ is verified by \texttt{233-supplement/short.py},
+giving an upper bound of $-453809073/10^{10}$ on its own weighted sum;
+the archived $(2,3,3)$ run uses the library version in
+\texttt{candidate/}.

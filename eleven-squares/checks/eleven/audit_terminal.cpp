@@ -68,13 +68,14 @@ enum Family {
     FAM_FRINGE_RING = 4,
     FAM_SIDE_EXT0 = 5,
     FAM_SIDE_EXT1 = 6,
-    FAM_COUNT = 7
+    FAM_SIDE_EXT2 = 7,
+    FAM_COUNT = 8
 };
 
 constexpr const char* fam_name(int fam) {
     constexpr const char* names[FAM_COUNT] = {
         "funnel11", "cross11", "distal11", "away11",
-        "fringe_ring11", "side_extended11[0]", "side_extended11[1]"
+        "fringe_ring11", "side_extended11[0]", "side_extended11[1]", "side_extended11[2]"
     };
     return names[fam];
 }
@@ -175,6 +176,7 @@ bool call_family(int fam, int id, Box x, int lo, int hi, bool reflected) {
     if (fam == FAM_FRINGE_RING) return fringe_ring11::fits<N, D>(id, x, lo, hi, reflected);
     if (fam == FAM_SIDE_EXT0) return side_extended11::fits<N, D>(0, id, x, lo, hi, reflected);
     if (fam == FAM_SIDE_EXT1) return side_extended11::fits<N, D>(1, id, x, lo, hi, reflected);
+    if (fam == FAM_SIDE_EXT2) return side_extended11::fits<N, D>(2, id, x, lo, hi, reflected);
     // funnel11, cross11, distal11, away11 have no built-in reflect flag;
     // the caller pre-reflects the box and negates [lo, hi] exactly as cert233.cpp does.
     Box r = reflected ? Box{x.a, x.b, -x.d, -x.c} : x;
@@ -343,7 +345,7 @@ void test_seven_families(int per_site) {
            "side_ext k=count");
 
     expect(accepted > 0 && accepted < total, "degenerate acceptance ratio in families");
-    std::cout << "PASS 7 families N=" << N << " D=" << D
+    std::cout << "PASS 8 families N=" << N << " D=" << D
               << " tests=" << total << " accepted=" << accepted << "\n";
 }
 
@@ -432,7 +434,7 @@ void test_offset_mask(int per_index) {
               << " tests=" << total << " nonzero=" << nonzero << "\n";
 }
 
-// Helper: compute the exact 30-bit cert233 mask on one square (matching cert::Network::covered).
+// Helper: compute the exact 31-bit cert233 mask on one square (matching cert::Network::covered).
 unsigned all_bits_for(int id, Box r, int l, int h) {
     constexpr int N = cert::N, D = cert::deg;
     constexpr unsigned nwin = cert::Network::nwin;
@@ -611,7 +613,7 @@ void test_real_network_covered() {
     cert::init_trig();
 
     // Verify cert233.cpp bit-layout invariants directly.
-    static_assert(cert::Network::nwin == 11, "expected 11 lower window bits");
+    static_assert(cert::Network::nwin == 12, "expected 12 lower window bits");
     static_assert((offset11::all >> (32 - cert::Network::nwin)) == 0, "offset bits fit");
 
     // ------------------------------------------------------------------
@@ -658,8 +660,8 @@ void test_real_network_covered() {
 
     // ------------------------------------------------------------------
     // Case 2a & 2b: Non-3 labels MUST use one unified bit.
-    // Construct a base configuration where ONLY bit 0 (cross11) and bit 8
-    // (away11) survive the other 10 squares, then:
+    // Construct a base configuration where ONLY bit 0 (cross11) and bit 9
+    // (away11, i.e. nwin - 3) survive the other 10 squares, then:
     //   (2a) put two disjoint-bit states in ONE non-3 slot (id=10) -> MUST REJECT.
     //   (2b) splice two different non-3 slots (id=10 in away11 only, id=4 in cross11 only) -> MUST REJECT.
     // ------------------------------------------------------------------
@@ -683,7 +685,7 @@ void test_real_network_covered() {
         unsigned m10_c = all_bits_for(10, p10_cross_only.b, p10_cross_only.ang, p10_cross_only.ang);
         unsigned m10_a = all_bits_for(10, p10_away_only.b, p10_away_only.ang, p10_away_only.ang);
         expect((w_other & m10_c) == 1u, "p10_cross_only must match solely cross11");
-        expect((w_other & m10_a) == (1u << 8), "p10_away_only must match solely away11");
+        expect((w_other & m10_a) == (1u << (cert::Network::nwin - 3)), "p10_away_only must match solely away11");
 
         // Each single state passes individually.
         auto cfg_c = base_cfg; cfg_c[10] = {p10_cross_only};
@@ -791,8 +793,35 @@ void test_real_network_covered() {
         expect(!run_real_covered<false>(cfg, true), "side_extended11[1] shifted out must fail");
     }
 
+    // Case 5: Real side_extended11[2] exclusive closure with wild 6, 8, 9.
+    // ------------------------------------------------------------------
+    {
+        std::array<std::vector<Placement>, 12> cfg;
+        const Placement wild{{to_grid(1200000), to_grid(1200000), 0, 0}, to_ang(45000000)};
+        for (int id = 1; id <= 11; ++id) {
+            if (id == 6 || id == 8 || id == 9) { cfg[id] = {wild}; continue; }
+            const auto w = side_extended11::window[2][id];
+            int gx = to_grid(I(w.xl + w.xh) * 500);
+            int gy = to_grid(I(w.yl + w.yh) * 500);
+            int ang = (id == 7) ? 0 : to_ang(I(w.lo + w.hi) * 500);
+            cfg[id] = {{{gx, gx, gy, gy}, ang}};
+        }
+        // A 0.75 degree shift stays in window 2 but excludes away and offset windows.
+        cfg[3][0].ang += (3 * cert::deg) / 4;
+        unsigned w = ~0u;
+        for (int id = 1; id <= 11; ++id)
+            w &= all_bits_for(id, cfg[id][0].b, cfg[id][0].ang, cfg[id][0].ang);
+        expect(w == (8u << (side11::count + 2)), "must match solely side_extended11[2]");
+        for (bool af : {true, false}) {
+            expect(run_real_covered<false>(cfg, af), "side_extended11[2] direct must pass");
+            expect(run_real_covered<true>(cfg, af), "side_extended11[2] reflected must pass");
+        }
+        cfg[5][0].ang += 10 * cert::deg;
+        expect(!run_real_covered<false>(cfg, true), "side_extended11[2] shifted out must fail");
+    }
+
     std::cout << "PASS real cert::Network::covered<flip>() disjunction, unified non-3, "
-                 "reflection, offset11[18], and side_extended11[1]\n";
+                 "reflection, offset11[18], and side_extended11[1..2]\n";
 }
 
 void test_label_tables() {
@@ -838,3 +867,4 @@ int main() {
     std::cout << "PASS audit_terminal.cpp all checks passed\n";
     return 0;
 }
+

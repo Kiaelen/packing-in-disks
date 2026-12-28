@@ -14,13 +14,15 @@ CODE = ROOT / "checks" / "eleven"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=["audits", "terminal", "angles", "windows"])
+    parser.add_argument("suite", choices=["audits", "terminal", "angles", "windows", "supplement"])
+    parser.add_argument("--work-dir", type=Path, help="parent for temporary build directory")
     parser.add_argument("--cxx", default="g++")
     args = parser.parse_args()
     print("Python", platform.python_version(), flush=True)
     print(subprocess.check_output([args.cxx, "--version"], text=True).splitlines()[0], flush=True)
     print("Suite", args.suite, flush=True)
-    with tempfile.TemporaryDirectory(prefix="eleven-") as temp:
+    parent = args.work_dir.resolve() if args.work_dir else None
+    with tempfile.TemporaryDirectory(prefix="eleven-", dir=parent) as temp:
         env = dict(os.environ, TMP=temp, TMPDIR=temp, TEMP=temp)
         def run(cmd):
             label = " ".join(map(str, cmd)).replace(sys.executable, "python")
@@ -42,10 +44,20 @@ def main():
             run([args.cxx, *flags, "checks/eleven/" + name + ".cpp", "-o", str(out)])
             run([str(out)])
 
-        for name in ("reduct.py","outer_gap.cpp","arc224.cpp","angles.hpp","brgeo.hpp",
-                     "chain.hpp","sparse.cpp","four.cpp","cert233.cpp","audit_terminal.py",
-                     "audit_terminal.cpp","verify_all.py","expanded.py","224/replay.py"):
-            print("source", sha256((CODE / name).read_bytes()).hexdigest(), name, flush=True)
+        def snapshot():
+            exts = {".py", ".cpp", ".hpp", ".cert", ".json", ".txt"}
+            items = {"verify.py": sha256((ROOT / "verify.py").read_bytes()).hexdigest()}
+            for base in (CODE, ROOT / "233-supplement"):
+                if not base.exists():
+                    continue
+                for p in sorted(base.rglob("*")):
+                    if p.is_file() and p.suffix in exts and "root-run" not in p.parts and "__pycache__" not in p.parts:
+                        rel = str(p.relative_to(ROOT)).replace("\\", "/")
+                        items[rel] = sha256(p.read_bytes()).hexdigest()
+            return items
+        before = snapshot()
+        for rel, h in before.items():
+            print("source", h, rel, flush=True)
         if args.suite == "audits":
             python("stability")
             python("audit_windows")
@@ -57,6 +69,9 @@ def main():
             python("reduct")
             for f in ("outer_gap", "arc224", "sparse", "four"):
                 cpp(f)
+        elif args.suite == "supplement":
+            run([sys.executable, "-I", "-B", "233-supplement/check_archive.py"])
+            run([sys.executable, "-I", "-B", "233-supplement/candidate/side_extended.py", "--header"])
         else:
             python("verify_all", "--cxx", args.cxx)
             python("expanded", "--cxx", args.cxx)
@@ -64,6 +79,8 @@ def main():
                 python(name, "--header")
             for name in ("side_extended_audit", "fringe_ring_audit", "fringe_obstruction"):
                 python(name)
+        if snapshot() != before:
+            raise RuntimeError("source or data file changed during verification")
         print("PASS", args.suite, flush=True)
 
 

@@ -751,7 +751,7 @@ struct Network {
     // remaining slot (label 3) each state may use its own surviving bit.
     static constexpr unsigned nwin=6+side11::count+side_extended11::count;
     static constexpr unsigned extra=1u<<(nwin-1);
-    static_assert(nwin<12);
+    static_assert(nwin<=12);
     template<bool flip>bool covered()const{
         auto test=[](unsigned active,int id,Box r,int l,int h){
             if constexpr(flip){r=r.reflect();int t=l;l=-h;h=-t;}

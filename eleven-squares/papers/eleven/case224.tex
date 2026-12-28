@@ -402,9 +402,10 @@ outward with denominator $10^6$. In the angular tests round a
 weighted slope per angle unit up on the positive side and down on
 the negative side, using the corresponding enclosure of $\varepsilon$.
 For the support refinement bracket $\sin E$ from below and $E$
-in radians from above. When replacing a rotated coefficient by an
+in radians from above. When replacing each scalar rotated coefficient by an
 integer, charge the largest absolute error over its enclosure times
-$3N$ for a corner and $2N$ for a center, or bound the signed remainder
+$3N$ for a corner coordinate ($\abs{u_k\pm\half}<3$) and $2N$ for a
+center coordinate ($\abs{u_k}<2$), or bound the signed remainder
 on its coordinate interval. Round support radicals upward by integer
 squaring, with an extra denominator $4096$ for the restricted circle
 height. Weighted sums use signed 64-bit integers and the large products

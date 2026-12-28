@@ -21,13 +21,15 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--all",action="store_true",help="also run the alternate implementation and regression tests")
     ap.add_argument("--checked",action="store_true",help="enable undefined-behavior traps and C++ assertions")
-    ap.add_argument("--cxx",default=os.environ.get("CXX","g++"),help="C++ compiler executable")
+    ap.add_argument("--cxx",default=os.environ.get("CXX") or "g++",help="C++ compiler executable")
     opts=ap.parse_args()
     cxx=shutil.which(opts.cxx)
     if not cxx: raise RuntimeError("A C++17 compiler with signed 128-bit integer support is required")
-    if not (SRC/"measure.py").is_file():raise RuntimeError("missing certificate source")
+    for fn in ("measure.py","five.py","angles.hpp","geometry.hpp","three.cpp","alternative.cpp","regression.cpp"):
+        if not (SRC/fn).is_file(): raise RuntimeError("missing certificate source: "+fn)
     print("Python",sys.version.split()[0],flush=True)
-    print(subprocess.check_output([cxx,"--version"],text=True).splitlines()[0],flush=True)
+    ver=subprocess.check_output([cxx,"--version"],encoding="utf8",errors="replace").splitlines()
+    print(ver[0] if ver else cxx,flush=True)
     flags=["-std=c++17","-Wall","-Wextra","-O2" if opts.checked else "-O3"]
     if opts.checked:
         flags+=["-D_GLIBCXX_ASSERTIONS","-fsanitize=undefined","-fsanitize-undefined-trap-on-error","-fno-sanitize-recover=all"]
