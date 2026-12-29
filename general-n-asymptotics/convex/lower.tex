@@ -1,0 +1,201 @@
+\section{Controlling the boundary by the uncovered area}\label{sec:lower}
+Fix any packing, and write $E$ for the uncovered part of $K$, $W=|E|$.
+The orientation of a square is the direction of either side, viewed
+modulo $\pi/2$.
+
+\subsection{Short comparisons}
+Suppose two squares in a packing in the plane have centers at distance
+at most six. Join the centers by a rectangle of width one, the centers
+being the midpoints of the two short cross sections. Then
+\begin{equation}\label{eq:local}
+ \ang(\theta_1,\theta_2)\le 300
+ \bigl|\{\text{uncovered points of the rectangle}\}\bigr|.
+\end{equation}
+Here the uncovered part is relative to the squares in the plane.
+Indeed, at most $34$ squares meet this rectangle. Each lies in the box
+enlarged by $\sqrt2$ on all sides and the enlarged area is at most
+$(6+2\sqrt2)(1+2\sqrt2)<34$. Use coordinates along and across
+the rectangle. Subdivide the open unit transverse interval at all
+vertex heights of these squares. There are at most $137$ resulting
+open intervals. On each, the cross sections in the longitudinal
+direction keep their order and have affine endpoints. This follows
+by continuity and disjoint interiors, since the ends of the
+longitudinal cross section are in the interiors of the two given
+squares. Only the gaps between these two squares matter.
+
+On an interval of width $w$, a gap with endpoint slopes $a,b$
+has area at least $w^2|a-b|/2$ by nonnegativity. The slope difference
+dominates the angular distance since $\arctan$ is $1$-Lipschitz.
+Sum over gaps using the triangle inequality and then over intervals,
+using $\sum w^2\ge1/137$. This proves \eqref{eq:local}, including
+the case of touching edges.
+
+At a regular boundary point $x$ let $H_x$ be the closed supporting
+half-plane containing $K$ and put
+\[
+ e(x)=|(H_x\setminus K)\cap B(x,6)|.
+\]
+Tile the opposite closed half-plane by a grid with a square centered
+at $x+\nu(x)/2$. These auxiliary squares can be used for a comparison
+at this endpoint. Their interiors are disjoint from the original
+packing. The area outside $K$ still counted as uncovered in a comparison
+rectangle lying in $B(x,6)$ is at most $e(x)$.
+
+For a segment $[x,y]$ of length at least $12$ let $S(x,y)$ be the
+infinite strip at distance at most $3/2$ from its line.
+Assume the endpoints are regular boundary points or interior points.
+At an interior endpoint fix the orientation of a square meeting its
+closed $1/4$-neighborhood if there is one, and any fixed direction
+otherwise. Use the normal at a boundary endpoint. Write these labels
+as $\theta(x),\theta(y)$ and take $e=0$ at an interior point.
+Subdivide $[x,y]$ into equal steps of length between three and four,
+by taking the integer part of its length divided by three as the
+number of steps. Suppose the open disk of radius $\rho$, $0<\rho\le1/4$,
+at each internal division point and each interior endpoint lies in $K$.
+Then
+\begin{equation}\label{eq:chain}
+ \ang(\theta(x),\theta(y))
+ \lesssim_\rho |E\cap S(x,y)| +e(x)+e(y).
+\end{equation}
+Indeed if a closed $1/4$-neighborhood of a marked interior point
+(including an interior endpoint) misses the packing,
+the strip contains uncovered area at least $\pi\rho^2$.
+Otherwise choose one meeting square at each marked interior point,
+respecting any labels already fixed. Its center is at distance at most
+$1/4+\sqrt2/2<1$ from that point. Use the auxiliary square at
+each boundary endpoint. Each comparison rectangle lies in the
+strip, and nonconsecutive rectangles have disjoint interiors in
+projection along the segment, up to endpoints. The rectangles
+between original squares lie in $K$ by convexity of $K$ and the
+two inscribed disks. The first rectangle at a boundary point lies
+within distance $4+1+1/2<6$ of that point. For this comparison add
+only the grid at that point. The last comparison works independently.
+Now apply \eqref{eq:local} and sum.
+
+\subsection{A local trace estimate}
+Let $B(c,a)\subset K$, $a>0$, and $\Gamma\subset\bd\cap B(c,A)$
+be a measurable boundary portion, $A/a\le C_0$. We claim that
+\begin{equation}\label{eq:trace}
+ \min_u \int_\Gamma \ang(\nu(x),u)\,\dd s(x)
+ \lesssim_{C_0} W+1 .
+\end{equation}
+We give the details also for nonsmooth convex bodies.
+We may assume $a\ge 48$, since otherwise the length in $B(c,A)$
+is bounded by $2\pi A$ by perimeter monotonicity applied to the
+intersection with the disk.
+
+First,
+\begin{equation}\label{eq:traceerror}
+ \int_\Gamma e(x)\,\dd s(x)\lesssim_{C_0}1 .
+\end{equation}
+To see this, take $z\in (H_x\setminus K)\cap B(x,6)$ and a nearest
+point $y\in\bd$. Then $|y-x|\le12$. The direction $v$ from $y$ to $z$
+is an outer normal, and
+\[
+ 0\le \nu(x)\cdot(x-z)
+ \le (\nu(x)-v)\cdot(x-z)\le 6|\nu(x)-v|.
+\]
+The points $x,y$ are joined on $\bd$ by an arc of bounded length
+depending only on $C_0$. Here is a direct justification. The convex
+hull of $c$ and the two points consists of radial segments through
+$[x,y]$. A point $w$ of that segment is within $12$ of $x$.
+The supporting plane at $x$ cuts the ray from $c$ through $w$ at a
+factor at most $a/(a-12)$ beyond $c$, measured in multiples of $w-c$,
+since the supporting line is at distance at least $a$ from $c$.
+Thus the boundary arc swept out by these rays lies in $B(x,L)$
+for $L=16+16 C_0$, since $12+12(A+12)/(a-12)\le L$.
+Its length is at most $2\pi L$ by perimeter
+monotonicity.
+
+Let $\kappa$ be the turning measure of the convex curve in arclength
+coordinates. It is the distributional increment of the nondecreasing
+lift of the oriented tangent angle in a counterclockwise traversal,
+with the jumps at corners included. Its total mass is $2\pi$.
+Every normal at a corner lies between its one-sided normals.
+It follows that $|\nu(x)-v|$ is bounded by the turning in the closed arclength
+neighborhood of radius $2\pi L$ about $x$. The missing part measured
+by $e(x)$ thus lies in a strip of width at most six times this turning
+and of length at most twelve in the tangential direction. Integrating
+and using Fubini proves \eqref{eq:traceerror}.
+
+Take $z\in B(c,a/2)$. Along $[x,z]$ the disk available at distance
+$s$ from $x$ has radius at least $sa/(2|x-z|)$, by convexity.
+Thus \eqref{eq:chain} applies with a fixed $\rho>0$ depending only on
+$C_0$. The polar angle about $z$ admits an absolutely continuous
+lift in an arclength parametrization since $|x-z|\ge a/2$.
+Its speed almost everywhere on $\Gamma$ is
+\[
+ \frac{\nu(x)\cdot(x-z)}{|x-z|^2}
+ \ge \frac{a/2}{(A+a/2)^2}.
+\]
+The polar angle from $z$ increases once around the curve, so the
+arclength integral of the strip term in \eqref{eq:chain} is bounded by
+$C(C_0)a$ times its integral over all ray directions. For a fixed
+direction $\omega$ and a fixed point of $E$, the set of $z$ in
+$B(c,a/2)$ whose line of direction $\omega$ comes within $3/2$
+of the point has area at most $3a$. Integrating over $z$ and
+directions, then dividing by $|B(c,a/2)|$, gives a bound $O_{C_0}(W)$.
+The endpoint term contributes $O_{C_0}(1)$ by \eqref{eq:traceerror}.
+Choosing one $z$ with at most the average cost proves \eqref{eq:trace}.
+Labels can be made measurable by fixing an ordering of the finite
+packing and taking the first possible square.
+
+\subsection{Bodies of arbitrary aspect ratio}
+Rotate and translate so that the tight box is $[0,D_0]\times[0,h]$
+and $h$ is the minimum width. Then $D_0\ge h$.
+There is a vertical segment in $K$ joining its two horizontal support
+lines. Indeed, the two contact intervals must overlap in horizontal
+projection. Otherwise perturbing the height functional $y$ to
+$y+\varepsilon x$ with the appropriate sign would decrease its range
+to first order. The right derivative of the maximum is the largest
+$x$ on the upper contact interval, and that of the minimum is the
+smallest $x$ on the lower one. These formulas follow by compactness
+of maximizing and minimizing points as $\varepsilon\downarrow0$.
+Using $-x$ gives the other endpoint comparison. Normalization by
+$\sqrt{1+\varepsilon^2}$ leaves these first derivatives unchanged.
+
+If $D_0\le 20h$, choose the triangle spanned by that vertical segment
+and a point of $K$ at horizontal distance $d\ge D_0/2$ from it.
+The triangle has inradius at least
+$hd/(h+2\sqrt{h^2+d^2})\ge h/8$.
+Apply \eqref{eq:trace} with this incircle and the full boundary,
+and use \eqref{eq:excess}.
+
+Now suppose $D_0>20h$. The trivial bound $\Delta\le2h$ follows
+from $P\ge2D_0$. We may assume $h\ge100$. Write the top and bottom
+graphs as $g,f$, and set $l=g-f$. The first is concave and the second
+convex. Their slopes have opposite weak signs almost everywhere since
+$g=h$ and $f=0$ at the same abscissa. On $I=[4h,D_0-4h]$
+their slopes have absolute value at most $1/4$, by comparison with the
+two end abscissas. We claim
+\begin{equation}\label{eq:middle}
+ V:=\int_I(|g'|+|f'|)\,\dd x \lesssim W+1.
+\end{equation}
+On $l<20$ the integral is at most $40$, since
+$|l'|=|g'|+|f'|$ and $l$ is concave.
+For almost every $x\in I$ with $l(x)\ge20$, apply \eqref{eq:chain}
+to the vertical chord. Its internal markers admit disks of radius
+$1/4$, as the slopes in the six-unit neighborhood are bounded by
+$1/3$. The angular distance equals
+$\arctan|g'(x)|+\arctan|f'(x)|$, at least half the sum of absolute
+slopes. The strip term integrates to at most $3W$.
+In the six-unit neighborhood of either endpoint, only the corresponding
+graph bounds $K$. Its deviation from its supporting line in vertical
+coordinates is at most six times the variation of its slope on
+$[x-6,x+6]$. Thus the two $e$ terms have bounded integrals by Fubini
+and monotonicity of the slopes there. This proves \eqref{eq:middle}.
+
+If $V\ge h/10$ then \eqref{eq:low} follows. Otherwise
+$l(D_0/2)\ge h/2$ by concavity and $\max l=h$.
+The sections over $I$ consequently have a common vertical interval of
+length at least $h/2-V\ge 2h/5$. Consider the left boundary portion
+$\Gamma=\bd\cap\{x\le5h\}$. The strip over $[4h,5h]$ contains a disk
+of radius $h/5$, and $\Gamma$ lies within $6h$ of its center.
+By \eqref{eq:trace} choose $u$ of cost at most $C(W+1)$ there.
+On the top graph above $[4h,5h]$ the integral of angular distance
+from the vertical $v$ is at most $2V$. The arc has length at least $h$.
+Hence $h\ang(u,v)\lesssim W+1$. The whole portion $\Gamma$ has
+length $O(h)$, so it also has cost $O(W+1)$ relative to $v$.
+The same holds at the right end. The remainder has cost at most
+$2V$ by \eqref{eq:middle}. This proves \eqref{eq:low} by
+\eqref{eq:excess}.

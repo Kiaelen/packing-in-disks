@@ -1,0 +1,118 @@
+\subsection{Where the uncovered area can concentrate}
+The comparison also controls the location of the uncovered area.
+For a sequence as in Theorem~\ref{thm:convex} let $U_j$ be the uncovered
+part of $t_jK$ and introduce the measures on $K$ given by
+\[
+ \int_K\phi\,\dd\mu_j
+   =\frac{1}{t_j}\int_{U_j}\phi(x/t_j)\,\dd x .
+\]
+Pass to any common subsequence with weak limit $\mu_j\to\mu$
+and angular $L^1$ limit $\theta$ of the actual orientations.
+Write $\mathcal E_{K,\phi}$ for the energy weighted by a continuous
+function $\phi\ge0$, integrating $\phi$ along the interfaces and the
+boundary. Use the same relaxation convention as above.
+
+\begin{proposition}\label{prop:location}
+For every such $\phi$,
+\[
+ \overline{\mathcal E}_{K,\phi}(\theta)
+ \le 6\int_K\phi\,\dd\mu .
+\]
+In the unit disk we have the further constraint
+\begin{equation}\label{eq:waste-location}
+ \int_{\DD}\left(|z|+\frac8\pi(1-|z|^2)\right)\,\dd\mu(z)
+ \ \ge\ \frac{\pi^2}{24}.
+\end{equation}
+In particular, if the normalized waste concentrates on the circle,
+its limiting mass is at least $\pi^2/24=0.4112335\ldots$.
+\end{proposition}
+
+\begin{proof}
+Write $t=t_j$. Extend $\phi$ to the large mesh by
+$\widetilde\phi(x)=\phi(\Pi(x)/t)$ where $\Pi$ projects onto $tK$.
+In any selected face replace this by a sample value there.
+The error is at most the modulus of continuity $\omega_\phi(2/t)$,
+and two neighboring samples differ by at most $\omega_\phi(4/t)$.
+
+The sum of the absolute values of all edge corrections, counting
+each incidence, is $O_K(t)$ along the sequence. Indeed, in a face
+with three real vertices every angular difference is at most
+$J(T)/2$, so use \eqref{eq:convex-cost}. All remaining faces
+have an auxiliary vertex within three of $tK$, and there are
+$O_K(t)$ such vertices by the empty disks used in \eqref{eq:actual}.
+Each has bounded degree among selected faces by separation and the
+diameter bound. Thus the error in interior cancellation after weighting
+is $o(t)$. The exposed edges still cost $O_K(1)$ for fixed $\phi$.
+The uncovered area outside $tK$ in the selected faces is $O_K(1)$.
+Summing \eqref{eq:charged} with the samples therefore gives
+\[
+ \tfrac14\sum_T\widetilde\phi_T J(T)
+ \le 6t\int_K\phi\,\dd\mu_j+o(t).
+\]
+On the left $\widetilde\phi_T$ denotes the chosen sample.
+
+The expected weighted interface costs, including the discrepancy
+on row chords, are at most this left side plus $o(t)$ by the same
+modulus estimate and \eqref{eq:convex-cost}.
+The return to the original boundary works with the weight unchanged,
+as it is constant on each normal segment and projection is
+$1$-Lipschitz. Choose the auxiliary label to bound this weighted
+cost for the given $\phi$. Its choice can depend on $\phi$ because
+the comparison \eqref{eq:actual} is uniform in that label.
+The resulting partitions converge to $\theta$, proving the first
+assertion by relaxation.
+
+For any $1$-Lipschitz real function $\psi$ of the label and any
+continuously differentiable vector field $X$ on $K$, we have
+\begin{equation}\label{eq:weak-field}
+ \left|\int_K\psi(\theta)\operatorname{div}X\,\dd x
+  -\int_{\partial K}\psi(\nu)X\cdot\nu\,\dd\mathcal H^1\right|
+ \le 6\int_K |X|\,\dd\mu .
+\end{equation}
+Indeed apply the divergence theorem cell by cell to a finite
+partition, bounding the left side by the energy with weight $|X|$.
+Pass to the relaxation by continuity of the bulk integral in
+angular $L^1$.
+
+To prove \eqref{eq:waste-location} first take any finite partition
+$\eta$ of the disk. We claim
+\[
+ \int_{\DD^2}\ang(\eta(x),\eta(y))\,\dd x\,\dd y
+ \le4\mathcal E_{\DD,1-|z|^2}(\eta).
+\]
+Use the jumps on the straight segment from $x$ to $y$.
+For one crossed edge, write $x=z-rv$, $y=z+sv$ with $z$ on the
+edge, $v$ a unit vector, $r,s>0$. The Jacobian in edge arclength,
+direction angle, $r,s$ is $(r+s)|v\cdot n|$ with $n$ a unit
+normal to the edge. Pairs meeting vertices or running along an
+edge have measure zero. Let $a,b$ be the available lengths in
+directions $-v,v$ from $z$ to the circle. Integrating $r+s$ gives
+$ab(a+b)/2\le 1-|z|^2$ by the chord identity and $a+b\le2$.
+The angular integral of $|v\cdot n|$ is four. This proves the claim.
+
+The double integral is continuous in angular $L^1$.
+By the weighted bound and averaging over $y$, some label $\theta_0$
+therefore satisfies
+\[
+ \int_{\DD}\ang(\theta(x),\theta_0)\,\dd x
+ \le \frac{24}{\pi}\int_{\DD}(1-|z|^2)\,\dd\mu(z).
+\]
+Apply \eqref{eq:weak-field} with $X(z)=z$ and
+$\psi(\alpha)=\ang(\alpha,\theta_0)$. The boundary term is
+$\pi^2/4$ and the divergence equals two.
+This gives \eqref{eq:waste-location}.
+\end{proof}
+
+For example, every sequence of such disk packings has
+\[
+ \liminf_{R\to\infty}\frac1R
+ \int_{U_R}
+ \left(\frac{|x|}{R}+\frac8\pi
+       \left(1-\frac{|x|^2}{R^2}\right)\right)\,\dd x
+ \ \ge\ \frac{\pi^2}{24}.
+\]
+Indeed the weight is at least one, so on any subsequence with
+bounded weighted cost the compactness argument applies. In particular
+a sequence with normalized waste tending to the comparison bound
+$\pi m/3$ would have to leave a positive fraction of that waste
+at macroscopic distance from the circle.

@@ -1,0 +1,156 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Boundary directions and the waste of unit-square packings in convex bodies},pdfauthor={},pdfsubject={Discrete geometry}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\waste}{\mathcal W}
+\newcommand{\ang}{\mathrm{d}_4}
+\newcommand{\unit}{\mathbb S^1}
+\newcommand{\bd}{\partial K}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\range}[1]{\lvert #1\rvert}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\title[Boundary directions and packing waste]{Boundary directions and the waste\\of unit-square packings in convex bodies}
+\date{December 29, 2026}
+\subjclass[2020]{52C15, 52A10}
+\keywords{Unit squares, packing, convex bodies, boundary directions, asymptotic waste}
+\begin{document}
+\begin{abstract}
+Consider congruent unit squares with independent rotations and disjoint
+interiors. We compare the least uncovered area of a planar convex body
+with the excess perimeter of its smallest-perimeter enclosing rectangle.
+The excess is bounded by a universal constant times the waste plus one.
+In the other direction we bound the waste using a boundary integral of
+the square root of the angular deviation from a pair of orthogonal axes.
+In particular, among fixed convex bodies the rectangles are precisely those
+with sublinear waste under dilation. We also obtain a criterion for
+sequences of bodies of unbounded aspect ratio whose inradii tend to infinity.
+The lower estimate uses short chains across a packing and a boundary
+estimate averaged over an interior disk. The construction fits arrays
+of tilted columns to chords of the boundary.
+\end{abstract}
+\maketitle
+
+\section{A geometric criterion}
+Let $K\subset\RR^2$ be compact and convex with nonempty interior.
+The squares are closed, have side one, and may rotate independently.
+Only their interiors must be disjoint. Let $M(K)$ denote the maximum
+number that fit, and write
+\[
+ \waste(K)=|K|-M(K),\qquad
+ \Delta(K)=\min_{B\supset K}\bigl(P(B)-P(K)\bigr),
+\]
+where $|\cdot|$ is area, $P$ is perimeter, and $B$ runs over rectangles
+of arbitrary orientation. Denote the diameter and inradius by $D$ and $r$.
+Set $P=P(K)$. For directions measured in radians put
+\[
+ \ang(u,v)=\min_{j\in\mathbb Z}|\arg u-\arg v-j\pi/2|.
+\]
+Directions differing by a right angle are thus identified. Denote by
+$\nu$ the outer unit normal, defined almost everywhere in arclength.
+Our upper bound uses
+\[
+ \mathcal H(K)=\min_{u\in\unit}
+ \int_{\bd} \sqrt{\ang(\nu(x),u)}\,\dd s(x).
+\]
+Constants in $\lesssim$ are absolute unless a subscript indicates
+a dependence.
+
+\begin{theorem}\label{thm:main}
+For every such body and every $B\ge1$,
+\begin{align}
+ \Delta(K)&\lesssim 1+\waste(K),\label{eq:low}\\
+ \waste(K)&\lesssim \mathcal H(K)+P/\sqrt B+B^2+(D/r)B .
+ \label{eq:up}
+\end{align}
+In particular, for each fixed $K$,
+\begin{equation}\label{eq:asym}
+ \Delta(K)\ \lesssim\ \liminf_{t\to\infty}\frac{\waste(tK)}{t}
+ \ \le\ \limsup_{t\to\infty}\frac{\waste(tK)}{t}
+ \ \lesssim\ \mathcal H(K)\ \lesssim\ \sqrt{P\Delta(K)}.
+\end{equation}
+\end{theorem}
+
+Here and below $B$ as a numerical parameter is unrelated to a bounding
+rectangle. The minimum of each directional integral exists by continuity.
+The perimeter of the tight enclosing rectangle with a side along $u$ is
+the sum of the total variations of the two coordinate functions around
+$\bd$. Consequently
+\begin{align}
+ \Delta(K)
+ &=\min_u\int_{\bd}(\cos\alpha+\sin\alpha-1)\,\dd s,
+ &\alpha&=\ang(\nu,u),\label{eq:excess}\\
+ \Delta(K)&\asymp\min_u\int_{\bd}\ang(\nu,u)\,\dd s .\nonumber
+\end{align}
+Indeed the ratio of the first integrand to $\alpha$ extends positively
+and continuously to $[0,\pi/4]$. This proves the last estimate in
+\eqref{eq:asym} by Cauchy--Schwarz. Taking $B=t^{2/5}$ in
+\eqref{eq:up} gives the more precise upper estimate
+\[
+ \waste(tK)\lesssim t\mathcal H(K)+(P+1)t^{4/5}+(D/r)t^{2/5}
+ \qquad (t\ge1).
+\]
+
+\begin{corollary}\label{cor:limits}
+For fixed $K$, either $K$ is a rectangle and $\waste(tK)=o(t)$,
+or $\waste(tK)=\Theta_K(t)$. More generally, if the inradii of
+$K_j$ tend to infinity, then
+\[
+ \frac{\waste(K_j)}{P(K_j)}\longrightarrow 0
+ \quad\Longleftrightarrow\quad
+ \frac{\Delta(K_j)}{P(K_j)}\longrightarrow 0.
+\]
+\end{corollary}
+\begin{proof}
+Perimeter is strictly increasing under strict inclusion of planar convex
+bodies with interior. For completeness, the perimeter equals the integral
+of directional widths over a half-circle, by integrating the variation of
+the projections. A proper compact convex subset misses a supporting line
+in some direction, and its width is strictly smaller on an open interval.
+Thus $\Delta=0$ characterizes rectangles. For the sequence assertion
+choose $B=\min(P^{2/5},\sqrt r)$ once $r\ge1$, and use $2D\le P$.
+\end{proof}
+
+For a family of disks of radius $R$ one has $\Delta=(8-2\pi)R$.
+Hence if $R_n$ is the least disk radius for $n$ unit squares, then
+$R_n=\sqrt{n/\pi}+\Theta(1)$. For the lower estimate use
+$\pi R_n^2-n\ge\waste(D_{R_n})$, and for the upper estimate increase
+$\sqrt{n/\pi}$ by a sufficiently large constant. The argument does
+not give the existence of a limiting additive correction.
+
+\subsection*{Relation to earlier work}
+The angular cost of a gap is a central idea in work on packing a square
+by unit squares, going back to Roth and Vaughan \cite{rv}. See also
+Ryu \cite{ryu}, Fang \cite{fang}, and the strip argument in
+\cite[Lemma 5]{hex}. We use an elementary version with loose constants.
+Our boundary construction adapts the joined columns in
+\cite[Section 4]{hex}. We give the details for a whole interval of
+slopes, including zero, with no restriction to a discrete set of angles.
+The sublinear estimate for rectangles in this argument is deliberately
+coarse. For a square of side $t$ the substantially stronger bound
+$O(t^{3/5})$ is available \cite{bui,mcc}.
+The focus here is how boundary directions affect the first-order term
+as the container varies.
+
+\input{lower}
+\input{upper}
+\input{examples}
+\input{references}
+\end{document}

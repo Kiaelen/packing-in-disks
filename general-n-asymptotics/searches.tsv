@@ -1,0 +1,19 @@
+utc	index	query	reported_total	returned	incomplete
+2026-12-29T05:56:42.706565+00:00	repositories	"squares in a circle" in:readme,description	18	18	False
+2026-12-29T05:56:51.152531+00:00	repositories	"squares in circles" in:readme,description	22	22	False
+2026-12-29T05:56:59.470228+00:00	repositories	"unit squares" "waste" in:readme,description	127	69	False
+2026-12-29T05:57:09.101503+00:00	repositories	"square packing" "asymptotic" in:readme,description	13	13	False
+2026-12-29T05:59:58.396382+00:00	repositories	"squares" "packing" "disk" in:readme,description language:Lean	93	70	False
+2026-12-29T05:57:24.055249+00:00	issues	"unit squares" "packing" "disk"	71	70	False
+2026-12-29T05:57:33.175257+00:00	issues	"parallel squares" "circle" "packing"	21	21	False
+2026-12-29T05:57:41.889035+00:00	commits	"square packing" "asymptotic"	4	4	False
+2026-12-29T05:57:49.756650+00:00	commits	"squares" "disk" "packing" "waste"	60	60	False
+2026-12-29T05:57:59.678855+00:00	repositories	"Wasserstein median" "signed" in:readme,description	1	1	False
+2026-12-29T05:58:07.496952+00:00	repositories	"unit squares" "convex" "waste" in:readme	22	22	False
+2026-12-29T05:58:15.562478+00:00	repositories	"squares in a disk" in:readme,description	3	3	False
+2026-12-29T05:58:23.118598+00:00	repositories	"circle packing" "unit squares" in:readme	152	69	False
+2026-12-29T05:58:32.625719+00:00	issues	"square packing" "waste" "convex"	5	5	False
+2026-12-29T05:58:40.538777+00:00	commits	"unit squares" "asymptotic"	40	40	False
+2026-12-29T05:58:50.307853+00:00	repositories	"wasted area" "squares" in:readme,description	69	69	False
+2026-12-29T05:58:59.818556+00:00	repositories	"square packing" "circle" in:readme,description	46	46	False
+2026-12-29T05:59:08.544017+00:00	repositories	"unit squares" "disk" in:readme,description	627	70	False

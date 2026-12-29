@@ -1,0 +1,500 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Boundary strips and row offsets in unit-square packings},
+ pdfauthor={},pdfsubject={Discrete geometry. Research draft, independent verification pending.}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\row}{\mathrm{row}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\e}{\mathrm e}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\mH}{\mathcal M}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\dist}{\operatorname{dist}}
+
+
+\title[Boundary strips and row offsets]{Boundary strips and transmission of row offsets\\in unit-square packings}
+\date{December 29, 2026. Research draft. Independent verification pending.}
+\subjclass[2020]{52C15, 52A10}
+\keywords{Unit squares, packing, surface energy, boundary loss, row offsets}
+\begin{document}
+\begin{abstract}
+The two-sided cell energy for packing freely rotated unit squares
+between horizontal cuts is a decreasing limit of energies on two
+boundary strips of fixed horizontal depth. The strips share one
+phase per row. At fixed depth $D$, height $H$ and mesh size $1/m$,
+we give an approximation by finitely many one-sided packing problems
+with error $O_S((D+1)/H+1/m)$ for slopes bounded by $S$.
+We then give an obstruction to dispensing with the shared phases.
+Across a connector of arbitrary width, consecutive offsets in two
+prescribed families of rows must admit an ordered partial matching
+whose cost is at most a constant times the uncovered area plus one.
+\end{abstract}
+\maketitle
+
+\section{A pair of boundary strips}
+
+All tiles are closed unit squares with disjoint interiors and may
+rotate independently. Use the notation of \cite{cells}. In the
+trapezoid
+\[
+             0\le y\le H,\qquad ay\le x\le w-by
+\]
+of positive integral height $H$, the minimum waste per unit height
+equals $L_H(a,b;f)$ whenever $w\equiv f\bmod1$ and
+$w\ge200000(1+S)H^2$, where $S=\max(|a|,|b|)$. Write
+\[
+ \sigma(a,b)=\inf_H\int_0^1 L_H(a,b;f)\,\dd f .
+\]
+By \cite[Sections 2--3]{cells}, $L_H(a,b;f)\to\sigma(a,b)$
+uniformly in $f$ and bounded slopes. We give a formula in which
+the depth of the boundary regions stays fixed while the height grows.
+
+For $D\ge2$, set $U_j(a)=D+\max_{j\le y\le j+1} ay$
+for $j=0,\ldots,H-1$. For a phase vector
+$\eta\in(\R/\Z)^H$ write
+\[
+      u_j(a;\eta)=U_j(a)-\fr{U_j(a)-\eta_j},
+\]
+where braces denote fractional part. Define $E_{H,D}(a;\eta)$
+as the minimum waste in the union of the closed pieces
+\[
+           j\le y\le j+1,\qquad ay\le x\le u_j(a;\eta).
+\]
+Each horizontal width lies between $D-1$ and $D+|a|$ apart from
+irrelevant choices at integer levels. There is no internal restriction
+on the packing. We have used the largest possible endpoint below or
+at the cap $U_j(a)$ with the prescribed phase. Any smaller admissible
+endpoint with this phase can be extended to it by upright unit squares,
+preserving the waste. Write $\mathbf1$ for the vector of ones. Put
+\begin{align*}
+ Q_{H,D}(a,b;f)&=\inf_\eta\bigl(E_{H,D}(a;\eta)
+                        +E_{H,D}(b;f\mathbf1-\eta)\bigr),\\
+ A_{H,D}(a,b)&=\int_0^1 Q_{H,D}(a,b;f)\,\dd f.
+\end{align*}
+
+\begin{theorem}\label{thm:depth}
+For every $D\ge2$ there exists a function $\sigma_D$ satisfying
+\[
+   \sigma_D=\inf_H A_{H,D}/H=\lim_{H\to\infty} A_{H,D}/H,\qquad
+   0\le A_{H,D}/H-\sigma_D\le C(D+S+1)/H
+\]
+with an absolute constant $C$. As $D\to\infty$,
+$\sigma_D\downarrow\sigma$ uniformly on compact sets of slopes.
+\end{theorem}
+The error estimate here is for the fixed depth. We do not give a
+rate for $\sigma_D-\sigma$.
+
+
+\begin{proof}
+Suppress the slopes. At fixed $f$, all the candidate total wastes
+lie in $Hf-(a+b)H^2/2+\Z$, by adding the areas of the pieces and
+subtracting the tile counts. Hence the infimum is attained.
+For measurability put $C_j=U_j(a)+U_j(b)$. Given a minimizer
+at $f$, an increase of phase by $0<\delta<1$ can be allocated in
+each row to increases of the two endpoints summing to $\delta$
+whenever their combined slack under the two caps is at least
+$\delta$. That slack is nonnegative and congruent to $C_j-f$
+modulo one. Thus
+\[
+        Q_{H,D}(f+\delta)\le Q_{H,D}(f)+H\delta
+        \quad\text{if }\fr{C_j-f}\ge\delta\ \text{for all }j.
+\]
+In particular $Q_{H,D}(f)-Hf$ is nonincreasing between the finitely
+many exceptional phases in each period.
+
+Stacking two pairs of boundary strips gives
+\begin{align}
+ Q_{H,D}(f)+Q_{K,D}(f-(a+b)H)-C(D+S+1)
+ &\le Q_{H+K,D}(f)\notag\\
+ &\le Q_{H,D}(f)+Q_{K,D}(f-(a+b)H).
+ \label{eq:stack}
+\end{align}
+For the upper bound translate the two upper strips by $aH$ and $bH$
+in their respective inward coordinates. This translates the caps
+and restores the combined phase $f$. To reverse this operation,
+delete the squares crossing the joining height. On either side
+all such squares are contained in a box of height $2\sqrt2$ and
+width $O(D+S+1)$ about the corresponding wall point, so the total
+number deleted has the asserted bound.
+
+Integration gives subadditivity of $A_{H,D}$, hence the limit and
+infimum in the theorem by division with remainder. Iterating the
+lower bound in \eqref{eq:stack} on multiples of $H$, integrating
+and passing to the limit gives the indicated error.
+
+Increasing $D$ can only decrease $Q_{H,D}$, by integral extensions
+of the row endpoints. For any phase put the two boundary strips
+at opposite sides of a sufficiently wide cell with that phase.
+The remaining integral row lengths fill exactly, giving
+$Q_{H,D}(f)\ge H L_H(a,b;f)$. In fact
+\begin{equation}\label{eq:stable}
+   Q_{H,D}(f)=H L_H(a,b;f)
+       \qquad\text{for } D\ge 500000(1+S)H^2 .
+\end{equation}
+To see this, take an optimal cell of width
+$w\in[300000(1+S)H^2,300000(1+S)H^2+1)$ of the given phase.
+The exact column from the stabilization proof of
+\cite[Section 2]{cells} separates it into two one-sided packings
+with complementary row phases as in \cite[Section 6]{cells}.
+Their endpoints are at most $w+SH$, below the caps in
+\eqref{eq:stable}. Extend each endpoint by whole units to its
+capped representative. This gives the reverse bound.
+
+In particular $\sigma_D\ge\sigma$. To obtain a uniform upper
+estimate on a compact set of slopes, first choose a common $H$
+for which the integral of $L_H$ is uniformly close to $\sigma$,
+then take $D$ large enough for \eqref{eq:stable}.
+\end{proof}
+
+\section{A finite choice of phases}\label{sec:mesh}
+
+Fix an integer $m\ge3$. For each $f'=i/m$, $0\le i<m$,
+restrict the $j$th coordinate of the first profile to the alphabet
+\[
+       \{0,1/m,\ldots,(m-1)/m\}
+             \ \cup\ \{U_j(a),\,f'-U_j(b)\}\pmod1 .
+\]
+Call the resulting minimum $Q_{H,D}^{(m)}(f')$ and let
+$A_{H,D}^{(m)}$ be its mean over the $m$ choices of $f'$.
+The two additional letters avoid a loss where an endpoint is forced
+to lie on its cap.
+
+\begin{proposition}\label{prop:mesh}
+With an absolute constant, for every $D\ge2$ and every $H,m$ as above,
+\[
+    |A_{H,D}^{(m)}- A_{H,D}|\le 70H/m .
+\]
+\end{proposition}
+\begin{proof}
+For a row with initial endpoints $u,v$, consider raising their
+combined phase by $\delta$ with $0<\delta<1$. To do so without
+reducing either endpoint, the left increase $t$ must lie in
+\[
+   [0,\delta]\cap
+   [\,\delta-(U_j(b)-v),\ U_j(a)-u\,].
+\]
+If this interval is nonempty and $\delta\ge1/m$, a permitted
+letter for $u+t$ exists at the new grid phase $f'$.
+Indeed if either cap clips the interval, one of its endpoints
+gives an additional letter. Otherwise the interval has length
+$\delta$ and includes a grid choice. At a nongrid target with no
+restriction on the letters we can use any $t$ in a nonempty interval.
+
+If the interval is empty choose $t$ anywhere in $[0,\delta]$,
+requiring $u+t$ to have a grid phase only in the restricted case.
+Reduce each endpoint exceeding its cap by one. This clips off at
+most one piece of width at most one and height one from each side.
+All squares meeting one such piece have total area at most
+$(1+2\sqrt2)^2<15$, since each lies within the piece enlarged
+by $\sqrt2$ on all sides. Deleting those squares suffices.
+Thus, besides $H\delta$ for the extra area, the increase in cost
+is at most
+\[
+          30\sum_j\mathbf1_{\{\fr{C_j-f}<\delta\}},
+\]
+where $f$ is the old combined phase. As in Theorem~\ref{thm:depth},
+an empty interval implies this exceptional condition.
+
+Choose $f$ uniform on $[0,1)$ and $f'=(\lceil mf\rceil+1)/m$
+modulo one. The latter is uniform on the grid and the forward
+distance is in $[1/m,2/m]$ up to endpoints. Each exceptional event
+has probability at most $2/m$. Applying the preceding construction
+to the minimizing profiles at $f$ gives
+$A_{H,D}^{(m)}\le A_{H,D}+62H/m$.
+For the other direction use the restricted minimizers at
+$f'=\fl{mf}/m$ and increase the phase to $f$ with no letter
+restrictions. Each exceptional event requires $\fr{C_j-f'}<1/m$,
+with probability at most $1/m$ on the grid. This gives
+$A_{H,D}\le A_{H,D}^{(m)}+31H/m$ and proves the claim.
+\end{proof}
+
+These results express $\sigma$ as a limit of problems posed only on
+strips. For example take $H=\lceil D^2\rceil$ and $m=\lceil D\rceil$,
+then $A_{H,D}^{(m)}/H\to\sigma$ locally uniformly.
+For each choice of phases the two packing problems are independent.
+This reduction gives finite alphabets, with no polynomial bound
+on the number of words to be tested.
+
+
+\section{An obstruction to joining arbitrary profiles}\label{sec:matching}
+
+Take two real sequences $l_j<r_j$, $j=0,\ldots,H-1$.
+A connector is the union of the rectangles
+\[
+              [l_j,r_j]\times[j,j+1].
+\]
+No cuts are imposed inside it. Write $W$ for the area left uncovered
+by any packing in this region. On each side form the list of offsets
+in the order of increasing height,
+\[
+ d_j^-=\fr{l_{j+1}-l_j},\qquad
+ d_j^+=\fr{r_{j+1}-r_j},\qquad 0\le j<H-1.
+\]
+Fix $0<\alpha<1/4$ and retain just the entries in $(\alpha,1-\alpha)$.
+Use the weight
+\[
+       w_\alpha(d)=\min\{d-\alpha,1-\alpha-d,1/8\}
+          \qquad(\alpha<d<1-\alpha).
+\]
+Match any sublist of the retained left entries to a sublist of the
+retained right entries, preserving order. A matched pair costs the
+absolute difference of the two entries in the indicated real interval.
+An unmatched entry costs its weight. Let $\mathcal D_\alpha$ be the
+least sum of costs.
+
+\begin{theorem}\label{thm:matching}
+There is an absolute constant $C_\alpha$ depending only on $\alpha$
+such that
+\[
+                        \mathcal D_\alpha\le C_\alpha W+1.
+\]
+In particular if the left phases alternate between $0$ and $1/2$
+and all right phases agree, the waste is at least
+$((H-1)/8-1)/C_\alpha$, however large the widths.
+\end{theorem}
+This rules out a construction joining every prescribed pair of
+profiles at sublinear cost. It does not decide whether separately
+optimized profiles for two sloping walls can always be joined cheaply.
+
+\subsection{Pairs of tiles}
+
+In a packing in the plane let $T$ denote a tile and $z_T$ its center.
+Whenever $T$ has an edge direction making angle
+$|\theta_T|<1/8$ with the positive horizontal, denote by $e_T$
+the unit vector of that angle, and by $n_T$ its counterclockwise
+quarter turn. Call an ordered pair $P=(T,U)$ admissible if the
+direction exists and
+\begin{equation}\label{eq:pair}
+ z_U-z_T=d_P e_T+h_P n_T,\qquad
+ \alpha<d_P<1-\alpha,\quad |h_P-1|<\alpha .
+\end{equation}
+There is at most one admissible pair with a given first tile $T$.
+Indeed its possible second centers are in a rectangle of diameter
+$\sqrt{(1-2\alpha)^2+4\alpha^2}<1$, whereas distinct tile centers
+have distance at least one.
+Give a pair weight
+\[
+            m(P)=\min\{w_\alpha(d_P), 1/8-|\theta_T|\}.
+\]
+
+Draw an arrow to $P'=(T',U')$ if both displacements
+$z_{T'}-z_T$ and $z_{U'}-z_U$ are within $1/10$ of
+\emph{each} of $e_T,e_{T'}$. We use strict inequalities and only
+admissible pairs. Every pair has at most one predecessor and one
+successor by center separation. Draw its path using the first centers.
+Every edge goes strictly to the right and has length at most $1.1$.
+Distinct paths cannot cross. In fact, if two segments of lengths
+at most $1.1$ with disjoint endpoint sets meet, choose a random endpoint
+on each independently with expectation at the intersection. Each has
+variance at most $1.1^2/4$. Their expected squared distance is at most
+$1.1^2/2<1$, impossible for distinct tile centers.
+
+\begin{lemma}\label{lem:carry}
+Let $e(P)$ be the uncovered area in the disk of radius $12$ about
+$z_T$ in the plane packing. For an adjacent pair $P'$ on a path,
+\[
+        |d_{P'}-d_P|+|m(P')-m(P)|\le C_\alpha e(P).
+\]
+If either predecessor or successor is absent then
+$m(P)\le C_\alpha e(P)$.
+\end{lemma}
+
+\begin{proof}
+Write $\varepsilon=e(P)$ and take coordinates centered on $T$
+with axes $e_T,n_T$. We may suppose $\varepsilon$ is sufficiently
+small depending only on $\alpha$, since otherwise both assertions
+follow by boundedness. Every tile centered within distance eight
+of $z_T$ has orientation within $338\varepsilon$ of $T$ modulo
+a right angle. This is the short comparison lemma of
+\cite[Section 2]{cells} applied to the unit-width rectangle between
+the centers, contained in our disk.
+
+We first locate possible neighbors by compactness. There are tiles
+$T_+,U_+$ whose centers differ from the corresponding centers of
+$T,U$ by vectors within $1/100$ of $(1,0)$ in these coordinates,
+and likewise $T_-,U_-$ for $(-1,0)$. In addition the vertical
+components of $z_{U_\pm}-z_{T_\pm}$ in the frames of $T_\pm$
+are within $\alpha/2$ of one, using the edge direction closest
+to $e_T$ whether or not it satisfies the angle cutoff.
+
+To prove these uniform statements, otherwise take a failing sequence
+with $\varepsilon\to0$. Pass to a limit of all tiles meeting the
+box $[-4,4]^2$ in the chosen coordinates. Their number is bounded
+by area, and their center distances from $z_T$ are less than eight.
+They become axis-parallel and tile the open box, since any open
+gap would give a positive lower bound for the uncovered area.
+In this limit $d_P\in[\alpha,1-\alpha]$. Thus $T$ and $U$ overlap
+in horizontal projection and a generic vertical line through both
+shows that $h_P$ tends to one, since it must be integral in the limit.
+The two tiles have distinct horizontal phases.
+
+In an axis-parallel tiling of an open rectangle, generic horizontal
+lines have a common horizontal edge phase along each line. If this
+phase changes at a height in the box, no tile straddles that height,
+so all generic vertical lines meet an edge there and have the same
+vertical phase. Here generic excludes the finitely many coordinates
+of edges. The two distinct horizontal phases therefore force a
+tiling by rows. The four neighbors above exist at their exact indicated
+positions in that tiling, contradicting the failure after taking the
+limit.
+
+
+For a quantitative estimate consider the two neighboring tiles
+$T,T_+$ or $U,U_+$. Let $z$ be the center of the first, and
+$(X,Y)$ the displacement to the second in the coordinates of $T$.
+Thus $|X-1|,|Y|\le1/100$. No other tile meets the box
+\[
+                    z+[.45,.55]\times[-.1,.1].
+\]
+Otherwise the third center's vertical coordinate
+relative to $z$ is at most $.1+1/\sqrt2$ in absolute value.
+Its horizontal coordinate lies in $[-.26,1.26]$, hence is within
+$.51$ of one of $0,X$. Its distance from the corresponding center
+would be at most $\sqrt{.51^2+(.11+1/\sqrt2)^2}<1$, a contradiction.
+
+On each horizontal line through this box the right edge of the
+first tile and the left edge of the second have abscissae, relative
+to $z$, of $1/2+O(\varepsilon)$ and $X-1/2+O(\varepsilon)$.
+Indeed the inclination estimate above bounds the shift of the
+nearly vertical sides on this central range, also for $U,U_+$.
+For small $\varepsilon$ both points lie within the displayed box.
+The intervening length is nonnegative and its integral over this
+interval of height $.2$ is at most $\varepsilon$.
+Hence $X=1+O(\varepsilon)$. The same argument to the left gives
+$X=-1+O(\varepsilon)$ for either backward displacement.
+
+Subtract the two forward estimates and change to the frame of
+$T_+$, which costs $O(\varepsilon)$ by angular control.
+The new horizontal difference therefore differs from $d_P$
+by $O(\varepsilon)$, and likewise for the backward pair.
+The same bound holds for the change in the signed direction angle
+using the direction closest to $e_T$. If a candidate pair passes
+the cutoffs in \eqref{eq:pair} and the direction cutoff, it is
+admissible and the corresponding arrow exists. Conversely any
+arrow must use these candidates, by center separation. The weight
+is a minimum of Lipschitz functions, giving the first estimate.
+The vertical condition is always satisfied by the candidates.
+Failure of any other cutoff means that $m(P)=O(\varepsilon)$.
+This proves the second estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matching}]
+Extend the packing to the plane. In each row continue to the left
+from $l_j$ and to the right from $r_j$ with upright unit squares.
+Fill the two half-planes $y\le0$ and $y\ge H$ by the ordinary integer
+grid. The uncovered area is still $W$. At either end, sufficiently
+far in the horizontal direction, the admissible pairs consist exactly
+of one path per retained entry of the corresponding offset list,
+with at most two additional paths from the contacts with the
+two exterior half-planes. Indeed the lower tile has angle zero,
+the upper row is shifted by the prescribed offset modulo one and
+each admissible pair shifts by one unit to the next. The weight
+there is $w_\alpha(d)$.
+
+The sum of $e(P)$ over all admissible pairs is at most $C W$.
+There is at most one per lower center and each point is in at most
+an absolute constant number of the disks by center separation.
+All paths remain in a bounded range of heights, since sufficiently
+far above and below the rows the grid gives no admissible pairs.
+An infinite forward or backward path tends to the corresponding
+horizontal end by the uniform positive horizontal displacement
+of an arrow.
+
+Match the two ends of every path joining opposite tails. The
+matching preserves order by noncrossing. Its cost on a path
+is at most the sum of changes in $d_P$. For a path from only one
+tail, the weight at that end is bounded by the sum of changes
+in $m(P)$ plus the weight at its finite endpoint.
+Lemma~\ref{lem:carry} and the overlap bound show that the combined
+cost is at most $C_\alpha W$. Finally remove the at most four
+additional tail entries. Their former partners, if any, now cost
+at most $1/8$ each as unmatched entries. This proves the theorem.
+\end{proof}
+
+\section{A consequence for one-sided strips}
+The same obstruction can be used without prescribing a profile
+on the second side.
+
+\begin{corollary}\label{cor:side}
+For $|a|\le S$, $D\ge2$ and every $\eta\in(\R/\Z)^H$,
+\[
+  \sum_{\substack{0\le j<H-1\\
+          \alpha<d_j<1-\alpha}}w_\alpha(d_j)
+       \le C_{\alpha,S}\bigl(1+E_{H,D}(a;\eta)\bigr),
+       \qquad d_j=\fr{\eta_{j+1}-\eta_j}.
+\]
+\end{corollary}
+\begin{proof}
+Extend the packed staircase to the right as before. Tile the entire
+half-plane $x\le ay$ by a single square grid aligned with its wall.
+No pair wholly in the latter grid is admissible. Indeed in the frame
+of any one of its tiles all center differences are integral.
+For rows of integral heights $[j,j+1]$ outside $[0,H]$ on the right
+of the wall, tile to the right starting at
+$\lceil\max_{j\le y\le j+1} ay\rceil$. All exposed exterior rows
+then have horizontal phase zero. These rows leave at most $1+S$
+area per row.
+
+Use the directed graph just in $-5\le y_T\le H+5$, where $y_T$
+is the ordinate of the lower center. The covering disks in
+Lemma~\ref{lem:carry} are within $-17\le y\le H+17$.
+Thus their total uncovered area counted with multiplicity is
+$O_S(1+E_{H,D})$. There are no paths to the far left, since there
+the packing in the indicated height range is a single grid.
+Every right tail for a retained entry must terminate when traced
+backward. If it terminates because an arrow leaves the restricted
+height interval, the endpoint lies within two of one of its extremes.
+In either such band the two grids outside the original height range
+admit pairs only within horizontal distance $O_S(1)$ of the sloping
+wall. Indeed farther left both tiles must be in the single rotated
+grid and farther right both must be in the integer grid.
+There are $O_S(1)$ such endpoints by center separation.
+Charge these by their bounded weights, and all other endpoints
+and weight changes by Lemma~\ref{lem:carry}. Summing proves the result.
+\end{proof}
+
+In particular an $o(H)$ sequence of one-sided wastes requires the
+empirical distribution of the consecutive offsets to concentrate at
+zero modulo one. This follows by choosing $\alpha$ smaller than half
+the distance of any fixed closed test set from zero.
+The conclusion controls the changes of phase, and leaves the common
+phase undetermined.
+
+\subsection*{Status and provenance}
+Kiaelen maintains the project. OpenAI Codex agents developed the
+arguments and prepared this research draft under human direction.
+Independent verification and peer review are pending. No claim
+of priority or formal verification is made.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cells}
+\emph{A cell formula for unit squares packed between horizontal cuts},
+companion research draft, Packing in Disks, 2026.
+\end{thebibliography}
+\end{document}

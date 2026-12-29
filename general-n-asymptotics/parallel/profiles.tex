@@ -1,0 +1,644 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.12in,vmargin=1.01in,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={All limiting row phases for parallel squares in strictly convex bodies},pdfauthor={},pdfsubject={Research draft. Independent verification pending.}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Wpar}{W_{\parallel}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\fhat}{\widehat f_R}
+\newcommand{\ghat}{\widehat g_R}
+\newcommand{\wh}{\widehat w_R}
+\newcommand{\Mpar}{M_{\parallel}}
+\newcommand{\Rpar}{R_n^{\parallel}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fr}[1]{\lbrace#1\rbrace}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{pale}{RGB}{224,242,241}
+\title[All limiting row phases]{All limiting row phases for parallel squares\\in strictly convex bodies}
+\date{Research draft of December 29, 2026. Independent verification pending.}
+\subjclass[2020]{52C15, 52C17}
+\keywords{Square packing, boundary loss, equidistribution, stability, phase profiles}
+\begin{document}
+\begin{abstract}
+Consider axis-parallel unit squares packed in large homothetic copies
+of a strictly convex planar body. We characterize all limiting row
+phases at optimal first-order loss, using the directional estimates
+of a companion manuscript. After exchange of axes if necessary, the
+top heights modulo one converge in mean along a subsequence to a
+function of the horizontal coordinate. It is constant between vertical
+cuts, and no open horizontal chord meets two cuts. Conversely every
+such function is attained, with arbitrary phases on successive pieces.
+In a disk there is at most one change of phase. Smooth ellipses can
+admit arbitrarily many changes, and a strictly convex body with corners
+can admit infinitely many. The results allow the normalized containers
+to vary along the sequence.
+\end{abstract}
+\maketitle
+
+\section{Which phase profiles are possible?}
+
+A convex body is a compact convex set with nonempty interior. In this
+paper all uncut bodies are planar and strictly convex, meaning every
+open segment joining two of their distinct points is interior.
+Suppose $R\to\infty$ and $K_R\to K$ in Hausdorff distance. Pack
+closed axis-parallel unit squares with pairwise disjoint interiors
+in $RK_R$. The centers are independent. Let $J_x,J_y$ be the open
+projection intervals of $K$, of lengths $L_x,L_y$. Write
+\[
+ \cost(K)=\min(L_x+L_y/2,L_y+L_x/2).
+\]
+We call a sequence of packings $\mathcal Q_R$ first-order optimal if
+\begin{equation}\label{eq:optimal}
+ R^2 |K_R|-|\mathcal Q_R|=R\cost(K)+o(R).
+\end{equation}
+The left side is the area left uncovered. The companion
+manuscript~\cite[Theorem 1.1]{main} gives this asymptotic for the
+least possible waste.
+
+Write $\TT=\RR/\ZZ$, with circle distance $\dist_\TT$. For a
+square $Q=[p-1,p]\times[q-1,q]$ the top phase is $q\bmod1$. Put
+$x_Q=p-1/2$. For a prescribed profile $\theta$ on $J_x$ define
+\begin{equation}\label{eq:mean}
+ \Delta_R(\theta)=
+ \frac1{|\mathcal Q_R|}\sum_{Q\in\mathcal Q_R}
+       \dist_\TT(q\bmod1,\theta(x_Q/R)),
+\end{equation}
+using any constant extension outside $J_x$. Only nonempty packings
+are used in \eqref{eq:mean}.
+
+\begin{definition}\label{def:admiss}
+A profile $\theta:J_x\to\TT$ is admissible if there is a locally
+finite set $C\subset J_x$ with the following properties.
+\begin{enumerate}
+\item The function $\theta$ is constant on each component of
+$J_x\setminus C$. The values at $C$ itself are arbitrary.
+\item For $c\in C$, the open intervals
+\[
+   I(c)=\{y:(c,y)\in K^\circ\}
+\]
+are pairwise disjoint. In particular their endpoints may coincide.
+\end{enumerate}
+\end{definition}
+The second condition says exactly that each horizontal section of
+$K^\circ$ meets at most one cut $x=c$. Redundant cuts between equal
+phases can always be omitted.
+
+\begin{theorem}\label{thm:profiles}
+Every first-order optimal sequence has a subsequence and an order of
+the two axes with $L_x\le L_y$ for which
+$\Delta_R(\theta)\to0$ for some fixed admissible profile $\theta$.
+Conversely, in any order with $L_x\le L_y$, every admissible profile
+is attained by a first-order optimal sequence with
+$\Delta_R(\theta)\to0$ along the given sequence of bodies and scales.
+\end{theorem}
+
+Thus in a disk at most one change of row phase is possible. The disk
+case of the necessity argument below is given in~\cite{disk}, together
+with a construction of waste $3R+O(R^{2/3})$ in the disk of radius
+$R$ for any prescribed single change. Our construction for general
+bodies uses no curvature bound. The freedom to choose the row phases
+independently on either side of a cut comes from matching the
+integer counts on overlapping pairs of rows. Each such pair pays
+one rounding loss in the count. Rounding separately on both sides
+would usually lose a linear number of squares.
+
+\section{Local restrictions on the phase}\label{sec:necessary}
+
+Write $[f^-(y),f^+(y)]$ for the horizontal section of $K$ and
+$[f_R^-(z),f_R^+(z)]$ for that of the physical body $RK_R$. Set
+\[
+ d_\pm=(f^\pm)'(y),\qquad w(y)=f^+(y)-f^-(y).
+\]
+All three derivatives $d_+,d_-,w'$ exist and are irrational except
+at countably many interior heights. Indeed the graphs are strictly
+convex or strictly concave, and a prescribed derivative value occurs
+at most once. On physical scales secant slopes with both normalized
+endpoints tending to a point of differentiability converge to the
+corresponding derivative by \cite[Lemma 2.1]{main}.
+
+\subsection*{Directional input}
+We record precisely the statements from \cite{main} used for
+necessity. Mark the rescaled area of every tile by its phases.
+Subsequential weak limits have ordinary area on $K$ as their first
+marginal. Disintegrate over this marginal to obtain conditional
+laws at interior points $(x,y)$. By \cite[Proposition 16.1]{main},
+after a possible exchange of axes $L_x\le L_y$ and the top phase
+has conditional law a single mass at a measurable $\theta(x)$ for
+almost every point. Include also the two marks
+\[
+        U=p-f_R^+(q),\qquad V=p-f_R^-(q)\pmod1
+\]
+in the joint weak limit, extracting further if needed. The variables
+in these conditional laws are denoted by the same letters, and
+$\EE$ below refers to their expectation at the point in question.
+Write $\fr{u}$ for fractional part.
+
+For almost every $y$ there is a full-measure subset
+$G_y\subset(f^-(y),f^+(y))$ on which all of the following apply.
+Take $s,t$ independently in the countable dense sets of shifts for
+the adapted grids of \cite[Section 4]{main}, and define
+\begin{align*}
+ \delta_s(x)&=\fr{\theta(x)-s},\\
+ P^+_{s,t}(x)&=\EE\fr{U+d_+\delta_s(x)-t}-\half,\\
+ P^-_{s,t}(x)&=\EE\fr{V+d_-\delta_s(x)-t}-\half.
+\end{align*}
+We have
+\begin{enumerate}
+\item $Z=V-U$ is uniform on $\TT$.
+\item The extrema $r(x)=\sup_t P^+_{s,t}(x)$ and
+$\ell(x)=\inf_t P^-_{s,t}(x)$ are independent of $s$, with
+$r(x)-\ell(x)=1/2$.
+\item For each pair $s,t$, the two functions $P^\pm_{s,t}-r$ are
+nonincreasing on $G_y$.
+\end{enumerate}
+
+
+Here is the derivation. For fixed $s$ each tile has a sampling
+height $z=q-\fr{q-s}$. By \cite[Proposition 5.2]{main}, at almost
+every point the difference $f_R^\pm(q)-f_R^\pm(z)$ tends in measure
+on the shrinking differentiation boxes to $d_\pm\delta_s(x)$.
+The exceptional case $\theta(x)=s$ is negligible by the choice
+of shifts. This gives exactly the expectations above for the
+adapted grids. The extrema are invariant under translating the
+shift variable, even on the prescribed dense sets, by taking
+one-sided limits.
+
+The sampled width $f_R^+(z)-f_R^-(z)$ is uniform modulo one in
+the conditional law. Indeed in a differentiation box of physical
+side $B\to\infty$ replace the tile areas by the lengths of sections
+on the sampling rows. The top and bottom errors total $O(B)$ and
+the missing lengths on the rows total $o(B)$ by
+\cite[Lemma 4.2]{main}. Thus at any nonzero integer frequency $k$
+the average is, up to $o(1)$,
+\[
+ \frac1B\sum_{j:\, j+s\ \mathrm{in\ the\ box}}
+  \exp\bigl(2\pi i k(f_R^+(j+s)-f_R^-(j+s))\bigr).
+\]
+The increments in turns are monotone and tend to
+$kw'(y)\notin\ZZ$, hence the sum before division by $B$ is bounded
+by summation by parts. Translating this uniform phase by
+$w'(y)\delta_s(x)$ gives the assertion about $Z$.
+
+Finally let $\mu,m_y,M_x$ denote the normalized limiting waste,
+the fixed vertical measure and the enlarged horizontal measure in
+\cite{main}. The proof of Proposition~16.1 there gives
+\[
+ \mu=M_x+m_y,\qquad m_y(K^\circ)=0,\qquad M_x(K)=L_y/2.
+\]
+Both horizontal derivatives $\partial_x r,\partial_x\ell$ of the
+extended extrema are dominated by $M_x$. Each has mass $L_y/2$ by
+horizontal slicing, since $(r,\ell)$ equals $(0,-1/2)$ to the west
+and $(1/2,0)$ to the east for interior heights. Consequently
+$\partial_x r=\partial_x\ell=M_x$ and $r-\ell=1/2$ on almost
+every chord up to null sets. The fixed vertical phase function
+$\fr{\theta(x)-s}-1/2$ has zero vertical derivative in $K^\circ$.
+Thus the adapted inequalities from \cite[Section 4]{main} give
+$\partial_x P^\pm_{s,t}\le\mu=M_x$ there. Subtracting $\partial_xr$
+and taking horizontal sections gives the asserted monotonicity.
+There are only countably many shifts to consider, so a common
+full-measure set is available.
+
+\subsection*{Extremal shifts}
+Fix such a height with irrational derivatives. For each $x\in G_y$
+consider
+\[
+ T(x)=\mathop{\rm argmin}_{t\in\TT}\EE\fr{t-U},\qquad
+ S(x)=\mathop{\rm argmin}_{u\in\TT}\EE\fr{V-u}.
+\]
+Both sets are nonempty by lower semicontinuity. The minima are
+$1/2-r$ and $1/2+\ell=r$, respectively. Indeed the right limit of
+$P^+_{s,t}$ in $t$ is
+$1/2-\EE\fr{t-d_+\delta_s(x)-U}$, including at atoms, while the
+left limit of $P^-_{s,t}$ is its value at $t$. These one-sided
+limits taken through the dense set preserve the respective extrema.
+
+\begin{lemma}\label{lem:jump}
+No three ordered points of $G_y$ can exhibit two consecutive changes
+of $\theta$.
+\end{lemma}
+\begin{proof}
+At each $x$ at least one of $T(x),S(x)$ is a singleton.
+For $t\in T(x),u\in S(x)$,
+\[
+  \fr{t-U}+\fr{V-u}\ge\fr{Z+t-u}.
+\]
+Both expectations equal $1/2$, so equality holds almost surely.
+This says that $V$ lies on the closed oriented arc from $u$ to
+$Z+t$ in the positive direction, with coincident endpoints negligible.
+If there were two choices $t_1,t_2$ and two choices $u_1,u_2$,
+then with positive probability $Z+t_1$ would be strictly between
+$u_1$ and $u_2$ and $Z+t_2$ strictly between $u_2$ and $u_1$.
+Indeed no nontrivial rotation preserves a proper open arc up to null
+sets, by its nonzero first Fourier coefficient. On that event the
+two corresponding arcs for $V$ are disjoint, a contradiction.
+
+For $x_1<x_2$ the monotonicities give
+\begin{align*}
+ T(x_2)+d_+\delta_s(x_2)&\subset T(x_1)+d_+\delta_s(x_1),\\
+ S(x_1)+d_-\delta_s(x_1)&\subset S(x_2)+d_-\delta_s(x_2).
+\end{align*}
+For the first inclusion, a right limit of $P^+_{s,t}-r$ attaining
+its upper bound zero at $x_2$ must do so at $x_1$. For the second,
+a left limit of $P^-_{s,t}-r$ attaining its lower bound $-1/2$ at
+$x_1$ must do so at $x_2$. If the two phases differ, the difference
+$\delta_s(x_2)-\delta_s(x_1)$ takes two values differing by one as
+$s$ varies. Since both $d_+,d_-$ are irrational, the target sets
+$T(x_1)$ and $S(x_2)$ each contain at least two elements. Two
+consecutive changes would therefore contradict the singleton
+property at the middle point.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:profiles}]
+On each good open chord $\theta$ is essentially constant or takes
+two values separated by one cut. Indeed any two points of $G_y$
+having unequal phases force all earlier points to have the first
+phase and all later points the second. Between the two points those
+phases must occur in that order, by Lemma~\ref{lem:jump}.
+
+Let $C$ consist of the points of $J_x$ having no neighborhood on
+which $\theta$ is essentially constant. Every good chord contains
+at most one point of $C$. This holds for every open chord because
+two interior points would persist in nearby good chords. Each
+abscissa in $J_x$ lies in some open chord, so $C$ is locally finite.
+On each complementary interval the local essential constants agree
+on overlaps, giving a single essential constant by connectedness
+and a countable subcover. Choose the corresponding admissible
+representative. It is continuous except possibly on the countable
+set $C$ and at the projection endpoints when extended to the line.
+
+Weak convergence of the marked area measures now gives convergence
+to zero of the mean distance to this representative. Indeed the
+possible discontinuities in position lie on lines of zero limiting
+area. The same weak limit is obtained by replacing each point of a
+rescaled tile by its center, since the displacement is $O(1/R)$.
+Dividing by the total rescaled tile area, which tends to $|K|$,
+proves the assertion in \eqref{eq:mean}.
+\end{proof}
+
+
+\section{Continuous row lengths and rounding}\label{sec:rows}
+
+The rest of the argument is constructive. For a fixed real $a$ the
+row of index $j$ has height interval $[j+a-1,j+a]$. In a physical
+convex body $D$ its common horizontal interval is the intersection
+of all horizontal sections at these heights. Write $B_j(D,a)$ for
+its length, zero for an empty intersection.
+
+\begin{lemma}\label{lem:slices}
+Let $S$ be a closed vertical slab, half-plane or the whole plane,
+and suppose $K\cap S$ has nonempty interior. For fixed $a$,
+\[
+ \sum_{j\in\ZZ} B_j(R(K_R\cap S),a)
+   =R^2|K_R\cap S|-R L_x(K\cap S)+o(R),
+\]
+where $L_x$ of a body denotes its horizontal projection length.
+\end{lemma}
+
+\begin{proof}
+The clipped bodies tend to $K\cap S$ in Hausdorff distance.
+All subsequential point limits lie in the latter, and its interior
+points belong to the clipped bodies eventually by interior compact
+containment. There are no horizontal segments on their boundaries
+or on the limiting boundary, though a vertical side is allowed.
+The normalized horizontal endpoint graphs therefore converge
+uniformly after affine identification of the height intervals.
+Indeed at a limiting projection endpoint the section is a singleton,
+and inside the interval every point strictly inside the limiting
+chord is interior to the clipped body. Approximate both chord
+endpoints from within and use compactness. Each graph is convex
+or concave, so its variation near either height endpoint is bounded
+by twice its oscillation there, uniformly small on small normalized
+neighborhoods.
+
+Write $l(z),r(z)$ for the physical endpoints after clipping and
+$h=r-l$. For a complete strip with $s=j+a-1$ the available length
+is the positive part of
+\[
+ \frac{h(s)+h(s+1)}2-
+ \frac{|l(s+1)-l(s)|+|r(s+1)-r(s)|}{2}.
+\]
+The first term sums to the area up to $o(R)$. On compact intervals
+of normalized interior heights the sum of the trapezoid errors is
+$O(1)$, with constant depending on the interval. In fact the slopes
+of $h$ are uniformly bounded there and nonincreasing, and on a unit
+interval the error is bounded by the decrease of the slopes across
+it. Near the ends bound each error by the variation of $h$ on that
+strip. The preceding endpoint variation bound makes the upper
+limiting total divided by $R$ arbitrarily small. The omitted end
+segments have lengths at most one and widths $o(R)$.
+
+For each endpoint graph the sampled variation divided by $R$
+converges to the variation of its limit by uniform convergence,
+vanishing mesh, and monotonicity on at most two pieces.
+The graphs agree at both projection endpoints. Since the minimum
+of the left and maximum of the right graph are the two extreme
+abscissae, the two variations add to $2L_x(K\cap S)$ in the limit.
+Finally the displayed difference is positive on compact interior
+height intervals for all large $R$, and the cost of taking the
+positive part elsewhere is bounded by the endpoint variations.
+\end{proof}
+
+For the full body define the physical row endpoints, whenever the
+strip is complete, by
+\[
+ l_j(a)=\max_{i=0,1} f_R^-(j+a-i),\qquad
+ r_j(a)=\min_{i=0,1} f_R^+(j+a-i).
+\]
+Here and below any fixed real representatives of the phases can be
+used, with an integral reindexing of the rows.
+
+\begin{lemma}\label{lem:round}
+For fixed $a,b\in\RR$ and any consecutive set $J$ of indices for
+which both quantities are defined,
+\begin{equation}\label{eq:rounding}
+ \sum_{j\in J}\left(\fr{r_j(b)-l_j(a)}-\half\right)=o(R)
+\end{equation}
+uniformly in $J$.
+\end{lemma}
+
+\begin{proof}
+The sequence $z_j=r_j(b)-l_j(a)$ is the restriction to the integers
+of a concave function. Indeed a minimum of concave functions is
+concave and a maximum of convex functions is convex.
+Whenever $j/R\to y$ at a common differentiability point of the
+two limiting endpoints, $z_{j+1}-z_j\to w'(y)$. For each endpoint
+the two translated increments converge to the same derivative, so
+their common upper and lower bounds also apply to the increment of
+the minimum or maximum.
+
+Fix a nonzero integer $k$. As in \cite[Lemma 3.1]{main}, all but an
+arbitrarily small length of $J_y$ is covered by finitely many
+intervals on each of which, for large $R$, the increments of $k z_j$
+stay uniformly inside one gap between consecutive integers. This
+follows by the preceding convergence and the almost everywhere
+irrationality of $w'$, followed by compact approximation. Split into
+disjoint subintervals. On each run of indices the increments are
+monotone, so summation by parts bounds the sum of
+$\exp(2\pi i k z_j)$ on every subrun by a constant independent of
+$R$. Explicitly the reciprocal of
+$\exp(2\pi i k(z_{j+1}-z_j))-1$ is bounded with bounded variation
+there. The number of remaining indices divided by $R$ has arbitrarily
+small upper limit. Thus every nonconstant Fourier sum is $o(R)$
+uniformly over consecutive index sets. Approximate the fractional
+part from above and below by continuous periodic functions with
+arbitrarily close means, then use trigonometric approximation.
+This proves \eqref{eq:rounding}.
+\end{proof}
+
+
+\section{Matching counts across the cuts}\label{sec:construct}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:profiles}]
+First suppose there are finitely many nonredundant cuts
+$c_1<\cdots<c_m$. Divide the plane into the $m+1$ corresponding
+closed vertical slabs $S_0,\ldots,S_m$, including the two exterior
+half-planes. When $m=0$ there is just the plane. Choose successive
+phase representatives $a_i$ for these slabs with
+\[
+ 0\le a_0<1,\qquad a_{i-1}<a_i<a_{i-1}+1\quad(1\le i\le m).
+\]
+Start with ordinary rows of phase $a_i$ in each physical slab
+$R(K_R\cap S_i)$. The sum of their available lengths, before
+integer rounding, is
+\begin{equation}\label{eq:continuum}
+  R^2|K_R|-RL_x+o(R)
+\end{equation}
+by Lemma~\ref{lem:slices}, since the clipped horizontal projection
+lengths add to $L_x$. The task is to lose only $RL_y/2+o(R)$ in
+passing to integer counts.
+
+Let $E$ consist of the two endpoints of $J_y$ and the endpoints of
+all $I(c_i)$. For fixed small $\epsilon>0$ take the closed intervals
+of positive length in
+\[
+     \{y\in\overline J_y:\dist(y,E)\ge\epsilon\}.
+\]
+The omitted length is $O_m(\epsilon)$. For each retained interval
+$D$ consider the run of indices $J=\{j:j/R\in D\}$.
+Distinct runs are separated by gaps growing linearly in $R$.
+Throughout $D$ either the whole horizontal section is in the interior
+of one slab, or it crosses exactly one fixed cut and lies strictly
+between the two neighboring cuts, if present. Indeed contact of a
+section endpoint with $c_i$ requires a height in $E$. The assertions
+hold with positive uniform margins on this compact interval and
+remain true for $K_R$ for all large $R$, including all the bounded
+offsets of heights needed for the rows. In the first case use the full
+ordinary rows in that slab. By Lemma~\ref{lem:round} with equal
+shifts they lose $|J|/2+o(R)$ relative to their continuous lengths.
+
+\smallskip
+\noindent\emph{Two families at one cut.}
+In the second case write $c=c_i$, $a=a_{i-1}$, $b=a_i$. The two
+available lengths at index $j\in J$ are
+\[
+        X_j=cR-l_j(a),\qquad Y_j=r_j(b)-cR .
+\]
+They are bounded below by a positive multiple of $R$, as are the
+distances from the cut to the opposite endpoints $r_j(a),l_j(b)$.
+Anchor $L_j$ unit squares contiguously at the left endpoint
+$l_j(a)$ and $N_j$ contiguously at the right endpoint $r_j(b)$.
+We allow either family to pass across the cut.
+
+A left row $j$ meets precisely the right rows $j,j-1$ in positive
+vertical length in the infinite grids, because $0<b-a<1$. Put
+\[
+ P_j=\lfloor X_j+Y_j\rfloor\quad(j\in J),\qquad
+ Q_j=\lfloor X_j+Y_{j-1}\rfloor\quad(j>\min J).
+\]
+We impose $L_j+N_j=P_j$ and $L_j+N_{j-1}=Q_j$ wherever both indices
+are in the run. These equalities suffice to separate the two families.
+They are achieved by
+\begin{equation}\label{eq:recur}
+ N_{\min J}=\lfloor Y_{\min J}\rfloor,\qquad
+ N_j-N_{j-1}=P_j-Q_j,\qquad L_j=P_j-N_j .
+\end{equation}
+For every prefix the sum of $P_j-Q_j$ equals the corresponding sum
+of $Y_j-Y_{j-1}$ up to $o(R)$, by Lemma~\ref{lem:round} with the
+two shift pairs $(a,b)$ and $(a,b-1)$. Hence uniformly in the run
+\begin{equation}\label{eq:tracking}
+       N_j=Y_j+o(R),\qquad L_j=X_j+o(R).
+\end{equation}
+All counts are nonnegative for large $R$, and the individual rows
+fit across the full body by the positive margins at the cut. Their
+inner ends are within $o(R)$ of $x=cR$. Before any end adjustment the
+new count is $\sum_{j\in J}P_j$, only $|J|/2+o(R)$ below the sum of the
+two continuous lengths by Lemma~\ref{lem:round}.
+
+\smallskip
+\noindent\emph{Ends of a run.}
+At the first index $j$ reduce $L_j$ if necessary to
+$\lfloor X_j\rfloor$, and at the last reduce $N_j$ if necessary to
+$\lfloor Y_j\rfloor$. Keep the outer anchors fixed. This sacrifices
+$o(R)$ by \eqref{eq:tracking}. For all indices outside retained runs,
+keep the original separately clipped rows, each rounded down.
+They cannot overlap a modified row. Within a family the rows are on
+a common grid, and across the cut the only extra pairs to check are
+the first left row against the preceding right row and the last
+right row against the following left row. The end adjustment keeps
+both rows of each such pair on their respective sides. More distant
+slabs are disjoint from the modified rows by the positive margins
+and \eqref{eq:tracking}. This treatment does not require a gap
+between the original intervals $I(c_i)$.
+
+\smallskip
+\noindent\emph{Total loss and convergence.}
+For the retained runs the rounding and adjustment cost relative to
+\eqref{eq:continuum} is $1/2$ times their total number of indices
+up to $o(R)$. There are $O_m(\epsilon R)+o(R)$ other indices with
+nonzero lengths, by convergence of the projection endpoints.
+Each costs at most $m+1$. Thus the total loss from continuous
+lengths is $RL_y/2+O_m(\epsilon R)+o(R)$. For fixed $\epsilon$ a tile
+failing to obey its assigned phase has center either within $o(R)$
+of a cut or outside the limiting projection $R J_x$. Such tiles
+number $o(R^2)$ by area and convergence of the projection endpoints,
+giving $\Delta_R(\theta)\to0$. Taking $\epsilon$ to zero sufficiently
+slowly along the sequence proves \eqref{eq:optimal} and the desired
+phase convergence.
+
+Finally, for locally finite $C$ retain just the cuts on an increasing
+exhaustion of $J_x$ by compact intervals whose endpoints avoid $C$.
+Extend the two outer phases constantly to the remaining ends of $J_x$.
+The truncated profiles are admissible. If the omitted projection
+length is $\eta$, the proportions of tiles with centers over these
+omitted parts or outside $J_x$ are $O_K(\eta)+o(1)$ by area, allowing
+an extra half unit on each side for the tile extents. Thus a second
+diagonal choice gives the prescribed profile together with
+\eqref{eq:optimal}. This completes the construction.
+\end{proof}
+
+
+\section{Finitely and infinitely many changes}\label{sec:examples}
+
+If the two extreme abscissae of $K$ occur at heights interior to
+$J_y$, then every admissible set of cuts is finite. The horizontal
+chord through each of these two points covers a one-sided neighborhood
+of the corresponding endpoint of $J_x$. Each such neighborhood can
+contain at most one cut, and local finiteness handles the remaining
+compact interval. In particular this applies to every strictly convex
+body with a differentiable boundary. A point extremal for both
+coordinates would have two perpendicular supporting lines.
+
+\begin{proposition}\label{prop:ell}
+For $0<\alpha\le\pi/2$ let
+\[
+ K_\alpha=\{(x,y):x^2-2(\cos\alpha)xy+y^2\le\sin^2\alpha\}.
+\]
+The maximum number of changes of row phase in an admissible
+profile is $\lceil\pi/(2\alpha)\rceil$.
+\end{proposition}
+\begin{proof}
+Both projection intervals are $(-1,1)$. Write any cut abscissa as
+$x=\cos\phi$ with $0<\phi<\pi$. Its open interval of heights is
+\[
+       I(x)=\bigl(\cos(\phi+\alpha),\cos(\phi-\alpha)\bigr).
+\]
+For $\phi_1<\phi_2$ the first midpoint is at least the second.
+Disjointness is therefore equivalent to
+$\cos(\phi_1+\alpha)\ge\cos(\phi_2-\alpha)$, or
+$\phi_2-\phi_1\ge2\alpha$ by the cosine difference identity.
+Thus $m$ cuts require $2\alpha(m-1)<\pi$, and any such $m$ can be
+realized by $m$ angles spaced by $2\alpha$ inside $(0,\pi)$.
+Assign unequal adjacent phases and apply Theorem~\ref{thm:profiles}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=2.25cm,y=2.25cm]
+  \fill[pale] plot[domain=0:360,samples=241,variable=\t]
+      ({cos(\t)},{cos(\t-30)}) -- cycle;
+  \foreach \h in {-.5,.5}{
+    \draw[navy!45,dashed] (-1,\h)--(1,\h);
+  }
+  \foreach \a in {30,90,150}{
+    \draw[rust,very thick] ({cos(\a)},{cos(\a+30)})--
+                         ({cos(\a)},{cos(\a-30)});
+  }
+  \draw[sea,thick] plot[domain=0:360,samples=241,variable=\t]
+      ({cos(\t)},{cos(\t-30)}) -- cycle;
+  \node[navy,below] at (0,-1.05) {Ellipse, $\alpha=\pi/6$};
+\end{scope}
+\begin{scope}[shift={(3.4cm,-2.25cm)},x=4.5cm,y=4.5cm]
+  \fill[pale] plot[domain=0:1,samples=121,variable=\t]
+    (\t,{\t*(1+\t)/2}) -- plot[domain=1:0,samples=121,variable=\t]
+    (\t,{\t*(3-\t)/2}) -- cycle;
+  \foreach \a in {.75,.25,.08333333,.02777778,.00925926}{
+    \draw[rust,very thick] (\a,{\a*(1+\a)/2})--(\a,{\a*(3-\a)/2});
+  }
+  \draw[sea,thick] plot[domain=0:1,samples=121,variable=\t]
+    (\t,{\t*(1+\t)/2}) -- plot[domain=1:0,samples=121,variable=\t]
+    (\t,{\t*(3-\t)/2}) -- cycle;
+  \node[navy,below] at (.5,-.025) {Lens with two corners};
+\end{scope}
+\end{tikzpicture}
+\caption{Admissible cuts. In the ellipse the three vertical chords
+project to successive height intervals with touching endpoints.
+In the lens the cuts accumulate at the lower left corner. Only the
+first five are drawn.}\label{fig:examples}
+\end{figure}
+
+
+There are also strictly convex bodies admitting infinitely many
+changes. For example, put
+\[
+ K=\{(x,y):0\le x\le1,\quad x(1+x)/2\le y\le x(3-x)/2\}.
+\]
+The lower and upper graphs are strictly convex and strictly concave,
+respectively, and agree at both ends, so $K$ is strictly convex.
+Both projection lengths are one. At each $0<x<1$,
+$I(x)\subset(x/2,3x/2)$. Thus the countably many cuts
+$x_j=(3/4)3^{-j}$, $j=0,1,\ldots$, have pairwise disjoint open height
+intervals. Alternating between two distinct phases on the successive
+pieces gives an admissible profile with infinitely many genuine
+changes. Theorem~\ref{thm:profiles} realizes it in the limiting sense
+of \eqref{eq:mean}. Each finite packing need only implement finitely
+many cuts.
+
+\subsection*{Status and contribution disclosure}
+OpenAI Codex agents developed the arguments and prepared this
+research draft in the project directed and maintained by
+\texttt{Kiaelen}. The necessity proof uses the directional estimates
+in~\cite{main}. The construction and its arithmetic estimates are
+independent of the lower bound. Independent mathematical review and
+formal verification are pending. No claim of priority is made.
+
+\begin{thebibliography}{2}
+\bibitem{main}
+\emph{The boundary loss for parallel squares in strictly convex planar
+bodies}, companion research draft, Packing in Disks, 2026.
+\bibitem{disk}
+\emph{One change of row phase for parallel squares in a disk},
+companion research draft, Packing in Disks, 2026.
+\end{thebibliography}
+\end{document}

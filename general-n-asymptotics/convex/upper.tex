@@ -1,0 +1,273 @@
+\section{Fitting tilted columns along the boundary}\label{sec:upper}
+We use the cut alignment idea of \cite[Lemmas 32--36]{hex}.
+The auxiliary parameter below is a real scale. It fixes the typical
+column inclination independently of the roof slope. This distinction
+lets one use a common construction all the way to a horizontal roof.
+
+\begin{lemma}[A shallow trapezoid]\label{lem:roof}
+Suppose $b\ge1$, $0\le\mu\le1/b$, $0\le w\le b^{3/2}$ and
+$32b\le L\le32b+1$. The region
+\[
+ 0\le x\le w,\qquad 0\le y\le L+\mu x
+\]
+admits a packing with waste $O(b)$, uniformly in these parameters.
+\end{lemma}
+
+\begin{proof}
+Throughout the proof $b$ may be taken larger than an absolute
+constant. For bounded $b$, the empty packing suffices.
+First consider a portion of horizontal length $B$ with its own local
+coordinate $0\le x\le B$ and roof $l+\mu x$.
+Assume $M$ is an integer such that
+\[
+ 0<M-l-\mu B,\qquad M-l\le 5 .
+\]
+Write $R=\floor l$. Choose a tilt with tangent
+$3/(4\sqrt b)\le \tau\le 1/\sqrt b$ and put
+\[
+ \lambda=\sqrt{1+\tau^2},\quad c=1/\lambda,\quad
+ s=\tau/\lambda,\quad q=1-c .
+\]
+We have $1/(5b)\le q\le 1/(2b)$ for large $b$ and $M q\ge 32/5$.
+Thus $M c+s\le l$. When $B<M\tau+\lambda$ an ordinary grid
+wastes only $O(b)$ by the perimeter bound for cells crossing the
+boundary. For other portions set
+\[
+ I=\floor{(B-M\tau)/\lambda},\qquad
+ \xi_i=M\tau+i\lambda,\qquad
+ J_i=\floor{\frac{l+\mu i\lambda-Mc-s}{q}}\quad(0\le i<I).
+\]
+The $J_i$ are nonnegative and nondecreasing, and
+$M-J_i\ge s/q\gg\sqrt b$, so $J_i<R$ for large $b$.
+Use the rectangle with initial vertex $(\xi_i-J_i\tau,J_i)$
+and sides $(c,s)$ and $(M-J_i)(-s,c)$, subdivided into unit
+squares. Indeed, the functional $x+\tau y$ ranges from $\xi_i$
+to $\xi_{i+1}$ on this rectangle. Its minimum abscissa is at least
+$i\lambda$, its maximum is at most $\xi_{i+1}\le B$, and its top
+height $Mc+s+qJ_i$ is at most $l+\mu i\lambda$.
+
+On level $j$, the band $j\le y\le j+1$ for $0\le j<R$,
+put $p_j=\#\{i:J_i\le j\}$. Two intervals available over the whole
+band are
+\begin{equation}\label{eq:available}
+ [0,(M-j-1)\tau],\qquad [\xi_{p_j}-j\tau,B].
+\end{equation}
+Indeed, the first lies in the slab to the left of all columns, and
+the second is to the right of the first $p_j$ columns. All later
+columns start at or above height $j+1$. The roof test follows from
+$j+1\le l$. When $p_j=0$ we may use the entire width instead.
+
+Before rounding, the tilted squares and the intervals
+\eqref{eq:available} together leave area
+\begin{align*}
+ A&=B(l-R)+\mu B^2/2+R\tau
+       -I(M-R)+(\lambda-1)\sum_{i<I}(R-J_i)\\
+  &=B(l-R)+\mu B^2/2+R\tau-I\lambda(M-R)
+       +(\lambda-1)\sum_{i<I}(M-J_i).
+\end{align*}
+Here $\sum_jp_j=\sum_i(R-J_i)$. Since $\lambda-1=\lambda q$,
+\[
+ (\lambda-1)(M-J_i)
+ \le\lambda(M-l-\mu i\lambda+s+q).
+\]
+Consequently
+\[
+ A\le (B-I\lambda)(l-R)+R\tau+I\lambda(s+q)
+    +\frac{\mu}{2}\left(B^2-(I\lambda)^2+I\lambda^2\right)
+    \lesssim \sqrt b+B/\sqrt b.
+\]
+For the last step, $B-I\lambda=O(\sqrt b)$ and $\mu B\le5$.
+Rounding each interval separately costs $O(b)$ more. In particular
+any terminal portion with $\mu B\le 3$ can be treated separately,
+using $M=\floor{l+\mu B}+1$.
+
+\medskip\noindent
+\emph{Positions and tilts of the interior portions.}
+If $\mu w\le 3$, apply the preceding terminal estimate to the entire
+region. Otherwise put $m=\floor L+2$ and
+$U_i=(m+i-L)/\mu$. Let $T$ be the largest integer with $U_T\le w$.
+There are $T\le\mu w\le\sqrt b$ interior portions between consecutive
+cuts $X_i\in[U_i-2,U_i-1)$, $0\le i\le T$. The two terminal portions
+have rises at most three. In the $i$-th interior portion set
+\[
+ M_i=m+i+1,\qquad l_i=L+\mu X_i,\qquad B_i=X_{i+1}-X_i .
+\]
+Here $M_i-l_i=1+O(\mu)$ and the right roof lies strictly below $M_i$.
+Moreover $B_i=1/\mu+O(1)\ge b-1$, so the nontrivial column construction
+above always applies.
+
+Choose $X_0=U_0-3/2$ and $\tau_0=1/\sqrt b$. With subscripts on
+the corresponding quantities for each portion, use
+\[
+ \kappa_i=q_i^2/\mu,\qquad
+ \tau_{i+1}=\tau_i-\kappa_i,\qquad
+ a_i=(l_i-M_ic_i-s_i)/q_i .
+\]
+The total decrement is at most $T/(4\mu b^2)\le 1/(4\sqrt b)$,
+justifying the tilt interval by induction. Choose $X_{i+1}$ in
+its prescribed interval so that
+\begin{equation}\label{eq:cut}
+ B_i-M_i\tau_i+(M_{i+1}-1)\tau_{i+1}-(1-a_i)\kappa_i
+ \equiv \lambda_i-1\pmod 1 .
+\end{equation}
+The unknown has coefficient one and the interval is half-open
+of length one. The last choice may use the unused parameters
+of a fictitious next portion.
+
+\medskip\noindent
+\emph{Joining levels.}
+In an interior portion omit the portion subscript and call
+a nonnegative level free for $j<J_0$, active for
+$J_0\le j<J_{I-1}$, and high for $j\ge J_{I-1}$.
+On a free level reserve the full width. On an active level reserve
+\eqref{eq:available}. On a high level reserve \eqref{eq:available}
+only when $j<R$. Keep barriers on both sides of each high portion
+and at the two ends of the interior chain. Join abutting intervals
+everywhere else and fill each resulting interval with as many
+unit squares as its integer part allows.
+
+Between consecutive active portions $i,i+1$ the length of the joined
+interval is
+\[
+ B_i-M_i\tau_i+(M_{i+1}-1)\tau_{i+1}
+    +j\kappa_i-p_j\lambda_i ,
+\]
+where $p_j$ belongs to portion $i$. On this level $0<p_j<I$ and
+\[
+ p_j=\left\lceil \frac{(j+1-a_i)q_i}{\mu\lambda_i}\right\rceil.
+\]
+If the ceiling adds $\gamma\in[0,1)$, then
+$p_j(\lambda_i-1)=(j+1-a_i)\kappa_i+\gamma(\lambda_i-1)$.
+By \eqref{eq:cut} the fractional part of the joined length equals
+$(1-\gamma)(\lambda_i-1)=O(1/b)$. Thus all these cuts together
+cost $O(T)$, since there are $O(b)$ levels.
+
+We count the remaining intervals through level $\max_i M_i$.
+At fixed level their number is bounded by a constant times one
+plus the number of high portions and the number of free-to-active
+or active-to-free transitions. To see this, cut first at every
+high portion. In each remaining run, spans besides the two exterior
+ones and the spans between consecutive active portions contain a
+nonempty run of free portions between active ones.
+
+The last column in each interior portion satisfies
+$M_i-J_{I-1}=O(\sqrt b)$, since its coordinate $(I-1)\lambda_i$
+is within $O(\sqrt b)$ of the right cut, and
+$M_i-l_i-\mu B_i\le 2\mu$. The $M_i$ differ by at most $\sqrt b$.
+Thus there are $O(T\sqrt b)=O(b)$ high incidences.
+At each cut the number of transitions is at most the difference in
+absolute value of the two first-column base levels. These are
+the floors of
+\[
+ M_i-\frac{M_i-l_i+s_i}{q_i}.
+\]
+The numerators in the fraction are $1+O(b^{-1/2})$.
+Consecutive reciprocals of $q_i$ differ by $O(1/(\mu\sqrt b))$,
+since $|\dd q/\dd\tau|\le b^{-1/2}$ and
+$\kappa_i=O(1/(\mu b^2))$. The total transition count is therefore
+$O(T\sqrt b+T/(\mu\sqrt b))=O(b)$. This bounds all rounding losses.
+Summing the pre-rounding estimates gives
+$O(T\sqrt b+w/\sqrt b)=O(b)$ as well, completing the proof.
+\end{proof}
+
+\subsection{Boundary graphs at several scales}
+We now prove \eqref{eq:up}. Use axes minimizing $\mathcal H(K)$.
+We may replace $B$ by the largest power of two at most $B$, enlarging
+the bounds by an absolute factor. Divide the boundary in traversal
+order into at most eight arcs by the octants of the tangent direction.
+At a corner one may jump over empty arcs. Segments with threshold
+direction may be assigned to either adjacent arc.
+After interchanging coordinates and reflecting as needed, each is
+the graph of an increasing concave function $g$ with $0\le g'\le1$,
+with $K$ below it. Split each such graph further into the slope
+ranges
+\[
+ (1/(2b),1/b]\quad (b=1,2,4,\ldots,B/2),
+ \qquad [0,1/B]\quad (b=B).
+\]
+Each range is one interval up to endpoint conventions because the
+slope is nonincreasing. On a range of scale $b$, use vertical
+cuts at integer abscissas, making blocks of integral width at most
+$b^{3/2}$ and taking $\floor{b^{3/2}}$ whenever possible. There is
+at most one shorter whole block per range. End intervals of length
+less than one will be handled with the grid.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[scale=.88]
+\fill[fog!55] (0,0) rectangle (11,1.35);
+\foreach \x in {0,...,10}{\draw[white,thin] (\x,0)--(\x,1.35);}
+\draw[white,thin] (0,.67)--(11,.67);
+\foreach \x/\X/\y/\Y in {0/3/2.15/3.52,3/7/3.52/4.55,7/11/4.55/4.90}{
+ \fill[sea!10] (\x,1.35)--(\x,\y)--(\X,\Y)--(\X,1.35)--cycle;
+ \draw[navy,thin] (\x,1.35)--(\x,\y)--(\X,\Y)--(\X,1.35);
+ \draw[sea,thick] (\x,\y)--(\X,\Y);}
+\draw[navy,thick] (0,1.35)--(11,1.35);
+\draw[rust,thick] (0,2.15) .. controls (1,2.74) and (2,3.16) .. (3,3.52)
+ .. controls (4.2,4.03) and (5.6,4.39) .. (7,4.55)
+ .. controls (8.5,4.78) and (10,4.88) .. (11,4.90);
+\node[navy,anchor=east] at (10.8,.7) {integer grid};
+\node[sea!60!black] at (5.2,2.6) {shallow trapezoids};
+\node[rust,anchor=west] at (1,4.65) {convex boundary};
+\draw[rust] (1.4,4.45)--(1.4,2.97);
+\end{tikzpicture}
+\caption{Chords under an upper graph. Vertical scales are exaggerated.
+In the construction each block can have a different integer base height.}
+\label{fig:graphs}
+\end{figure}
+
+On a block $[a,a+w]$, take the secant as a roof. The base height
+$\floor{g(a)-32b}$ is integral and the resulting height at the
+left cut lies in $[32b,32b+1]$. The rising slope $\mu$ satisfies
+$0\le\mu\le 1/b$. Thus Lemma~\ref{lem:roof} applies.
+The area between the secant and the graph is at most $w^2$ times
+the variation of the slope strictly inside the block, as follows
+by integrating the difference of the two derivatives.
+For each range this loss sums to at most $b^3/b=b^2$.
+All ranges together cost $O(B^2)$.
+The waste within the trapezoids is at most
+\[
+ C\sum_{\text{ranges}}\left(\frac{\text{horizontal length}}{\sqrt b}+b\right)
+ \lesssim \mathcal H(K)+P/\sqrt B+B .
+\]
+Indeed on every range except the last,
+$\ang(\nu,u)=\arctan |g'|\ge1/(4b)$ almost everywhere,
+with $u$ a coordinate direction.
+
+\subsection{Clearance and the common grid}
+Here are details ensuring the blocks fit simultaneously.
+We use the elementary estimate that the shorter boundary arc
+between $x,y\in\bd$ has length at most $C(D/r)|x-y|$.
+If $|x-y|\ge r$ this follows from $P\le\pi D$.
+Otherwise take the cap cut off from the incenter by the line through
+$x,y$. If it is a supporting line use the straight segment.
+In the other case let $d$ be the distance from the incenter to that line.
+Then $d\ge\sqrt3 r/2$, by the chord of the incircle if the line meets it.
+For a point $z$ in the cap at height $h$ above that line, the triangle
+from $z$ to the parallel diameter of the incircle gives
+$|x-y|\ge 2rh/(d+h)$. The segment to the incenter meets $[x,y]$
+within distance $Dh/(d+h)$ of $z$. Hence the cap has diameter
+$O((D/r)|x-y|)$, and perimeter monotonicity gives the arc estimate.
+
+Before making the slope subdivisions, trim an arclength
+$C_1 (D/r) B$ from both ends of each of the at most eight arcs,
+discarding an arc if necessary. For $C_1$ sufficiently large, each
+remaining point is at distance greater than $100B$ from every other
+original arc, by the preceding estimate. The vertical interval of
+$K$ beneath such a point extends at least that far, since its other
+endpoint lies on a different arc. Each block, including the space
+between the chord and the graph, has depth at most $32b+1+\sqrt b$.
+The regions from distinct original arcs are therefore disjoint.
+Within one arc the block projections have disjoint interiors.
+
+Finally use all whole cells of the original unit lattice that lie in
+$K$ and are disjoint in their interiors from these reserved regions.
+Their straight sides and bases are on grid lines. A grid cell meeting
+the interior of a reserved region has its whole portion in $K$ inside
+that region, up to boundaries. In fact its abscissas are in a single
+block, its bottom is at or above that block's base, and its top in
+$K$ is bounded by the graph. Thus any further waste outside the
+reserved regions is confined to cells crossing a trimmed or omitted
+boundary piece, up to sets of area zero. A curve of length $l$ meets
+$O(l+1)$ unit cells, by subdivision into arcs of length at most one.
+This last loss is $O((D/r) B+1+\log B)$, proving \eqref{eq:up}.

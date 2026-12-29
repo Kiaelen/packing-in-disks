@@ -1,0 +1,47 @@
+\subsection{A boundary criterion for linear waste}
+Let $c>0$ be a chord-to-arc lower bound on $\partial K$, using the
+shorter of the two intervening arcs. Such a bound follows from the
+gauge argument above. Every $1$-Lipschitz function
+$\psi:(\TT,\ang)\to\mathbb R$ gives
+\begin{equation}\label{eq:criterion}
+ \mathcal F(K)\ge c\min_{b\in\mathbb R}
+ \int_{\partial K}|\psi(\nu(x))-b|\,\dd\mathcal H^1(x).
+\end{equation}
+Indeed, write $g=\psi(\nu)$ and take a median $b$ relative to
+arclength. Choose $v=\operatorname{sgn}(g-b)$ off $\{g=b\}$,
+taking a constant value in $[-1,1]$ on the level set so that the
+integral of $v$ is zero. Its arclength primitive $P$ is single-valued
+on the boundary and $1/c$-Lipschitz in Euclidean distance. Extend
+it to $K$ by taking the infimum of $P(y)+|x-y|/c$ over boundary
+points $y$. Use the potential $c\,\psi(\theta)P$ in the cells of
+a partition. As in the disk argument, telescoping bounds the boundary
+integral of $c\,\psi(\theta^-)v$ by the interior jump cost.
+Changing $\psi(\theta^-)$ to $g$ costs at most the boundary penalty.
+Since $\int gv=\int |g-b|$, this proves \eqref{eq:criterion}.
+
+In particular $\mathcal F(K)=0$ exactly for rectangles, including
+squares. If it vanishes, take $\psi$ to be distance to any point in
+the support of the distribution of normal labels. Inequality
+\eqref{eq:criterion} forces this distribution to be a point mass.
+The tangent of the positively oriented boundary therefore takes at
+most four directions almost everywhere. Monotonicity of its turning
+angle arranges these directions in cyclic order on at most four
+intervals up to null sets. Integrating the arclength derivative gives
+a rectangle. The converse follows by a constant label.
+
+For a rectangle the lower limit of the optimal $W(tK)/t$ is indeed
+zero. If its side lengths are $a,b$, take positive integers $p,q$
+with $q\to\infty$ and $|qb/a-p|\le1/q$ by rational approximation,
+using exact multiples when the ratio is rational. At
+$t=\max\{q/a,p/b\}$ a grid of $q$ by $p$ squares wastes only $O_K(1)$.
+Furthermore every sequence of packings with $W=o(t)$ has actual
+labels tending in angular $L^1$ to the side direction $\theta_0$.
+For a partition of the rectangle, integrate the triangle inequality
+on slices parallel to its shorter side, ending on a boundary edge.
+This gives
+\[
+ \int_K\ang(\theta,\theta_0)\,\dd x
+ \le \min(a,b)\,\mathcal E_K(\theta).
+\]
+Each interface contributes over at most its projected length. Apply
+\eqref{eq:convex-field} and \eqref{eq:actual} to conclude.

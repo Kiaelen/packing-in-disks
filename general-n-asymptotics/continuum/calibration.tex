@@ -1,0 +1,109 @@
+\section{A scalar calibration}
+
+The proof uses differences of potentials on adjacent regions, in the
+spirit of paired calibrations \cite{lm}. We give the argument directly
+on finite partitions. No regularity or compactness theorem for
+circle-valued maps is needed. For the wider setting of intrinsic
+variation of manifold-valued maps, see \cite{il}.
+
+\begin{lemma}\label{lem:f}
+There exists a Euclidean $1$-Lipschitz function $f:\DD\to\RR$
+with the following properties.
+\begin{enumerate}
+\item $f(iz)=f(z)=f(\overline z)$ and $f(1)=0$.
+\item Its mean on every circle centered at the origin is $m$.
+\item It agrees with $d(u,t)$ at $ue^{it}$ for $|t|\le a$.
+\item For every $r\in[0,1]$ other than $u$, some point of radius $r$
+has a relative neighborhood where $f$ has Lipschitz constant strictly
+less than one.
+\end{enumerate}
+\end{lemma}
+
+We construct $f$ in Sections~\ref{sec:annulus} and
+\ref{sec:cert}. Its mean is the maximum possible under the first two
+conditions with a common mean left unspecified. Indeed $f(re^{it})\le
+d(r,t)$ for $|t|\le a$, so the mean is bounded by $I(r)/a$ for every
+$r$. Attainment forces equality on the entire critical arc.
+
+\begin{proof}[Proof of Theorem~\ref{thm:field} given Lemma~\ref{lem:f}]
+For a label $\theta$ define a potential on the disk by
+\[
+ P_\theta(z)=\int_0^\theta \bigl(f(e^{-is}z)-m\bigr)\,\dd s .
+\]
+The integrand has period $2a$ and mean zero. Thus $P$ is well
+defined on $\TT$ and
+\[
+ \operatorname{Lip}(P_\alpha-P_\beta)\le\ang(\alpha,\beta)
+\]
+by integrating along a shorter arc in $\TT$. Traverse each cell
+boundary with its interior on the left and sum the increments of its
+own potential. The sum vanishes by telescoping. Each interior edge
+contributes an increment of a difference, bounded in absolute value by
+its term in \eqref{eq:cost}. On a counterclockwise arc of fixed label
+$\theta$,
+\[
+ \frac{\dd}{\dd t}P_\theta(e^{it})
+ =f(e^{it})-f(e^{i(t-\theta)}) .
+\]
+Since $f(e^{i(t-\theta)})\le 2\sin(\ang(t,\theta)/2)
+\le\ang(t,\theta)$, the boundary contribution is at least $2\pi m$
+minus the boundary penalty. This proves the lower bound. It is strict
+for each finite partition, by the strict chord inequality off a null set.
+
+For the upper bound divide $[-a,a]$ into $k$ equal intervals of
+length $h=2a/k$. Join $u$ to each division point on the circle,
+including the endpoints. Use the midpoint angle as the label of the
+piece between two successive segments. Repeat by quarter turns.
+The four fans have disjoint interiors since each is contained in its own
+closed sector, and in one fan distinct rays from $u$ meet the circle
+at distinct points. Label the remaining region by $a$.
+In the first fan the interior segments cost
+$h\sum_{j=1}^{k-1}d(u,-a+jh)$. Each of the two end segments costs
+$h\,d(u,a)/2$, since $a=-a$ modulo $2a$. The circle penalty tends to
+zero. Summing and taking limits gives $8I(u)=2\pi m$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.28]
+\fill[fog] (0,0) circle[radius=1];
+\foreach \k in {0,90,180,270}{
+ \begin{scope}[rotate=\k]
+  \fill[sea!13] (.958363,0)--(-45:1) arc[start angle=-45,end angle=45,radius=1]--cycle;
+  \foreach \t in {-40,-35,...,40} \draw[sea!77,line width=.36pt] (.958363,0)--(\t:1);
+  \draw[navy,line width=.5pt] (-45:1)--(.958363,0)--(45:1);
+  \fill[rust] (.958363,0) circle[radius=1.35pt];
+ \end{scope}
+}
+\draw[navy,line width=.65pt] (0,0) circle[radius=1];
+\node[navy] at (0,0) {$\theta=\pi/4$};
+\draw[rust] (.958363,0)--(1.15,0) node[right] {$u$};
+\begin{scope}[xshift=2.65cm,scale=1.18]
+ \fill[fog] (-.76,0) --(-45:1) arc[start angle=-45,end angle=45,radius=1]--cycle;
+ \fill[sea!14] (.958363,0)--(-45:1) arc[start angle=-45,end angle=45,radius=1]--cycle;
+ \draw[navy] (.958363,0)--(-45:1) arc[start angle=-45,end angle=45,radius=1]--cycle;
+ \draw[navy!70,dashed] (0,0)--(.958363,0);
+ \draw[navy!70,dashed] (0,0)--(34:1);
+ \draw[rust,thick] (.958363,0)--(34:1);
+ \draw[navy] (.34,0) arc[start angle=0,end angle=34,radius=.34];
+ \node at (17:.43) {$t$};
+ \fill[navy] (0,0) circle[radius=.75pt] node[below] {$0$};
+ \fill[rust] (.958363,0) circle[radius=1pt] node[right] {$u$};
+ \fill[rust] (34:1) circle[radius=1pt] node[right] {$e^{it}$};
+ \node[navy] at (.13,-.26) {$\theta=a$};
+ \node[sea] at (.46,.475) {\footnotesize $d(u,t)$};
+ \draw[sea] (.64,.425)--(.89,.29);
+\end{scope}
+\end{tikzpicture}
+\caption{The four fans and one generating segment. The rays mark
+labels of the continuum problem. They do not represent sides of tiles.}
+\label{fig:fans}
+\end{figure}
+
+One may also define an energy on measurable labels by the infimum
+of the lower limits over all approximating sequences of finite
+partitions converging in $L^1$ for $\ang$. The same lower bound
+holds by definition. The fan partitions converge almost everywhere
+to the label $t$ on the ray from $u$ to $e^{it}$, extended by the
+same rule after quarter turns and by $a$ in the middle. Thus this
+relaxed problem has an actual minimizer.

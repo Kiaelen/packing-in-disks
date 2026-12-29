@@ -1,0 +1,815 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A cell formula for unit squares packed between horizontal cuts},
+ pdfauthor={},pdfsubject={Discrete geometry. Research draft, independent verification pending.}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\row}{\mathrm{row}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\e}{\mathrm e}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\newcommand{\cH}{\mathcal H}
+\newcommand{\mH}{\mathcal M}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\dist}{\operatorname{dist}}
+\title[A cell formula for packing between cuts]{A cell formula for unit squares\\packed between horizontal cuts}
+\date{December 29, 2026. Research draft. Independent verification pending.}
+\subjclass[2020]{52C15, 52A10}
+\keywords{Unit squares, convex bodies, packing, surface energy, boundary loss}
+\begin{document}
+\begin{abstract}
+Consider packings of a dilated planar convex body $RK$ by independently
+rotated unit squares. Require each square to lie between successive
+parallel lines at integer spacing $H$. When $H\to\infty$ and
+$H=o(\sqrt R)$, the least uncovered area divided by $R$ has a limit.
+We express the limit as an integral of a two-variable function of the
+opposite boundary slopes, minimized over frames. The main ingredients
+are exact stabilization of the packing number in long trapezoids and
+a uniform estimate comparing different slopes and fractional widths.
+The formula gives an upper bound for unrestricted packings.
+The reverse comparison with unrestricted packings remains open.
+\end{abstract}
+\maketitle
+
+\section{The limit with parallel cuts}\label{sec:intro}
+
+Throughout, a convex body $K\subset\R^2$ is compact with nonempty
+interior. The tiles are closed unit squares with disjoint interiors.
+Each square can rotate independently. Fix an orthonormal frame $e$,
+and for an integer $H\ge1$ draw all the horizontal lines of heights
+$T+jH$, $j\in\Z$. A packing respects the cuts if each square lies in
+one of the resulting closed strips. Write $W_H(K;e,T)$ for the least
+area left uncovered subject to this condition, $W_H(K;e)$ for the
+minimum over $T$, $W_H(K)$ for the minimum over both parameters and
+$W(K)$ for the least waste without cuts. All these minima exist by
+compactness. For $H=1$ only axis-parallel squares fit. Already for
+$H=2$ all orientations are allowed.
+
+In frame $e$, translate $K$ vertically to height interval $[0,Y]$,
+and denote its horizontal sections by $[\ell(y),r(y)]$.
+The functions $\ell,-r$ are convex and continuous on $[0,Y]$.
+Endpoint continuity follows from compactness and convexity.
+Their derivatives exist almost everywhere and are integrable,
+since each function has finite variation and is absolutely continuous
+on every compact subinterval of $(0,Y)$.
+
+\begin{theorem}\label{thm:main}
+There is a function $\sigma\colon\R^2\to[0,\infty)$, locally H\"older
+continuous of exponent $1/4$, independent of the container.
+Put
+\[
+ \E(K,e)=\int_0^Y \sigma\bigl(\ell'(y),-r'(y)\bigr)\,\dd y.
+\]
+For every integer function $H=H(R)$ with $H\to\infty$ and $H^2/R\to0$,
+\begin{align}
+ \lim_{R\to\infty}\frac{W_H(RK;e)}R&=\E(K,e),\label{eq:fixed}\\
+ \lim_{R\to\infty}\frac{W_H(RK)}R&=\min_e\E(K,e).\label{eq:opt}
+\end{align}
+If in the fixed frame both the top and bottom supporting lines meet
+$K$ in single points, \eqref{eq:fixed} holds uniformly in $T$ before
+minimizing over shifts.
+For an absolute $c>0$ we have
+\begin{equation}\label{eq:bounds}
+ c\bigl(\min(1,|a|)+\min(1,|b|)\bigr)
+ \le \sigma(a,b)\le \frac{1+|a|+|b|}{2},\qquad \sigma(0,0)=0.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}
+In the regime of Theorem~\ref{thm:main}, $W_H(RK)=o(R)$ if and only
+if $K$ is a rectangle.
+\end{corollary}
+\begin{proof}
+A rectangle in its own axes gives zero energy. Conversely, in a frame
+attaining zero energy, \eqref{eq:bounds} forces both derivatives to
+vanish almost everywhere. By convexity and continuity the two graphs
+are constant throughout their height interval.
+\end{proof}
+
+For the disk $D_R$ of radius $R$,
+\begin{equation}\label{eq:disk}
+ \limsup_{R\to\infty}\frac{W(D_R)}R
+ \le\lim_{R\to\infty}\frac{W_H(D_R)}R
+ = 2\int_0^\infty\frac{\sigma(s,s)}{(1+s^2)^{3/2}}\,\dd s .
+\end{equation}
+Indeed the inward slopes of the unit disk at height $y$ above its center
+both equal $y/\sqrt{1-y^2}$, and simultaneous sign reversal leaves
+$\sigma$ invariant. The right side is at most three by \eqref{eq:bounds}.
+In Section~\ref{sec:conseq} we explain how finite constructions can give
+sharper bounds. We do not prove equality in the unrestricted inequality
+in \eqref{eq:disk}.
+
+\subsection{Definition of the cell}
+For signed inward slopes $a,b$ use the trapezoid
+\[
+ \mathcal Q_H(a,b;w)=
+ \{(x,y):0\le y\le H,\ ay\le x\le w-by\}.
+\]
+Take $w$ sufficiently large that all the displayed sections have
+positive length. Its area is $Hw-(a+b)H^2/2$.
+Let $N_H(a,b;w)$ be the greatest number of unit squares in this
+trapezoid, with \emph{no} restrictions in its interior. For fixed
+$H,a,b$ and any $f\in\R$, the difference
+\begin{equation}\label{eq:stabilized}
+ n_H(a,b;f)=N_H(a,b;m+f)-mH
+       \qquad(m\in\Z\ \text{sufficiently large})
+\end{equation}
+will be shown independent of $m$. Define the waste per unit height by
+\begin{align}
+ L_H(a,b;f)&=f-\tfrac12(a+b)H-n_H(a,b;f)/H,\label{eq:LH}\\
+ \overline L_H(a,b)&=\int_0^1 L_H(a,b;f)\,\dd f .
+ \label{eq:average}
+\end{align}
+Our formula is
+\begin{equation}\label{eq:sigma}
+ \boxed{\displaystyle \sigma(a,b)=\inf_{H\in\Z_{>0}}\overline L_H(a,b).}
+\end{equation}
+In fact $L_H(a,b;f)\to\sigma(a,b)$ uniformly over all phases $f$
+and compact sets of slopes. Thus neither a random shift of the cuts
+nor an arithmetic assumption on the slopes is needed in the interior.
+
+\subsection*{Context and proof strategy}
+Layers of unit squares in fixed-width strips and packing into a large
+square are classical problems. For strip packings see Brass, Moser and
+Pach~\cite{bmp}. The angular cost of changing orientation goes back
+to Roth and Vaughan~\cite{rv}. The comparison in
+Section~\ref{sec:cut} uses the local strip argument of \cite[Lemma~5]{hex}
+and the short chains developed in the companion draft \cite{boundary}.
+For packing tilted columns next to horizontal intervals see
+\cite[Section~4]{hex}. A constant-height special case suffices for the
+rectangular construction here. All the estimates needed for the theorem
+are proved below.
+
+There are two issues with treating a curved strip by a trapezoid.
+Its width is large but finite, and can have any fractional part.
+First, a low-waste window forces an exact column through the packing.
+Insertion and deletion at the column remove the integer part of the
+width from the problem. Second, a comparison using narrow auxiliary
+regions removes the phase dependence in the large-height limit.
+We then pass to the slopes of the actual container by convexity.
+
+
+\section{An exact column in a strip}\label{sec:cut}
+
+Measure the angle between square orientations modulo a right angle,
+\[
+ \ang(\theta,\theta')=\min_{k\in\Z}|\theta-\theta'-k\pi/2|.
+\]
+The distance of a tile from the axial orientation thus lies in
+$[0,\pi/4]$. For a given packing write $E$ for the uncovered set.
+
+\begin{lemma}[Short comparison]\label{lem:short}
+Suppose the distance between two tile centers is at most eight.
+Let $P$ be the unit-width rectangle joining the centers, with the
+centers at the midpoints of its two transverse sides. Then
+\[
+              \ang(\theta_1,\theta_2)\le 338\,|E\cap P|.
+\]
+Here one can use a packing in the whole plane with any uncovered set.
+\end{lemma}
+\begin{proof}
+Every tile meeting $P$ lies in the box enlarged by $\sqrt2$ on
+every side. Its area is at most $(8+2\sqrt2)(1+2\sqrt2)<42$,
+so at most 42 tiles meet the rectangle. In coordinates along and
+across $P$, subdivide the open transverse unit interval at the
+projections of all their vertices. This gives at most 169 intervals.
+On each, the tiles met by the longitudinal sections occur in a fixed
+order with affine endpoints. Indeed the ends of the sections lie inside
+the two prescribed tiles by their inscribed disks. Changes of an edge
+or of the list require a vertex projection, and intervals of positive
+length cannot exchange order without intersecting in their interiors.
+
+On a transverse interval of length $h$ the gap between successive
+tiles is a nonnegative affine function. If the two endpoint slopes
+are $p,q$, its integral is at least $h^2|p-q|/2$. Since arctangent
+is $1$-Lipschitz, $|p-q|$ dominates the angle between the corresponding
+tiles. This includes an identically zero gap. Sum first over gaps
+using the triangle inequality, then over transverse intervals using
+$\sum h^2\ge1/169$.
+\end{proof}
+
+Call a line $x=x_0$ a \emph{column} in the horizontal strip $0\le y\le H$
+if its intersections with tile interiors include the $H$ open unit
+intervals between consecutive integral heights, each in an axis-parallel
+tile. The horizontal positions of these tiles can differ.
+
+\begin{lemma}[A rigid window]\label{lem:window}
+In a packing in $0\le y\le H$ let
+\[
+ V=[-3,3]\times[0,H],\qquad w=|E\cap V|.
+\]
+If $w\le 1/(32000H)$ then some $x_0\in[-1/2,1/2]$ gives a column.
+\end{lemma}
+\begin{proof}
+We first show that every tile meeting $[-1/2,1/2]\times[0,H]$ has
+inclination $\theta=\ang(\theta_{\rm tile},0)\le1000w$.
+Let $(x,y)$ be its center, so $|x|\le1/2+1/\sqrt2$.
+Adjoin an axis-parallel tiling of the half-plane above $H$,
+choosing a tile centered at $(x,H+1/2)$. Divide the vertical segment
+from $(x,y)$ to that center into equal steps of length in $[3,6)$
+by taking the integer part of the length divided by three as their
+number. For a segment shorter than three use one step instead.
+Every internal mark has its disk of radius $1/4$ in $V$. Each such
+disk meets a tile because $w<\pi/16$. Choose one meeting tile,
+whose center is within $1/4+1/\sqrt2<1$ of the mark.
+
+Consecutive centers are less than eight apart. All comparison
+rectangles lie in $|x'|\le3$ above height zero by the bounds on the
+centers and convexity of the half-plane. Parts above $H$ are covered
+by the auxiliary tiling. Each rectangle projects vertically into
+the interval between its two marks enlarged by $3/2$ on each side.
+Thus nonconsecutive rectangles have disjoint interiors in projection.
+Applying Lemma~\ref{lem:short} along the chain gives
+$\theta\le676w<1000w$ when $w>0$, and $\theta=0$ when $w=0$.
+
+For a square of inclination $\theta$, its horizontal projection has
+length $\cos\theta+\sin\theta$. The portion where a vertical section
+crosses the two opposite nearly horizontal sides has length
+$\cos\theta-\sin\theta$, by projection of these two sides. There the
+vertical section has length $1/\cos\theta$. Exclude the rest of the
+projection, and all vertex abscissae. There are fewer than $4H$ tiles
+meeting the indicated central interval, since they are all contained
+in a rectangle of width $1+2\sqrt2$ and height $H$. The total excluded
+length in $[-1/2,1/2]$ is at most $8000Hw\le1/4$.
+
+Every remaining line meets at most $H$ tiles, with section lengths
+between $1$ and $1+1/(32H)^2$. Here $\theta\le1/(32H)$ and
+$\sec\theta\le1+\theta^2$ in this range. If none of these lines
+meets $H$ tiles, each has uncovered length at least $1/2$, contradicting
+$w<3/8$ by integration. On a line meeting $H$ tiles all the lengths
+must equal one. Equality forces every tile on the line to be
+axis-parallel, with no gaps between the sections or at the two ends.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[scale=.72,line join=round,
+  host/.style={draw=sea,line width=.65pt,fill=sea!15},
+  patch/.style={draw=rust,line width=.65pt,fill=rust!19}]
+ \foreach \i/\x in {0/-.72,1/-.32,2/-.92,3/-.55,4/-.2} {
+  \foreach \X/\Y in {0/0,9/0}{
+   \begin{scope}[shift={(\X,\Y)}]
+    \foreach \j in {-2,-1}{\draw[draw=navy!70,fill=fog] (\x+\j,\i) rectangle ++(1,1);}
+    \draw[host] (\x,\i) rectangle ++(1,1);
+   \end{scope}
+  }
+  \foreach \j in {1,2}{\draw[draw=navy!70,fill=fog] (\x+\j,\i) rectangle ++(1,1);}
+  \draw[patch] (10+\x,\i) rectangle ++(1,1);
+  \foreach \j in {2,3}{\draw[draw=navy!70,fill=fog] (9+\x+\j,\i) rectangle ++(1,1);}
+ }
+ \foreach \i in {0,5}{
+   \draw[navy] (-3.15,\i)--(3.15,\i) (5.85,\i)--(13.15,\i);
+ }
+ \draw[sea,dashed,very thick] (0,-.15)--(0,5.15) (9,-.15)--(9,5.15);
+ \draw[rust,dashed,very thick] (10,-.15)--(10,5.15);
+ \draw[navy,->,thick] (3.65,2.5)--(5.35,2.5);
+ \node[font=\small] at (0,-.6) {Column at $x_0$};
+ \node[font=\small] at (9.5,-.6) {One copy per row};
+\end{tikzpicture}
+\caption{A local view of insertion across a column for $H=5$.
+The five horizontal shifts need not coincide. Farther from the cut,
+tiles may have arbitrary orientations.}
+\label{fig:column}
+\end{figure}
+
+\begin{proposition}[Stabilization]\label{prop:stable}
+Put $S=\max(|a|,|b|)$. Whenever $w\ge 200000(1+S)H^2$,
+\[
+ N_H(a,b;w+1)=N_H(a,b;w)+H .
+\]
+\end{proposition}
+\begin{proof}
+On level $j\le y\le j+1$, $j=0,\ldots,H-1$, the common horizontal
+interval has length
+\[
+ w-(a+b)j-a_+-b_+,\qquad a_+=\max(a,0),\quad b_+=\max(b,0).
+\]
+Its difference from the average width on that row is
+$-(|a|+|b|)/2$. Filling each interval with upright squares therefore
+leaves at most $(1+S)H$ area uncovered.
+An optimal packing has at most this waste. Inside
+$[SH+2,w-SH-2]\times[0,H]$ we can place more than
+$32000(1+S)H^2$ disjoint-interior windows of width six. Thus some
+window satisfies Lemma~\ref{lem:window}. The same holds at width $w+1$.
+
+Suppose we have a column at $x_0$. In the row of heights $(j,j+1)$,
+write $[u_j,u_j+1]$ for the horizontal extent of its tile.
+Every other tile lies entirely on one side of $x_0$, since its
+interior cannot cross the column. Inside this row, all other tiles
+on the left end at or before $u_j$ and all on the right begin at or
+after $u_j+1$. Translate the right group one unit to the right and
+insert a copy of the column shifted one unit to the right.
+This gives a packing at width $w+1$ with $H$ additional squares,
+as in Figure~\ref{fig:column}. Conversely, at width $w+1$ delete the
+column and shift the right group one unit left. The same rowwise test
+proves disjoint interiors. Both changes respect the sloping walls,
+because the column lies more than one unit inside each wall at every
+height. Applying the two operations to the two optima proves equality.
+\end{proof}
+
+This proves \eqref{eq:stabilized}. The function $n_H$ is nondecreasing
+in $f$ and satisfies $n_H(a,b;f+1)=n_H(a,b;f)+H$. Consequently $L_H$
+is bounded and one-periodic, with finitely many jumps per period.
+The preceding row count and the mean $1/2$ of each fractional part give
+\begin{equation}\label{eq:basic}
+ 0\le L_H(a,b;f)\le1+\frac{|a|+|b|}2,\qquad
+ 0\le \overline L_H(a,b)\le \frac{1+|a|+|b|}2.
+\end{equation}
+
+
+\section{Removal of the fractional width}\label{sec:phase}
+
+We compare cells by adding narrow regions along their sloping sides.
+Their cost must be small relative to $H$ even when the original slope
+is far from vertical. All upper bounds in this section are constructions
+using arbitrary rotations.
+
+\begin{lemma}[Rectangles]\label{lem:rectangle}
+An $L$ by $h$ rectangle with $h$ sufficiently large and $L\ge 10\sqrt h$
+admits waste $O(h+L/\sqrt h)$, with no integrality assumption.
+Consequently, for large integer $L$ and $W\ge 2L^{2/3}$, an $L$ by $W$
+rectangle admits waste $O(L^{2/3})$.
+\end{lemma}
+\begin{proof}
+Put $m=\fl h$, $N=m+1$. Choose $0<\tau\le4/\sqrt m$ so that, writing
+$\lambda=\sqrt{1+\tau^2}$, $c=1/\lambda$ and $s=\tau/\lambda$,
+we have $Nc+s=h$. Indeed $(N+\tau)/\sqrt{1+\tau^2}$ is $N$ at zero
+and is at most $m$ at $4/\sqrt m$ for large $m$.
+
+Use coordinates $[0,L]\times[0,h]$. For $I=\fl{(L-N\tau)/\lambda}$
+and $i=0,\ldots,I-1$ place a rectangle
+\[
+ (N\tau+i\lambda,0)+r(c,s)+q(-s,c),
+       \qquad 0\le r\le1,\quad 0\le q\le N,
+\]
+subdivided at integer $q$. Its height is $h$, its minimum abscissa
+is nonnegative since $\tau\ge s$, and $x+\tau y$ ranges from
+$N\tau+i\lambda$ to $N\tau+(i+1)\lambda$. Thus all rectangles fit
+and have disjoint interiors.
+
+On each level $j\le y\le j+1$ for $j=0,\ldots,m-1$, put upright
+squares in the intervals
+\[
+ [0,N\tau-(j+1)\tau],\qquad [N\tau+I\lambda-j\tau,L].
+\]
+They lie outside the tilted columns by the same affine coordinate.
+Their combined length is $L-I\lambda-\tau$, so their contribution
+is at least $m(L-I\lambda-\tau)-2m$. Since $N=(h-s)\lambda$,
+the waste is at most
+\[
+ (L-I\lambda)(h-m)+I\lambda s+m\tau+2m=O(h+L/\sqrt h).
+\]
+For the second assertion remove $\fl{W-L^{2/3}}$ unit columns,
+which fill exactly since $L$ is an integer. Apply the first assertion
+to the remaining width in $[L^{2/3},L^{2/3}+1)$.
+\end{proof}
+
+We will also use the elementary fact that a convex polygon of bounded
+side count and perimeter $P$ admits waste $O(P+1)$. Indeed take every
+unit grid cell contained in the polygon. Any lost point lies in a grid
+cell meeting a side, and a segment of length $l$ meets $O(l+1)$ cells
+by subdivision into lengths at most one.
+
+\begin{lemma}[A change of slope]\label{lem:wedge}
+Fix $S<\infty$. Let $|a|,|a'|\le S$, $\Delta=a'-a$, $|\Delta|\le1/2$.
+For a large integer $L$, put $A=10(1+S)L^{2/3}$. Suppose $H\ge L$.
+Choose $u$ so that the minimum of $u+\Delta y$ on $[0,H]$ belongs
+to $[A,A+1]$. The region
+\[
+ 0\le y\le H,\qquad ay\le x\le u+a'y
+\]
+admits a packing with waste
+\begin{equation}\label{eq:wiggle}
+ O_S\bigl(H L^{-1/3}+|\Delta| H L+L\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In orthonormal coordinates
+\[
+ d=\sqrt{1+a^2},\quad X=(x-ay)/d,\quad Y=(ax+y)/d
+\]
+the inequalities become
+\[
+ 0\le X\le g(Y)=\frac{d u+\Delta Y}{d^2+a\Delta},
+ \qquad 0\le Y-aX\le dH .
+\]
+Here $d^2+a\Delta\ge d^2/2$, so $|g'|\le2|\Delta|$.
+Write $B=(A+1+|\Delta|H)/d$. Every point has $0\le X\le B$.
+The two sloping end cuts are inactive for $0\le X\le B$ on
+\[
+ J=[\max(0,aB),\ dH+\min(0,aB)] .
+\]
+On this interval the whole width is $g(Y)$ and
+$A/d\le g(Y)\le B$. Indeed for $X=A/d$ and $X=B$ the corresponding
+original heights $y=(Y-aX)/d$ are admissible. The first satisfies
+$dX\le u+\Delta y$ and the second satisfies the reverse inequality.
+Any portions beyond $J$ lie in two boxes of width $B$ and height
+$O_S(B)$ near the ends, so filling these convex portions by a grid costs
+$O_S(B+1)$. If $J$ is empty then $dH<|a|B$ and the same bound applies
+to the whole polygon.
+
+Subdivide $J$ into intervals of integer length $L$ and a remainder
+of length less than $L$. The last part costs $O_S(B+L)$ by the grid
+estimate. Each full part contains a rectangle of height $L$ and
+width the minimum of $g$ there, which is at least $2L^{2/3}$.
+The omitted area per part is at most $2|\Delta|L^2$, and
+Lemma~\ref{lem:rectangle} costs $O(L^{2/3})$ inside the rectangle.
+There are $O_S(H/L)$ parts. Adding these bounds proves \eqref{eq:wiggle}.
+\end{proof}
+
+\begin{proposition}[Uniform cell limit]\label{prop:uniform}
+For each $S<\infty$,
+\[
+ \sup_{\substack{|a|,|b|\le S\\ f\in\R}}
+ |L_H(a,b;f)-\sigma(a,b)|\longrightarrow0\qquad(H\to\infty).
+\]
+The function $\sigma$ is locally H\"older continuous of exponent $1/4$.
+\end{proposition}
+\begin{proof}
+First stack a height $H$ and a height $K$ trapezoid of the same
+slopes. The width at the join is $w-(a+b)H$, so stabilization gives
+\[
+ (H+K)L_{H+K}(a,b;f)
+ \le H L_H(a,b;f)+K L_K(a,b;f-(a+b)H).
+\]
+Indeed for all three terms take the actual width large enough for
+Proposition~\ref{prop:stable}. Averaging $f$ over one period proves
+subadditivity of $H\overline L_H$. Hence $\overline L_H\to\sigma$
+pointwise by \eqref{eq:sigma}. One can see this by division with
+remainder by any fixed height and \eqref{eq:basic} for the remainder.
+
+Suppose now that $a,b,a',b'$ lie in $[-S,S]$ and
+$\delta=\max(|a-a'|,|b-b'|)\le1/2$. For arbitrary phases $f,f'$ and
+any large integer $L\le H$ we claim
+\begin{equation}\label{eq:equicont}
+ |L_H(a,b;f)-L_H(a',b';f')|
+ \le C_S\bigl(L^{-1/3}+\delta L+L/H\bigr).
+\end{equation}
+In an outer cell of slopes $a,b$ and sufficiently large width $w$
+of phase $f$, remove a left region as in Lemma~\ref{lem:wedge} and
+its counterpart on the right, using slopes $b,b'$. Their widths at
+height zero are $u$ and $v$. The remaining trapezoid has slopes $a',b'$
+and width $w-u-v$ at height zero. We can give it phase $f'$ by choosing
+$u$ in its allowed interval of length one. Increasing $w$ by an integer
+as needed permits all stabilizations. Apply Lemma~\ref{lem:wedge} to
+both added regions and an optimal packing to the inner cell. Divide by
+$H$ and reverse the two sets of data to prove \eqref{eq:equicont}.
+
+For equal slopes this proves uniformly vanishing phase oscillation by
+first fixing $L$ large and then taking $H$ large. Averaging and taking
+the limit in \eqref{eq:equicont} gives a modulus
+$C_S(L^{-1/3}+\delta L)$ for $\sigma$. Taking
+$L=\lceil\delta^{-3/4}\rceil$ for small $\delta>0$ gives the asserted
+exponent. Finally use a finite net of slope pairs in $[-S,S]^2$.
+Choose $L$ large, then the mesh sufficiently small for
+\eqref{eq:equicont}, and then $H$ large for convergence at the net
+points and for $L/H$ to be small. This proves the full uniform limit.
+\end{proof}
+
+Reflecting the trapezoid about a horizontal line and translating
+changes $(a,b)$ to $(-a,-b)$ and $w$ to $w-(a+b)H$.
+Thus $\sigma(a,b)=\sigma(-a,-b)$, and horizontal reflection gives
+$\sigma(a,b)=\sigma(b,a)$. For $a=b=0$ an integral width fills exactly,
+so Proposition~\ref{prop:uniform} gives $\sigma(0,0)=0$.
+
+
+\section{A positive cost for a sloping side}\label{sec:positive}
+
+The exact column also gives a lower bound on the energy.
+Consider an optimal packing of a cell of height $H\ge100$ and
+arbitrarily large width $w$. Keeping its phase fixed, take $w$ so
+large that the window argument of Proposition~\ref{prop:stable}
+finds a column $x=x_0$ in the middle third. The two sloping sides are
+then arbitrarily far from this column. It suffices to prove
+\begin{equation}\label{eq:lowerleft}
+  |E|\ge c_0 H\min(1,|a|)
+\end{equation}
+with an absolute $c_0>0$, and apply the reflected argument on the right.
+By vertical reflection we may assume $a>0$ when treating the left side.
+We still have an axis-parallel column with arbitrarily large clearance.
+
+We detail a comparison along a segment of length at least $12$
+from a point $P$ of the left side to a second point $Q$, either a
+tile center or a point of the bottom side. In our applications each
+wall endpoint has distance at least eight from all the other supporting
+lines, and each internal mark below has its radius $1/4$ disk in the
+trapezoid. Denote by $U$ the infinite strip at distance at most $3/2$
+from the line $PQ$. Use the orientation of the wall at a wall endpoint
+and that of the tile at a tile center. We claim that the distance between
+the two orientations is at most $1000|E\cap U|$, where $E$ denotes
+the uncovered area inside the trapezoid.
+
+Divide $PQ$ into equal steps of length in $[3,4]$, taking
+$\fl{|PQ|/3}$ steps. If a disk of radius $1/4$ at an internal mark
+misses the packing, its area already proves the claim.
+Otherwise choose a tile center within distance one of each such mark as in
+Lemma~\ref{lem:window}. At a wall endpoint add a tiling of the
+outer half-plane aligned with that wall, choosing a tile centered
+half a unit along the outward normal. Use the auxiliary tiling only for
+the comparison next to its endpoint. These first and last comparison
+rectangles lie within distance six of the corresponding endpoints.
+Indeed the centers used are within five of the endpoint and the
+transverse half-width is $1/2$. Hence any part outside the trapezoid
+there is covered by the auxiliary tiling. All intermediate comparison
+rectangles are inside by convexity and the inscribed disks.
+Every rectangle lies in $U$. The projections onto $PQ$ are contained
+in the corresponding steps enlarged by $3/2$ at each end. Thus
+the multiplicity is at most two a.e. and Lemma~\ref{lem:short} proves
+the claim.
+
+For $0<a\le1$ choose $P=(ay,y)$ for half-integral heights
+$12\le y\le H-12$ spaced four apart. Take $Q$ to be the center of the
+column tile in this row, so $PQ$ is horizontal. The first internal
+mark has distance at least $3/\sqrt{1+a^2}>1/4$ from the sloping side.
+All other sides are far enough by construction. The strips $U$ are
+disjoint and the angular distance is $\arctan a\ge a/2$.
+There are at least $H/8$ choices, giving \eqref{eq:lowerleft}.
+
+For $a\ge1$ choose abscissae $x$ spaced four apart in
+$[12a,(H-12)a]$. Take $P=(x,x/a)$ and $Q=(x,0)$.
+The bottom endpoint has distance at least $12a/\sqrt{1+a^2}>8$
+from the sloping side, and the first internal mark has distance at least
+$3a/\sqrt{1+a^2}$ from that side. All other required clearances hold
+as well. Now there are at least $aH/8$ disjoint vertical strips, with
+angle $\arctan(1/a)\ge1/(2a)$. This again gives \eqref{eq:lowerleft}.
+In either case $c_0=1/16000$ suffices.
+
+Applying this estimate to both sides and taking half their sum,
+then passing to the limit of Proposition~\ref{prop:uniform}, proves
+the lower bound in \eqref{eq:bounds} with $c=1/32000$.
+The upper bound follows from \eqref{eq:basic}.
+
+
+\section{Passage to a convex container}\label{sec:container}
+
+Let $H\to\infty$ and $H^2/R\to0$. For fixed cuts the packing problems
+in separate strips are independent, so the minimum waste is the sum
+of their individual minima. In the following estimates their lower
+heights form the progression $T+jH$ in coordinates scaled so that
+the container has height interval $[0,RY]$. A translation of the
+container only changes the origin of this progression.
+
+\subsection{Interior strips}
+We allow a sequence of frames $e_R$ tending to a frame $e$.
+Write $Y_R$ for the height of the original body in frame $e_R$,
+and $g_1=\ell$, $g_2=-r$ for its two convex functions in that frame,
+suppressing their dependence on $R$. Fix $0<\epsilon<Y/4$, where $Y$
+is the limiting height. On $[\epsilon,Y_R-\epsilon]$ the derivatives
+are bounded by a constant depending only on $K,\epsilon$, by convexity
+and the diameter bound. Chord lengths are bounded below by a positive
+constant there. Indeed, a fixed inscribed disk has a horizontal diameter,
+and the two triangles from that diameter to the two poles give this
+bound.
+
+Consider a full strip $[Ru,Ru+H]$ with
+$[u,u+h]\subset[\epsilon,Y_R-\epsilon]$, where $h=H/R$.
+Let $a=g'_{1,+}(u)$, $b=g'_{2,+}(u)$ be the right derivatives and set
+\[
+ d_i=g'_{i,-}(u+h)-g'_{i,+}(u)\ge0,\qquad
+ w=-R(g_1(u)+g_2(u)).
+\]
+Subtract the position of the left side at the bottom.
+For $0\le z\le H$ the two inward displacements satisfy
+\[
+ 0\le R\bigl(g_i(u+z/R)-g_i(u)\bigr)-g'_{i,+}(u)z\le H d_i .
+\]
+Consequently the true region lies inside $\mathcal Q_H(a,b;w)$ and
+contains an inner trapezoid of the same slopes and width
+$w-H(d_1+d_2)$ translated by $Hd_1$ horizontally. Both widths
+eventually exceed the threshold in Proposition~\ref{prop:stable},
+uniformly over these strips, since they are at least a fixed positive
+multiple of $R$ and $H^2=o(R)$. The two trapezoid areas differ by
+$H^2(d_1+d_2)$.
+
+Packing numbers are monotone under inclusion. Therefore the waste in
+this strip is bounded below by the outer waste minus the area difference
+and above by the inner waste plus the area difference.
+Proposition~\ref{prop:uniform} makes both trapezoid wastes
+$H\sigma(a,b)+o_{K,\epsilon}(H)$, uniformly. Since each $g_i'$ is
+monotone, the sum of $d_1+d_2$ over these strips is
+$O_{K,\epsilon}(1)$. Thus the total comparison error is
+\[
+                       o_{K,\epsilon}(R)+O_{K,\epsilon}(H^2)=o_{K,\epsilon}(R).
+\]
+
+We justify the limiting integral also when the frame varies. The
+rotated and vertically translated bodies converge in Hausdorff distance.
+On compact subintervals of the limiting height range, both graphs
+converge uniformly to those of $K$ in frame $e$. Indeed the slopes
+are locally uniformly bounded, and horizontal endpoints in either
+body are approximated by points in the other at nearby heights.
+At a differentiability point of a limiting graph, the right derivatives
+of the approximating graphs at any converging heights tend to that
+derivative. This follows by trapping them between secant slopes to
+fixed nearby points on either side and then bringing these points
+to the limit height. Hence the functions constant on each interval
+$[u,u+h)$ with value $\sigma(a,b)$ converge almost everywhere on the
+interior range to $\sigma(\ell_e',-r_e')$.
+The bounds \eqref{eq:bounds} give a uniform majorant on this range.
+It follows that the total optimal waste in the interior strips, divided
+by $R$, tends to
+\begin{equation}\label{eq:interior}
+          \int_\epsilon^{Y-\epsilon}
+                 \sigma(\ell'_e(y),-r'_e(y))\,\dd y .
+\end{equation}
+The two possible partially omitted intervals at the ends of this
+range have normalized length $O(H/R)$.
+
+For the lower bound ignore all other strips and let $\epsilon$
+decrease to zero. This gives a lower limit at least $\E(K,e)$
+for any converging frames and any shifts. The same graph convergence
+and Fatou's lemma show that $\E(K,e)$ is lower semicontinuous in
+the frame. It is finite by \eqref{eq:bounds} and integrability of both
+derivatives, and attains its minimum by compactness.
+
+\subsection{The two ends}
+For an upper bound it suffices to fix a frame. In any unit row between
+heights $t$ and $t+1$ fill the horizontal interval common to its
+sections. The area lost in that row is at most one plus the sum of
+the variations of the two scaled boundary graphs on the row.
+Indeed if the common interval is nonempty, this follows by taking
+the most restrictive endpoint on each side and rounding the length
+down. If the interval is empty, every slice length is bounded by
+the sum of the two variations, giving the same estimate.
+Use this construction in all the full noninterior strips and for
+all whole rows specified below.
+For large $R$ these rows lie within $2\epsilon R$ of a pole.
+After division by $R$ their combined loss is at most
+\[
+ 4\epsilon+\sum_{i=1}^2
+ \left(\Var_{[0,2\epsilon]}g_i+\Var_{[Y-2\epsilon,Y]}g_i\right).
+\]
+This tends to zero as $\epsilon\downarrow0$ by continuity and convexity.
+
+There are at most two strips cut short by the top and bottom of the
+container. At an end consisting of a single point, place whole rows
+from the inner cut outward and leave any final portion of height less
+than one empty. This loses $o_K(R)$ in that portion by continuity of
+the vanishing chord length. The estimate is uniform in the shift.
+
+When either end is a segment, we can choose a common shift so both
+end strips have heights between $H/4$ and $H$. To see this, shifts
+giving a positive remainder below $H/4$ at either end occupy at most
+$H/4$ per end in a period of length $H$. Full-height end strips also
+satisfy the requirement. For an end segment of positive length, let
+$\omega_R$ bound the oscillation of each unscaled graph within $H/R$
+of that end, so $\omega_R\to0$. Choose $B_R\to\infty$ with
+$B_R\le H/8$ and $B_R\omega_R\to0$, for instance the smaller of $H/8$
+and $(\omega_R+1/H)^{-1/2}$. In the end strip of height $h_0$ use
+whole rows starting at the inner cut until the height left at the end
+is $\beta\in[B_R,B_R+1)$. The region of height $\beta$ contains the
+rectangle of that height over its common horizontal interval.
+The rectangle has width comparable to $R$ in this fixed frame,
+and the area omitted is at most $2\beta R\omega_R=o(R)$.
+Lemma~\ref{lem:rectangle} fills it with waste
+$O_K(\beta+R/\sqrt\beta)=o(R)$.
+
+For fixed frame this proves the matching upper bound by
+\eqref{eq:interior} and $\epsilon\downarrow0$, uniformly in the shift
+when the two poles are single points. For the frame optimum take
+a minimizing frame for the upper bound and extract converging
+subsequences of optimal frames for the lower bound. This finishes
+the proof of Theorem~\ref{thm:main}.
+
+
+\section{Interfaces and upper bounds}\label{sec:conseq}
+
+\subsection{An exact separation into two sides}
+For $u=(u_0,\ldots,u_{H-1})$ with
+$u_j>\max_{j\le y\le j+1}ay$, let $\mathcal P_H(a;u)$ be the
+union of the $H$ closed pieces
+\[
+                  j\le y\le j+1,\qquad ay\le x\le u_j .
+\]
+Let $E_H(a;\eta)$ be the least unrestricted waste on these shapes
+over $u$ with $u\bmod1=\eta\in(\R/\Z)^H$. This minimum exists.
+Indeed the areas are $\sum_j u_j-aH^2/2$, so for fixed phases the
+possible wastes lie in a translate of the integers and are nonnegative.
+
+\begin{proposition}\label{prop:two}
+Writing $\mathbf1$ for the all-ones vector, one has
+\[
+ H L_H(a,b;f)=
+   \min_{\eta\in(\R/\Z)^H}
+       \bigl(E_H(a;\eta)+E_H(b;f\mathbf1-\eta)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Take any two minimizing one-sided shapes for complementary phases and
+place them at the left and right ends of a cell of sufficiently large
+width $w\equiv f\pmod1$. On every unit level the remaining interval
+has a nonnegative integer length, so upright squares fill it exactly.
+This proves the upper estimate for every $\eta$.
+
+Conversely use the column of Proposition~\ref{prop:stable} in a
+sufficiently wide optimal cell. Take $u_j$ to be the left abscissa
+of the column square in row $j$. All the tiles on the left of the column
+are contained in $\mathcal P_H(a;u)$. The column and all tiles to its
+right fit in the reflected shape with row endpoints $w-u_j$.
+This follows from the rowwise separation used in the deletion argument,
+also at integer heights by closure. The two areas sum to the cell area,
+so the corresponding phases realize the reverse estimate.
+\end{proof}
+
+Thus the interaction of the two sides at fixed height can be
+represented by one phase per unit row. There is also a simple
+inequality for a straight interface. For any $t\in\R$,
+\[
+               \sigma(a,b)\le\sigma(a,t)+\sigma(-t,b).
+\]
+Indeed place the two trapezoids side by side along the matching
+interface of slope $-t$ in the abscissa as a function of height.
+Choose the two widths large enough to use \eqref{eq:LH} and pass to
+the uniform limit. Neither statement prescribes a row arrangement
+away from the interface.
+
+\subsection{Testing a finite design}
+Suppose a construction at height $H$ and slopes $(s,s)$ gives
+$N_H(s,s;w)\ge V(w)$ at all sufficiently large widths, with $V$ a
+measurable function satisfying $V(w+1)=V(w)+H$. Put
+$\bar V=\int_0^1 V(t)\,\dd t$. For $s'\ge0$ a cell of slopes $(s',s')$
+contains a translated cell of slopes $(s,s)$ and width
+$w-2H(s'-s)_+$. Thus \eqref{eq:sigma} gives
+\begin{align*}
+ \sigma(s',s')&\le \overline L_H(s',s')
+       \le\tfrac12-Hs'-\bar V/H+2H(s'-s)_+\\
+ &=\tfrac12+s'-
+ \left(\bar V/H+\min\{(H+1)s',\,2Hs-(H-1)s'\}\right).
+\end{align*}
+The average of $V(t-\delta)$ on $[0,1]$ equals $\bar V-H\delta$,
+by periodicity of $V(t)-Ht$. Whenever the parenthesis is positive,
+it improves the ordinary row estimate in \eqref{eq:bounds}.
+This proves the transfer of finite designs to the cell integral without
+requiring the large-height construction to follow any one of them.
+
+For example the companion draft \cite{packets} constructs such functions
+by fitting tilted strings of squares at the ends of rows.
+Its integrated gains use exactly the two affine terms above,
+with $s'=u/\sqrt{1-u^2}$. Consequently its computer-assisted finite
+calculation, if used here, bounds the integral in \eqref{eq:disk}
+by $2.697665828$. Theorem~\ref{thm:main} does not use that calculation.
+
+\subsection{What the formula leaves open}
+The two arguments imposing $H^2=o(R)$ are the width threshold for
+a rigid column and the sum of the area errors in replacing curved
+sides by affine ones. The formula applies to all fixed convex bodies,
+including polygons. It does not decide what can be gained by allowing
+squares to cross the horizontal cuts in the bulk. For instance, direct
+deletion of all tiles meeting a uniformly shifted family of cuts can
+cost order $R^2/H$ tiles. That error would exceed the boundary term
+in the regime of Theorem~\ref{thm:main}.
+
+\subsection*{Status and provenance}
+Kiaelen maintains the project. OpenAI Codex agents developed the
+arguments and prepared this draft under human direction. Independent
+verification and peer review are pending. No claim of priority or
+formal verification is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bmp}
+P.~Brass, W.~Moser and J.~Pach,
+\emph{Research Problems in Discrete Geometry},
+Springer, New York, 2005.
+\href{https://doi.org/10.1007/0-387-29929-7}{doi:10.1007/0-387-29929-7}.
+\bibitem{rv}
+K.~F. Roth and R.~C. Vaughan,
+\emph{Inefficiency in packing squares with unit squares},
+J. Combin. Theory Ser. A \textbf{24} (1978), 170--186.
+\href{https://doi.org/10.1016/0097-3165(78)90005-5}{doi:10.1016/0097-3165(78)90005-5}.
+\bibitem{hex}
+\emph{Wasted area in a square packed with unit squares}, contributed
+by A.~Gerko, preprint (2026),
+\href{https://hexagonmath.org/2611.01452v1}{Hexagon:2611.01452v1}.
+\bibitem{boundary}
+\emph{Boundary directions and the waste of unit-square packings
+in convex bodies}, companion research draft, Packing in Disks, 2026.
+\bibitem{packets}
+\emph{Tangent packets for unit squares in disks and smooth convex
+bodies}, companion research draft, Packing in Disks, 2026.
+\end{thebibliography}
+\end{document}

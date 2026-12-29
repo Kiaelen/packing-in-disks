@@ -1,0 +1,11 @@
+# Literature and limits of the search
+
+This is a record of related work found for the drafts. It does not certify novelty. For the original row discussion see the [earlier project note](https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/general-n-probes/02-rows.md).
+
+* Angular gaps and inefficient unit-square packing are classical. See [Roth and Vaughan](https://doi.org/10.1016/0097-3165(78)90005-5). The [Hexagon preprint](https://hexagonmath.org/pdf/2611.01452v1#page=27) supplies important ideas for the tilted columns and joins. The body and strip papers describe their use.
+* The square-container literature includes [Bui](https://arxiv.org/abs/2508.04603) and [McClenagan](https://arxiv.org/abs/2602.01484). [Fang's slab preprint](https://doi.org/10.5281/zenodo.24099178) explicitly labels its conclusions as awaiting review. Our reference to its trapezoid bound is conditional.
+* [OEIS A374505](https://oeis.org/A374505) and [A124484](https://oeis.org/A124484) concern aligned rows. A finite failure of row optimality does not by itself determine the leading loss for arbitrary translates.
+* The additional-angle note uses the classical bounded-remainder argument described in [Grepstad and Lev](https://arxiv.org/abs/1404.0165). The continuum work draws on [paired calibrations](https://msp.org/pjm/1994/166-1/pjm-v166-n1-p04-p.pdf), [Wasserstein medians](https://arxiv.org/abs/2307.01765), [group-valued transport](https://arxiv.org/abs/1707.03485) and [minimal partitions](https://arxiv.org/abs/1805.11397).
+* We also searched public GitHub repository metadata, README text, issues and commits. The [query log](searches.tsv) reports result counts, with up to 70 entries returned per query. Examples include [squares in a circle](https://github.com/rainchai455-cy/math-squaresincircle) and [a finite packing project](https://github.com/chromoany/r68-square-packing). These links have not been accepted as proof of the bounds here.
+
+No search of this kind covers private manuscripts, all languages, unindexed code or every version of an AI-generated file. The search was exploratory. It is particularly incomplete for the newest transport and phase supplements. The papers use their own arguments or explicitly identify dependencies.

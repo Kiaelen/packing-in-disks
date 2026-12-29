@@ -1,0 +1,142 @@
+\section{Proof and certificate for the seams}\label{sec:cert}
+
+This section specifies a reproducible one-dimensional interval
+calculation proving Lemma~\ref{lem:seams}. The files
+\texttt{enclose.py} and \texttt{verify.py} are part of the proof.
+Running \texttt{python -B verify.py} in their directory requires only
+the Python standard library. There is no precomputed list of roots.
+The algorithm generates trial brackets and accepts them only by strict
+interval tests. We describe both the tests and their implications.
+
+\subsection{Brackets between rational radii}
+Write $X=F_w-H$. At each node $r$ the program brackets $T$ in
+$[t_-,t_+]$ by $X(r,t_-)<0<X(r,t_+)$. It brackets $\ell$ in
+$[l_-,l_+]$ by
+\[
+ G(r,l_-,[t_-,t_+])>0>G(r,l_+,[t_-,t_+]).
+\]
+For two adjacent nodes form a box $R\times L\times U$ by taking
+the interval hulls of the radii and both pairs of brackets.
+Throughout the box the following are verified:
+\begin{gather}
+ 0<l<v,\quad w<t<a,\quad l<t,\qquad
+ r\cos(l-v)<\cos v,\label{eq:ineq1}\\
+ \cos(2t-w)<r\cos(t-w)<\cos w,\qquad
+ b(r,t)-\sin(t-w)<H'(r),\qquad -H'(r)<2\sin(t-w).
+ \label{eq:ineq2}
+\end{gather}
+For the $b$ term use monotonicity in each variable.
+The first line implies $F_{v,r}<0$ and $F_{v,t}<0$ at $(r,l)$.
+Indeed $(\cos l-r)\cos(v-l)>\sin l\sin(v-l)$.
+The second line implies $X_t>0$ and $X_r<0$ at $(r,t)$ since
+$|r-\cos t|\cos(t-w)<\sin t\sin(t-w)$.
+The same signs give
+\[
+ B_l=-F_{v,r}>0,\qquad B_t=X_r<0,\qquad
+ B_r=\int_l^t \frac{\sin^2 s}{d(r,s)^3}\,\dd s+(a-t)H''(r)>0
+\]
+on either side of $r_c$ for the last derivative. Thus two opposite
+corners give valid bounds $B_{\min},B_{\max}$ throughout the box.
+The final tests are
+\[
+ B_{\max}<0,\qquad B_{\min}+2(\min L)\sin(v-\max L)>0.
+\]
+
+These inequalities certify continuation. The signs of $X_t,X_r$
+give a unique increasing root $T(r)$ inside $U$ throughout $R$.
+Along this root, $G_t=X=0$ and
+\[
+ G_l=l F_{v,t}<0,\qquad G_r=l F_{v,r}+B<0 .
+\]
+For a fixed $l$ the function $G(r,l,T(r))$ therefore decreases
+in $r$. The two node brackets give a unique decreasing root $\ell(r)$
+inside $L$ throughout $R$. Roots on adjacent boxes agree by uniqueness
+in their shared node brackets. The implicit function theorem applies,
+and the corner tests prove \eqref{eq:slope}.
+
+\subsection{Closing the endpoint at the median}
+Set $r_t=0.958362$, $q=u-r$, $0<q\le u-r_t<10^{-6}$.
+Near $u$ the unscaled mass equation has a double zero. We use
+$T=a-yq$ and $\ell=xq$, with brackets
+\[
+ Y=[2.159,2.160],\qquad Z=[1.623,1.625].
+\]
+Here $H$ is constant. Let $b_r^*,b_t^*$ be interval bounds on
+$F_{w,r},F_{w,t}$ over $[r_t,u]\times[a-(\max Y)(u-r_t),a]$.
+Use $a_r^*,a_t^*$ for the analogous derivatives of $F_v$ over
+$[r_t,u]\times[0,(\max Z)(u-r_t)]$. The program checks
+$b_r^*<0<b_t^*$, $a_r^*,a_t^*<0$, and
+$-b_r^*/b_t^*\subset\operatorname{int}Y$. Integrating along segments
+from $(u,a)$ gives the high root strictly inside the proposed bracket.
+
+For the left root let $D_2$ enclose $I''$ on $[r_t,u]$.
+We use
+\[
+ I''(u)=\int_0^a\frac{\dd t}{d(u,t)}
+ -\frac{\sin a}{u d(u,a)},\qquad
+ |I'''(r)|\le 3a/(1-u)^2 .
+\]
+The identity follows by integrating $(\sin t/d)_t$ and using
+$I'(u)=0$. To estimate the mass removed from the distance function
+by the two planes in \eqref{eq:three}, integrate by parts. The two
+corrections are
+\[
+ -\int_0^\ell s F_{v,t}(r,s)\,\dd s,\qquad
+ \int_T^a (a-s)F_{w,t}(r,s)\,\dd s .
+\]
+Their sum must equal $I(r)-I(u)\in q^2D_2/2$.
+Consequently the strict inclusion
+\[
+ \sqrt{(D_2-Y^2b_t^*)/(-a_t^*)}\ \subset\ \operatorname{int}Z
+\]
+gives opposite signs of the mass defect at the two proposed endpoints,
+hence a unique root there. Finally $I'(r)\in-q D_2$ shows
+\[
+ C'(r)\in(D_2+Z a_r^*+Y b_r^*)/Z .
+\]
+This interval lies strictly between zero and $2\sin(v-\ell)$.
+At $r_t$ both node brackets are strictly inside the scaled brackets.
+This closes the interval up to $u$ without extrapolation.
+
+\subsection{Evaluation of the integrals}
+All interval endpoints are integers in units of $10^{-36}$.
+Multiplication and division round outwards, square roots use integer
+square root, and comparisons require strict separation. Machin's
+identity for $a$ uses alternating arctangent series. Sine and cosine
+on $[-1,1]$ use Taylor polynomials through degree $35$. To compute
+logarithms the program removes a power of two and expands
+$2\operatorname{artanh}((x-1)/(x+1))$ through degree $79$ in its
+argument, bounding the tail by a geometric series.
+
+For the primitives up to $t$ set $z=\sin(t/2)$, $D=1-r$ and
+$G(y)=\sqrt{D^2+4ry^2}$. Let
+$U_j=\int_0^z y^{2j}/G(y)\,\dd y$. Then
+\begin{align*}
+ U_0&=\frac{1}{2\sqrt r}\log\frac{2\sqrt r z+G(z)}{D},\\
+ U_{j+1}&=\frac{z^{2j+1}G(z)-(2j+1)D^2U_j}{8r(j+1)} .
+\end{align*}
+The recurrence follows by differentiating $y^{2j+1}G(y)$.
+Put $c_j=\binom{2j}{j}/4^j$, $V=\sum_{j\ge0}c_j U_j$ and
+$Z_1=\sum_{j\ge0}c_j U_{j+1}$. The integrals of $d,b,1/d$ from
+zero to $t$ equal respectively
+\[
+ 2(D^2 V+4r Z_1),\quad 2(2Z_1-DV),\quad 2V ,
+\]
+by expanding $(1-y^2)^{-1/2}$. The code keeps $0\le j<36$.
+Since $0\le y\le 2/5$, $1/25\le G(y)\le1$ and $c_j\le1$,
+the error of each final integral is at most
+$20(4/25)^{36}/(1-4/25)$.
+
+\subsection{Run summary}
+The signs of $I'$ at two rational endpoints place $u$ strictly between
+$0.958362992681404371689823$ and that number plus $10^{-24}$.
+The output bounds $m$ between $0.38416904490174117$ and this value
+plus $10^{-17}$. The run covered $[r_0,r_t]$ by $3420$ accepted
+intervals, after $267$ step reductions. The final node has
+\[
+ 0.40601726<\ell(r_0)<0.40601727,\qquad
+ 0.42474828<T(r_0)<0.42474829 .
+\]
+The program uses the full enclosures to check
+\eqref{eq:cone1}--\eqref{eq:cone2}. This completes the proof of
+Lemma~\ref{lem:seams}.

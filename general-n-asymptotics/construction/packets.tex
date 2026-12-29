@@ -1,0 +1,986 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Tangent packets for unit squares in disks and smooth convex bodies},
+ pdfauthor={},pdfsubject={Discrete geometry. Research draft, independent verification pending.}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\row}{\mathrm{row}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\e}{\mathrm e}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+\title[Tangent packets for unit squares]{Tangent packets for unit squares\\in disks and smooth convex bodies}
+\date{December 29, 2026. Research draft. Independent verification pending.}
+\subjclass[2020]{52C15, 52A10, 11K38}
+\keywords{Packing, unit squares, disk, convex body, boundary loss, equidistribution}
+\begin{document}
+\begin{abstract}
+How much area is lost along the curved boundary of a large container
+packed with unit squares? In a disk of radius $R$, the best packing in
+separated parallel rows leaves $3R+O(R^{2/3})$ uncovered. We replace
+some row ends by finite strings of rotated squares. Three tilted squares
+suffice to lower the coefficient to $2.996$. A computer-assisted
+construction gives an upper bound of $2.697665828R+O(\sqrt R)$
+for the uncovered area, with an explicit remainder. The computation
+uses integer arithmetic to check the geometry for a finite partition
+of widths and slopes. For every fixed smooth planar convex body with
+positive curvature, we determine the leading loss in separated rows
+and obtain a strictly smaller upper bound under independent rotations.
+The latter comparison requires no computation or symmetry assumption.
+\end{abstract}
+\maketitle
+
+\section{The boundary term}
+
+For a planar convex body $K$, let $M(K)$ denote the maximum number of
+closed unit squares with disjoint interiors contained in $K$, allowing
+independent rotations. With $|K|$ denoting area, set
+\[
+ W(K)=|K|-M(K).
+\]
+For the closed disk $D_R$ of radius $R$ abbreviate $W(D_R)$ to $W(R)$.
+Let $R_n$ be the least $R$ for which $M(D_R)\ge n$. Such a minimum
+exists by compactness of the center and orientation parameters and
+closedness of the constraints. Packing all unit lattice cells contained
+in $D_R$ already shows $W(R)=O(R)$, since every point at distance
+greater than $\sqrt2$ from the boundary is covered. We seek a small
+coefficient of $R$.
+
+In a \emph{row packing}, one orthonormal frame is chosen for the whole
+packing. All edges are parallel to its axes. Whenever the centers of two
+squares have different heights, these heights differ by at least one.
+Each horizontal row can slide independently. Write $W_{\row}$ and
+$R_n^{\row}$ for the corresponding quantities, optimizing the frame as
+well. General parallel packings impose only the common orientation.
+
+\begin{theorem}[Disks]\label{thm:disk}
+For $R>0$,
+\begin{align}
+ W(R)&\le \sqrt{R/2}+\min\{3R,\ 2.996R+1\}, \label{eq:hand}\\
+ W(R)&\le \sqrt{R/2}+\min\{2.799472726R+10^4,\
+                              2.697665828R+2\cdot10^5\}. \label{eq:cert}
+\end{align}
+The second bound is computer assisted. As $R\to\infty$,
+\begin{equation}\label{eq:rowdisk}
+ W_{\row}(R)=3R+O(R^{2/3}).
+\end{equation}
+\end{theorem}
+
+The constants in the remainders of \eqref{eq:cert} are chosen for ease
+of verification. The main use of \eqref{eq:cert} is asymptotic. For
+example, with $C=2.697665828$ we obtain
+\begin{align}
+ R_n &\le \sqrt{n/\pi}+\frac{C}{2\pi}+O(n^{-1/4}), \label{eq:radius}\\
+ R_n^{\row}&=\sqrt{n/\pi}+\frac{3}{2\pi}+O(n^{-1/6}). \label{eq:radiirow}
+\end{align}
+Indeed substitute $R=\sqrt{n/\pi}+C/(2\pi)+A n^{-1/4}$ in the lower
+bound for $M(D_R)$ and take $A$ sufficiently large. Similarly, substituting
+$\sqrt{n/\pi}+3/(2\pi)\pm A n^{-1/6}$ into the row count gives the
+two sides of \eqref{eq:radiirow}. We do not determine the optimal
+coefficient for $W(R)$ or the existence of $\lim W(R)/R$.
+
+For a fixed orthonormal frame let $X$ and $Y$ be the horizontal and
+vertical breadths of $K$. Define
+\[
+ B(K)=\min_{\text{frames}}(X+Y/2).
+\]
+The minimum exists by continuity. Suppose $\partial K$ is $C^2$ and its
+curvature satisfies $0<\kappa_-\le \kappa\le\kappa_+$. Put
+$\rho=1/\kappa_+$ and $\Lambda=\kappa_+/\kappa_-$.
+
+\begin{theorem}[Smooth convex bodies]\label{thm:smooth}
+For each such $K$, as $R\to\infty$,
+\begin{align}
+ W_{\row}(RK)&=B(K)R+O_K(R^{2/3}), \label{eq:row}\\
+ W(RK)&\le
+ \left(B(K)-\frac{\rho}{87500(7\Lambda)^{3/2}}\right)R
+       +O_K(\sqrt R). \label{eq:improve}
+\end{align}
+\end{theorem}
+
+The row loss has two sources. Taking a common horizontal interval across
+each row costs $RX$ to first order. Rounding its length down costs
+another $RY/2$. Near a straight piece of wall some of that rounding
+loss can accommodate a tilted strip of squares. A favorable fractional
+part at one height can persist through several rows if the chord length
+changes by nearly an integer per row. We call a finite string of squares
+in such a strip a \emph{packet}.
+
+Section~\ref{sec:hand} gives an elementary instance of this effect.
+Sections~\ref{sec:band} and~\ref{sec:cert} combine many slopes and
+packet lengths in the disk. Sections~\ref{sec:row} and~\ref{sec:gain}
+prove Theorem~\ref{thm:smooth}, which gives \eqref{eq:rowdisk} by
+taking $K=D_1$.
+
+\subsection*{Relation to earlier work}
+For a fixed number of congruent squares, Montanher et al.~\cite{mont}
+used interval methods to enclose the optimal arrangements for three
+squares in a disk. For squares of arbitrary sizes, Fekete et al.\
+\cite{fekete} determined the worst-case critical density $8/(5\pi)$ in
+a disk. Here all the squares have side one and the covered proportion
+tends to one. Unit-spaced rows in disks appear in OEIS entries
+A124484 and A374505 and in Dewan's computational note~\cite{dewan,oeis}. The project's earlier note
+\cite{rows} describes the disk row problem through a shifted ellipse.
+Our proof below uses the curvature of the available row length and
+works in a varying frame.
+
+Tilted strips and trapezoids are familiar in the problem of packing a
+large square, where Bui~\cite{bui} obtains waste $O(x^{3/5})$ for side
+$x$. See also the tilted columns and adjoining horizontal intervals in
+\cite[Section~4]{hex}. Our strings follow the sloping lines of an
+inscribed trapezoid. We use the fractional part of the full width to
+choose the two ends of a block of rows together. The comparison with
+separated rows here is logically independent of lower bounds for general
+parallel packings.
+
+
+\section{Three tilted squares}\label{sec:hand}
+
+For $0\le t\le R$ and $0\le u<1$ write
+\[
+ a_R(t)=\sqrt{R^2-t^2},\qquad \phi(t)=2a_R(t),\qquad
+ S(u)=\frac{u}{\sqrt{1-u^2}}.
+\]
+Thus $a_R'(t)=-S(t/R)$ in the interior. We first record an averaging
+estimate. For a real function $F$ of period one write
+$\bar F=\int_0^1 F(w)\,\dd w$, and put
+\[
+ D(F)=\osc_{0\le x\le 1}\int_0^x(F(w)-\bar F)\,\dd w,
+\]
+where oscillation means the supremum minus the infimum.
+For the fractional part $F(w)=\fr{w}=w-\fl w$, the primitive on $[0,1]$
+is $(x^2-x)/2$, so $D(F)=1/8$. For the periodic indicator of an interval
+of length $p$ in $[0,1)$ one has $D(F)=p(1-p)$.
+
+\begin{lemma}[Averaging a phase]\label{lem:phase}
+Let $J$ be a bounded interval and $f$ a continuous monotone phase,
+piecewise $C^1$ on its interior. Suppose its derivative is monotone
+across all the pieces and $|f'|\ge \lambda>0$ where defined.
+For bounded, piecewise continuous, one-periodic $F$,
+\[
+ \left|\int_J F(f(t))\,\dd t-|J|\bar F\right|\le D(F)/\lambda.
+\]
+\end{lemma}
+\begin{proof}
+Make the change of variable $x=f(t)$ on each piece and combine the
+intervals in increasing order of $x$. The resulting density
+$1/|f'(f^{-1}(x))|$ is monotone and lies between $0$ and $1/\lambda$.
+For each $v$ between those bounds, the set on which the density exceeds
+$v$ is an interval. Its integral of $F-\bar F$ has absolute value at most
+$D(F)$ by periodicity of the primitive. Integrating in $v$ proves the
+claim. Endpoint singularities follow by truncation.
+\end{proof}
+
+\subsection{The starting packing}
+Fix an integer $H\ge1$ and divide the signed vertical axis into blocks
+$[T+kH,T+(k+1)H]$, $k\in\Z$, with $T$ uniform on $[0,H)$. For an
+integrable function $g$ of the starting height,
+\begin{equation}\label{eq:shift}
+ \mathbb E\sum_{k\in\Z}g(T+kH)=\frac1H\int_\R g(t)\,\dd t .
+\end{equation}
+This follows by partitioning the integral. Subdivision into unit rows
+gives a uniform shift modulo one, so the same identity with $H=1$
+applies to sums over rows.
+
+Initially fill each unit row with as many upright squares as possible.
+A row centered at $y$ holds $\fl{\phi(|y|+1/2)}$ squares when
+$|y|+1/2\le R$ and zero otherwise, since its far endpoint gives
+the shortest chord. For $R\ge1/2$ the expected count is
+$2\int_{1/2}^R\fl{\phi(t)}\,\dd t$. In passing from area to this
+count we lose at most $2R$ from $0\le t\le1/2$, including both signs.
+The mean $1/2$ of the fractional parts costs at most $R$. For their
+centered integral on the positive half, put $L=\sqrt{R/8}$. Below
+$L$ the absolute error is at most $L/2$. Above $L$,
+$|\phi'(t)|\ge2L/R$ and Lemma~\ref{lem:phase} bounds it by $R/(16L)$.
+Consequently the total expected waste is at most
+\begin{equation}\label{eq:baseline}
+ 3R+2\left(\frac L2+\frac{R}{16L}\right)=3R+\sqrt{R/2}.
+\end{equation}
+For $0<R<1/2$ the same bound follows from $W(R)\le\pi R^2$.
+
+\subsection{Packets in a trapezoid}\label{ssec:geom}
+Let $s>0$, $d=\sqrt{1+s^2}$, $c=1/d$, $v=s/d$. In the trapezoid
+\begin{equation}\label{eq:trap}
+ 0\le y\le H,\qquad |x|\le a-sy,\qquad a>sH+d,
+\end{equation}
+define a right packet of $n\ge1$ squares at integer height $i\ge0$ by
+\begin{equation}\label{eq:packet}
+ (x,y)=(a-si-d,i)+r(c,v)+q(-v,c),\qquad
+ 0\le r\le1,\quad 0\le q\le n .
+\end{equation}
+Here $n$ is an integer. The two directions are orthonormal, so cuts at
+integer $q$ give unit squares. Its inner long edge, at $r=0$, runs on
+$x+sy=a-d$ through the heights $[i,b]$, where $b=i+nc$.
+The outer edge lies on $x+sy=a$. We require $b+v\le H$.
+A \emph{schedule} is a list of such packets with pairwise disjoint open
+inner height intervals $(i,b)$. Those intervals are measured on a single
+line of direction $(-v,c)$. Orthogonal projection onto that line sends
+each packet to its inner edge. Thus their interiors are disjoint even
+when their vertical ranges overlap. A second schedule can be reflected to
+the left side, since the two strips of perpendicular width one are
+disjoint by \eqref{eq:trap}.
+
+Row $j$ has heights $j-1\le y\le j$ for $1\le j\le H$. Before inserting
+packets it has available interval $[-a+sj,a-sj]$. For a right packet,
+let $z_j$ be the distance to reserve at its right end. Set $z_j=0$
+if $j\le i$ or $j-1\ge b+v$. Otherwise let
+\begin{equation}\label{eq:reserve}
+ z_j=\bigl(d-s(j-b)_+-(j-1-b)_+/s\bigr)_+,\qquad t_+=\max(0,t).
+\end{equation}
+The least packet abscissa at height $y$ equals $a-sy-d$ up to height
+$b$ and then increases at rate $1/s$ along the short edge. Taking the
+minimum over the row and subtracting it from $a-sj$ gives
+\eqref{eq:reserve} after clipping at zero. On each side take the maximum
+over its packets, writing $z_j^L,z_j^R$, with maximum zero for an empty
+list. The remaining interval is nonempty by \eqref{eq:trap}.
+We can therefore fit
+\begin{equation}\label{eq:available}
+ \fl{2a-2sj-z_j^L-z_j^R}
+\end{equation}
+upright squares into this row. Boundary contacts are allowed.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.74cm,y=.74cm,line join=round,
+  tile/.style={draw=navy,line width=.42pt,fill=fog},
+  extra/.style={draw=rust,line width=.6pt,fill=rust!23}]
+ \foreach \off/\remove/\captiontext in
+   {0/0/{15 upright squares},10.5/1/{13 upright and 3 tilted squares}} {
+   \begin{scope}[shift={(\off,0)}]
+    \foreach \start/\height/\last in {1/0/6,2/1/4,3/2/2} {
+     \pgfmathtruncatemacro{\endindex}{\last-\remove*(\height<2)}
+     \foreach \j in {0,...,\endindex} {
+       \draw[tile] (\start+\j,\height) rectangle ++(1,1);
+     }
+    }
+    \ifnum\remove=1
+     \begin{scope}[shift={({9.6-sqrt(2)},0)},rotate=45]
+       \foreach \j in {0,1,2}{\draw[extra] (0,\j) rectangle ++(1,1);}
+     \end{scope}
+    \fi
+    \draw[navy,line width=.8pt] (0,0)--(9.6,0)--(6.6,3)--(3,3)--cycle;
+    \node[font=\small] at (4.8,-.58) {\captiontext};
+   \end{scope}
+ }
+\end{tikzpicture}
+\caption{One gain at $H=3$, $s=1$, $2a=9.6$. The top row keeps
+all three squares. The tilted packet uses the space released by
+removing one square from each of the other rows.}
+\label{fig:hand}
+\end{figure}
+
+\subsection{A gain by hand}
+Take $H=3$, $s=1$ and $R\ge128$. Use two bands of positive heights
+where $S(t/R)$ runs respectively through $[24/25,1]$ and $[1,26/25]$.
+For $[t,t+3]$ lying wholly in one band, the corresponding strip
+of the disk contains \eqref{eq:trap} in local vertical coordinates, with
+\[
+ a=a_R(t)\quad\text{in the first band},\qquad
+ a=a_R(t+3)+3\quad\text{in the second}.
+\]
+Indeed integrate the slope inequality from the chosen endpoint. The
+half-chord at the upper band edge is $25R/\sqrt{1301}$, so $a>3+\sqrt2$.
+The actual row widths exceed $2a-2j$ by at most $6/25=0.24$.
+Write $2a=m+f$ with $m\in\Z$ and $0\le f<1$. Whenever
+\[
+                         0.54\le f<0.76,
+\]
+each ordinary row thus holds exactly $m-2j$ squares.
+
+Use one right packet with $i=0$ and $n=3$. Its height is $2\sqrt2<3$,
+and the three reservations in \eqref{eq:reserve} are
+$\sqrt2,\sqrt2,5\sqrt2/2-3$. The last is less than $0.54$. Hence the
+first two rows each give up one square and the top row gives up none,
+for a net gain of one as in Figure~\ref{fig:hand}. Retain the original
+rows in all other blocks and apply the same rule on the negative side by
+reflection. The reflected block starts also satisfy \eqref{eq:shift}.
+
+Set $p=0.22$ and
+$\Delta=26/\sqrt{1301}-24/\sqrt{1201}$. The two bands have total
+height $\Delta R$. In each, the length available for complete block
+starts is at least its height minus three. On those intervals the
+phase $2a$ has monotone derivative of magnitude at least $48/25$.
+By Lemma~\ref{lem:phase} and \eqref{eq:shift}, the expected gain
+on both sides together is at least
+\[
+ \frac23 p\Delta R-\frac43\left(3p+\frac{p(1-p)}{48/25}\right)
+ >0.004R-1.
+\]
+For the linear term, square the inequalities
+$26/\sqrt{1301}>0.7205$ and $24/\sqrt{1201}<0.693$.
+The subtracted constant is $1199/1200$. Some shift attains at least
+the expected count. Together with \eqref{eq:baseline}, which suffices
+alone for $R<128$, this proves \eqref{eq:hand}.
+
+
+\section{Combining slope bands in the disk}\label{sec:band}
+
+\subsection{Scores and widths}
+For fixed $H,s$ and a pair of schedules with $N$ packet squares, define
+its score at $x\in\R$ by
+\begin{equation}\label{eq:score}
+ N+\sum_{j=1}^H\fl{x-2sj-z_j^L-z_j^R}.
+\end{equation}
+At $x=2a$ this counts the packing in \eqref{eq:trap}. The score at
+$m+f$ equals $Hm$ plus its value at $f$. It is nondecreasing, so the
+score of a schedule at a left endpoint gives a lower bound throughout
+the corresponding interval. This is how the finite calculation below
+covers a continuum of widths.
+
+Let $V_s(x)$ be the maximum of \eqref{eq:score} over all pairs of
+schedules, and set
+\[
+ \bar V_s=\int_0^1 V_s(x)\,\dd x,\qquad F_s(x)=V_s(x)-Hx.
+\]
+There are finitely many schedules since $i<H$ and $n\le Hd$.
+Consequently $V_s$ is a nondecreasing right-continuous integer step
+function satisfying $V_s(x+1)=V_s(x)+H$. In particular $F_s$ is
+periodic and
+\begin{equation}\label{eq:period}
+ \bar F_s=\bar V_s-H/2,\qquad D(F_s)\le H/8.
+\end{equation}
+Indeed there are exactly $H$ jumps per period counted with multiplicity,
+including any jump at zero. If their positions are $\tau_1,\ldots,\tau_H$
+in $[0,1)$, then $F_s(x)+\sum_{\nu=1}^H\fr{x-\tau_\nu}$ is constant,
+since the slopes and jumps cancel. The oscillation of the centered
+primitive of each translated fractional part is $1/8$.
+
+\subsection{An inscribed trapezoid at every start}
+Take a band $[u_0,u_1)$ in normalized positive height, $0<u_0<u_1<1$,
+and use blocks \emph{starting} at $t\in[Ru_0,Ru_1)$. The top of a
+block may extend beyond the band. Assume throughout that $t+H<R$
+and that
+\begin{equation}\label{eq:anchor}
+ A(t)=2a=\min\{\phi(t),\ \phi(t+H)+2Hs\}>2(sH+d).
+\end{equation}
+Both bases of the trapezoid are then inside the disk. Concavity
+of $a_R$ gives containment at every intermediate height. The minimum
+in \eqref{eq:anchor} is concave, with both derivatives at most
+$-2S(u_0)$. There is at most one switch, because $\phi(t)-\phi(t+H)$
+is increasing.
+
+The gain over ordinary rows at this start, using the best schedules,
+is
+\begin{equation}\label{eq:exactgain}
+ F_s(A(t))+\sum_{j=1}^H\fr{\phi(t+j)}
+                  +\sum_{j=1}^H\bigl(A(t)-\phi(t+j)\bigr).
+\end{equation}
+For the first two terms the means in \eqref{eq:period} and
+Lemma~\ref{lem:phase} give $\bar V_s$ in total.
+After integration over the starts and division by $H$ as in
+\eqref{eq:shift}, the absolute error of this substitution is at most
+\begin{equation}\label{eq:phaseerr}
+ \frac{H/8+H/8}{2HS(u_0)}=\frac1{8S(u_0)}.
+\end{equation}
+No joint equidistribution of the $H+1$ phases is required.
+
+For the remaining sum put $S_0=S(t/R)$, $S_1=S((t+H)/R)$. Integrating
+the slope on subintervals of the block gives
+\begin{align}
+ \frac1H\sum_{j=1}^H\bigl(A(t)-\phi(t+j)\bigr)
+ &\ge \min\{(H+1)S_0,\ 2Hs-(H-1)S_1\}\notag\\
+ &\ge g_s(S_0)-(H-1)(S_1-S_0),\label{eq:affine}\\
+ g_s(v)&=\min\{(H+1)v,\ 2Hs-(H-1)v\}.\notag
+\end{align}
+The first bound follows from
+$\phi(t)-\phi(t+j)\ge2jS_0$ and
+$\phi(t+H)-\phi(t+j)\ge-2(H-j)S_1$.
+The two affine functions in $g_s$ agree at $v=s$.
+
+Write $\Delta u=u_1-u_0$,
+$\Delta c=\sqrt{1-u_0^2}-\sqrt{1-u_1^2}$ and take any
+$\mu_s\le \bar V_s$. If the band lies on one side of the slope $s$,
+the integral of $\mu_s/H+g_s(S(u))$ over it is
+\begin{equation}\label{eq:G}
+ G=\begin{cases}
+  \Delta u\,\mu_s/H+(H+1)\Delta c & \text{if }S(u_1)\le s,\\
+  \Delta u\,(\mu_s/H+2Hs)-(H-1)\Delta c & \text{if }S(u_0)\ge s.
+ \end{cases}
+\end{equation}
+Here $\int_{u_0}^{u_1}S(u)\,\dd u=\Delta c$. These are the two
+expressions used in the computation.
+
+\begin{proposition}[Band estimate]\label{prop:gain}
+Let finitely many pairwise disjoint positive bands have common $H$,
+each with slope and score bound as above. Let $u_*$ be the largest
+upper endpoint, suppose \eqref{eq:anchor} holds on every band and
+$u_*+H/R<1$, and put $S_*=S(u_*+H/R)$. Then
+\begin{equation}\label{eq:finite}
+ W(R)\le
+ \left(3-2\sum_{\text{bands}} G_+\right)R
+ +\sqrt{R/2}+2H(H-1)S_*+\frac14\sum_{\text{bands}}\frac1{S(u_0)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use a band and its reflection only for $G>0$. All replacements take
+place in distinct blocks of the same subdivision. Integrate
+\eqref{eq:exactgain}, using \eqref{eq:phaseerr} and \eqref{eq:affine}.
+The nonnegative error $S_1-S_0$ can be integrated once over the full
+range of positive starts, including gaps. In fact
+\[
+ \int_0^{Ru_*}\bigl(S((t+H)/R)-S(t/R)\bigr)\,\dd t
+ \le \int_{Ru_*}^{Ru_*+H} S(t/R)\,\dd t\le H S_* .
+\]
+The reflected starts have the same expected gain. Subtracting both
+gains from \eqref{eq:baseline} proves the result by averaging.
+\end{proof}
+
+
+\section{The integer calculation}\label{sec:cert}
+
+The supplementary file \texttt{certify.cpp} generates finite lists of
+packets and checks them against \eqref{eq:packet}--\eqref{eq:score}.
+There is no geometric search over a continuum in this step. Only
+existence of the checked schedules is used. They need not attain $V_s$.
+
+\subsection{The finite statement}
+Let $P=10^8$, $B_0=10^9$, $q=2Q$ and for $1\le k<q$ put
+\begin{equation}\label{eq:rational}
+ X_k=q^2-k^2,\quad Y_k=2qk,\quad D_k=q^2+k^2,\qquad
+ (c_k,u_k)=(X_k/D_k,Y_k/D_k).
+\end{equation}
+These are unit vectors with increasing $u_k$. For every $1\le p<Q$
+with $D_{2p}\le10X_{2p}$, use
+\[
+ [u_{2p-1},u_{2p}),\quad [u_{2p},u_{2p+1}),\qquad
+ s=Y_{2p}/X_{2p}.
+\]
+The first band uses the first line in \eqref{eq:G} and the second uses
+the second. The corresponding $d$ is $D_{2p}/X_{2p}\le10$.
+
+\begin{lemma}[Computer-assisted finite calculation]\label{lem:cert}
+For each row in Table~\ref{tab:calc} there are schedules giving lower
+bounds $\mu_s$ on the mean scores such that
+\[
+                 2B_0\sum_{\text{bands}}G_+\ge T
+\]
+with the integer $T$ in the last column.
+\end{lemma}
+\begin{table}[htb]
+\centering
+\caption{Finite calculations. A witness is a pair of packet schedules
+checked at a phase endpoint. The column headed Positive counts slopes whose
+two bands together contribute at least one unit to $T$.}
+\label{tab:calc}
+\begin{tabular}{@{}rrr rrr r@{}}
+ \toprule
+ $H$ & $Q$ & Search cap & Slopes & Positive & Witnesses & $T$\\
+ \midrule
+ $20$ & $512$ & $16$ & $463$ & $357$ & $9\,703$ & $200\,527\,274$\\
+ $64$ & $32\,768$ & $24$ & $29\,639$ & $28\,549$ & $1\,926\,367$ &
+ $302\,334\,172$\\
+ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Verification of Lemma~\ref{lem:cert}]
+We specify the integer tests and the accumulation of $T$. The
+supplement reproduces the two runs in Table~\ref{tab:calc} from the
+parameters alone.
+
+\smallskip\noindent
+\emph{Geometry.}
+Suppress the middle index $2p$ in $X,Y,D$. For each side,
+\texttt{place} checks integer starts $0\le i<H$ and counts
+$1\le n\le10H$. The successive intervals $[iD,b']$,
+$b'=iD+nX$, must be ordered with disjoint interiors, and
+$b'+Y\le HD$. These are the schedule conditions from
+Section~\ref{ssec:geom} after multiplication by $D$.
+
+All horizontal costs have denominator $L=XYD$. For $j>i$ and
+$(j-1)D<b'+Y$, the numerator in \eqref{eq:reserve} is
+\[
+ \bigl(D^2Y-Y^2(jD-b')_+-X^2((j-1)D-b')_+\bigr)_+.
+\]
+All other rows have zero cost from this packet. Take the maximum
+on each side and add the two resulting numerators to $2jY^2D$
+for $2sj$. Writing the sum as $K=wL+r$, $0\le r<L$, gives the exact
+row term for the phase $h/P$,
+\[
+        \fl{h/P-K/L}=-w-\mathbf1_{\{Pr>hL\}}.
+\]
+The function \texttt{direct} sums these terms and adds the packet
+counts. It multiplies only the remainder $r$ by $P$.
+
+\smallskip\noindent
+\emph{Widths.}
+For each slope, \texttt{solve} checks an integer partition
+$0=h_0\le h_1\le\cdots\le h_{H+1}=P$. For every nonempty interval
+$[h_i/P,h_{i+1}/P)$, the function \texttt{witness} reconstructs two
+complete schedules and returns their directly checked score $v_i$
+at $h_i/P$. The algorithm fails if reconstruction or any check fails.
+The score cannot decrease within the interval. Thus
+\[
+ A_s=\sum_{\{i:\,h_i<h_{i+1}\}} (h_{i+1}-h_i)v_i,\qquad
+ \mu_s=A_s/P\le\bar V_s .
+\]
+The algorithm uses the directly computed $v_i$ in this sum.
+
+\smallskip\noindent
+\emph{Bands.}
+For $k,k+1$ the endpoints in \eqref{eq:rational}, write
+\[
+ U=Y_{k+1}D_k-Y_kD_{k+1},\quad
+ Z=X_kD_{k+1}-X_{k+1}D_k,\quad J=D_kD_{k+1}HP .
+\]
+The function \texttt{gains} uses the following numerator, according
+to the two cases of \eqref{eq:G},
+\[
+ I=\begin{cases}
+ UA_s+(H+1)ZHP & (k=2p-1),\\
+ UA_s-(H-1)ZHP+\fl{2H\,UHP\,Y/X} & (k=2p).
+ \end{cases}
+\]
+In the second case $Y/X$ is the slope at the left endpoint $k=2p$.
+In either case $I/J\le G$. Accumulate
+$\fl{2B_0 I_+/J}$ over the bands. The resulting integer $T$ is a lower
+bound on $2B_0\sum G_+$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:cert}]
+For the two rows of Table~\ref{tab:calc}, respectively, assume
+$R\ge30\,000$ and $R\ge200\,000$. The last upper endpoints are
+$u_{927}$ and $u_{59279}$ at their respective $q$, as follows by
+substitution in $D_{2p}\le10X_{2p}$.
+In both cases $u_*+H/R<0.9958$ by \eqref{eq:rational}. Thus $S_*<11$,
+and even the last half-chord exceeds $R/12>sH+d$. This verifies
+\eqref{eq:anchor}. Also
+\[
+ \sum_{\text{bands}}\frac1{S(u_0)}
+ \le\sum_{k=1}^{2Q-1}\frac{q^2-k^2}{2qk}
+ \le Q(1+\log(2Q)).
+\]
+The last two terms of \eqref{eq:finite} are at most
+$22H(H-1)+(Q/4)(1+\log(2Q))$. Using $\log2<0.7$, these are less
+than $10^4$ and $2\cdot10^5$, respectively. Substituting
+$3-T/B_0$ for the linear coefficient gives the bounds.
+Below the two radius thresholds, the respective additive constants
+already cover $(T/B_0)R$ and \eqref{eq:baseline} suffices.
+\end{proof}
+
+\subsection{How the schedules are found}
+The following details explain the search and its implementation.
+The proof requires its output to pass the preceding checks even if the
+search omits more efficient schedules.
+
+A state on one side either waits, possibly with the tip of a previous
+packet in the next row, or has reserved $i$ full rows of width $d$ for
+a packet. A waiting side can stay idle or start a packet. An active
+packet can continue or terminate with $i<nc\le i+1$. In the latter case
+the algorithm credits the $n$ tiles and computes the last reservation
+and a possible tip from \eqref{eq:reserve}. An incoming tip and the new
+reservation use the larger of their widths. To keep the state space
+small the search retains selected terminations. At the cap on the number
+of reserved rows it can fill a prefix of these rows, leaving the rest
+for a new packet. The last step must finish with both sides idle.
+The search pairs the side states up to interchange and rounds each
+row cost component upward to units of $1/P$.
+
+After $j$ rows each reachable state has an integer base value and
+a nondecreasing list of $j$ thresholds in $\{1,\ldots,P\}$. A label
+at phase tick $h<P$ has its base value plus the number of thresholds
+at most $h$, so $P$ denotes a missing rise. For a row with rounded cost
+$w/P$ and $n$ new packet tiles the increment is
+\[
+ n-\left\lceil\frac{w-h}{P}\right\rceil .
+\]
+This inserts a single threshold, equal to $w\bmod P$ when that is
+positive and $P$ otherwise. To take a maximum, align the two base
+values at the larger one. Discard as many initial thresholds of
+the lower candidate as the base difference, padding on the right
+with $P$. The componentwise minimum of the resulting lists gives
+the thresholds of the maximum. One can discard a candidate if
+the difference is at least $j$. Sorted insertion, deletion of a
+prefix with right padding, and componentwise minimum all preserve
+the nondecreasing order needed for \texttt{upper\_bound}. On the
+first offer to an empty state the whole list is initialized.
+At the end, predecessor choices at each nonempty phase interval
+recover schedules for the geometric check.
+
+\subsection{Integer sizes and replay}
+For Table~\ref{tab:calc}, $q\le2^{16}$, $X<2^{32}$, $Y,D<2^{33}$
+and $H\le64$. Products in the row check use signed 128-bit integers.
+The numerator $K$ is below $2^{107}$ and $Pr,hL<2^{125}$.
+Since $s<10$, $z_j^L,z_j^R\le10$ and the total number of packet
+squares is at most $2Hd$, the absolute score is below $2^{16}$,
+so $|A_s|<2^{43}$. Also
+\[
+ U=2q(q^2-k(k+1))<2^{49},\qquad Z=2q^2(2k+1)<2^{50}.
+\]
+The last product before division by $X$ in $I$ is below $2^{122}$.
+After division use $Y/X<10$ to get $2B_0|I|<2^{125}$.
+The positive band widths sum to at most one, so the final accumulator
+fits in signed 64 bits. A search age admits at most ten terminal packet
+lengths, hence there are at most $11\cdot24=264$ states per side.
+Indices and scores fit in signed 32 bits. The rounded search widths
+are below $2^{38}$ and use signed 64 bits, with products for rounding
+formed in signed 128 bits.
+
+The calculations use a C++17 compiler supporting signed 128-bit integers.
+The following commands use GCC with signed-overflow traps. The three
+arguments are $H,Q$ and the search cap.
+\begin{verbatim}
+g++ -std=c++17 -O3 -Wall -Wextra -fsanitize=signed-integer-overflow \
+    -fsanitize-undefined-trap-on-error certify.cpp -o certify
+./certify 20 512 16
+./certify 64 32768 24
+\end{verbatim}
+An optional fourth argument prints $p,A_s$, the contribution of its two
+bands to $T$, and the cumulative sum, for each $p$. The summary fields
+\texttt{gain\_ticks} and \texttt{waste\_ticks} give $T$ and $3B_0-T$.
+The program is single-threaded and requires no external data. The
+longer run took about 201 seconds on one local core. The SHA-256 of the
+source with LF line endings is
+\begin{center}\small\ttfamily
+c7aae911fb4cad6ca5a27261030ee0599da3528afa9a450008adb86e636ae6f3
+\end{center}
+
+
+\section{Optimal separated rows in smooth convex bodies}\label{sec:row}
+
+We now prove \eqref{eq:row}. We keep the frame arbitrary and all
+estimates uniform in it. Translate $K$ vertically to have height
+interval $[0,Y]$, and let its horizontal sections be
+$[\ell(y),r(y)]$. Put
+\[
+ L(t)=R\ell(t/R),\quad U(t)=Rr(t/R),\quad D=RY,\qquad
+ 0\le t\le D .
+\]
+For a row starting at $0\le t\le D-1$ the available length is
+\begin{equation}\label{eq:length}
+ B_R(t)=\min\{U(t),U(t+1)\}-\max\{L(t),L(t+1)\}.
+\end{equation}
+Convexity suffices for the endpoint test. We write $\ll_K$ for a
+bound up to a multiplicative constant depending only on $K$.
+
+\subsection{Estimates for the two boundary graphs}\label{ssec:regular}
+On either branch parameterize the normal by its angle $\alpha$ from
+the corresponding horizontal direction, positive upwards. Its vertical
+component is $\sin\alpha$. As height increases, $\alpha$ increases from
+$-\pi/2$ to $\pi/2$, and
+\[
+ \dd y=\frac{\cos\alpha}{\kappa}\,\dd\alpha,\qquad
+ r'=-\tan\alpha\ \text{on the right},\qquad
+ \ell'=\tan\alpha\ \text{on the left}.
+\]
+These follow by differentiating the curve in arclength and using
+$\kappa$ as the rate of change of the normal angle. Let
+$b(y)=\min(y,Y-y)$. Integrating to each pole gives
+\[
+ \frac{1-|\sin\alpha|}{\kappa_+}\le b(y)
+        \le\frac{1-|\sin\alpha|}{\kappa_-},\qquad
+ \kappa_- b(y)\le \cos^2\alpha\le2\kappa_+ b(y).
+\]
+In particular $Y\ge2/\kappa_+$. The graphs have uniformly bounded
+slopes away from the poles and uniformly bounded $1/2$-H\"older norms
+after a horizontal translation. For the latter fact integrate the
+slope bound $(\kappa_- b(y))^{-1/2}$ on the interval in question.
+Thus each scaled branch varies by $O_K(\sqrt R)$ on every unit interval.
+Also the second derivatives on the interior satisfy
+\begin{equation}\label{eq:curv}
+ -r''=\frac{\kappa}{\cos^3\alpha}\quad\text{on the right},\qquad
+ \ell''=\frac{\kappa}{\cos^3\alpha}\quad\text{on the left}.
+\end{equation}
+
+For large $R$ the length \eqref{eq:length} is nonnegative everywhere,
+uniformly over frames. Indeed the inward vertical ray from either pole
+enters the interior since the tangent there is horizontal. The poles
+depend continuously on the frame by strict convexity. An interior point
+of the ray at fixed positive depth remains interior for nearby frames.
+A finite cover and convexity give a common positive depth. Thus two
+slices within this depth of the same pole in $K$ share an abscissa.
+On the compact set of intermediate heights, bounded away from both
+poles, slice lengths in $K$ have a positive lower bound and both slopes
+are bounded. Two such slices separated by $1/R$ therefore overlap for
+large $R$, proving the assertion.
+
+\subsection{Compressing rows}
+Each of the functions $\min(U(t),U(t+1))$ and
+$\min(-L(t),-L(t+1))$ remains concave after adding
+$\kappa_-t^2/(2R)$ by \eqref{eq:curv}, since a minimum of concave
+functions is concave. In particular $B_R(t)+\kappa_-t^2/R$ is concave
+and $\fl{B_R(t)}$ is unimodal.
+
+We may compress row starts onto one lattice without decreasing the
+number of squares. Let $t_*$ maximize $B_R$. If $t_*$ is an occupied
+start, compress outwards from it at unit spacing. Otherwise let $p<t_*<q$
+be the nearest occupied starts on the two sides, when both exist.
+Since $q-p\ge1$, choose
+\[
+             z\in [p,q-1]\cap[t_*-1,t_*].
+\]
+Move the two starts to $z,z+1$, and place the remaining ones outward
+at unit spacing. They stay on their original side and move toward
+$t_*$. If only one side is occupied, place its nearest start at $t_*$
+and continue in the same way. Each row can be refilled independently.
+Thus for this frame the optimum is the maximum over $0\le T\le1$ of
+\begin{equation}\label{eq:rowsum}
+ \sum_{t\in\mathcal T}\fl{B_R(t)},\qquad
+ \mathcal T=(T+\Z)\cap[0,D-1].
+\end{equation}
+
+\subsection{The continuous loss}
+We claim
+\begin{equation}\label{eq:integral}
+ \int_0^{D-1} B_R(t)\,\dd t=R^2|K|-RX+O_K(\sqrt R).
+\end{equation}
+Writing each min or max as half a sum plus or minus half an absolute
+difference, the average of the two translated chord lengths integrates
+to $R^2|K|+O_K(\sqrt R)$. Indeed the missing portions at the two poles
+have length at most one and chord widths $O_K(\sqrt R)$ by the
+H\"older estimate. For $F=U,-L$ we also have
+\[
+ \int_0^{D-1}|F(t+1)-F(t)|\,\dd t=\Var_{[0,D]}F+O_K(\sqrt R).
+\]
+To see this, $F(t+1)-F(t)$ is nonincreasing. At a sign change $b$
+the maximum of $F$ is in $[b,b+1]$. Telescoping gives twice the integral
+on $[b,b+1]$ minus the integrals on the first and last unit intervals.
+The H\"older estimate replaces these averages by the maximum and the
+endpoint values. If the difference has constant sign, telescoping gives
+the difference of the two endpoint averages in absolute value, and the
+maximum is within one unit of the corresponding endpoint. Finally
+$\Var U+\Var(-L)=2RX$, since the two branches meet at both poles and
+their outermost abscissas differ by $RX$. This proves \eqref{eq:integral}.
+
+We will also need the continuous averaging estimate
+\begin{equation}\label{eq:continuous}
+ \int_J F(B_R(t))\,\dd t=|J|\bar F+O_{F,K}(\sqrt R)
+\end{equation}
+for any subinterval $J\subset[0,D-1]$ and any bounded piecewise
+continuous one-periodic $F$. The derivative of $B_R$ decreases by at
+least $2\kappa_-/R$ per unit length wherever compared, by strong
+concavity. The set where its magnitude is at most $R^{-1/2}$ has
+length at most $\sqrt R/\kappa_-$. There are at most two switches
+of the terms defining $B_R$, one for each branch. Apply
+Lemma~\ref{lem:phase} on the two possible remaining portions, using
+$\lambda=R^{-1/2}$. This proves \eqref{eq:continuous}. In particular
+the expected waste for a uniform shift in this frame equals
+\begin{equation}\label{eq:meanrow}
+                 (X+Y/2)R+O_K(\sqrt R)
+\end{equation}
+by \eqref{eq:shift} and \eqref{eq:integral}.
+
+\subsection{The discrete loss, uniformly in the shift}
+The sum of $B_R$ on $\mathcal T$ differs from its integral by
+$O_K(\sqrt R)$. To verify this, discard at most two unit intervals
+at each end, so the first and last remaining lattice points are at
+least one unit from either endpoint. The discarded terms and integrals
+are $O_K(\sqrt R)$ by the pole estimate. On the remaining intervals
+between successive lattice points the error of the trapezoid rule for
+a concave function is bounded by the drop in its one-sided derivatives
+on the interval. Indeed the chord lies below the graph, and the excess
+above the chord is bounded by the difference of the endpoint slopes
+times the unit length. The drops telescope to at most $O_K(\sqrt R)$
+by the slope estimate of Section~\ref{ssec:regular}. The half-weights at
+the first and last points affect the same error.
+
+To treat the fractional parts, for every positive integer $m$ we show
+\begin{equation}\label{eq:weyl}
+ \left|\sum_{t\in\mathcal T}\e^{2\pi i m B_R(t)}\right|
+                    \ll_K \sqrt{mR}.
+\end{equation}
+The proof includes the effect of the unbounded slopes at both poles.
+Discard the $O(1)$ terms with $\min(t,D-1-t)<1$. Split the rest at
+the midpoint, and on either side group the starts into intervals
+\[
+          L_0\le\min(t,D-1-t)<2L_0,\qquad L_0=1,2,4,\ldots .
+\]
+On such an interval the two heights $t,t+1$ are both at distance
+between $L_0$ and $3L_0$ from the nearer pole of the scaled body.
+By \eqref{eq:curv} and the estimates for $\cos^2\alpha$, the four
+functions $U(t),U(t+1),-L(t),-L(t+1)$ have slopes bounded by
+$C_K\sqrt{R/L_0}$ and second derivatives at most
+$-c_K\sqrt R/L_0^{3/2}$ for constants $C_K,c_K>0$. Taking minima and
+adding preserves the corresponding strong concavity. Thus the successive
+increments on this interval,
+\[
+ h(t)=m(B_R(t+1)-B_R(t)),
+\]
+have magnitude $O_K(m\sqrt{R/L_0})$ and decrease at each step by at
+least $\lambda=c_K m\sqrt R/L_0^{3/2}$, after reducing $c_K$ if needed.
+
+We bound the sum for this interval by $O_K(L_0\sqrt\lambda)$.
+When $\lambda\ge1/16$ this follows by counting terms. Otherwise put
+$\eta=\sqrt\lambda$. The number of integer levels met or approached by
+the increments is $O_K(1+m\sqrt{R/L_0})=O_K(\lambda L_0)$, since
+$L_0\le RY$ and $m\ge1$. Near each integer, at distance less than
+$\eta$, there are at most $1+2\eta/\lambda$ terms. On each remaining
+run between successive integers set $z_t=\e^{2\pi i m B_R(t)}$ and use
+\[
+                z_t=\frac{z_{t+1}-z_t}{\e^{2\pi i h(t)}-1}.
+\]
+The reciprocal denominator has constant real part and imaginary part
+proportional to $\cot(\pi h(t))$, monotone on this run. Its magnitude
+and total variation are $O(1/\eta)$, so summation by parts gives the
+same bound for the run. There are $O_K(\lambda L_0)$ runs, including
+the two possibly truncated ones. This gives the asserted bound, allowing
+one final term without an increment. Summing
+$L_0\sqrt\lambda\ll_K \sqrt m\,R^{1/4}L_0^{1/4}$ over the dyadic
+intervals proves \eqref{eq:weyl}.
+
+For completeness, take $0<\epsilon<1/2$. On $0\le x<1$ the two
+functions
+\[
+ x-\bigl(1-(1-x)/\epsilon\bigr)_+
+ \quad\text{and}\quad
+ x+\bigl(1-x/\epsilon\bigr)_+
+\]
+extend continuously and periodically to a minorant and majorant of
+$\fr{x}$. Their means are $1/2\mp\epsilon/2$, respectively. The
+Fourier coefficients at $m\ne0$ are
+$O(\min(|m|^{-1},\epsilon^{-1}|m|^{-2}))$ by integration by parts,
+since the slopes have bounded integral in absolute value and total variation
+$O(1/\epsilon)$. The Fourier series converge absolutely. Apply
+\eqref{eq:weyl} to them, splitting at $|m|=1/\epsilon$, to get
+\[
+ \sum_{t\in\mathcal T}\fr{B_R(t)}
+   =\frac{\#\mathcal T}{2}
+      +O_K\bigl(\epsilon R+\sqrt{R/\epsilon}\bigr).
+\]
+Taking $\epsilon=R^{-1/3}$ yields an $O_K(R^{2/3})$ error. Combining
+this with $\#\mathcal T=RY+O(1)$, \eqref{eq:integral} and
+\eqref{eq:rowsum}, the waste in optimal rows for the frame is
+$(X+Y/2)R+O_K(R^{2/3})$. The estimates are uniform, so minimizing
+over frames proves \eqref{eq:row}.
+
+
+\section{A packet at an integer chord derivative}\label{sec:gain}
+
+We prove \eqref{eq:improve} with a single packet design. Fix a frame
+minimizing $X+Y/2$. On the right boundary take the arc where
+$-r'(y)$ increases from $1/2$ to $3/2$. The derivative $r'-\ell'$
+of the chord length decreases by more than one across this arc since
+$\ell'$ is strictly increasing. Thus there is an interior height $y_*$
+at which $m=r'(y_*)-\ell'(y_*)$ is an integer. Put
+\[
+ s_*=-r'(y_*),\quad d=\sqrt{1+s_*^2},\quad
+ \delta_*=\frac{\rho}{1000(7\Lambda)^{3/2}} .
+\]
+
+\subsection{Control of both walls}
+On $|y-y_*|\le\delta_*$ both derivatives differ from their values at
+$y_*$ by at most $1/1000$. Indeed the vertical component of the right
+normal there at $y_*$ is $s_*/d\le3/\sqrt{13}<5/6$. The pole distance
+estimate of Section~\ref{ssec:regular} gives $b(y_*)\ge\rho/6$.
+Throughout the interval $b(y)\ge\rho/7$, so for both walls
+$\cos^2\alpha\ge\kappa_-\rho/7=1/(7\Lambda)$.
+By \eqref{eq:curv}, the second derivatives are bounded in absolute
+value by $\kappa_+(7\Lambda)^{3/2}$. Multiplying by $\delta_*$ gives
+the stated control.
+
+Use blocks of $H=14$ rows with a uniform shift on $[0,14)$ as in
+\eqref{eq:shift}. For any block $[t,t+14]$ contained in the scaled
+interval $R[y_*-\delta_*,y_*+\delta_*]$, we have
+\[
+ |B_R(t+j)-B_R(t)-jm|\le2j/1000\qquad(0\le j\le13).
+\]
+Indeed the two right endpoints defining the minimum in
+\eqref{eq:length} each change by $jr'(y_*)$ up to $j/1000$, so their
+minimum has the same property. The corresponding statement for the
+left maximum uses $\ell'(y_*)$. Integrality of $m$ now shows that
+whenever
+\[
+                     \fr{B_R(t)}\in[0.88,0.96),
+\]
+all fourteen fractional parts lie between $0.854$ and $0.986$.
+
+\subsection{One more square in fourteen rows}
+In local height $0\le z\le14$ the line
+\[
+             x=U(t)-14/1000-s_*z
+\]
+lies inside the right boundary, with horizontal discrepancy between
+zero and $28/1000$. Place a right packet \eqref{eq:packet} against this
+line with $a=U(t)-14/1000$, $s=s_*$, $i=0$ and $n=15$. Its height is
+$(15+s_*)/d<14$. In fact this ratio decreases for $s_*\ge1/2$,
+and its square at $1/2$ is $961/5<196$. There is room between
+the packet and the left wall for large $R$, since the chosen interval
+stays away from the poles and its chord lengths grow linearly in $R$.
+
+Shorten every available row interval on the right by $d+0.028$.
+The true right boundary is decreasing here, so its row minimum is at
+the upper endpoint. The inner edge of the strip lies at most $d+0.028$
+to its left there, and at every lower height lies farther right.
+This shortening therefore keeps every row clear of the packet.
+Since
+\[
+ d+0.028\le \sqrt{13}/2+0.028<1.831<1.854,
+\]
+one fewer upright square in each row suffices. Inserting fifteen
+tilted squares gains at least one square on every qualifying block.
+The other blocks keep their ordinary rows.
+
+By \eqref{eq:continuous} for the interval indicator and \eqref{eq:shift},
+the expected number of qualifying blocks is
+\[
+ \frac{2R\delta_*}{14}(0.96-0.88)+O_K(\sqrt R)
+       =\frac{2\delta_*}{175}R+O_K(\sqrt R).
+\]
+Requiring a whole block loses at most fourteen units of starting height.
+Subtract this expected gain from \eqref{eq:meanrow} and choose a shift
+attaining at least the expected count. Since
+$2\delta_*/175=\rho/(87500(7\Lambda)^{3/2})$, this proves
+\eqref{eq:improve} and completes Theorem~\ref{thm:smooth}.
+
+\subsection*{Status and provenance}
+Kiaelen maintains the project. OpenAI Codex agents developed the
+arguments, wrote the program, ran the computations and drafted this
+paper under human direction. This is a research draft. Independent
+verification and peer review are pending. The proofs have not been
+formally verified. No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bui}
+H.~D. Bui, \emph{Square packing with $O(x^{0.6})$ wasted area},
+preprint (2025), version 2 (2026),
+\href{https://arxiv.org/abs/2508.04603v2}{arXiv:2508.04603v2}.
+\bibitem{dewan}
+D.~Dewan, \emph{Computing maximal unit squares in a circle},
+computational note, July 9, 2024,
+\href{https://oeis.org/A374505/a374505.pdf}{OEIS A374505 supplement}.
+\bibitem{fekete}
+S.~P. Fekete, V.~Gurunathan, K.~Juneja, P.~Keldenich, L.~Kleist and
+C.~Scheffer, \emph{Packing squares into a disk with optimal worst-case
+density}, 37th International Symposium on Computational Geometry,
+LIPIcs \textbf{189} (2021), 36:1--36:16.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2021.36}{doi:10.4230/LIPIcs.SoCG.2021.36}.
+\bibitem{rows}
+Kiaelen, project maintainer, \emph{The row model, lattice points
+in an ellipse and an eleven-square counterexample} (in Chinese),
+Packing in Disks, project note (2026),
+\href{https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/general-n-probes/02-rows.md}{revision 23125f60}.
+\bibitem{mont}
+T.~de Morais Montanher, A.~Neumaier, M.~Mark\'ot, F.~Domes and
+H.~Schichl, \emph{Rigorous packing of unit squares into a circle},
+J. Global Optim. \textbf{73} (2019), 547--565.
+\href{https://doi.org/10.1007/s10898-018-0711-5}{doi:10.1007/s10898-018-0711-5}.
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, \href{https://oeis.org/A124484}{A124484} and
+\href{https://oeis.org/A374505}{A374505}.
+\bibitem{hex}
+\emph{Wasted area in a square packed with unit squares}, contributed
+by A.~Gerko, preprint (2026),
+\href{https://hexagonmath.org/2611.01452v1}{Hexagon:2611.01452v1}.
+\end{thebibliography}
+\end{document}

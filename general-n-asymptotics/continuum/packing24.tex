@@ -1,0 +1,94 @@
+\section{From unit squares to a labeled partition}\label{sec:packing}
+
+We prove Theorem~\ref{thm:packing}. A packing gives sample orientations
+at its square centers. Two points require care. Empty regions can
+separate centers by arbitrarily large distances. Also the boundary
+direction of the continuum problem needs to be enforced without
+spending an uncontrolled amount of additional area.
+
+\subsection{An exterior row and a mesh}
+The inequality is trivial for $R<4$. For $R\ge4$ put
+$L=R+1/2$, $N=\lfloor2\pi R\rfloor$, $\delta=\pi/N$.
+Let $K$ be the regular $N$-gon centered at the origin with circumradius
+$L$. At each vertex add a square with one axis radial. Their interiors
+are disjoint from the original disk. They are mutually disjoint in
+their interiors since their angular half-widths satisfy
+$\arctan(1/(2R))\le\delta$. Call all square centers real vertices.
+
+Here $N>6R$, $L\cos\delta>R$, and the side length is
+$2L\sin\delta<6/5$. In the angular sector about a vertex the polygon
+boundary has equation $x=L-|y|\tan\delta$ in axes with the vertex at
+$(L,0)$. Thus $1/2-\tan\delta/4$ of the added square is inside $K$.
+Let $E(K)$ be the uncovered area inside $K$ in this augmented packing,
+and use a maximizing packing in the original disk. Then
+\begin{align*}
+ E(K)-W(R)&=\pi L^2\frac{\sin(2\delta)}{2\delta}
+        -\pi R^2-\frac N2+\frac N4\tan\delta\\
+ &\le\frac\pi4+\frac12+\frac{\pi}{4\cos\delta}
+ -\frac{2\pi}3 L^2\delta^2(1-\delta^2/5)<\frac85 .
+\end{align*}
+We used the Taylor upper bound for sine, $L\delta\ge1/2$ and
+$\delta<\pi/24$.
+
+Real centers have mutual distances at least one by
+their inscribed disks. Complete them in $K$ to a maximal set with
+mutual distances at least one by adding auxiliary vertices. This
+terminates by the area bound for disjoint disks of radius $1/2$.
+No additional point lies on $\partial K$ since every point of the
+boundary is within $3/5$ of a polygon vertex. Choose any Delaunay
+triangulation, resolving ties arbitrarily. All circumradii are at most
+one. Indeed a point in the interior data set is at distance at least
+$\sqrt{1-(3/5)^2}=4/5$ from the boundary, by the nearest endpoint
+of a closest side. For a point outside $K$ the nearest polygon vertex
+is at distance at most its distance to $K$ plus $3/5$.
+Every interior data point is strictly farther away, by intersecting
+the joining segment with $\partial K$. Thus a circumcenter outside
+$K$ would have three nearest polygon vertices and be the origin.
+Inside $K$ the claimed bound follows from maximality.
+
+\subsection{Charging angular changes}
+Sum the corrected estimate \eqref{eq:charged} of
+Proposition~\ref{prop:triangle} over the triangulation. The corrections
+on the two sides of each interior edge have nonnegative sum.
+On a counterclockwise boundary edge, the two signed deviations of
+the endpoint squares are $-\delta,\delta$. Hence
+$\tau=1/32$ since $(\cos\delta-\sin\delta)/10>1/32$.
+Thus the sum of all boundary corrections is
+$-2N\delta/32=-\pi/16$. We obtain
+\[
+ \frac14\sum_T J(T)\le6E(K)+3\pi/8.
+\]
+
+On each edge with
+two real endpoints prescribe the nearer endpoint's label on each
+half. On all other edges prescribe a single common label $\zeta$,
+uniformly random in $\TT$. These are bookkeeping labels for traces.
+
+In a triangle with three real vertices join the midpoints of the
+sides. Label the three corner triangles by their respective vertices
+and the central triangle by a minimizing $\eta$ in the definition of
+$J(T)$. Its interior cost is $J(T)/4$ and it agrees with the prescribed
+edge labels. A triangle with any auxiliary vertex is filled with
+$\zeta$. This costs nothing unless it has a side of length $b$ with
+two real endpoints. On that side the expected cost of the discrepancy
+with the prescribed labels is $b\pi/8=J(T)/4$, since the mean distance
+to a fixed label is $\pi/8$. This averaging is essential to the
+constant. Across each edge the actual discrepancy is bounded by the
+sum of discrepancies with its prescribed trace, by the triangle
+inequality.
+
+Extend the prescribed boundary labels radially across the circular
+segments between $K$ and the disk of radius $L$. The new interfaces
+have total cost $2\pi L(1-\cos\delta)$, and the circular mismatch
+costs $NL\delta^2=\pi L\delta$. Together these are at most
+$\pi L\delta(1+\delta)\le(3\pi^2/16)(1+\pi/24)<21/10$.
+There exists a choice of $\zeta$ giving total energy at most
+$6E(K)+3\pi/8+21/10$. Scaling
+Theorem~\ref{thm:field} to radius $L$ yields
+\[
+ 2\pi m L\le6E(K)+3\pi/8+21/10<6(W(R)+8/5)+3\pi/8+21/10 .
+\]
+Since $8/5+(3\pi/8+21/10-\pi m)/6<2$, this gives
+$W(R)\ge(\pi m/3)R-2$. The radius version follows by
+factoring $\pi R_n^2-n\ge W(R_n)$ and using
+$R_n+\sqrt{n/\pi}\le2R_n$ once the lower bound is positive.

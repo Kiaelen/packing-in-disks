@@ -1,0 +1,375 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A second orientation at the boundary of a convex body},pdfauthor={}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ang}{\mathrm{d}_4}
+\newcommand{\KR}{\mathrm{KR}}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fracp}[1]{\left\{#1\right\}}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\title[A second orientation at the boundary]{A second orientation at the boundary of a convex body}
+\date{Research draft, 29 December 2026}
+\begin{document}
+\begin{abstract}
+We show that an irrational rotation on the phase circle detects a
+profitable finite replacement at almost every height of every strictly
+convex planar body. In any prescribed frame, adding one further
+orientation in a layer of bounded thickness improves the unit-row count
+in a dilate $RK$ by at least $cR$, with $c>0$ independent of $R$.
+The proof requires no smoothness, and the extra orientation can be
+taken from any dense set. Together with the companion lower bound for
+parallel squares, this gives strict first-order separation from all
+packings with just one orientation. The row comparison and the local
+replacement are independent of that lower bound.
+\end{abstract}
+\maketitle
+
+\section{The role of the boundary}
+Let $K$ be a strictly convex planar body and $e$ an orthonormal frame.
+Let $A,B$ be the full horizontal and vertical widths in this frame.
+A packing consists of closed unit squares with disjoint interiors.
+Its waste in $RK$ is $R^2\area(K)$ minus its cardinality.
+For a horizontal grid of unit rows use the longest interval available
+throughout each full row, fitting its integer part in upright squares.
+Write
+\[
+                  J_h(K,e)=A+B/2,\qquad J(K)=\min_e J_h(K,e).
+\]
+Frame exchange is allowed in the second expression. Orientations are
+taken modulo a right angle.
+
+\begin{theorem}\label{thm:two}
+Fix $e$, any dense set of orientations, and a nonempty open interval
+of heights in the interior of the vertical projection of $K$.
+There are constants
+$D,\delta>0$ and one orientation from this set, distinct from the
+upright one, with the following property. For all sufficiently large $R$
+and for every grid shift one can choose two packings
+$\mathcal A_R,\mathcal B_R$ in $RK$. The first is the row packing,
+anchored on the left, with waste $J_h(K,e)R+o(R)$.
+The second replaces upright squares by squares of the additional
+orientation. They satisfy
+\[
+ |\mathcal B_R|-|\mathcal A_R|\ge\delta R.
+\]
+All inserted and removed squares lie within distance $D$ of the
+boundary. Changes occur only in the prescribed interval of normalized heights.
+\end{theorem}
+
+For example one may require the second rotation to have
+rational sine and cosine by rational parametrization of the circle.
+
+\begin{corollary}\label{cor:sep}
+In the notation of Theorem~\ref{thm:two} let $W_2$ be the minimum
+waste using at most two orientations. Then
+$\limsup_{R\to\infty}W_2(RK)/R<J(K)$. Using the companion
+parallel-square result~\cite{parallel}, the minimum
+waste $W_1$ for a single common orientation satisfies
+\[
+ \lim_{R\to\infty} W_1(RK)/R=J(K).
+\]
+Consequently, for some $c_K>0$ and all sufficiently large $R$, every
+optimal unrestricted packing in $RK$ has at least $c_KR$ squares
+outside each single orientation.
+\end{corollary}
+\begin{proof}
+Widths are continuous in the frame, so apply the theorem to a minimizer.
+Removing all squares outside one orientation leaves a packing of at
+most $R^2\area(K)-W_1(RK)$ squares.
+\end{proof}
+
+The two packings in Theorem~\ref{thm:two} have exactly the same
+configuration on every fixed compact subset of the interior after
+rescaling, once $R$ is large enough. Yet their wastes divided by $R$
+differ by at least $\delta$. Thus bulk orientation, even together
+with all local configuration data on interior compact subsets,
+cannot reconstruct the cost of an arbitrary sequence at this scale.
+This does not rule out a relaxed formula obtained by \emph{minimizing}
+over unresolved boundary arrangements.
+
+\section{A one-sided discrepancy argument}
+The following is the necessity argument from bounded remainder theory
+\cite{kesten,gl}, in a form suited to the packing problem.
+\begin{lemma}\label{lem:rot}
+Let $T(x)=x-\alpha\bmod 1$, let $0<\eta<1$ and suppose
+$\eta\notin\ZZ+\alpha\ZZ$. For every $C>0$ some $m\ge1$ and
+some nonempty open interval of phases satisfy
+\[
+ \sum_{j=0}^{m-1}\left(\mathbf1_{[0,\eta)}(T^jx)-\eta\right)<-C .
+\]
+The interval may avoid all the endpoints of these indicators.
+\end{lemma}
+\begin{proof}
+Write $f=\mathbf1_{[0,\eta)}-\eta$ and include the zero partial sum.
+If every partial sum is at least $-C$ almost everywhere, their
+pointwise infimum $g$ is bounded almost everywhere and satisfies
+$g\le f+g\circ T$. Since the two sides have equal integral, equality
+holds almost everywhere. Then $h=\exp(2\pi i g)$ satisfies
+$h\circ T=\exp(2\pi i\eta)h$. Taking a nonzero Fourier coefficient
+of $h$ gives $\eta\in\ZZ+\alpha\ZZ$, a contradiction.
+A strict violation on a positive-measure set contains the desired
+interval since it is determined by finitely many steps.
+\end{proof}
+
+\section{A local replacement test}
+Measure the inward slopes of the left and right walls by $a,b$,
+respectively. Thus the walls are $x=ay$ and $x=w-by$.
+For large $w$ and $H$ unit rows, the lengths available to upright
+squares in rows $[j,j+1]$, $0\le j<H$, are
+\[
+ u_j=w-a_+-b_+-(a+b)j,\qquad s_+=\max(s,0).
+\]
+Their total loss from the area of the trapezoid, averaged over
+$w$ modulo one, is $H(1+|a|+|b|)/2$.
+
+\begin{proposition}\label{prop:packet}
+Suppose
+\begin{equation}\label{eq:nonres}
+ d=\sqrt{1+b^2}\notin\ZZ+(a+b)\ZZ .
+\end{equation}
+There exist a fixed block height $H\in\ZZ_{>0}$, an open interval
+$I$ of width phases, and $\epsilon>0$ with the following property.
+For all sufficiently large $w$ with $\{w\}\in I$, a single tilted
+string on the right improves the upright count by at least one.
+This is still true when either wall graph is perturbed by at most
+$\epsilon$ in supremum norm and the rotation by at most $\epsilon$.
+\end{proposition}
+\begin{proof}
+Set $\alpha=a+b$, $k=\fl d$, $\eta=d-k$.
+If we shorten every available row by $d$ at the right, the cost is
+\[
+ \fl{u_j}-\fl{u_j-d}
+       = k+\mathbf1_{[0,\eta)}(\{u_j\}).
+\]
+Apply Lemma~\ref{lem:rot} to the phase of $u_0$ with $C=k+3$.
+In the first $m$ rows the cost is less than $md-k-3$. Add one more
+row, costing at most $k+1$. With $H=m+1$ the total removed is less
+than $md-2$, whereas we can insert $n=\fl{md}$ squares.
+
+Indeed let $v=b/d$, $c=1/d$. Inside the strip
+$w-d\le x+by\le w$ place a rectangle with sides
+$(c,v)$ and $n(-v,c)$, divided into $n$ unit squares.
+The vertical span is $nc+|v|\le m+|v|<H$, so it can be centered
+vertically. It misses the left wall for large $w$. Each shortened
+row lies in $x+by\le w-d$ and remains anchored on the left.
+
+Shrink the open phase interval to have compact closure avoiding all
+integer values of $u_j$ and $u_j-d$, including those for $j=m$.
+Write $\rho>0$ for a common lower bound on their distances from
+integers. Translate the string horizontally to the left by
+$0<\tau<\rho/8$ and shorten the rows by $d+2\tau$ instead.
+The counts do not change. For perturbed walls use each actual maximal
+row interval and shorten it by the same amount. Both endpoints
+move by at most $\epsilon$ each, so all counts persist for small
+$\epsilon$. The string has strict clearance on all four sides
+and from the shortened rows, also after small rotations about its
+center. This proves the claim for a uniform $\epsilon$, since the
+string is finite and its size is independent of $w$.
+\end{proof}
+
+\begin{corollary}\label{cor:cell}
+For the strip cost $\sigma$ of~\cite{cells}, defined as the infimum
+over integer heights of the phase-averaged optimal waste per height
+at large widths, one has
+\[
+ \sigma(a,b)<\frac{1+|a|+|b|}{2}
+\]
+whenever \eqref{eq:nonres} holds on either side. In particular the
+inequality holds almost everywhere on the slope plane.
+\end{corollary}
+\begin{proof}
+Use the replacement on $I$ and keep full rows otherwise, gaining at
+least $|I|/H$ in the average. Interchanging the two walls is a
+reflection. For fixed $b$ with $\sqrt{1+b^2}$ nonintegral the
+exceptional $a$ form a countable set, and there are only countably
+many remaining $b$.
+\end{proof}
+
+\section{Curved walls}
+Write $[\ell(t),r(t)]$ for the horizontal section of $K$ at
+height $t\in[0,B]$, after a vertical translation, and put $w=r-\ell$.
+The functions $\ell,-r,-w$ are strictly convex. In particular they
+are absolutely continuous on the closed interval, by continuity at
+the ends, local absolute continuity and monotonicity on either
+side of a minimum. At any two differentiability points $t_1<t_2$,
+both $a=\ell'$ and $b=-r'$ strictly increase.
+
+\begin{lemma}\label{lem:exception}
+Except for countably many heights, the two derivatives exist
+and \eqref{eq:nonres} holds.
+\end{lemma}
+\begin{proof}
+One-sided derivatives of convex functions can disagree at only
+countably many interior points. For a fixed nonzero integer $p$ the
+function $\sqrt{1+b^2}-p(a+b)$ is strictly monotone on the set of
+differentiability, since the change in the square root is smaller
+in absolute value than the change in $b$.
+Thus each integer level occurs at most once. For $p=0$ each level
+occurs at most twice by strict increase of $b$.
+\end{proof}
+
+\begin{lemma}\label{lem:ud}
+Let $H$ be a fixed positive integer. In a compact interval $J$
+of positive length in $(0,B)$, take $j\in\ZZ$ with $t_j=(T+jH)/R\in J$.
+Then $R w(t_j)$ is uniformly distributed modulo one as $R\to\infty$,
+uniformly in $T$. The conclusion still holds after adding
+$F_R(t_j)$, provided whenever $s_R\to s$ in $J$ the values
+$F_R(s_R)$ converge to a common limit depending on $s$ for almost
+every $s$.
+\end{lemma}
+\begin{proof}
+Fix any sequence of shifts and a nonzero integer $h$. Set
+$z_j=\exp(2\pi i h(Rw(t_j)+F_R(t_j)))$. Replacing each $z_j$ in the
+mean by $N^{-1}\sum_{k=0}^{N-1}z_{j+k}$ changes it by $O(N/R)$ for
+fixed $N$, interpreting missing terms as zero. On the interval
+$[t_j,t_{j+1})$ assign the modulus of this short mean. At almost
+every $s\in J$ its value tends to
+\[
+ \left|\frac1N\sum_{k=0}^{N-1}
+           \exp(2\pi i h H k w'(s))\right|.
+\]
+Indeed $t_j$ and the next $N-1$ grid points are $O(N/R)$ from $s$,
+so differentiability and the condition on $F_R$ apply.
+The limsup of the modulus of the original mean is bounded by the
+average of this expression by bounded convergence. It tends to zero
+as $N\to\infty$, since the strictly decreasing derivative takes any
+rational value at most once where defined. Weyl's criterion proves
+the claim. The argument along arbitrary shifts gives uniformity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+We first compute the waste of the row packing. A full row from $Rt$
+to $Rt+1$ has raw available length
+\[
+ U_R(t)=\frac R2\left(w(t)+w(t+1/R)
+       -|\Delta\ell(t)|-|\Delta r(t)|\right),
+ \qquad \Delta g(t)=g(t+1/R)-g(t).
+\]
+Its contribution in squares is $\fl{\max(0,U_R(t))}$.
+On summing the first two terms with their factor $R/2$ one obtains
+$R^2\area(K)+o(R)$ by trapezoidal summation. Indeed on each interval
+of length $1/R$ the integration error is the integral of $w'$
+against a centered linear function of magnitude at most $1/(2R)$.
+Approximation of $w'$ in $L^1$ by continuous functions gives total
+error $o(1/R)$ before scaling by $R^2$. The partial rows omitted at
+the ends contribute $o(R)$ since $w(0)=w(B)=0$.
+
+The two absolute differences sum to $2A+o(1)$ by total variation,
+as the two graphs together traverse the horizontal projection
+twice. On every compact interior interval $U_R$ is positive for
+large $R$. The correction on taking positive parts is $o(R)$ by
+the arbitrarily small variation of the graphs near the ends.
+Finally $F_R=U_R-Rw$ satisfies Lemma~\ref{lem:ud} on interior
+intervals, with limit $-(a_++b_+)$ at differentiability points.
+Indeed the one-sided derivatives of the convex graphs converge
+to their common derivative at each such point.
+Thus the fractional parts cost $BR/2+o(R)$, by exhaustion
+and the bound of one per row. This proves the claimed row asymptotic
+uniformly in the shift.
+
+Now choose a height $t_0$ in the prescribed open interval
+as in Lemma~\ref{lem:exception} and fix the replacement of
+Proposition~\ref{prop:packet} for its slopes $a,b$.
+Choose one permitted rotation close enough to the one in that
+proposition. There is a closed interval of positive length about
+$t_0$ on which every secant slope of $\ell,-r$ respectively is
+within $\epsilon/(2H)$ of $a,b$ by convexity. Choose a smaller
+closed interval $J$ in its interior. Divide the grid into consecutive
+blocks of $H$ rows. At every block start $Rt$ with $t\in J$, the
+actual walls, after translation, deviate by at most $\epsilon/2$
+from the model with $w$ there equal to $Rw(t)$, once $R$ is large.
+The widths tend uniformly to infinity. By Lemma~\ref{lem:ud}
+the number of eligible blocks is
+\[
+                     R|J|\,|I|/H+o(R).
+\]
+These blocks are disjoint in their interiors. Use the same replacement
+in each, with all rows anchored on the left. The last bounded number
+of upright squares removed per row and the tilted string lie a
+bounded horizontal distance from the right wall, by the bounded
+slopes and fixed block size. This proves the theorem with
+$\delta=|J|\,|I|/(2H)$.
+\end{proof}
+
+\section{How much rotation is necessary?}
+The consequence below uses the parallel asymptotic~\cite{parallel}.
+It is useful even when the secondary angles are allowed to shrink
+with $R$. Let $\mathcal P_R$ be any packing, with waste $W_{\mathcal P}$.
+Let $m_R(t)$ count its squares whose angular distance, modulo a
+right angle, from a specified orientation exceeds $t/R$, for a fixed
+$t\ge0$. The specified orientation may depend on $R$.
+Then
+\begin{equation}\label{eq:minor}
+ \liminf_{R\to\infty}\frac{W_{\mathcal P}+m_R(t)}R
+ \ \ge\ J(K)-2t\area(K).
+\end{equation}
+Indeed for sufficiently large $R$ each remaining square contains the concentric square in the
+specified orientation of side
+$1/(\cos(t/R)+\sin(t/R))$, by projections on its two axes.
+Expand by the reciprocal to obtain a common-orientation packing
+in a dilation of $K$ with parameter $R+t+O(1/R)$ and apply the
+parallel bound.
+
+For the disk, the finite packet calculation of~\cite{packets} gives
+$\limsup W(R)/R\le2.697665828$. Since $J=3$, every sequence of
+optimal packings then satisfies, even about a moving orientation,
+\[
+       \liminf_{R\to\infty} m_R(t)/R\ge 0.302334172-2\pi t .
+\]
+These are lower bounds for counts, not a claim of a positive area
+fraction of misoriented squares. The theorem illustrates the
+distinction. The layer of bounded thickness has area $O_K(R)$,
+so changing a vanishing fraction already improves the first-order
+coefficient.
+
+\subsection*{Status}
+Kiaelen maintains the project. OpenAI Codex agents developed the
+arguments and prepared this draft under human direction.
+Independent verification and peer review are pending. No priority
+or formal certification is asserted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kesten}
+H.~Kesten, \emph{On a conjecture of Erd\H{o}s and Sz\"usz related to
+uniform distribution mod 1}, Acta Arith. \textbf{12} (1966), 193--212.
+\bibitem{gl}
+S.~Grepstad and N.~Lev, \emph{Sets of bounded discrepancy for
+multi-dimensional irrational rotation}, Proposition 2.4,
+\href{https://arxiv.org/abs/1404.0165}{arXiv:1404.0165}.
+\bibitem{cells}
+\emph{A cell formula for unit squares packed between horizontal cuts},
+companion research draft, Packing in Disks, 2026.
+\bibitem{packets}
+\emph{Tangent packets for unit squares in disks and smooth convex
+bodies}, companion research draft, Packing in Disks, 2026.
+\bibitem{parallel}
+\emph{The boundary loss for parallel squares in strictly convex planar bodies},
+companion research draft, Packing in Disks, 2026.
+\end{thebibliography}
+\end{document}

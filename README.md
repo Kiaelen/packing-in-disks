@@ -14,6 +14,8 @@ The full proofs for ten and eleven squares use the geometric arguments in the pa
 
 ## Arbitrary numbers of pieces
 
+* [Large-scale packing, 29 December 2026](general-n-asymptotics/) collects research drafts on parallel squares, free rotations, convex bodies and a continuum orientation model. The [Chinese summary](general-n-asymptotics/SUMMARY-zh.md) and [reproduction guide](general-n-asymptotics/VERIFY.md) separate the finite checks from the mathematical arguments. The sharp unrestricted coefficient remains open.
+
 * [Algebraic grid bounds for squares](eleven-squares/papers/grid/main.pdf) gives two-sided bounds with continuous rotations. The [Lean statements](eleven-squares/lean/README.md) include the integer minimum, radius bounds and coordinate cutoff. [Example calculations](eleven-squares/checks/cells.py) are available separately.
 * [Exact disk packing for a fixed family of convex polygons](eleven-squares/papers/exact/main.pdf) gives a theoretical algorithm with $2^{O(n)}$ bit complexity for a fixed finite family of rational polygons. Its proof and complexity analysis are in the [manuscript](eleven-squares/papers/exact/main.tex).
 * [Boundary waste](general-n-probes/01-waste.md) and [row packings](general-n-probes/02-rows.md) are exploratory notes in Chinese. Run [probe.py](general-n-probes/probe.py) to compare row counts with a lattice calculation. The finite experiment does not establish an asymptotic bound.

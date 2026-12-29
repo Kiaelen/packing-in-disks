@@ -1,0 +1,2033 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.12in,vmargin=1.01in,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The boundary loss for parallel squares in strictly convex planar bodies},pdfauthor={},pdfsubject={Research draft. Independent verification pending.}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Wpar}{W_{\parallel}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\fhat}{\widehat f_R}
+\newcommand{\ghat}{\widehat g_R}
+\newcommand{\wh}{\widehat w_R}
+\newcommand{\Mpar}{M_{\parallel}}
+\newcommand{\Rpar}{R_n^{\parallel}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fr}[1]{\lbrace#1\rbrace}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{pale}{RGB}{224,242,241}
+\title[Parallel squares in strictly convex bodies]{The boundary loss for parallel squares\\
+in strictly convex planar bodies}
+\date{Research draft of December 29, 2026. Independent verification pending.}
+\subjclass[2020]{52C15, 52C17}
+\keywords{Translative packing, unit squares, convex bodies, boundary loss, disintegration, uniform distribution}
+\begin{document}
+
+\begin{abstract}
+For a strictly convex planar body with horizontal and vertical widths
+$L_x,L_y$, the least uncovered area in its dilate by $R$ under packings by
+axis-parallel unit squares equals
+\[
+ R\bigl(\min(L_x,L_y)+\half\max(L_x,L_y)\bigr)+o(R).
+\]
+The error is uniform under rotations of the body. Neither central
+symmetry nor boundary smoothness is assumed. In particular the least
+waste for parallel unit squares in a disk of radius $R$ is $3R+o(R)$.
+We use sampling grids that follow a boundary graph, then separate the
+two resulting directional measures in the interior. At the boundary,
+a stationary packing of a tangent half-plane retains the phases of two
+points far inside the body. These phases account for losses escaping
+to infinity in the local limit. A projection inequality for convex
+bodies completes the proof.
+\end{abstract}
+\maketitle
+
+\section{Packing by translates of a square}\label{sec:intro}
+
+A planar convex body is a compact convex set with nonempty interior.
+It is strictly convex if every open segment between two distinct points
+of the body lies in the interior. For such a body $K$ write $L_x(K)$
+and $L_y(K)$ for the lengths of its projections on the coordinate
+axes. Define
+\begin{equation}\label{eq:cost}
+ \cost(K)=\min\{L_x(K)+L_y(K)/2,\ L_y(K)+L_x(K)/2\}.
+\end{equation}
+Let $M(K,R)$ be the largest number of closed axis-parallel unit squares
+with pairwise disjoint interiors contained in $RK$. Each center may
+be chosen independently, and the uncovered set may have bounded
+components. Put $W(K,R)=R^2|K|-M(K,R)$, where $|K|$ denotes area.
+
+\begin{theorem}\label{thm:main}
+Let $R\to\infty$ along any sequence. Suppose the strictly convex planar
+bodies $K_R$ converge in Hausdorff distance to a strictly convex planar
+body $K$. Then
+\begin{equation}\label{eq:main}
+ W(K_R,R)=R\cost(K)+o(R).
+\end{equation}
+In particular $W(K,R)=R\cost(K)+o(R)$ for any fixed strictly convex
+body. Either rows or columns attain the optimal first-order loss.
+\end{theorem}
+
+We use a subscript $R$ to index the bodies in a sequence, suppressing
+the sequence index even if the same scale occurs repeatedly. Strict
+convexity matters. An axis-parallel square of side $R$ has capacity
+$\lfloor R\rfloor^2$, as is seen by rounding down both lower-left
+coordinates after placing the container at the origin. Its loss divided
+by $R$ has no limit.
+
+\begin{corollary}\label{cor:rotation}
+For a fixed strictly convex $K$ the asymptotic in
+Theorem~\ref{thm:main} is uniform over rotations $U$ of $K$, in the form
+\[
+ \sup_U\left|\frac{W(UK,R)}R-\cost(UK)\right|\longrightarrow0.
+\]
+If one can choose the common orientation of all the squares, the least
+uncovered area is
+$R\min_U\cost(UK)+o(R)$. In the disk of radius $R$ it is $3R+o(R)$.
+Consequently the minimum radius $\Rpar$ for $n$ parallel unit squares
+satisfies
+\[
+ \Rpar=\sqrt{n/\pi}+\frac{3}{2\pi}+o(1).
+\]
+\end{corollary}
+
+\begin{proof}
+Otherwise a sequence violating uniformity has a subsequence of rotations
+converging to a rotation $U_0$. Theorem~\ref{thm:main} and continuity of
+the widths contradict the violation. Rotating the body inversely is
+equivalent to rotating the entire packing. Compactness gives the minimum
+over rotations. Both widths of the unit disk equal two. For the radius
+upper bound take $R=\sqrt{n/\pi}+3/(2\pi)+\epsilon$ and let
+$\epsilon\downarrow0$. For the lower bound use
+$\pi(\Rpar)^2-n\ge 3\Rpar+o(\Rpar)$ and $\Rpar/\sqrt{n/\pi}\to1$.
+\end{proof}
+
+\subsection*{Context}
+Two closed axis-parallel unit squares have disjoint interiors precisely
+when their centers have distance at least one in the maximum norm.
+This connects the problem to finite packing inequalities in normed
+planes, as in Oler~\cite{Oler}. Our question also requires containment
+of every square, and asks for the term of order $R$ in the loss.
+
+In the disk, Montanher et al.~\cite{Montanher} treat finite packings
+with independently rotatable squares, while Fekete et al.~\cite{Fekete}
+study worst-case guarantees for families of squares of different sizes.
+The integer-radius and integer-diameter data in
+\cite{OEISradius,OEISdiameter} and the computational note of
+Dewan~\cite{Dewan} concern a construction with unit-spaced rows.
+As Howroyd points out in \cite{OEISdiameter}, even $30$ parallel squares
+can beat the row count at diameter $7$. Our result concerns the leading
+boundary loss under arbitrary translations. It does not apply to
+independent rotations.
+
+\subsection*{Outline of the proof}
+A horizontal section cuts each square that it meets generically in an
+interval of length one. The lost length is at least the fractional part
+of the chord length. Adding the analogous vertical estimate directly
+would count the uncovered area twice.
+
+We instead put one sampling height in each unit of height and one
+point in each unit of length on each sampled row. Each tile then
+contains exactly one point away from edge coincidences. A first-order
+comparison bounds two directional measures whose sum is no larger
+than the limiting loss (Sections~\ref{sec:limits}--\ref{sec:fixed}).
+Moving the grid horizontally to track either boundary graph yields two
+additional inequalities. To optimize the horizontal shifts while retaining
+the vertical charge, we use a test on two vertical lines that removes the
+dependence on sampling height
+(Sections~\ref{sec:phase}--\ref{sec:residual}).
+
+Sections~\ref{sec:barrier}--\ref{sec:wall} show that the extra directional
+measures can overlap only at the boundary. At a typical point where
+neither fixed directional measure is saturated, the two-line test
+implies that certain phases measured far inside the container change
+little over bounded physical distances. We keep those phases in a
+stationary random packing of a tangent half-plane
+(Sections~\ref{sec:microscopic}--\ref{sec:localcost}).
+A translation far into this half-plane produces an exact tiling and
+relates two loss estimates
+(Sections~\ref{sec:tiling}--\ref{sec:localfinish}).
+This bounds the remaining overlap by one eighth of the sum of the two
+coordinate variations along the boundary. A projection inequality in
+Section~\ref{sec:finish} then gives the exact coefficient.
+The construction is proved independently in Section~\ref{sec:grids}.
+
+\section{Moving bodies, limiting measures and sections}\label{sec:limits}
+
+\subsection*{Boundary graphs}
+Write $J_x,J_y$ for the open projection intervals of $K$ and set
+$L_x=|J_x|$, $L_y=|J_y|$. At height $y\in\overline J_y$ the closed
+horizontal section is $[f^-(y),f^+(y)]$. The vertical section at $x$
+is $[g^-(x),g^+(x)]$. The upper and right graphs are strictly concave
+and the other two strictly convex. Strict convexity gives singleton
+sections at the endpoints of the projection intervals, so the graphs
+are continuous up to these endpoints by compactness. Each graph is
+absolutely continuous on its closed interval. Indeed it is locally
+Lipschitz in the interior, and the integral of its derivative recovers
+the endpoint differences by exhaustion, with finite total variation
+by monotonicity on at most two pieces.
+
+Denote the corresponding graphs of $K_R$ by $\fhat^\pm,\ghat^\pm$.
+For the physical body $D_R=RK_R$ put
+\[
+ f_R^\pm(z)=R\fhat^\pm(z/R),\qquad
+ g_R^\pm(z)=R\ghat^\pm(z/R).
+\]
+The normalized horizontal lengths are $w_0=f^+-f^-$ and
+$\wh=\fhat^+-\fhat^-$, both strictly concave. The vertical lengths
+have the same properties.
+
+\begin{lemma}\label{lem:graphs}
+Projection endpoints converge. Each normalized graph of $K_R$ converges
+uniformly to its limiting graph after affine identification of the
+closed intervals of definition. The variations in shrinking neighborhoods
+of the endpoints tend uniformly to zero along the sequence.
+At each interior point of differentiability of the limiting graph the
+secant slopes of the corresponding normalized graphs converge to that
+derivative as both secant endpoints tend to the point and $R\to\infty$.
+The assertions about slopes and convergence apply also to the chord
+lengths. Each limiting derivative exists and is irrational almost
+everywhere on its open interval.
+\end{lemma}
+
+\begin{proof}
+The convergence of projection endpoints follows from Hausdorff
+convergence. If $y_R\to y$ inside the varying domains, every subsequential
+limit of $(\fhat^\pm(y_R),y_R)$ belongs to $K$. At a projection endpoint
+this suffices by uniqueness. At an interior height, every point strictly
+between the two limiting endpoints is in $K^\circ$, so a sufficiently
+small closed ball about it belongs to $K_R$ eventually. This last
+assertion follows, for example, from uniform convergence of support
+functions and separation by a supporting line. Approximating the two
+endpoints from inside the chord proves convergence at $y_R$.
+Compactness now gives the uniform statement. The variation of a concave
+or convex function on an interval is at most twice its oscillation
+there, proving the endpoint assertion.
+
+For the secants use the monotonicity of slopes of a concave or convex
+function. Secants with both endpoints near the given point are trapped
+between fixed secants in a small interval to its left and a small
+interval to its right. Pass to the limit in those two secants, then
+shrink the intervals. Finally a strictly concave or strictly convex
+function is differentiable except at countably many interior points
+and takes each prescribed derivative value at most once. Apply this
+also to the strictly concave chord lengths.
+\end{proof}
+
+\subsection*{Limiting uncovered area}
+Consider parallel packings along the sequence in
+Theorem~\ref{thm:main} with uncovered areas $O(R)$. Write a physical tile
+as $[p-1,p]\times[q-1,q]$. Coordinates $x,y$ will usually be rescaled by
+$1/R$. Let $U_R$ be the part of $D_R$ left uncovered. The measures
+\[
+ \mu_R(B)=R^{-1}|U_R\cap RB|
+\]
+have uniformly bounded mass and are supported in a common compact set.
+Pass to a weakly convergent subsequence, with limit $\mu$ supported on
+$K$, and put $W=\mu(K)$. For the lower bound it suffices to prove
+$W\ge\cost(K)$. Subsequent countable extractions are always made on a
+common subsequence.
+
+
+For a finite positive measure $\rho$ on $K$, write
+\begin{equation}\label{eq:sections}
+ \rho(\dd x\,\dd y)=\rho_h^y(\dd x)\,\dd y+\rho_{h,\mathrm{sing}}(\dd x\,\dd y).
+\end{equation}
+Here the last term is carried over a Lebesgue-null set on the $y$-axis, and
+$\rho_h^y$ denotes a section per unit of height. This decomposition follows
+by splitting the projected measure into its absolutely continuous and
+singular parts and disintegrating the former component of $\rho$ over
+height. We use the usual disintegration and differentiation theorems for
+finite Borel measures, as in \cite{Bogachev}. Use $\rho_v^x$ for the
+vertical analogue. The operations on sections are linear on positive
+measures and preserve inequalities almost everywhere. In $K^\circ$
+put
+\begin{align*}
+ E_\rho(x,y)&=\rho_h^y([x,\infty)), & L_\rho(x,y)&=\rho_h^y((-\infty,x]),\\
+ N_\rho(x,y)&=\rho_v^x([y,\infty)), & S_\rho(x,y)&=\rho_v^x((-\infty,y]).
+\end{align*}
+Write $E,L,N,S$ for the tails of $\mu$. For almost every line, the section
+has at most countably many atoms. When adding the two tails on a line we
+choose the common endpoint, called the \emph{anchor}, away from these
+atoms.
+
+We record a convenient rule for integrating a measure inequality.
+Suppose $g$ is a bounded function with $\partial_x g\le\rho$ in the
+distributional sense on the plane. Suppose $g$ has values $g_\pm(y)$
+a.e.\ for $\pm x>L$ for some $L$ beyond both coordinate projections of $K$. Then
+\begin{equation}\label{eq:tailint}
+ E_\rho\ge g_+-g,\qquad L_\rho\ge g-g_-,\qquad
+ \rho_h^y(\RR)\ge g_+(y)-g_-(y)
+\end{equation}
+almost everywhere on the relevant domains. Indeed, to obtain the first
+inequality, test against $\int_{-\infty}^x\phi(u,y)\,\dd u$ for a
+nonnegative smooth $\phi$ supported in $K^\circ$, with a cutoff returning
+the primitive to zero on $L<x<L+1$. Integration by parts gives
+$\int\phi(g_+-g)$ on the left. Fubini and \eqref{eq:sections} give a
+measure with absolutely continuous density $E_\rho$ on the right,
+the remaining part being supported on a null set of heights. Take
+absolutely continuous parts. The second inequality follows by the opposite
+primitive, and a test constant in $x$ across $K$ gives the third.
+
+\subsection*{Local averages}
+We shall use square boxes of rescaled side $\delta$ centered at a common
+point of differentiation in $K^\circ$ for the limiting measures and
+functions under consideration. This excludes a null set for any countable
+collection. Choose $\delta\downarrow0$ so that the boundaries have zero
+mass for all limiting measures. For each fixed box first pass to the
+limit in $R$, then shrink the box. Equivalently, at a fixed such point
+choose a diagonal sequence for which $B=\delta R\to\infty$ and all
+required normalized averages converge. In a corresponding physical box
+of side $B$ the uncovered area $w$ satisfies
+\begin{equation}\label{eq:box}
+ w=O(\delta^2 R)=o(B).
+\end{equation}
+This uses the finiteness of the derivative of $\mu$ with respect to area at
+the point. The derivative of its singular part vanishes there. The same
+convention applies to the other positive measures below.
+
+
+\section{The three grids and the row construction}\label{sec:grids}
+
+Write $\fr{z}$ for the fractional part of $z$, put $\kappa(z)=1/2-\fr{z}$
+and set $e(z)=\exp(2\pi i z)$. Use physical rows $z=j+s$, $j\in\ZZ$,
+for fixed $s\in[0,1)$. We first state the averaging fact that will be
+used for the endpoints and lengths of these rows.
+
+\begin{lemma}\label{lem:exp}
+Let $F_R$ be either physical endpoint $f_R^\pm$ or their difference,
+and let $F$ be the corresponding limiting normalized function. For
+every nonzero integer $k$,
+\begin{equation}\label{eq:exp}
+ \sum_{j\in J}e(k F_R(j+s))=o(R),
+\end{equation}
+uniformly for consecutive sets of indices $J$ in the physical
+projection interval. The same holds with the axes interchanged.
+\end{lemma}
+
+\begin{proof}
+At each differentiability point in $J_y$ where $kF'$ is nonintegral,
+Lemma~\ref{lem:graphs} gives an open neighborhood in which the
+increments of $kF_R$ on unit steps stay between a single pair of
+successive integers and at a positive distance from both, for all
+large $R$. Here steps are taken in physical units with both normalized
+endpoints in that neighborhood. A finite union of these neighborhoods
+covers all but arbitrarily small length in $J_y$, by the almost-everywhere
+statement of Lemma~\ref{lem:graphs} and inner regularity. Subdivide
+this finite union into finitely many disjoint intervals each lying in
+one of the neighborhoods, ignoring the finite set of endpoints.
+
+On a run of indices in one such interval, put $v_j=k F_R(j+s)$ and use
+\begin{equation}\label{eq:abel}
+ e(v_j)=\frac{e(v_{j+1})-e(v_j)}{e(v_{j+1}-v_j)-1}.
+\end{equation}
+The increments are monotone by convexity or concavity, so the reciprocal
+of the denominator has uniformly bounded variation there. Summation by
+parts bounds each run, including any consecutive subrun, by a constant
+independent of $R$. The remaining indices, including those near the
+moving endpoints, have arbitrarily small upper limiting count divided
+by $R$. This proves \eqref{eq:exp}.
+\end{proof}
+
+Continuous weights in the normalized coordinate are allowed by step
+approximation. Thus trigonometric polynomial approximation gives
+uniform distribution of the phases, also with an added continuous
+phase shift or a uniformly vanishing perturbation on a compact
+subinterval. Bounded periodic sawtooths are included by continuous
+majorants and minorants with arbitrarily small integral difference.
+
+\begin{lemma}\label{lem:sum}
+For $\phi\in C_c^\infty(\RR^2)$ put
+\[
+ G_R(y)=\int_{\fhat^-(y)}^{\fhat^+(y)}\phi(x,y)\,\dd x
+\]
+on the normalized projection interval of $K_R$, and set it to zero
+elsewhere. Then
+\begin{equation}\label{eq:riemann}
+ \sum_j G_R((j+s)/R)-R\int_\RR G_R(y)\,\dd y=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The extended functions are absolutely continuous, as their endpoint
+values vanish. Their derivatives converge in $L^1$ to that of the
+corresponding function for $K$. Indeed the derivative inside the
+interval is the integral of $\partial_y\phi$ plus endpoint terms
+involving $(\fhat^\pm)'$. On compact interior subintervals use
+Lemma~\ref{lem:graphs}, local uniform bounds on the slopes and
+dominated convergence. On the omitted intervals the integrals of the
+absolute values of the endpoint derivatives are uniformly small by
+the variation estimate of the lemma. The left side of
+\eqref{eq:riemann} is an integral of $G_R'$ against a bounded
+mean-zero periodic function of $Ry-s$, by integration by parts.
+Replace $G_R'$ by the limiting derivative, then approximate that
+derivative in $L^1$ by step functions.
+\end{proof}
+
+Place the points $(i+t_j,j+s)$, $i\in\ZZ$, on each physical row
+that meets $D_R$. For $0<t<1$ use the three rules
+\begin{equation}\label{eq:grids}
+ t_j=t,\qquad t_j=f_R^+(j+s)+t,\qquad t_j=f_R^-(j+s)+t.
+\end{equation}
+Call these the fixed, east and west grids.
+
+\begin{lemma}\label{lem:grid}
+For $\phi\in C_c^\infty(\RR^2)$ define
+\[
+ \mathcal D_R(\phi)=
+ \frac1R\sum_{z\in\mathrm{grid}\cap D_R}\phi(z/R)
+ -\frac1R\int_{D_R}\phi(z/R)\,\dd z .
+\]
+For the grids in \eqref{eq:grids} the respective limits are
+\begin{equation}\label{eq:disc}
+ 0,\qquad
+ \kappa(-t)\int_{J_y}\phi(f^+(y),y)\,\dd y,\qquad
+ \kappa(t)\int_{J_y}\phi(f^-(y),y)\,\dd y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the row at height $z=j+s$ put $F^\pm=f_R^\pm(z)$.
+Subtracting the integral on $[F^-,F^+]$ from the point sum there gives
+\begin{equation}\label{eq:end}
+ \kappa(F^+-t_j)\phi(F^+/R,z/R)
+ +\kappa(t_j-F^-)\phi(F^-/R,z/R)+O_\phi(R^{-1}).
+\end{equation}
+For a constant function of the abscissa this is the exact count on a
+closed interval, with $\kappa(0)=1/2$ at either endpoint. For a general
+test, integration by parts against the counting measure minus length
+gives these endpoint terms and an integral against a mean-zero
+periodic sawtooth times the first derivative. This last integral is
+$O_\phi(R^{-1})$ by a second integration by parts, since the sawtooth
+has a bounded periodic primitive and the second derivative in physical
+coordinates is $O_\phi(R^{-2})$.
+
+The row integrals have negligible discrepancy by Lemma~\ref{lem:sum}.
+In \eqref{eq:end} the weights converge uniformly on compact interior
+intervals. For the fixed grid both endpoint phases average out by
+Lemma~\ref{lem:exp}. In each adapted grid one endpoint has constant phase
+and the other uses the length $F^+-F^-$ plus a constant shift.
+Only the constant-phase terms survive, giving \eqref{eq:disc}.
+\end{proof}
+
+\begin{proof}[Construction in Theorem~\ref{thm:main}]
+For each integer $j$ with the entire strip of heights $[j,j+1]$ in
+the projection of $D_R$, let $B_R(j)$ be the length of the horizontal
+interval common to all sections of that strip, or zero if empty. By
+convexity this is the positive part of
+\begin{equation}\label{eq:strip}
+ \frac{R\wh(j/R)+R\wh((j+1)/R)}{2}
+ -\frac{|f_R^+(j+1)-f_R^+(j)|+|f_R^-(j+1)-f_R^-(j)|}{2}.
+\end{equation}
+We can put $\lfloor B_R(j)\rfloor$ unit squares side by side there.
+The first term in \eqref{eq:strip} sums to $R^2|K_R|+o(R)$ by
+Lemma~\ref{lem:sum} with a test equal to one on a common neighborhood of
+the bodies. The omitted end terms have width $o(R)$ by continuity and
+Lemma~\ref{lem:graphs}. The second term sums to $RL_x+o(R)$, since the
+total variation of both limiting endpoint graphs together is $2L_x$.
+To see the convergence, each graph is monotone on at most two pieces,
+so its variation on the sampled partition after normalization converges
+to the variation of the limit by uniform convergence and vanishing
+mesh. The two graphs share their values at both ends and their extreme
+abscissae are the endpoints of $J_x$. Passing to the positive part
+costs only $o(R)$, since on compact interior intervals the expression
+is positive and the endpoint variations are uniformly small.
+
+On the compact subintervals in the proof of Lemma~\ref{lem:exp} we can
+also control the change between the raw length \eqref{eq:strip} and
+the chord length $R\wh(j/R)$. More precisely, at every common
+differentiability point $y$ of the two limiting endpoints,
+this change tends along $j/R\to y$ to
+\[
+ \min(0,(f^+)'(y))-\max(0,(f^-)'(y))
+\]
+by Lemma~\ref{lem:graphs}. For any $\epsilon>0$ take a finite collection
+of intervals as in Lemma~\ref{lem:exp}, covering all but $\epsilon$
+length and small enough that on each the change is approximated to
+within $\epsilon$ by a constant for all sufficiently large $R$.
+The chord lengths with these constant shifts are uniformly distributed
+modulo one on each interval. The error changes fractional parts by at most
+$\epsilon$ except within $\epsilon$ of an integer, whose limiting
+relative frequency is at most $2\epsilon$. Letting $\epsilon\downarrow0$
+gives total floor loss $RL_y/2+o(R)$. The horizontal construction
+therefore has coefficient $L_x+L_y/2$, and the vertical one has
+coefficient $L_y+L_x/2$.
+\end{proof}
+
+\section{Fixed shifts and directional measures}\label{sec:fixed}
+
+\subsection*{Choice of shifts and phase laws}
+A phase takes values in $\TT=\RR/\ZZ$. Given a tile phase, mark every
+point of its rescaled interior by that phase and give it ordinary rescaled
+area. The resulting measure on a common compact set times $\TT$ has a
+weakly convergent subsequence. Its first marginal tends to area on $K$,
+since the rescaled uncovered area is $O(R^{-1})$ and the indicators of
+$K_R$ converge almost everywhere to that of $K$. Disintegrating the limit over area gives a
+probability law of the phase at almost every interior point.
+
+First do this for the right and upper edges $p,q$ modulo one. Choose
+countable dense sets $T_x,T_y\subset(0,1)$ avoiding the atoms of the
+respective limiting phase marginals and every corresponding edge
+coincidence in the sequence. For every $s\in T_y$, next extract limiting
+laws for the phases
+\begin{equation}\label{eq:samplephase}
+ p-f_R^\pm(q),\qquad p-f_R^\pm(q-\fr{q-s})
+ \pmod 1 .
+\end{equation}
+The latter use the sampling height in the tile. Choose a countable dense
+set $T'_x\subset(0,1)$ avoiding all atoms of their limiting marginals
+and all horizontal edge coincidences for the two adapted grids. Repeat
+with the axes exchanged, retaining $T_x$ for the fixed abscissa shift and
+using a separate $T'_y$ for the adapted ordinate shift. These exclusions
+are all countable. In particular, the choices do not depend on laws
+selected later.
+
+For the fixed grid take $t\in T_x,s\in T_y$. For the east and west grids
+use $t\in T'_x,s\in T_y$. Every such grid selects exactly one interior
+point per tile, and no point is selected twice. Define the following
+functions on the rescaled tile interiors, setting them zero elsewhere,
+\begin{align*}
+ A_{R,t}&=\fr{p-t}-\half,& B_{R,s}&=\fr{q-s}-\half,\\
+ P^\pm_{R,s,t}&=\fr{p-f_R^\pm(q-\fr{q-s})-t}-\half .
+\end{align*}
+The plus sign in the superscript denotes the east grid. Write
+$A_t,B_s,P^\pm_{s,t}$ for their weak-star limits in $L^\infty$.
+Each limit is the expected centered sawtooth of the corresponding
+conditional phase law, almost everywhere. This follows by continuous
+approximation away from its single jump, which has zero mass in the whole
+limiting marginal. In the local averages of Section~\ref{sec:limits}
+we may recover all the laws simultaneously by using a countable dense family
+of continuous test functions on $\TT$.
+
+For the adapted grids extend $P^\pm_{s,t}$ into the exterior, leaving
+their values on $K^\circ$ unchanged. Give $\widetilde P^+_{s,t}$ the
+value $\fr{-t}-1/2$ on $y\in J_y,\ x>f^+(y)$, and $\widetilde P^-_{s,t}$ the
+value $1/2-\fr{t}$ on $y\in J_y,\ x<f^-(y)$. Both extensions are zero
+elsewhere outside $K$.
+
+\begin{lemma}\label{lem:fixed}
+In distributions on the plane,
+\begin{align}
+ \mu&\ge\partial_x A_t+\partial_y B_s,
+       && t\in T_x,\ s\in T_y, \label{eq:fixed}\\
+ \mu&\ge\partial_x\widetilde P^\pm_{s,t}+\partial_y B_s,
+       && t\in T'_x,\ s\in T_y .\label{eq:adapt}
+\end{align}
+There are finite positive measures $m_x,m_y$ on $K$ satisfying
+\begin{equation}\label{eq:m}
+ m_x+m_y\le\mu,\qquad \partial_x A_t\le m_x,\qquad
+ \partial_y B_s\le m_y
+\end{equation}
+for all the fixed shifts. One may take the least nonnegative upper bound
+of each family of derivatives.
+\end{lemma}
+
+\begin{proof}
+For the fixed grid the point selected in a tile has physical displacement
+$(-A_{R,t},-B_{R,s})$ from its center. Taylor expansion about that center
+shows that the selected point sum, less the integral over the covered
+area, both divided by $R$, tends to
+\[
+ -\int_K(A_t\partial_x\phi+B_s\partial_y\phi)\,\dd x\,\dd y.
+\]
+The error before division by $R$ is $O_\phi(R^{-2})$ per tile, and
+there are $O(R^2)$ tiles. For nonnegative $\phi$ the sum over the entire
+grid in $D_R$ is at least the selected sum. Lemma~\ref{lem:grid} therefore
+implies \eqref{eq:fixed}. For the adapted grids the same calculation
+replaces $A_t$ with $P^\pm_{s,t}$ and adds the respective discrepancy in
+\eqref{eq:disc} to $\mu$. The $x$-derivative of the extension in the
+exterior contributes exactly the negative of this discrepancy on the
+boundary, which gives \eqref{eq:adapt}.
+
+In \eqref{eq:fixed} one can replace either derivative by zero. Indeed,
+choose a shift in each of $k$ equal subintervals of the phase circle and
+average. The sawtooth average is uniformly $O(1/k)$ since at most one
+subinterval contains its jump in its interior. Pass to the limit.
+Each individual derivative is now a finite signed measure, since its
+difference from $\mu$ is a positive distribution supported on a compact
+set. Take a finite positive measure dominating $\mu$ and all these signed
+measures, for example a sum of their variations with sufficiently small
+positive weights. Define $m_x$ by taking the pointwise supremum of the
+densities of the $\partial_x A_t$ and zero, and $m_y$ similarly.
+All pairs of shifts are available in \eqref{eq:fixed}. Taking the two
+suprema gives \eqref{eq:m} including the minimality assertion.
+\end{proof}
+
+By the vertical analogue of \eqref{eq:tailint},
+\begin{equation}\label{eq:vert}
+ S_{m_y}\ge B_s,\qquad N_{m_y}\ge -B_s
+ \quad\text{a.e.\ for all }s\in T_y.
+\end{equation}
+There is one further consequence of the first-order computation.
+
+\begin{lemma}\label{lem:samplegaps}
+For each $s\in T_y$ the measures
+\[
+ \nu_{R,s}(\phi)=\frac1R\sum_j
+ \int_{(z,j+s)\in U_R}\phi(z/R,(j+s)/R)\,\dd z
+\]
+converge weakly to $\mu-\partial_y B_s$. Thus in a physical box as in
+\eqref{eq:box} the sum of uncovered lengths on the sampled horizontal
+lines is $o(B)$.
+\end{lemma}
+
+\begin{proof}
+Represent each tile by its entire interval on the selected row, instead of
+one point. The horizontal first moment about its center then vanishes and
+the vertical displacement is $-B_{R,s}$. The integral on the entire container
+has discrepancy $o(1)$ by \eqref{eq:riemann}. Subtract the selected
+intervals to obtain the asserted limit on smooth tests, which gives weak
+convergence by positivity and common compact support. Include these
+countably many measures among those differentiated in
+Section~\ref{sec:limits}. The corresponding sum of physical lengths is
+$O_s(\delta^2R)=o(B)$.
+\end{proof}
+
+
+\section{Two vertical lines and the limiting phases}\label{sec:phase}
+
+\begin{definition}\label{def:aligned}
+Write $\VV$ for the set of interior points at which the limiting
+conditional law of $q\bmod 1$ is a point mass. Write $\HH$ for the
+corresponding set for $p\bmod 1$. We call these vertical and horizontal
+alignment, referring to the coordinate with constant phase.
+\end{definition}
+
+These sets are measurable, for example by testing whether the first
+Fourier coefficient of the conditional probability law has modulus one.
+Both alignments may occur at a point. On $\VV$, the two tails in
+\eqref{eq:vert} are each at least $1/2$ almost everywhere, by letting
+$s$ approach the single phase from the two sides. On $\HH$ the analogous
+horizontal tails of $m_x$ are each at least $1/2$.
+
+\begin{proposition}\label{prop:phase}
+At almost every interior point, for each sign in \eqref{eq:samplephase},
+the following statements hold.
+\begin{enumerate}
+\item On $\VV$ the limiting laws of $p-f_R^\pm(q-\fr{q-s})$ for
+$s\in T_y$ are translates of a common law on $\TT$.
+\item Outside $\VV$ every one of these laws is uniform on $\TT$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At almost every point of $\VV$ the single top phase $\theta$ is distinct
+from every selected $s$, by the choice of $T_y$. In a shrinking box
+as in \eqref{eq:box}, the difference of the sampled phase from
+$p-f_R^\pm(q)$ converges in measure modulo one to
+$(f^\pm)'(y)\fr{\theta-s}$. Indeed, the top phases concentrate at
+$\theta$ and the secants of the physical boundary graphs in the box
+converge uniformly to $(f^\pm)'(y)$ by Lemma~\ref{lem:graphs}.
+This proves the first assertion.
+
+For the second assertion fix a point outside $\VV$ at which all the
+local averages hold and both $(f^\pm)'(y)$ are irrational. The local
+averages exclude an area-null set. The derivative conditions exclude
+at most countably many heights. In the corresponding physical box of side $B$
+write $H_0(z),V_0(u)$ for the uncovered lengths on the horizontal
+and vertical sections. Both integrals of these functions equal $w=o(B)$.
+On a horizontal line avoiding tile edges the phases of any two right edges
+of tiles cut by the line inside the box differ, in circle distance, by
+at most $H_0(z)$. Indeed, their difference is an integer plus the sum
+of the intervening gaps. This also holds on every sampled row by our
+choice of shifts. On a vertical line the analogous bound for top phases
+is $V_0(u)$.
+
+\smallskip
+\noindent\emph{Choice of lines.}
+Call a vertical line good if it avoids vertical edges and
+$V_0(u)\le\eta=\sqrt{w/B}+B^{-1}$. The fraction of exceptional abscissae
+tends to zero. On a good line all top phases are within $\eta$ of each
+other. The conditional law of the top phase is not a point mass, so there
+are two open arcs of positive limiting mass with mutual distance at least
+some $h>0$. Each arc occurs on a good vertical line for all sufficiently
+large boxes of the sequence. This follows by testing with a continuous
+function supported in the arc and using the negligible fraction of bad
+lines. Choose two such lines. The distance between \emph{any} top phases
+on the different lines is at least $h-2\eta$.
+
+\smallskip
+\noindent\emph{Comparison at consecutive intervals.}
+On the first line the complete tile intervals fill the height of the box
+apart from at most two partial ends and total gaps at most $\eta$. Let
+$p_j$ be the right-edge phases of their tiles in increasing order of
+height. At the junction between two consecutive complete intervals, take
+the top $h/8$ of the lower one and the bottom $h/8$ of the upper one.
+A single tile on the second line covers both strips in height.
+Indeed the gap between the first two intervals is at most $\eta$, and
+each endpoint on the second line is at distance at least $h-2\eta$ from
+the top of the lower interval. The junction is at least $1$ from both
+box ends. For $\eta<h/16$ an interval covering both strips cannot be
+replaced by a gap there, since all gaps on the second line together
+have length at most $\eta$.
+
+Compare the phases $p_j,p_{j+1}$ with the common right-edge phase
+on the second line, using the horizontal bound on the respective strips.
+On integrating, the two strips together give at least
+$(h/8)\dist_\TT(p_j,p_{j+1})$ in uncovered area. The strips for distinct
+junctions are disjoint. Thus
+\begin{equation}\label{eq:var}
+ \sum_j\dist_\TT(p_j,p_{j+1})\le 8w/h=o(B).
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.87cm,font=\small]
+\fill[pale] (-.55,1.24) rectangle (4.25,1.57);
+\fill[pale] (-.55,1.65) rectangle (4.25,1.98);
+\draw[sea,thick] (-.55,1.24)--(4.25,1.24) (-.55,1.98)--(4.25,1.98);
+\draw[navy,thick] (0,0)--(0,3.22) (3.6,0)--(3.6,3.22);
+\draw[navy,line width=1.6pt] (-.17,0)--(.17,0) (-.17,1.57)--(.17,1.57)
+ (-.17,1.65)--(.17,1.65) (-.17,3.22)--(.17,3.22)
+ (3.43,.81)--(3.77,.81) (3.43,2.38)--(3.77,2.38);
+\draw[rust,line width=1.5pt] (3.6,.81)--(3.6,2.38);
+\node[left] at (-.13,.72) {$p_j$};
+\node[left] at (-.13,2.45) {$p_{j+1}$};
+\node[below] at (0,-.08) {first line};
+\node[below] at (3.6,-.08) {second line};
+\node[right,rust] at (4.27,1.61) {one common tile};
+\draw[rust,->] (4.23,1.61)--(3.66,1.61);
+\node[sea] at (1.83,2.65) {comparison strips};
+\draw[sea,->] (1.8,2.42)--(1.8,1.88);
+\draw[sea,->] (1.8,.73)--(1.8,1.37);
+\end{tikzpicture}
+\caption{The two-line comparison, with gap and strip widths exaggerated.
+The labels are right-edge phases. The strips are compared at the same
+physical heights on both lines.}\label{fig:seam}
+\end{figure}
+
+\noindent\emph{Passage to the sampling rows.}
+Fix $s\in T_y$ and a nonzero integer $k$. Consider the average over
+covered area in the box, divided by $B^2$, of the exponential of the
+sampled phase multiplied by $k$. Replace each tile's area in the box
+by the length of its selected horizontal section in the box, counted
+as zero if the selected height lies outside the box. The integrated
+error is $O(B)$ before normalization. Only tiles cut by the top or
+bottom sides matter, and they lie within fixed-width strips along those
+sides.
+
+Each complete interval on the first good line contains precisely one
+sampling height $z=j+s$. There are $B-O(1)$ complete intervals, so only
+$O(1)$ such heights in the box are missing from the ordered list. At a
+represented height replace the right-edge phase of every sampled tile by
+the phase on the first line. The integrated error on that row is bounded
+by $2\pi |k|B H_0(z)$. Lemma~\ref{lem:samplegaps} gives
+$\sum_j H_0(j+s)=o(B)$ over the box, so the total error after normalization
+is $o(1)$. We can fill the uncovered parts of the represented rows at
+cost $o(1)$ and the bounded number of omitted rows at cost $O(1/B)$.
+Relabel $p_j$ by these sampling indices, filling the omitted terms
+arbitrarily, which adds $O(1)$ to the variation bound \eqref{eq:var}.
+The average is now, up to $o(1)$,
+\begin{equation}\label{eq:localexp}
+ \frac1B\sum_j e(kp_j)\,e(-k f_R^\pm(j+s)).
+\end{equation}
+
+All partial sums of the second factor are uniformly bounded on the box
+for fixed $k$. Its phase increments are monotone and uniformly separated
+from integers for sufficiently large boxes, since they approach
+$-k(f^\pm)'(y)\notin\ZZ$. Apply \eqref{eq:abel} on this one interval.
+The variation of the first factor is $o(B)$ by \eqref{eq:var}, so one
+more summation by parts makes \eqref{eq:localexp} tend to zero.
+All nonconstant Fourier coefficients of the conditional law vanish.
+Trigonometric polynomial approximation proves uniformity.
+\end{proof}
+
+\section{The remaining directional mass}\label{sec:residual}
+
+Consider the functions on the plane
+\begin{equation}\label{eq:extrema}
+ r=\sup_{t\in T'_x}\widetilde P^+_{s,t},\qquad
+ \ell=\inf_{t\in T'_x}\widetilde P^-_{s,t}.
+\end{equation}
+By Proposition~\ref{prop:phase} both are independent of $s\in T_y$ almost
+everywhere. To see this on $\VV$, the expectation of a centered sawtooth
+is left-continuous in the shift by bounded convergence. Thus its supremum
+and infimum over a dense set agree with those over all shifts, even for a
+law with atoms. Translation of the law leaves these extrema unchanged.
+Outside $\VV$ in $K^\circ$ both functions vanish. In the exterior for
+$y\in J_y$ their values are
+\[
+ \begin{array}{c|cc}
+     &x<f^-(y)&x>f^+(y)\\ \hline
+   r &0&1/2\\
+   \ell&-1/2&0
+ \end{array}
+\]
+and for $y\notin\overline J_y$ they vanish.
+
+\begin{proposition}\label{prop:residual}
+The residual measure $\rho_H=\mu-m_y$ satisfies
+\begin{equation}\label{eq:resbound}
+ \partial_x r\le\rho_H,\qquad \partial_x\ell\le\rho_H.
+\end{equation}
+In particular
+\begin{equation}\label{eq:restails}
+ E_{\rho_H}\ge 1/2-r,\qquad
+ L_{\rho_H}\ge 1/2+\ell,\qquad
+ (\rho_H)_h^y(\RR)\ge1/2
+\end{equation}
+almost everywhere in $K^\circ$ for the first two inequalities and on
+$y\in J_y$ for the third. Both horizontal residual tails are at least
+$1/2$ a.e.\ outside $\VV$ in $K^\circ$. The transposed statement holds
+with $\rho_V=\mu-m_x$ and $\HH$.
+\end{proposition}
+
+\begin{proof}
+For fixed $s$ the upper bound $\mu-\partial_y B_s$ on each
+$x$-derivative in \eqref{eq:adapt} is preserved by taking a supremum or
+infimum of the functions over $t$. For a finite maximum or minimum,
+convolve with a common nonnegative smooth approximate identity. The
+derivatives of the smoothed functions are bounded above by the convolution
+of $\mu-\partial_y B_s$ with that kernel. The derivative of their maximum
+or minimum satisfies the same bound a.e., by restriction to horizontal
+lines. Pass to the distributional limit by local $L^1$ convergence, then
+use bounded convergence for countable increasing maxima or decreasing
+minima.
+
+We have obtained the same pair of functions $r,\ell$ for every $s$.
+Their $x$-derivatives are bounded above by $\mu-\partial_y B_s$ for all
+$s$, hence also by $\mu$ by averaging as in Lemma~\ref{lem:fixed}.
+Their derivatives are supported on $K$ by the exterior values and are
+therefore finite signed measures. Enlarge the dominating measure used
+in that lemma by the variations of these two derivatives. Taking the
+supremum over $s$ of the densities of $\partial_y B_s$ and zero gives
+\eqref{eq:resbound}. The exterior values and \eqref{eq:tailint} imply
+\eqref{eq:restails}.
+\end{proof}
+
+Define the measurable projections of positive-length sections by
+\begin{align*}
+ X&=\{x:|\{y:(x,y)\in\VV\}|>0\},\\
+ Y&=\{y:|\{x:(x,y)\in\HH\}|>0\}.
+\end{align*}
+Using \eqref{eq:vert} and its transpose at aligned anchors away from
+section atoms gives
+\begin{equation}\label{eq:align}
+ (m_y)_v^x(\RR)\ge1\quad\text{a.e.\ on }X,\qquad
+ (m_x)_h^y(\RR)\ge1\quad\text{a.e.\ on }Y.
+\end{equation}
+By Fubini almost every interior point with $x\notin X$ is outside
+$\VV$ and hence has both horizontal residual tails at least $1/2$.
+Similarly, $y\notin Y$ gives the vertical residual bounds.
+
+
+\section{Comparison of fixed and adapted phases}\label{sec:barrier}
+
+We shall use the least upper bounds of finite families of signed
+measures, denoted by $\vee$, and their greatest lower bounds, denoted
+by $\wedge$. Both operations are computed by taking the corresponding
+pointwise extrema of densities relative to any common positive dominating
+measure. Write $\eta_+=\eta\vee0$.
+
+Let $r_y,\ell_y$ denote the functions corresponding to $r,\ell$ when the
+axes are exchanged, with $r_y$ tracking the northern wall and $\ell_y$
+the southern wall. The subscript indicates the coordinate direction. Define
+\begin{align}
+ M_x&=m_x\vee\partial_xr\vee\partial_x\ell,
+ &\gamma_x&=M_x-m_x,\label{eq:Mx}\\
+ M_y&=m_y\vee\partial_y r_y\vee\partial_y\ell_y,
+ &\gamma_y&=M_y-m_y.\label{eq:My}
+\end{align}
+These are finite positive measures. From Lemma~\ref{lem:fixed} and
+Proposition~\ref{prop:residual},
+\begin{equation}\label{eq:combined}
+ M_x+m_y\le\mu,\qquad m_x+M_y\le\mu,\qquad
+ M_x+M_y\le\mu+\gamma_x\wedge\gamma_y .
+\end{equation}
+The last inequality follows by taking the larger of the two lower bounds
+for $\mu$, since the sum of two densities is their maximum plus their
+minimum. Our goal is to localize $\gamma_x\wedge\gamma_y$ to the boundary.
+The following comparison is essential.
+
+\begin{lemma}\label{lem:barrier}
+Set
+\[
+ a_-=-\inf_{u\in T_x} A_u,\qquad a_+=\sup_{u\in T_x} A_u .
+\]
+Both functions lie in $[0,1/2]$ and are equal to $1/2$ a.e.\ on $\HH$.
+Their directional derivatives satisfy
+\begin{equation}\label{eq:ader}
+ -\partial_x a_-\le m_x,\qquad \partial_x a_+\le m_x.
+\end{equation}
+In $K^\circ$, almost everywhere,
+\begin{equation}\label{eq:barrier}
+ 0\le r\le 1/2-a_-,\qquad 0\le-\ell\le 1/2-a_+ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The extremal values bracket zero by averaging the shifts, as in
+Lemma~\ref{lem:fixed}. At a point of $\HH$ the phase law is a point mass,
+so both extremal absolute values are $1/2$. The proof with maxima and
+minima in Proposition~\ref{prop:residual} gives \eqref{eq:ader}, and
+these distributional derivatives are finite signed measures by compact
+support. The lower bounds in \eqref{eq:barrier} again follow by averaging.
+
+Fix $s\in T_y$, $t\in T'_x$, $u\in T_x$. On each tile write
+$z=q-\fr{q-s}=j+s$. Subadditivity of fractional parts gives
+\begin{align*}
+ P^+_{R,s,t}-A_{R,u}&\le \fr{-f_R^+(z)+u-t},\\
+ A_{R,u}-P^-_{R,s,t}&\le \fr{f_R^-(z)+t-u}.
+\end{align*}
+At a common differentiation point with both $(f^\pm)'(y)$ irrational, the upper
+limit of the average of either right side over covered area, divided by
+the box area $B^2$, is at most $1/2$. In fact we may replace the areas of
+tiles in the box by the lengths on their sampling rows at cost $O(B)$
+before normalization, as in Proposition~\ref{prop:phase}. Nonnegativity
+then bounds either mean by
+\[
+ \frac1B\sum_{j:\ j+s\ \mathrm{in\ the\ box}}
+       \fr{F_R(j+s)+c}+O(1/B),
+\]
+with $(F_R,c)=(-f_R^+,u-t)$ or $(f_R^-,t-u)$, respectively.
+The rows run through the vertical range of the box.
+The local bounded partial sum argument for the second factor of
+\eqref{eq:localexp} gives uniform distribution of these phases.
+The displayed bound tends to $1/2$. Consequently
+$P^+_{s,t}-A_u\le1/2$ and $A_u-P^-_{s,t}\le1/2$ a.e.
+Taking the extrema in the independent variables $t,u$ proves
+\eqref{eq:barrier}.
+\end{proof}
+
+\section{Separation of the interior measures}\label{sec:separation}
+
+We include the one-dimensional facts needed to use
+\eqref{eq:barrier}. For a function of one variable with a finite
+distributional derivative $Dg$, write $g(t-),g(t+)$ for its left and
+right traces. These exist at every interior point of its interval after
+ignoring null sets. Indeed a cumulative integral of $Dg$ differs from
+$g$ by a constant almost everywhere. In particular $g$ has a
+representative of bounded variation and
+$Dg(\{t\})=g(t+)-g(t-)$.
+
+\begin{lemma}\label{lem:slicing}
+If $g$ is bounded on the plane and $\partial_x g$ is a finite signed
+measure supported on $K$, its variation has absolutely continuous
+projection on the $y$-axis. For a.e.\ $y$ its horizontal section is the
+one-dimensional distributional derivative of $g(\cdot,y)$. Taking
+sections commutes with the measure extrema and positive parts in
+\eqref{eq:Mx}, including the countable supremum defining $m_x$.
+The analogous assertions hold with axes exchanged.
+\end{lemma}
+
+\begin{proof}
+Write $\xi=\partial_xg$. For any smooth compactly supported $\phi$ of
+one variable the projection of $\phi(x)\xi$ onto $y$ has density
+$-\int\phi'(x)g(x,y)\,\dd x$. This follows by testing with functions of
+the form $\phi(x)\psi(y)$. If $N$ is a null set of heights, the result
+applies to every Borel subset of $N$. Testing against all $\phi$ and
+then using rectangles shows that the restriction of $\xi$ to
+$\RR\times N$ is zero, so its variation vanishes there as well.
+Disintegrate the signed measure by its positive and negative parts.
+A countable family of $\phi$ dense in the $C^1$ norm on successive
+compact intervals gives the derivative identity on a common set of
+heights of full measure.
+
+For the last assertion choose a finite dominating measure $\sigma$ by
+adding the variations of the countably many derivatives with positive
+summable weights chosen to give finite mass. Its projection on $y$ is
+absolutely continuous. For $\xi=h\sigma$ the section has density
+$h(\cdot,y)$ with respect to $\sigma_h^y$ for almost every $y$.
+Pointwise extrema of the densities thus give the corresponding extrema
+of the section measures simultaneously for all the families in question.
+\end{proof}
+
+\begin{lemma}\label{lem:traces}
+On an open interval suppose $0\le g\le F$ a.e., with $Dg,DF$ finite
+signed measures, and let $m$ be a finite positive Borel measure with
+$m\ge DF$. Then
+\begin{enumerate}
+\item at $(Dg)_+$-almost every $t$ one has $g(t+)>0$,
+\item at $(Dg-m)_+$-almost every $t$ both $F(t-)$ and $F(t+)$ are
+strictly positive.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First $|Dg|$ vanishes on the set where both traces of $g$ are zero.
+For each nonempty compact subset $K$ of this set, $Dg$ has signed
+mass zero on the closed interval from the minimum to the maximum of $K$
+and on each complementary open interval within it, by the endpoint
+traces. Thus $Dg(K)=0$. Inner regularity applied separately on the two
+sets in a Hahn decomposition gives the assertion for $|Dg|$.
+Where the right trace is zero and the left trace is positive the jump
+is negative. This proves the first assertion.
+
+For the second, $(Dg-m)_+\le(Dg)_+$, so $F(t+)\ge g(t+)>0$ almost
+everywhere for this positive measure. If $F(t-)=0$, then $g(t-)=0$ and
+$t$ is a jump of $g$. At every such point
+\[
+ Dg(\{t\})=g(t+)\le F(t+)=DF(\{t\})\le m(\{t\}).
+\]
+There are at most countably many jumps. None carries mass for
+$(Dg-m)_+$, proving the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:singular}
+The measures $\gamma_x$ and $\gamma_y$ are mutually singular in
+$K^\circ$. Equivalently,
+\[
+ (\gamma_x\wedge\gamma_y)(K^\circ)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+Use Borel representatives of the phase extrema. Changes on area-null sets
+do not affect the following slice conclusions or the final comparison,
+since the two coordinates in the comparison come from independent
+points with absolutely continuous projections. First, at
+$\gamma_x$-almost every $(x,y)$ in $K^\circ$ there is a horizontal
+interval about $x$ such that
+\begin{equation}\label{eq:hzero}
+ r_y(u,y)=\ell_y(u,y)=0\quad\text{for a.e.\ }u\text{ in the interval}.
+\end{equation}
+Indeed $\gamma_x$ is the maximum of
+$(\partial_x r-m_x)_+$ and $(\partial_x\ell-m_x)_+$.
+For the first measure use horizontal sections and apply
+Lemma~\ref{lem:traces} to $g=r$, $F=1/2-a_-$ and $m=(m_x)_h^y$ on
+the open chord. The hypotheses follow from \eqref{eq:ader} and
+\eqref{eq:barrier}. The two positive traces of $F$ imply that $F$
+is bounded below by a positive constant a.e.\ in some interval about
+$x$. Almost every point of that interval is outside $\HH$, since
+$a_-=1/2$ on $\HH$. The transposed form of
+Proposition~\ref{prop:phase} gives \eqref{eq:hzero}. For the second
+measure, reflect the abscissa by writing $u=-x$ and use
+$g(u)=-\ell(-u,y)$ and $F(u)=1/2-a_+(-u,y)$. The derivatives are
+the reflected measures for $\partial_x\ell$ and $\partial_x a_+$,
+respectively. This proves the same assertion. The exceptional heights
+in these uses of Fubini and slicing are negligible for $\gamma_x$ by
+Lemma~\ref{lem:slicing}.
+
+Second, at $\gamma_y$-almost every $(x,y)$ in $K^\circ$ at least
+one of the following inequalities holds for some $\eta>0$.
+\begin{align}
+ r_y(x,v)&>0\quad\text{for a.e.\ }y<v<y+\eta,\label{eq:vplus}\\
+ \ell_y(x,v)&<0\quad\text{for a.e.\ }y-\eta<v<y.\label{eq:vminus}
+\end{align}
+Here use the first assertion of Lemma~\ref{lem:traces} on the vertical
+sections of the nonnegative function $r_y$, or on those of $-\ell_y$
+after reflection in the ordinate. A positive right trace gives strict
+positivity a.e.\ immediately to the right. This applies since
+$\gamma_y\le(\partial_y r_y)_++(\partial_y\ell_y)_+$.
+
+Suppose that the restriction of $\gamma_x\wedge\gamma_y$ to $K^\circ$
+has positive mass. Its projections onto both axes are absolutely
+continuous by Lemma~\ref{lem:slicing}. Restrict to a set of positive
+mass where \eqref{eq:hzero} holds with a common radius $\eta>0$ and
+one fixed choice of \eqref{eq:vplus}, \eqref{eq:vminus} holds with
+the same $\eta$. This is possible by using $\eta=1/k$ and countably
+many measurable conditions. For example, the horizontal condition
+requires the integral of $|r_y|+|\ell_y|$ on the specified interval to
+vanish. Further restrict to a small box of side less than $\eta$ having
+positive mass and normalize this measure to a probability.
+
+Choose two independent points $(x_1,y_1),(x_2,y_2)$ with this law.
+In the case of \eqref{eq:vplus} the event $y_1>y_2$ has probability
+$1/2$, since the height distribution is nonatomic. Conditional on the
+first point, $x_2$ has an absolutely continuous distribution, so
+\eqref{eq:hzero} gives $r_y(x_2,y_1)=0$ almost surely. Conditional on
+the second point, $y_1$ has an absolutely continuous distribution, so
+on $y_1>y_2$ we have $r_y(x_2,y_1)>0$ almost surely by
+\eqref{eq:vplus}. This is impossible. In the case of
+\eqref{eq:vminus} use $y_1<y_2$ and $\ell_y$ in the same way.
+\end{proof}
+
+
+\section{The boundary and the local estimate}\label{sec:wall}
+
+The measures $|\dd x|,|\dd y|$ on $\partial K$ denote the variations
+of the two coordinates along the boundary. Equivalently, $|\dd y|$
+is length in the height parameter on each of the left and right graphs,
+and $|\dd x|$ has the analogous meaning on the upper and lower graphs.
+We take minima and other comparisons of these measures on their
+densities with respect to arc length.
+
+\begin{lemma}\label{lem:boundary}
+On $\partial K$ the restrictions of $M_x$ and $M_y$ are bounded by
+$\half|\dd y|$ and $\half|\dd x|$, respectively. In particular
+\begin{equation}\label{eq:omega}
+ \zeta:=(M_x+M_y-\mu)_+\le\gamma_x\wedge\gamma_y
+ \le\half\min(|\dd x|,|\dd y|)\big|_{\partial K}.
+\end{equation}
+The density of $\zeta$ vanishes wherever $m_x$ or $m_y$ reaches
+the corresponding upper bound, up to null sets of arc length.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:slicing}, $M_x$ has absolutely continuous projection
+onto the $y$-axis. In a horizontal section the endpoint atoms of
+$\partial_x A_t$ are the jumps between zero and an interior trace in
+$[-1/2,1/2]$, so each is at most $1/2$. The same upper bound holds for
+$\partial_x r$ and $\partial_x\ell$, since the former function takes
+values in $[0,1/2]$ on the whole line and the latter in $[-1/2,0]$.
+It holds also for their measure maximum with $m_x$. This gives the
+claimed restriction for $M_x$. Interchange the axes for $M_y$.
+The bound \eqref{eq:omega} follows from \eqref{eq:combined} and
+Proposition~\ref{prop:singular}, and its first inequality gives the
+last assertion.
+\end{proof}
+
+\subsection*{Local coordinates}
+Except at the extreme points of the projections, the boundary consists
+locally of a strictly monotone arc on which both coordinate projections
+are bi-Lipschitz after restriction to a sufficiently small neighborhood.
+Indeed the endpoint graphs are locally Lipschitz in the open projection
+intervals, and on such an arc the two corresponding graphs are local
+inverses. The directions of both coordinates can be chosen toward
+the relevant walls, and they can be exchanged. At almost every boundary
+point we can thus work on a decreasing arc with a right graph $x=f(y)$
+and an upper graph $y=g(x)$, using local coordinates such that
+\[
+ A=f(h),\quad h=g(A),\qquad
+ \lambda=-f'(h)\in(0,1)\setminus\mathbb Q,\quad g'(A)=-1/\lambda.
+\]
+The exclusions are negligible by Lemma~\ref{lem:graphs}, absolute
+continuity of the graphs and local bi-Lipschitz change of parameter.
+Here $f,g$ are the corresponding limiting endpoint functions after
+these coordinate choices. Write $\widehat f_R,\widehat g_R$ for the
+corresponding normalized graphs of $K_R$, and $f_R,g_R$ for the physical
+ones. They too are local inverses on fixed neighborhoods of the point
+for all sufficiently large $R$, by the secant bounds of
+Lemma~\ref{lem:graphs} and convergence of the corresponding endpoints.
+In particular the slopes on the chosen arc, including those of the
+moving graphs, are bounded away from zero and infinity in absolute
+value after reducing the neighborhood.
+
+In these coordinates write $c=c(h)$ for the density per unit height
+of $\mu$ restricted to this arc. Thus $c(h)=\mu_h^h(\{A\})$ for
+a.e.\ $h$, where the subscript refers to the horizontal sections in
+\eqref{eq:sections}. Only the absolutely continuous part in this
+parameter matters for $\zeta$.
+
+\begin{proposition}[Local boundary loss]\label{prop:local}
+For almost every such $h$ at which
+\begin{equation}\label{eq:deficient}
+ (m_x)_h^h(\{A\})<1/2,\qquad
+ (m_y)_v^A(\{h\})<1/2,
+\end{equation}
+the boundary density satisfies
+\begin{equation}\label{eq:local}
+ c(h)\ge \frac12+\frac{\lambda^2}{2(1+\lambda)}.
+\end{equation}
+\end{proposition}
+
+In \eqref{eq:deficient} the directional measures and alignment sets
+are carried along under coordinate changes, interchanging their labels
+when the axes are exchanged. In a reflected coordinate we use the
+corresponding opposite tail of the original measure. Reflection changes
+an edge phase to its negative modulo one and preserves circle distance.
+Only the two tail bounds at aligned points and these phase distances
+are needed in transferring the phases to the local packing. In
+particular no new choice of dense families of shifts is required.
+
+\section{Interior phases at bounded physical distances}\label{sec:microscopic}
+
+At a physical point $(u,v)$ in a tile interior write $p_R(u,v)$ and
+$q_R(u,v)$ for the right-edge and top-edge phases modulo one. Set
+them equal to zero elsewhere. We consider locations in the open
+limiting body $K$, so bounded physical shifts eventually remain inside
+$D_R$ for rescaled points in any compact subset of $K^\circ$.
+
+\begin{lemma}\label{lem:shift}
+For each fixed $t\in\RR$ every weak-star limit on $K^\circ$ of
+\[
+ \dist_\TT\bigl(p_R(Rx,Ry+t),p_R(Rx,Ry)\bigr)
+\]
+vanishes almost everywhere outside $\VV$. With the axes exchanged,
+the same conclusion holds for $q_R$ at horizontal displacement $t$
+outside $\HH$.
+\end{lemma}
+
+\begin{proof}
+Include the displayed bounded functions in the local averages of
+Section~\ref{sec:limits} along a subsequence attaining such a limit.
+At a common differentiation point outside $\VV$, use the first good
+line of Proposition~\ref{prop:phase} to define a step function of
+physical height, constant with value $p_j$ on each complete interval.
+Extend each value to the next interval across the intervening gap,
+and use the nearest value at the two ends. Its variation in circle
+distance is $o(B)$ by \eqref{eq:var}.
+
+The mean distance between $p_R$ and this step function in the box
+tends to zero. At a height $z$ in a complete interval, the distance
+on the covered part is at most $H_0(z)$ by the horizontal gap bound.
+The integral of this estimate over the box is at most $Bw=o(B^2)$.
+Uncovered points and the omitted heights cost at most $O(w+B)$.
+The same comparison after a shift by $t$ loses only an additional
+strip of area $O_t(B)$. The integral in height of the distance from
+the step function to its translate is at most $|t|$ times its variation,
+by counting the jumps crossed. This proves that the normalized average
+in the box tends to zero.
+\end{proof}
+
+We now choose a point of the arc for the remainder of the local proof.
+All exclusions in the next two paragraphs are null sets of heights
+$h$. We assume \eqref{eq:deficient} and $\lambda$ irrational.
+
+\subsection*{Good intervals on the inward chords}
+For almost every such $h$ there is an $\ell_0>0$ for which $h$ is a
+density point of
+\[
+ G_h=\{y\in J_y:(m_x)_h^y([f(y)-\ell_0,\infty))<1/2\}
+\]
+and $A$ is a density point of
+\[
+ G_v=\{x\in J_x:(m_y)_v^x([g(x)-\ell_0,\infty))<1/2\}.
+\]
+Indeed use $\ell_0=1/k$, continuity from above in the sections, the
+density theorem, and the locally bi-Lipschitz parameter change on the
+arc. By the alignment estimates following Definition~\ref{def:aligned}, almost every
+interior point with $y\in G_h$ and $x>f(y)-\ell_0$ lies outside $\HH$.
+Likewise $x\in G_v$ and $y>g(x)-\ell_0$ exclude $\VV$ almost everywhere.
+
+\subsection*{Mass in small rectangles}
+For any fixed sufficiently large integer $C$, consider the two strips
+in the common bounded region given by
+\begin{align*}
+ |y-h|&\le\delta+\delta^2,\qquad x\ge A-(C+1)\delta,\\
+ f(h+\delta)-\delta^2&\le x\le f(h-\delta)+\delta^2,\qquad
+ y\ge h-(C+1)\delta .
+\end{align*}
+For almost every $h$ the $\mu$-mass of each is at most
+$2\delta(c+o(1))$ as $\delta\downarrow0$. On the arc this follows
+by one-dimensional differentiation, since both restrictions in the
+height parameter lie in $[h-\delta-O_h(\delta^2),h+\delta+O_h(\delta^2)]$.
+To control the remaining mass, restrict the part of $\mu$ off the boundary
+to the open layer $0<f(y)-x<1/k$ and project it to $y$. The absolutely
+continuous densities of these projected measures decrease to zero a.e.,
+since the total masses decrease to zero. At common differentiation points
+the mass off the boundary in either strip, divided by $2\delta$, has
+upper limit bounded by each such density times a fixed constant depending
+on $C$ and $h$. In fact the strips have height $O_{C,h}(\delta)$ and lie
+in this layer off the boundary for every fixed $k$ when $\delta$ is small.
+This proves the assertion simultaneously for all integer $C$.
+
+\subsection*{A random window at the wall}
+Fix an integer $C>10+10/\lambda$. For small $\delta>0$ choose independent
+random variables $S,X_0,Y_0$ uniformly in the respective intervals
+\begin{align*}
+ I&=[h-\delta,h+\delta],\\
+ I_x&=[A-(C+1)\delta,A-C\delta],\\
+ I_y&=[h-(C+1)\delta,h-C\delta].
+\end{align*}
+Use physical coordinates centered at
+\[
+ (u_0,v_0)=(R\widehat f_R(S),R S).
+\]
+The two deep reference lines have local abscissa
+$u_b=RX_0-u_0$ and local ordinate $v_b=RY_0-v_0$. Mark the packing by
+the phases in the new coordinates
+\begin{equation}\label{eq:marks}
+ P_R=p_R(RX_0,v_0)-u_0,\qquad Q_R=q_R(u_0,RY_0)-v_0
+ \pmod 1 .
+\end{equation}
+The two lines are at distances of order $\delta R$ from the origin.
+The horizontal anchor lies at $(u_b,0)$ and the vertical anchor at
+$(0,v_b)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[pale] (0,0)--(6.32,0)--(3.656607,4.75)--(0,4.75)--cycle;
+\draw[navy,thick] (3.656607,4.75)--(6.32,0);
+\draw[navy,dashed] (.85,.15)--(.85,4.5) (.15,.61)--(6.2,.61);
+\draw[sea,very thick,->] (.85,2.8)--(4.75,2.8);
+\draw[rust,very thick,->] (4.75,.61)--(4.75,2.8);
+\fill[sea] (.85,2.8) circle[radius=.055];
+\fill[rust] (4.75,.61) circle[radius=.055];
+\fill[navy] (4.75,2.8) circle[radius=.055];
+\node[above,sea] at (2.68,2.83) {horizontal loss};
+\node[left,rust] at (4.67,1.65) {vertical loss};
+\node[above left,sea] at (.85,2.8) {$P_R$};
+\node[below,rust] at (4.75,.53) {$Q_R$};
+\node[right] at (4.86,2.84) {$(0,0)$};
+\node[above right] at (4.16,4.05) {wall};
+\node[below] at (.85,.15) {$u_b$};
+\node[left] at (.15,.61) {$v_b$};
+\end{tikzpicture}
+\caption{Local physical coordinates, with the wall drawn as its tangent.
+The anchors recede as $\delta R\to\infty$. Their phases remain part of
+the limiting random object.}\label{fig:anchors}
+\end{figure}
+
+Choose a diagonal sequence, first taking $R$ large at fixed $\delta$,
+then letting $\delta\downarrow0$, with $\delta^2 R\to\infty$. Along
+this sequence the following statements hold for every fixed bounded
+physical displacement $t$, uniformly for $t$ in compact intervals,
+\begin{align}
+ p_R(RX_0,v_0+t)-u_0&=P_R+o_{\Prb}(1),\label{eq:markp}\\
+ q_R(u_0+t,RY_0)-v_0&=Q_R+o_{\Prb}(1).\label{eq:markq}
+\end{align}
+Here $o_{\Prb}(1)$ denotes convergence to zero in probability in
+circle distance, and the probability of an uncovered anchor at any such
+offset tends to zero. Uniformity refers to the supremum of the error
+probabilities over the individual offsets.
+
+To verify this, the horizontal anchors are sampled in
+$I_x\times I$ in rescaled coordinates. For small $\delta$ this
+rectangle lies inside $K^\circ$ with $y>g(x)-\ell_0$. Its fraction of
+points with $x\notin G_v$ tends to zero by density at $A$. Thus the
+fraction in $\VV$ tends to zero. Lemma~\ref{lem:shift} bounds the
+limiting mean phase change at fixed $\delta$ by that fraction.
+For the vertical anchors, $\widehat f_R(I)\times I_y$ lies inside a
+fixed rectangle with horizontal range $[A-2\delta,A+2\delta]$ and
+vertical range $I_y$ at fixed small $\delta$ for all sufficiently
+large $R$. On this rectangle $x>f(y)-\ell_0$ and the points are in
+$K^\circ$ by the choice of $C$ and the local slope bounds.
+The density of the anchors is bounded above by a constant depending only
+on $h$ times normalized area there, using the uniform inverse Lipschitz
+bound. The analogous argument thus applies with $G_h$. The probability
+of sampling an uncovered point is $O_h(1/(\delta^2 R))$ for either
+anchor by the $O(R)$ total uncovered area and the area densities
+$O_h(\delta^{-2})$ in rescaled coordinates.
+
+It suffices to argue first for a countable dense set of offsets. For
+two offsets within $\epsilon<1/4$, even if one depends on the sampled
+position, a discrepancy is possible only if the point at the fixed
+offset is uncovered or within $\epsilon$ of a tile edge. In a rectangle
+with sides comparable to $\delta R$ the latter event has probability
+$O_h(\epsilon)+o(1)$, by bounding the number of meeting tiles by the
+area of the rectangle enlarged by one on every side. This gives the
+stated uniformity by a finite net, and also allows an $o(1)$ change
+depending on position in any fixed offset.
+
+\section{A stationary half-plane limit}\label{sec:half}
+
+Translate the physical packing by $(-u_0,-v_0)$. View a packing as the
+locally finite set of upper-right corners of its tiles, with the
+topology of vague convergence of the corresponding counting measures.
+The space of such packings of the plane, including the empty packing,
+is compact and metrizable. Indeed pairwise distances in the maximum
+norm are at least one, giving a uniform bound on the number of corners
+in a bounded region. A diagonal extraction on bounded regions gives
+a locally finite limit with the same separation. Convergence means that
+in bounded windows with no limiting corner on the boundary the corners
+can be paired with displacements tending to zero. In particular tile
+membership and the phases converge at every point away from limiting
+tile boundaries.
+
+Pass to a subsequence of the joint laws of the translated packing and
+the two marks \eqref{eq:marks}, using weak compactness of probability
+measures on compact metric spaces \cite{Bogachev}. This gives a random
+packing $\calT$ with two phases $(P,Q)\in\TT^2$. The physical wall
+in these translated coordinates tends on bounded sets to the line
+${u+\lambda v=0}$ by Lemma~\ref{lem:graphs} applied to secants in a
+shrinking neighborhood. Thus $\calT$ is contained in
+\[
+ \Pi=\{(u,v):u+\lambda v\le0\}.
+\]
+For bounded $v$ the physical right wall in the translated coordinates
+has abscissa
+$w_R(v)=f_R(v_0+v)-u_0=-\lambda v+o(1)$.
+The top wall has ordinate
+ $z_R(u)=g_R(u_0+u)-v_0=-u/\lambda+o(1)$ for bounded $u$.
+Both estimates are uniform over the choices of center.
+
+\begin{lemma}\label{lem:stationary}
+The joint law is invariant for every $t\in\RR$ under the action
+\begin{equation}\label{eq:action}
+ (\calT,P,Q)\longmapsto
+   \bigl(\calT+(-\lambda t,t),P-\lambda t,Q+t\bigr).
+\end{equation}
+Consequently $P,Q$ have joint Haar law on $\TT^2$, also conditionally
+on any invariant event of positive probability.
+\end{lemma}
+
+\begin{proof}
+Replace the random height $S$ by $S-t/R$. The change in law of the
+underlying random variables is at most $|t|/(2\delta R)$ in total
+variation. The physical center moves by $(\lambda t+o(1),-t)$.
+The horizontal anchor moves vertically by $-t$ and the vertical anchor
+horizontally by $\lambda t+o(1)$, so
+\eqref{eq:markp}--\eqref{eq:markq} give the changes in the two marks
+in \eqref{eq:action} up to errors tending to zero in probability.
+Testing by bounded continuous functions on the compact space gives
+the invariance. For integers $(j,k)\ne(0,0)$ the Fourier coefficient
+at $(j,k)$ of the law of $(P,Q)$ is multiplied by $e((k-\lambda j)t)$
+under this action. Irrationality of $\lambda$ forces every such
+coefficient to vanish. Conditioning on an invariant event preserves
+the same argument.
+\end{proof}
+
+Let $\calU$ be the open uncovered part of $\Pi^\circ$. Write
+\[
+ H(v)=\int_{-\infty}^{-\lambda v}\ind_{\calU}(u,v)\,\dd u,\qquad
+ V(u)=\int_{-\infty}^{-u/\lambda}\ind_{\calU}(u,v)\,\dd v .
+\]
+Stationarity relates the horizontal and vertical estimates for the
+uncovered measure. The relation survives when the abscissae are
+restricted to a lattice selected by $P$.
+
+\begin{lemma}\label{lem:flux}
+Define $\theta=\EE\int_0^1 H(v)\,\dd v$. Then
+\begin{equation}\label{eq:flux}
+ \theta=\lambda\EE\int_0^1 V(u)\,\dd u .
+\end{equation}
+For $0<\epsilon<1$, set
+$u_i=P+i-\epsilon$ for $i\in\ZZ$, using any representative of $P$,
+and $\xi_\epsilon=\fr{P-\epsilon}$. We have
+\begin{equation}\label{eq:latticeflux}
+ \EE\int_0^1\sum_i \ind_{\calU}(u_i,v)\,\dd v
+   =\lambda\EE V(\xi_\epsilon).
+\end{equation}
+The identities hold in $[0,\infty]$, including when both sides are
+restricted to the same invariant event.
+\end{lemma}
+
+\begin{proof}
+In coordinates $(v,d)$ with $d=-u-\lambda v$, the expected uncovered
+measure is invariant under every translation in $v$. It is locally
+finite, hence is $\dd v$ times a locally finite measure in depth $d$.
+This follows first on rectangles by uniqueness of translation-invariant
+length up to a constant. The same holds for the expectation of
+\[
+ \sum_i\delta_{u_i}(\dd u)\,\ind_{\calU}(u_i,v)\,\dd v ,
+\]
+since the lattice moves with the packing in \eqref{eq:action}.
+For fixed $d$ the condition $0\le v<1$ has length one, while
+$0\le u<1$ has length $1/\lambda$ in the $v$ coordinate. Exactly one
+lattice point has abscissa in $[0,1)$. These facts give both identities.
+\end{proof}
+
+
+\section{Accounting for losses beyond the local limit}\label{sec:localcost}
+
+For $v,u\in[0,1]$ let $H_R(v)$ be the uncovered length from
+$(u_b,v)$ to $(w_R(v),v)$ in the translated physical body, and let
+$V_R(u)$ be the analogous length from $(u,v_b)$ to $(u,z_R(u))$.
+The small-rectangle estimates of Section~\ref{sec:microscopic} give
+\begin{equation}\label{eq:finitecost}
+ \limsup\EE\int_0^1 H_R(v)\,\dd v\le c,\qquad
+ \limsup\EE\int_0^1 V_R(u)\,\dd u\le c/\lambda.
+\end{equation}
+In detail, at each fixed $v$ the physical height $RS+v$ has density
+$1/(2\delta R)$, and all horizontal segments lie in the first
+rescaled strip from that section for sufficiently large $R$. At fixed
+$u$ the physical abscissa $R\widehat f_R(S)+u$ has density at most
+$1/(2\delta R(\lambda-o(1)))$ by the uniform secant estimates at $h$,
+where the error tends to zero in the iterated limit. Its segments lie
+in the second strip, since at fixed $\delta$ the endpoint errors of the
+normalized graphs eventually fall below $\delta^2/2$. Use the weak upper bound for the two closed strips at fixed
+$\delta$, then let $\delta\downarrow0$. We take the diagonal sequence
+to satisfy these upper bounds as well as the phase estimates.
+
+Restrict the second integral in \eqref{eq:finitecost} to bounded
+windows in the limiting half-plane. The corresponding local integrals
+pass to the limit by convergence away from tile boundaries and bounded
+convergence, or by the weak lower bound for open gaps. Increasing the
+windows gives $\EE\int_0^1 V(u)\,\dd u\le c/\lambda$.
+By Lemma~\ref{lem:flux}, $\theta\le c<\infty$. Thus almost surely
+on almost every horizontal or vertical line the total uncovered length
+in the half-plane is finite. Moreover the expected uncovered area on
+$0\le v<1$ at depths $d>L$ tends to zero as $L\to\infty$, and likewise
+for $0\le u<1$. By stationarity the same holds for any unit interval
+of either coordinate, uniformly in its position.
+
+\subsection*{The phases at infinite depth}
+On such a horizontal line the right-edge phases of the tiles converge
+in $\TT$ toward the left. Their pairwise distances are bounded by the
+intervening gaps. Denote the limit by $p(v)$. Similarly let $q(u)$
+be the top-edge phase at the lower end of a vertical line.
+These are measurable functions up to null sets, for example by taking
+limits of the circle-valued phases averaged as complex numbers on
+successive unit intervals toward minus infinity. The uncovered length
+on each of these intervals tends to zero. The same gap comparison gives
+\begin{equation}\label{eq:infline}
+ H(v)\ge\fr{-\lambda v-p(v)},\qquad
+ V(u)\ge\fr{-u/\lambda-q(u)}
+\end{equation}
+on almost every line. Indeed, cutting at the outer edge of a tile
+far down the line leaves an integer occupied length up to the wall.
+Pass to the limit using lower semicontinuity of the fractional part
+as a function on $\TT$, with value zero at the jump.
+
+\begin{lemma}\label{lem:escaped}
+The vertical cost includes a term comparing the infinite-depth phase
+with the marked phase,
+\begin{equation}\label{eq:escaped}
+ c\ge\theta+\lambda\EE\int_0^1\fr{q(u)-Q}\,\dd u.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Independently sample $u$ uniformly in $[0,1]$ and $T$ uniformly in
+$[L,L+1]$ for a fixed $L>1$. On the vertical segment used for $V_R(u)$
+consider the intermediate point
+\[
+ (u,-u/\lambda-T).
+\]
+For sufficiently large $R$ this is between the anchor and the top
+wall. Keep all the uncovered length from this point upward.
+If the intermediate point and the deep anchor are both in tile interiors,
+the intervening uncovered length below the intermediate point is at least
+the fractional part of the difference of the two top-edge phases, upper
+minus lower. This follows by subtracting the complete unit intervals
+between the two tiles. Points in the same tile also satisfy the inequality.
+
+In the limiting packing let $B_{u,T}$ be the event that the intermediate
+point is in a tile interior, and on this event let $q_T(u)$ be its
+tile's top-edge phase. By \eqref{eq:finitecost} the limit satisfies
+\begin{equation}\label{eq:intermediate}
+ \frac c\lambda\ge
+ \EE\left[\int_{-u/\lambda-T}^{-u/\lambda}\ind_{\calU}(u,v)\,\dd v
+        +\ind_{B_{u,T}}\fr{q_T(u)-Q}\right].
+\end{equation}
+Here and below terms with zero indicator are assigned the value zero.
+To justify passage to the limit, the probability of an uncovered
+anchor tends to zero, and its phase in translated coordinates differs
+from $Q_R$ by $o_{\Prb}(1)$ by \eqref{eq:markq}. Thus its joint law
+with the translated packing, $u,T$, has the same limit as with $Q_R$.
+For the first term keep open gaps above the intermediate point in a
+fixed bounded open window with $u+\lambda v<-\eta$, for $\eta>0$.
+By uniform wall convergence these points lie inside the finite
+bodies for all large $R$. The second term uses membership in a tile
+interior, an open condition, and the lower semicontinuous fractional
+part. Apply the weak lower bound to their nonnegative sum, then let
+$\eta\downarrow0$ and exhaust the windows by monotone convergence. The omitted event of an uncovered
+anchor costs $o(1)$ in the second term since that term is bounded.
+
+As $L\to\infty$, the first expectation tends to $\theta/\lambda$.
+For almost every packing and almost every $u$, the fraction of $T$ in
+$[L,L+1]$ giving an uncovered point tends to zero by finiteness of
+$V(u)$. At the covered points $q_T(u)\to q(u)$ in circle distance.
+Lower semicontinuity and Fatou's lemma after averaging over $T$ now
+give \eqref{eq:escaped}.
+\end{proof}
+
+\begin{lemma}\label{lem:slots}
+For every $0<\epsilon<1$ the lattice chosen by the horizontal anchor
+satisfies
+\begin{equation}\label{eq:slots}
+ c-\half+\epsilon\ \ge\ \lambda\EE V(\xi_\epsilon).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a horizontal line at height $v\in[0,1]$ in the translated body.
+Assume its deep anchor lies in a tile interior, and let $p_b$ be the
+physical abscissa of that tile's right edge in the translated coordinates.
+Use the lattice $s_R+\ZZ$ with $s_R=P_R-\epsilon$. Count its points
+in $(p_b,w_R(v)]$. Every tile beyond the anchor tile contributes a
+complete interval of length one, hence uses exactly one lattice point
+if its left end is taken open and its right end closed. Therefore the
+number of lattice points in open uncovered gaps in this interval is
+at most
+\begin{align}
+ &\lfloor w_R(v)-s_R\rfloor-\lfloor p_b-s_R\rfloor
+      -\bigl(w_R(v)-p_b-H_R(v)\bigr)\notag\\
+ &\hspace{3em}=H_R(v)-\fr{w_R(v)-s_R}+\fr{p_b-s_R}.
+ \label{eq:slotcount}
+\end{align}
+Horizontal lines containing tile edges form a null set for the integral
+in $v$.
+
+In a fixed bounded open window of abscissae keep only sampled points
+in open gaps with $u+\lambda v<-\eta$ for fixed $\eta>0$. Uniform
+wall convergence puts them inside the finite bodies for all large $R$.
+Average over $v$ and the random choices. With probability
+tending to one the anchor tile exists and lies strictly to the left of
+the window. The exceptional event costs $o(1)$ in this count because
+the window has only a bounded number of lattice points. The last term
+of \eqref{eq:slotcount} tends to $\epsilon$ in mean by
+\eqref{eq:markp}, since the limiting argument of the fractional part
+is a continuity point. The preceding fractional part has mean tending
+to $1/2$ by the uniform law of $P$ in Lemma~\ref{lem:stationary}.
+Membership of a lattice point in an open uncovered gap strictly inside
+the half-plane and inside an open window is stable under sufficiently
+small perturbations of the packing, the marks and the point. Hence
+the expected count in that window in the limit is bounded above by
+$c-1/2+\epsilon$, using \eqref{eq:finitecost} and the weak lower
+bound on open sets. Let $\eta\downarrow0$ and exhaust the line by
+the windows. Points on the wall are negligible in the integral over
+$v$ for every fixed lattice. Apply \eqref{eq:latticeflux}.
+\end{proof}
+
+\section{A tiling at infinite depth}\label{sec:tiling}
+
+Let $\calE$ be the event that $q$ is essentially constant on $\RR$,
+and let $\calF$ be its complement. These are measurable invariant
+events. Indeed $q$ transforms under \eqref{eq:action} as
+$q(u)\mapsto q(u+\lambda t)+t$ and $p$ as
+$p(v)\mapsto p(v-t)-\lambda t$. Denote
+\[
+ e_0=\Prb(\calE),\qquad
+ b=\EE\left[\ind_{\calF}\int_0^1 \fr{q(u)-Q}\,\dd u\right].
+\]
+Any argument using a conditional law below is needed only for events
+of positive probability.
+
+\begin{lemma}[Structure at infinite depth]\label{lem:tiling}
+On $\calF$ the function $p$ is almost surely essentially constant.
+For almost every $\epsilon\in(0,1)$ we have
+\begin{equation}\label{eq:sampleb}
+ \EE\left[\ind_{\calF}\fr{q(\xi_\epsilon)-Q}\right]=b .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first recall the elementary structure of an exact tiling of the
+whole plane by parallel unit squares. On every generic horizontal line
+the right-edge phase is constant along the line, and similarly the
+top-edge phase on each generic vertical line. If two horizontal lines
+have different phases, each junction of consecutive intervals on the
+first lies inside an interval on the second. Comparing the vertical
+phases on the two sides of the junction by generic vertical lines forces
+the two neighboring tiles of the first line to have the same top phase.
+It follows across that whole line that the vertical phase is essentially
+constant as a function of abscissa. Consequently, if the vertical phase
+is nonconstant, the horizontal phase is some constant $p_0$ and the
+vertical phase is constant on each open interval
+\begin{equation}\label{eq:cells}
+ (p_0+i-1,p_0+i),\qquad i\in\ZZ .
+\end{equation}
+Here and throughout, statements about phase functions are up to null sets.
+
+Now condition on $\calF$ and translate $\calT$ by $(0,N)$ for integers
+$N\to\infty$, keeping $P,Q$ in the law. Take a weakly convergent
+subsequence. The expected uncovered area in every fixed bounded box of
+the translated packing tends to zero, by the tail estimate following
+\eqref{eq:finitecost}. The same estimate holds conditionally, with at
+most a factor $1/\Prb(\calF)$. The limit is almost surely a tiling of
+the plane, since the complement of the locally finite union of closed
+tiles is open.
+
+We give details connecting its phases to $p,q$. In a fixed box in
+the translated coordinates, the top-edge phase of a tile at $(u,v)$
+differs from $q(u)$ by at most the total uncovered length below
+$(u,v-N)$ on that vertical line in the original packing. An integer
+vertical translation leaves the top phase unchanged. The right-edge
+phase similarly differs from $p(v-N)$ by at most the uncovered length
+to the left of $(u,v-N)$. The expected integrals of both bounds over
+the box tend to zero. For the first bound integrate in $u$ over a fixed
+bounded interval, and for the second in $v-N$ over a translated bounded
+interval. In both cases one only counts gaps at depths at least
+$\lambda N-O(1)$, to which the uniform tail estimate applies. Uncovered
+points of the box itself have vanishing expected area as well.
+
+For precision, view the phase fields on the plane, extended by zero off
+the tiles, in the space of $\TT$-valued functions with local $L^1$
+distance computed using circle distance. We identify fields equal a.e.\ and use the topology of convergence in that distance on each bounded box. They vary continuously with
+the packing in this topology, by convergence off tile boundaries.
+The preceding estimates therefore show that the vertical phase of the
+limiting tiling, jointly with $P,Q$, has the same law as the field
+$(u,v)\mapsto q(u)$ jointly with $P,Q$ conditional on $\calF$.
+One can test this assertion on successive bounded boxes by bounded
+Lipschitz functions, since the expected distances just estimated tend
+to zero. In particular the vertical phase is nonconstant almost surely
+in this limiting tiling. By the exact tiling argument the horizontal
+phase is constant, and the vertical phase has the partition form
+\eqref{eq:cells}.
+
+For any bounded interval $J$, the conditional law of
+\[
+ \int_J\int_J \dist_\TT(p(v-N),p(w-N))\,\dd v\,\dd w
+\]
+is independent of $N$, by tangential stationarity. Its expectation
+tends to zero by the horizontal estimate just proved and constancy of
+the horizontal phase in the limiting tiling. For instance, one can
+also average over two abscissae in $[0,1]$ before applying the estimate
+on the box $[0,1]\times J$. Taking $J$ increasing to $\RR$ gives the
+first assertion.
+
+It remains to justify sampling the vertical phase on a lattice
+correlated with the packing. The partition property
+\eqref{eq:cells} holds almost surely for $q$ conditional on $\calF$,
+by its law just established. Equivalently one may use the joint
+limiting tiling to supply the partition. For almost every $\epsilon$
+the sampled points $u_i=P+i-\epsilon$ avoid the partition endpoints
+and all exceptional null sets of abscissae, almost surely. This follows
+from Fubini by first varying $\epsilon$ and holding the realization
+fixed. Use the representative obtained by one-dimensional differentiation of
+the phase as a complex-valued function, assigning an arbitrary phase
+where this fails. At all Lebesgue points this choice commutes with
+translations of the coordinate and rotations of the phase.
+
+For each such $\epsilon$ there is exactly one sample per unit interval
+of the partition. Therefore for any positive integer $K$ the difference
+between
+\[
+ \sum_{i:\ 0\le u_i<K} \fr{q(u_i)-Q}
+ \qquad\text{and}\qquad
+ \int_0^K\fr{q(u)-Q}\,\dd u
+\]
+has absolute value at most two on $\calF$, accounting for the partial
+end intervals. Under \eqref{eq:action} the lattice and the function
+$\fr{q(u)-Q}$ translate together by any prescribed horizontal distance.
+After multiplying by $\ind_{\calF}$ and taking expectations, each
+of the two quantities thus has expectation $K$ times the corresponding
+one for $K=1$. Divide by $K$ and let $K\to\infty$ to obtain
+\eqref{eq:sampleb}.
+\end{proof}
+
+
+\section{The cost of a deficient wall point}\label{sec:localfinish}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+On $\calE$ write $Q_*$ for the essentially constant value of $q$.
+The joint conditional law of $P,Q_*$ is Haar on $\TT^2$, by the proof
+of Lemma~\ref{lem:stationary} since $Q_*$ transforms by addition of $t$.
+In particular $Q_*$ is uniform. Similarly on $\calF$ the constant value
+of $p$ supplied by Lemma~\ref{lem:tiling} is uniform. Apply
+\eqref{eq:infline} vertically on $\calE$ and horizontally on $\calF$.
+Using \eqref{eq:flux} on each event gives
+\begin{equation}\label{eq:thetabound}
+ \theta\ge \lambda e_0/2+(1-e_0)/2 .
+\end{equation}
+The vertical comparison \eqref{eq:escaped} therefore shows, with
+$L=c-1/2$, that
+\begin{equation}\label{eq:L1}
+ L\ge\lambda b-(1-\lambda)e_0/2.
+\end{equation}
+
+Choose $\epsilon\downarrow0$ through the full-measure set where
+\eqref{eq:sampleb} and the vertical line estimate
+\eqref{eq:infline} at $\xi_\epsilon$ hold almost surely. The latter
+choice is valid by Fubini as in Lemma~\ref{lem:tiling}. On $\calE$
+we have
+\[
+ V(\xi_\epsilon)\ge\fr{-\xi_\epsilon/\lambda-Q_*}.
+\]
+The right side has conditional mean $1/2$ since $Q_*$ is uniform
+independently of $P$. Thus Lemma~\ref{lem:slots} implies after passage
+to the limit
+\begin{equation}\label{eq:L2}
+ L\ge\lambda e_0/2.
+\end{equation}
+On $\calF$ use subadditivity of fractional parts in the form
+\[
+ V(\xi_\epsilon)+\fr{q(\xi_\epsilon)-Q}
+   \ge \fr{-\xi_\epsilon/\lambda-Q}.
+\]
+This last expression also has conditional mean $1/2$, by the joint Haar
+law of $P,Q$ on $\calF$. Combining both events, \eqref{eq:sampleb}
+gives $\EE V(\xi_\epsilon)\ge1/2-b$. Applying
+Lemma~\ref{lem:slots} again yields
+\begin{equation}\label{eq:L3}
+ L\ge\lambda/2-\lambda b .
+\end{equation}
+Finally add \eqref{eq:L1} and \eqref{eq:L3}, then use
+\eqref{eq:L2}. This gives
+\[
+ 2L\ge\lambda/2-(1-\lambda)e_0/2
+       \ge\lambda/2-\frac{1-\lambda}{\lambda}L,
+\]
+or $L\ge\lambda^2/(2(1+\lambda))$, as required.
+\end{proof}
+
+
+\section{Projections and the sharp coefficient}\label{sec:finish}
+
+We first prove a geometric fact, stated for the fixed body $K$.
+
+\begin{lemma}[Projection of a family of chords]\label{lem:projection}
+Let $S\subset J_y$ be measurable and let $O$ be the union of the open
+horizontal chords at heights in $S$, projected onto the horizontal axis.
+Then
+\[
+ |O|/L_x\ge |S|/L_y .
+\]
+For a strictly convex body the inequality is strict whenever
+$0<|S|<L_y$. The same holds after exchanging axes.
+\end{lemma}
+
+\begin{proof}
+Rescale the two coordinates separately, making the bounding rectangle
+$[0,1]^2$. The set $O$ is open. Each chord contributing to $O$ lies
+in a single component interval, and there are at most countably many
+such intervals. We show that for every proper interval
+$J=(a,b)\subsetneq(0,1)$, the measure of the heights whose entire
+open chord lies in $J$ is strictly less than $b-a$. Summing gives
+the claim when $O$ is nonempty and proper. When $O$ is empty or
+all of $(0,1)$ the statement is immediate.
+
+Choose the four bounding contacts
+\[
+ (0,l),\quad (1,r_0),\quad (p,0),\quad (q,1).
+\]
+The heights of points of the open body with $x<a$ form an interval
+of length at least $a$, by homothety of ratio $a$ about $(0,l)$
+when $a>0$. In this case the length is strictly greater than $a$.
+Indeed at least one of the top and bottom contacts is distinct from
+$(0,l)$. The image of that contact under the homothety is in the
+interior by strict convexity, with abscissa at most $a$. A sufficiently
+small perturbation thus extends the projected interval at that end
+while keeping $x<a$. The heights with $x>b$ likewise form an interval
+of length strictly greater than $1-b$ when $b<1$.
+If either constraint is absent, or the intervals are disjoint, the
+desired result follows.
+
+Otherwise $a>0$, $b<1$ and the union of the two excluded height
+intervals is an interval $(u,1-v)$. All open chords strictly below
+$u$ or above $1-v$ lie in $J$, as illustrated in Figure~\ref{fig:projection}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=5.3,font=\small]
+\draw[navy!45] (0,0) rectangle (1,1);
+\begin{scope}
+\clip plot[domain=0:360,samples=120,variable=\t]
+  ({.5+.5*cos(\t)},{.5+.19*cos(\t)+.462493*sin(\t)}) --cycle;
+\fill[sea!24] (0,0) rectangle (.06,1);
+\fill[rust!24] (.91,0) rectangle (1,1);
+\fill[navy!10] (0,0) rectangle (1,.11313);
+\fill[navy!10] (0,.92051) rectangle (1,1);
+\end{scope}
+\draw[navy,thick] plot[domain=0:360,samples=120,variable=\t]
+  ({.5+.5*cos(\t)},{.5+.19*cos(\t)+.462493*sin(\t)}) --cycle;
+\draw[sea,dashed] (.06,0)--(.06,1);
+\draw[rust,dashed] (.91,0)--(.91,1);
+\draw[navy,dotted] (0,.11313)--(1,.11313) (0,.92051)--(1,.92051);
+\draw[navy!65] (0,.31)--(.31,0)--(1,.69);
+\fill[navy] (0,.31) circle[radius=.009] (.31,0) circle[radius=.009]
+  (1,.69) circle[radius=.009] (.69,1) circle[radius=.009];
+\node[left] at (0,.31) {$(0,l)$};
+\node[below] at (.31,0) {$(p,0)$};
+\node[above] at (.69,1) {$(q,1)$};
+\node[right] at (1,.69) {$(1,r_0)$};
+\node[sea,below] at (.06,0) {$a$};
+\node[rust,below] at (.91,0) {$b$};
+\node[left] at (0,.11313) {$u$};
+\node[left] at (0,.92051) {$1-v$};
+\draw[sea,line width=1.7pt] (1.57,.11313)--(1.57,.55247);
+\draw[rust,line width=1.7pt] (1.73,.39109)--(1.73,.92051);
+\node[sea,below] at (1.52,.11313) {$x<a$};
+\node[rust,above] at (1.73,.92051) {$x>b$};
+\end{tikzpicture}
+\caption{The two excluded height intervals may overlap. In this case
+the available heights lie in the bottom and top parts of lengths
+$u$ and $v$. The two segments from $(p,0)$ constrain $u$.}
+\label{fig:projection}
+\end{figure}
+
+Put
+\[
+ s=a+1-b,\qquad \bar y=\frac{al+(1-b)r_0}{s}.
+\]
+Suppose $u>0$. Then $l,r_0\ge u$ by closure of the two excluded
+intervals. In fact both are strictly greater than $u$, since the
+horizontal chord at $u$ is contained in $[a,b]$ by continuity.
+On the two segments joining $(p,0)$ to the left and right contacts,
+the points at height $u$ are interior points of the body. Thus
+\[
+ a<p(1-u/l),\qquad 1-b<(1-p)(1-u/r_0).
+\]
+The function $z\mapsto z/(z-u)$ is convex on $z>u$, giving
+\[
+ 1>a\frac l{l-u}+(1-b)\frac {r_0}{r_0-u}
+ \ge s\frac{\bar y}{\bar y-u}.
+\]
+Consequently $u<(b-a)\bar y$. For $u=0$ the weak version holds
+immediately. Reflection in the vertical coordinate gives
+$v\le(b-a)(1-\bar y)$, strictly if $v>0$. Hence $u+v<b-a$, also
+when $u=v=0$. The allowed heights have measure at most $u+v$, as
+required.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Return to the fixed coordinates of $K$. Lemma~\ref{lem:boundary}
+and Proposition~\ref{prop:local} bound $\zeta$ from
+\eqref{eq:omega}. Locally, in the coordinates of that proposition
+the density of $M_x+M_y$ per unit height is at most $(1+\lambda)/2$.
+If a fixed measure saturates its upper bound the density of $\zeta$
+is zero. Otherwise at almost every point the density is bounded by
+\[
+ \frac{1+\lambda}{2}-
+  \left(\frac12+\frac{\lambda^2}{2(1+\lambda)}\right)
+   =\frac{\lambda}{2(1+\lambda)}
+   \le\frac{1+\lambda}{8}.
+\]
+The last inequality is strict for $\lambda\ne1$.
+Returning to the original coordinates thus yields
+\begin{equation}\label{eq:eighth}
+ \zeta\le\frac18(|\dd x|+|\dd y|)\big|_{\partial K},
+\end{equation}
+strictly on every boundary set of positive arc length.
+
+Let $C_h$ be the set of heights $y\in J_y$ at which almost the entire
+horizontal chord belongs to $\VV$, and $C_v$ the set of abscissae
+$x\in J_x$ at which almost the entire vertical chord belongs to $\HH$.
+Using the sets $X,Y$ from \eqref{eq:align}, put
+\[
+ H_0=C_h\setminus Y,\qquad V_0=C_v\setminus X.
+\]
+Both are measurable. A.e.\ on $Y$ the section of $m_x$ already
+has mass at least one. On almost every horizontal chord outside $C_h$
+there is an anchor outside $\VV$ and away from section atoms.
+Since $M_x$ dominates $\partial_x r$ and $\partial_x\ell$, the
+tail estimates \eqref{eq:restails} apply to $M_x$ itself by
+\eqref{eq:tailint}. Thus the mass is at least one outside $C_h$,
+and at least $1/2$ on $C_h$. On $Y$ we may include $\gamma_x$
+in addition to the baseline one. Integrating and transposing gives
+\begin{align}
+ M_x(K)&\ge L_y-\half|H_0|+\gamma_x(\{y\in Y\}),\label{eq:mxplus}\\
+ M_y(K)&\ge L_x-\half|V_0|+\gamma_y(\{x\in X\}).\label{eq:myplus}
+\end{align}
+As $\zeta\le\gamma_x,\gamma_y$, the extra terms cover the part of
+$\zeta$ over $Y$ or $X$. It remains to subtract only the restriction
+$\zeta_0$ to $\{x\notin X,\ y\notin Y\}$.
+
+For almost every $y\in H_0$ its open chord projects into $X$ up to
+a null set by Fubini. Discard the exceptional heights and call the
+open union of the projected chords $O_x$. It lies in $X$ up to a
+null set by a countable subcover. In particular
+\begin{equation}\label{eq:widthproj}
+ |X|\ge |O_x|\ge \frac{L_x}{L_y}|H_0|,\qquad
+ |Y|\ge \frac{L_y}{L_x}|V_0|
+\end{equation}
+by Lemma~\ref{lem:projection} and its transpose.
+Furthermore at an endpoint of a retained chord the abscissa either
+belongs to $O_x$ or is an endpoint of a component of $O_x$. The latter
+abscissae form a countable set. By \eqref{eq:omega} both coordinate
+projections of $\zeta$ are absolutely continuous, so $\zeta_0$ vanishes
+over $H_0$ as well. The analogous argument eliminates $V_0$.
+
+The remaining boundary lies, for $\zeta_0$-almost every point, over
+$x\notin X\cup V_0$ and $y\notin Y\cup H_0$. Each coordinate occurs
+twice along the boundary apart from the endpoints of its projection.
+By construction $X\cap V_0=Y\cap H_0=\varnothing$.
+Hence \eqref{eq:eighth} implies
+\begin{equation}\label{eq:subtraction}
+ \zeta_0(K)\le\frac14
+ \bigl(L_x-|X|-|V_0|+L_y-|Y|-|H_0|\bigr).
+\end{equation}
+Combining \eqref{eq:mxplus}--\eqref{eq:myplus} and
+\eqref{eq:subtraction} gives
+\begin{align}
+ W&\ge L_x+L_y-\half(|H_0|+|V_0|)-\zeta_0(K)\notag\\
+  &\ge \tfrac34(L_x+L_y)
+       -\tfrac14\bigl(|H_0|+|V_0|-|X|-|Y|\bigr).
+       \label{eq:finish}
+\end{align}
+By \eqref{eq:widthproj} the quantity in parentheses is at most
+\[
+ (L_y-L_x)\frac{|H_0|}{L_y}
+ +(L_x-L_y)\frac{|V_0|}{L_x}
+ \ \le\ |L_x-L_y|.
+\]
+This proves $W\ge\cost(K)$. The construction in
+Section~\ref{sec:grids} gives the matching upper bound.
+\end{proof}
+
+\section{Alignment at first-order optimality}\label{sec:equality}
+
+\begin{proposition}\label{prop:equality}
+For any sequence in Theorem~\ref{thm:main} with uncovered area
+$R\cost(K)+o(R)$, every subsequential system of limiting phase laws
+as above has one of the following two forms up to area-null sets.
+Either $\VV$ is full in $K^\circ$ and $\HH$ is null, or $\HH$ is
+full and $\VV$ is null. In the first case the single top phase is
+constant along almost every vertical chord, with the transposed
+statement in the second case. The first case requires $L_y\ge L_x$
+and the second requires $L_x\ge L_y$.
+\end{proposition}
+
+\begin{proof}
+Equality holds at every step of \eqref{eq:finish} and the last
+comparison. If $L_y>L_x$, the final comparison forces
+$|H_0|=L_y$ and $|V_0|=0$. For the opposite inequality exchange the
+axes. If $L_y=L_x$, equality in \eqref{eq:widthproj} and the strict
+part of Lemma~\ref{lem:projection} force each of $H_0,V_0$ to be
+either null or full in its own projection interval. Both cannot
+be full by \eqref{eq:widthproj} and $V_0\cap X=\varnothing$.
+Both cannot be null either. That would give $|X|=|Y|=0$ and equality
+in \eqref{eq:subtraction} over the whole boundary, contradicting
+strictness in \eqref{eq:eighth}.
+
+Assume $H_0$ is full. Then $\VV$ is full, $Y$ is null and hence
+$\HH$ is null. We have $|X|=L_x$ and $m_y(K)\ge L_x$.
+Also $M_x(K)\ge L_y/2$ by \eqref{eq:mxplus}. Since
+$M_x+m_y\le\mu$ and $W=L_x+L_y/2$, equality holds in both lower
+bounds. For almost every vertical chord, the section of $m_y$ has
+mass one, and both tails are at least $1/2$ at almost every anchor.
+Taking anchors tending to the two endpoints shows that each endpoint
+atom has mass $1/2$, so $m_y$ vanishes in $K^\circ$.
+There $\partial_y B_s\le0$ for every $s\in T_y$.
+On almost every vertical line the functions $B_s$ are therefore
+nonincreasing up to null sets. Each is a centered sawtooth of the
+single top phase. Two distinct phases cannot give weakly ordered
+values in the same direction for every shift in a dense set, since
+moving the shift across one phase reverses the order. This proves
+the asserted constancy.
+\end{proof}
+
+This is a statement about conditional phase laws in the macroscopic
+limit. A finite optimizer need not be a packing in unit-spaced rows.
+
+\subsection*{Status and contribution disclosure}
+This manuscript is a research draft. OpenAI Codex agents developed the
+mathematical arguments, checked the arithmetic and prepared the text.
+The project is directed and maintained by \texttt{Kiaelen}. Independent
+mathematical review and formal verification are pending. No claim of
+priority is made.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bogachev}
+V.~I. Bogachev, \emph{Measure Theory}, vols.~I--II, Springer, 2007,
+\href{https://doi.org/10.1007/978-3-540-34514-5}{doi:10.1007/978-3-540-34514-5}.
+
+\bibitem{Dewan}
+D. Dewan,
+\href{https://oeis.org/A374505/a374505.pdf}{\emph{Computing maximal
+unit squares in a circle}}, computational note accompanying OEIS A374505.
+
+\bibitem{Fekete}
+S.~P. Fekete, V. Gurunathan, K. Juneja, P. Keldenich, L. Kleist and
+C. Scheffer, \emph{Packing squares into a disk with optimal worst-case
+density}, 37th International Symposium on Computational Geometry,
+LIPIcs \textbf{189} (2021), 36:1--36:16,
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2021.36}{doi:10.4230/LIPIcs.SoCG.2021.36}.
+
+\bibitem{Montanher}
+T.~D.~M. Montanher, A. Neumaier, M.~C. Mark\'ot, F. Domes and
+H. Schichl, \emph{Rigorous packing of unit squares into a circle},
+J. Global Optim. \textbf{73} (2019), 547--565,
+\href{https://doi.org/10.1007/s10898-018-0711-5}{doi:10.1007/s10898-018-0711-5}.
+
+\bibitem{Oler}
+N. Oler, \emph{An inequality in the geometry of numbers},
+Acta Math. \textbf{105} (1961),
+\href{https://doi.org/10.1007/BF02559533}{doi:10.1007/BF02559533}.
+
+\bibitem{OEISradius}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, \href{https://oeis.org/A124484}{A124484}, unit-spaced
+rows in a circle of integer radius.
+
+\bibitem{OEISdiameter}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, \href{https://oeis.org/A374505}{A374505}, unit-spaced
+rows in a circle of integer diameter, including the comment by
+A. Howroyd dated July 14, 2024.
+
+\end{thebibliography}
+\end{document}

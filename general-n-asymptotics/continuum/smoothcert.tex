@@ -1,0 +1,418 @@
+\section{A triangle bound with oriented edge corrections}\label{sec:triangles}
+
+Call the centers of a finite packing of unit squares in the plane
+real vertices. Add finitely many auxiliary vertices with no squares.
+Assume the full set has minimum distance at least one.
+Let $T=ABC$ be a Delaunay triangle of circumradius $r\le1$.
+Only the open circumdisk needs to be empty of vertices.
+Write $E(T)$ for the area in $T$ outside all squares.
+Write $a,b,c$ for the lengths of the opposite sides, and $A,B,C$
+also for the angles. Every angle is at least
+$\alpha_0=\arcsin(1/(2r))\ge\pi/6$ by the sine law.
+Put $s=1/\sqrt2$, $q=\pi/2$, and $l=\pi/4$.
+
+\begin{proposition}\label{prop:triangle}
+If all three vertices are real, put
+\[
+ J(T)=2\min_{\eta\in\{\theta_A,\theta_B,\theta_C\}}
+ \bigl(a\ang(\theta_A,\eta)+b\ang(\theta_B,\eta)
+             +c\ang(\theta_C,\eta)\bigr).
+\]
+If $A$ alone is auxiliary, put $J(T)=\pi a/2$, with the cyclic
+conventions, and put $J(T)=0$ if at least two vertices are auxiliary.
+Orient each edge counterclockwise about $T$.
+On an edge from a real vertex to another real vertex, write
+$\lambda,\mu$ for their respective axis directions relative to
+the edge, reduced modulo $q$ to $[-l,l]$. Write $d$ for the edge
+length and $\Delta$ for the angular distance. For this edge put
+\begin{align*}
+ z&=\max\{|\lambda|,|\mu|\},\qquad
+ T_0=(\cos z-\sin z)/2,\qquad
+ \tau=\min\{1/32,T_0/5\},\\
+ \chi&=\operatorname{sgn}(\lambda-\mu)\Delta\,\tau .
+\end{align*}
+At a tie $z=l$ the correction is zero regardless of representatives.
+On an edge with one auxiliary endpoint and length greater than $3/2$,
+put $\chi=-1/64$ if its opposite angle is obtuse and $\chi=1/64$
+otherwise. On all remaining edges put $\chi=0$. Then
+\begin{equation}\label{eq:charged}
+ J(T)/24+\sum_{e\subset\partial T}\chi_e\le E(T).
+\end{equation}
+\end{proposition}
+
+On an edge between real vertices the correction cancels between
+adjacent faces since reversing the edge exchanges its two deviations.
+Reflection also preserves the formula, as it exchanges the two
+deviations and negates both. On an edge with one auxiliary endpoint
+the two corrections have nonnegative sum, since opposite angles in
+adjacent Delaunay triangles sum to at most $\pi$. This follows
+also from the inscribed-angle theorem and the empty circumdisk.
+On real pairs the sign records whether the gap initially opens
+or closes on entering the triangle. The correction allows one
+triangle to use part of the area in the neighboring triangle.
+A purely facewise bound $J(T)\le24E(T)$ is false, as illustrated below.
+
+We prove \eqref{eq:charged} by a subdivision on at most six parameters.
+The accompanying \texttt{smoothcert.py} performs the entire check using
+integer arithmetic after the estimates below.
+
+\subsection{Coordinates and elementary exclusions}
+Order the sides $a\le b\le c$.
+Take $B=(0,0)$, $C=(a,0)$, and $A$ above the horizontal axis.
+When all vertices are real our six parameters are $a,A,B,t_A,t_B,t_C$, where the square axes are
+\[
+ \theta_A=t_A-C,\qquad \theta_B=t_B,\qquad \theta_C=t_C
+       \pmod q,\qquad -l\le t_i\le l.
+\]
+Write $\Delta_a=\ang(\theta_B,\theta_C)$ and cyclically.
+The three $\Delta$ satisfy the triangle inequalities and have sum
+at most $q$. In fact, if the labels are contained in an arc of length
+$l$, their sum is twice the span there. Otherwise the distances are
+the three successive arc lengths and sum to $q$.
+
+For a side of length $d$ let $\lambda,\mu$ denote the orientations
+at its endpoints relative to the side. Write $|x|_q=\ang(x,0)$ and
+$\Delta=|\lambda-\mu|_q$. For sides $a,b,c$ the pairs are respectively, modulo $q$,
+\[
+ (t_B,t_C),\qquad(t_C+C,t_A),\qquad(t_A+A,t_B-B).
+\]
+On edges with real endpoints a necessary separating-axis condition is
+\[
+ d\cos\min\{|\lambda|_q,|\mu|_q\}\ \ge\
+ (1+\cos\Delta+\sin\Delta)/2 .
+\]
+Indeed the center vector is outside the interior of the Minkowski
+difference of the two centered squares. Each edge of this polygon is
+parallel to an edge of one square. Projection on its normal gives
+the claimed bound.
+
+For either endpoint let $\beta$ denote the absolute deviation, either
+$|\lambda|_q$ or $|\mu|_q$. In that square's axes, the other center has
+folded coordinates $(u,v)=(d\cos\beta,d\sin\beta)$. Its distance
+from the square must be at least $1/2$ by the other inscribed disk.
+If $v\le1/2$ we have $u\ge1$. Otherwise
+\[
+ u+v>\sqrt{d^2-1/4}+1/2,\qquad u+v\le d^2+1/4 .
+\]
+The first inequality uses $u\ge v$ and the second uses the distance
+to the nearest corner. They are incompatible for $1\le d\le\sqrt5/2$.
+We therefore have the increasing upper bounds
+\[
+ \beta\le\arccos(1/d)\quad(d\le\sqrt5/2),\qquad
+ \cos\beta+\sin\beta\le d+1/(4d)\quad(d\ge\sqrt5/2).
+\]
+In the latter range the case $v\le1/2$ follows from
+$\beta\le\arcsin(1/(2d))$, with equality of the two limiting
+angle bounds at $d=\sqrt5/2$.
+
+\subsection{Rectangles covering intrusions}
+Use side coordinates with endpoints $(\pm d/2,0)$, the opposite
+vertex above the line, opposite angle $\gamma$ and circumcenter
+$(0,h)$, $h=r\cos\gamma$. Any other real center $D$ lies outside $T$
+by the empty circumdisk property. If its square meets $T$, its closest
+point in $T$ is interior to a side since all vertex distances are at
+least one. Use this side in our coordinates and write $D=(u,-v)$,
+$|u|\le d/2$, $0\le v\le s$.
+A covered point $P=(x,t)$ in $T$ must have $|x|\le d/2$, since
+otherwise the nearer endpoint would be at distance at most $s$
+from $D$. The endpoint exclusions give $v\ge\sqrt{1-d^2/4}$.
+Interpolating the two inequalities for the squared distances from
+$D$ to the endpoints gives
+\[
+ s^2\ge|D-P|^2\ge x^2+(t+\sqrt{1-d^2/4})^2 .
+\]
+Also $|u|\le d/2-\sqrt{1-v^2}$ and $u^2+v^2+2hv\ge d^2/4$
+by the circumdisk. Thus
+$d\sqrt{1-v^2}-2hv\le1$, or $\sin(\gamma-\arcsin v)\le1/(2r)$.
+Since $\gamma\le\pi-2\alpha_0$, this implies
+$\arcsin v\ge\gamma-\alpha_0$, where
+$0\le\gamma-\alpha_0\le\pi-3\alpha_0\le\pi/2$.
+All intrusions from the same side therefore lie in one rectangle,
+of area at most
+\begin{equation}\label{eq:rect}
+ \sqrt{(d^2-2)_+}\,
+ \bigl(s-\max\{\sqrt{1-d^2/4},\sin(\gamma-\alpha_0)\}\bigr)_+ .
+\end{equation}
+The height bound follows from $t+v\le s$. In particular, sides of
+length at most $\sqrt2$ admit no intrusion of positive area.
+
+For $d>\sqrt2$ use also the common circular segment
+$x^2+(t+\sqrt{1-d^2/4})^2\le1/2$, $t\ge0$.
+Writing $e=(d^2-2)/4$, chord integration gives the bound
+\[
+ \int_0^e\sqrt{\frac{z}{1/2-z}}\,\dd z
+ \ \le\ \frac23 e^{3/2}
+   \left(\frac25\sqrt2+\frac35\frac1{\sqrt{1/2-e}}\right)
+ \quad(e<1/2).
+\]
+For the last step majorize $1/\sqrt{1/2-z}$ by its endpoint chord.
+Take the smaller of the two area bounds.
+
+\subsection{The sector estimate}
+For a sector of opening $w$ starting at angle $z$ relative to a
+square axis, the covered area by that centered square is
+$(H(z+w)-H(z))/8$, where
+\[
+ H(t)=2k+\tan(t-kq),\qquad -l\le t-kq\le l.
+\]
+This follows by integrating the radial area density
+$\sec^2(t-kq)/8$. For the vertices $A,B,C$, using reflection if
+needed, the respective starts are $t_A,-t_B,t_C$ and openings
+$A,B,C$. The area increases with the opening. For fixed
+$w=nq+u$, $0\le u<q$, a maximum over an interval of starts
+occurs at an endpoint or at $(q-u)/2$ modulo $q$.
+Indeed the density increases with distance from the nearest axis,
+so the difference of the densities at the two ends changes sign
+from positive to negative when the residual sector is centered on
+a diagonal. At such a start the numerator is
+$2n+2(1-\tan((q-u)/2))$.
+
+Subtract from the area of $T$ these three sector areas and the
+three intrusion bounds above. One can add back the portion of
+the square at $C$ cut off beyond $AB$. The altitude
+$H_C=a\sin B\ge1/2$ has its foot on $AB$ since $A,B$ are acute.
+Any ray from $C$ meeting that line within distance $s$ meets
+the segment, since each endpoint is at distance at least one.
+Thus the cut-off part belongs to the sector already subtracted.
+With $\beta=|t_C-B|_q$ the area to add back is
+\[
+ \frac{((\cos\beta+\sin\beta)/2-H_C)_+^2}{\sin(2\beta)}
+\]
+for $\beta>0$, and zero otherwise. This is the corner triangle
+obtained by projecting onto the altitude. Its depth is at most
+$\sin\beta$ since $H_C\ge1/2$. The resulting lower bound for
+$E(T)$ is the first area test.
+
+\subsection{The gap estimate}
+Again use side coordinates. Use only sides of length $d\le\sqrt2$
+and angle $\gamma<\pi/2$. In the subtriangle spanned by the endpoints
+and the circumcenter
+the two rays toward the latter have directions $q-\gamma,q+\gamma$.
+The squares cover their respective rays out to distances at least
+$1/(2\cos\beta_*)$, where
+\[
+ \beta_*=\min\{|\lambda+\gamma|_q,|\mu-\gamma|_q\}.
+\]
+This minimum radial reach cannot exceed $r$, since otherwise the
+circumcenter would be interior to both squares. Thus for
+$0<t<w\le\cos\gamma/(2\cos\beta_*)$ a horizontal cross section of
+the subtriangle has ends within distances $tr/h\le1/(2\cos\beta_*)$
+of their vertices and in the respective squares. The intervening
+gap has nonnegative length $g(t)$.
+
+For $r\ge s$ this subtriangle contains no interior of any other
+square. Indeed for $P=(x,t)$ in it and any other real center $D$,
+affine interpolation of $|D-P|^2-|P|^2$ at its three vertices gives
+\[
+ |D-P|^2\ge1-d^2/4+(d^2/2-1)t/h+x^2+t^2
+ =1/2+x^2+(t-k/h)^2+k-k^2/h^2
+\]
+with $0\le k=1/2-d^2/4\le h^2$.
+For $r<s$ the triangle is acute and all sides are shorter than
+$\sqrt2$. The only possible interference is by the third vertex
+square, by \eqref{eq:rect}. Then reduce $w$ to at most the opposite
+altitude minus the half-projection of that square on the normal
+to the side. With deviation $\beta$ of its axes relative to the
+side this half-projection is $(\cos\beta+\sin\beta)/2$.
+For sides $a,b,c$ the respective deviations are
+$|t_A-C|_q,|t_B+C|_q,|t_C-B|_q$.
+
+For a nonobtuse triangle the subtriangles lie in $T$ with disjoint
+interiors. If $C>\pi/2$ use only $a,b$, imposing
+\[
+ w_a\le\frac{\sin B}{2\cos |t_B-B|_q},\qquad
+ w_b\le\frac{\sin A}{2\cos |t_A+A|_q},\qquad
+ \max(w_a,w_b)\le\frac12\sin(C/2).
+\]
+On the side $BC$ the line at height $t$ then meets $BA$ within
+distance $t/\sin B$ of $B$, still in its square by the first bound,
+and meets $CA$ beyond the
+perpendicular at $C$. So the gap lies inside $T$, as does the
+one for $CA$. Points in both strips in $T$ are
+$C+\xi e_{CA}+\eta e_{CB}$ with unit direction vectors,
+$0\le\xi,\eta\le\sin(C/2)/(2\sin C)=1/(4\cos(C/2))$.
+This entire parallelogram is in the disk of radius $1/2$ about $C$.
+Check its four vertices, using $C\le2\pi/3$ and
+$|e_{CA}+e_{CB}|=2\cos(C/2)$.
+Hence the gaps do not overlap in positive area.
+
+Write $\beta_0=\min\{|\lambda|,|\mu|\}$. We claim the gap estimate
+\begin{equation}\label{eq:kink}
+ \int_0^w g(t)\,\dd t
+ \ \ge\ \frac{\Delta w^2 F(\Delta)}{\cos^2\beta_0},\qquad
+ F(z)=\frac{\sin(2z)}{4z},\quad F(0)=1/2 .
+\end{equation}
+Suppose $\Delta>0$. The gap is convex piecewise affine.
+Each affine piece has slope of magnitude at least
+$\sin\Delta/\cos^2\beta_0$. Indeed the magnitude is
+$|\tan x-\tan y|$ with $x,y$ representing the active edge
+directions modulo $q$, and therefore $|\sin(x-y)|\ge\sin\Delta$
+while $|\cos x|,|\cos y|\le\cos\beta_0$.
+An endpoint minimum therefore gives
+$w^2\sin\Delta/(2\cos^2\beta_0)$, which suffices.
+At an interior minimum the slopes immediately before and after
+have signs $-,+$. If both active edges change, insert an intermediate
+slope by switching one at a time. Both changes increase the slope,
+and the intermediate slope cannot vanish for $\Delta>0$.
+
+At the single switch giving the sign change, the slopes are
+$-u,v$, where $u,v>0$. The changed edge has perpendicular choices,
+of slopes $\tan\alpha,-\cot\alpha$ in the coordinate $t$.
+The other edge has slope $\tan\beta$. Consequently
+\[
+ \frac{uv}{u+v}
+ =\frac{|(\tan\alpha-\tan\beta)(\cot\alpha+\tan\beta)|}
+         {|\tan\alpha+\cot\alpha|}
+ =\frac{\sin\Delta\cos\Delta}{\cos^2\beta}
+ \ge \frac{\sin(2\Delta)}{2\cos^2\beta_0} .
+\]
+Finite slopes suffice since $0<t<w$ lies inside both projection
+intervals. By convexity the area is at least
+$\min_{0\le x\le w}(ux^2+v(w-x)^2)/2=uv w^2/(2(u+v))$.
+This proves \eqref{eq:kink}.
+
+\subsection{The signed estimate}
+For $|\lambda|,|\mu|<l$ the slope of the gap at height zero is
+$M=\tan\lambda-\tan\mu$. The gap, now defined by the sections of
+the two full squares, is nonnegative for $|t|<1/2$.
+It is affine for $|t|<T_0$ since no vertex has smaller absolute
+transverse coordinate. Thus $g(0)\ge |M|T_0$ and the supporting line
+$g(0)+Mt$ is a global lower bound by convexity.
+For $\Delta>0$,
+\[
+ \frac{|M|}{\Delta}
+ =\frac{|\sin(\lambda-\mu)|}{\Delta\cos\lambda\cos\mu}
+ \ \ge\ D_*:=\frac{\sin\Delta}{\Delta\cos\lambda\cos\mu}.
+\]
+Indeed the absolute difference is $\Delta$ or $q-\Delta$.
+After dividing the area of the gap by $\Delta$, these estimates give
+the respective lower bounds
+\[
+ P=D_*w(T_0+w/2)\quad(M>0),\qquad
+ N=D_*w'(T_0-w'/2)\quad(M<0),\qquad w'=\min\{w,T_0\}.
+\]
+Take the maximum with $w^2F(\Delta)/\cos^2\beta_0$ in each case.
+Subtract $\tau$ from the positive-slope bound
+and add $\tau$ to the negative-slope bound.
+This gives a coefficient $e$ such that
+\[
+ \text{area of gap}-\chi\ge e\Delta .
+\]
+At a tie $|\lambda|=l$ or $|\mu|=l$ use $w^2F(\Delta)/\cos^2\beta_0$.
+An unused side may be treated by taking $w=0$, including its
+correction. At $\Delta=0$ the comparison is automatic.
+In using intervals take the least bound among all possibilities
+still open. In particular any box permitting a fold at $\pm l$ includes
+the zero-correction case.
+
+\subsection{The finite check}
+For three real vertices the initial closed box is
+\[
+ [1,\sqrt3]\times[\pi/6,\pi/3]\times[\pi/6,5\pi/12]\times[-l,l]^3 .
+\]
+These ranges follow from $a=2r\sin A$ and $A\le B\le C$.
+Throughout, intervals are closed and rounded outwards.
+Contract using $a\le2\sin A$, $A\le B\le(\pi-A)/2$,
+$C=\pi-A-B$, $r=a/(2\sin A)\le1$, the sine law, side order,
+and the axis deviations. Empty intervals and impossible angular
+constraints discard the box. In each remaining box bound
+$J(T)$ above by the minimum of the three upper bounds
+$2(b\Delta_c+c\Delta_b)$ and its cyclic versions.
+Accept when the sector lower bound dominates this upper bound
+divided by $24$ plus the sum of upper bounds for $\chi$.
+If a box permits a tie, the upper bound for $\chi$ includes zero.
+The area used in the sector test may also be bounded below by
+\[
+ \frac{a_{\min}^2\sin B_{\min}\,\sin(A_{\max}+B_{\min})}
+      {2\sin A_{\max}} .
+\]
+Indeed at fixed $a,A$ the area increases with $B$ for $B\le C$.
+After reducing $B$ to $B_{\min}$ it decreases as $A$ increases,
+by the sine addition formula. Inverting the separating-axis
+inequality gives improved lower bounds for the sides and thus for
+$r$, which can be used again in the sine law.
+
+Use the gap test only if the sum of the three upper bounds on
+$\Delta_i$ is less than $q$, so the labels fit on a common
+arc of length $l$. Set $u_A=(\Delta_b+\Delta_c-\Delta_a)/2$
+and cyclically. Then $\Delta_a=u_B+u_C$ and the median label gives
+$J(T)\le2\sum a u_A$. Let $e_a$ be a lower bound for the corrected coefficient above.
+Both $F(z)$ and $\sin z/z$ decrease on $[0,l]$, so we use
+upper angular bounds for these factors.
+Accept when interval lower bounds give
+\[
+ \sum_{\mathrm{cyc}}\bigl(24(e_b+e_c)-2a\bigr) (2u_A)\ge0 .
+\]
+Here $2u_A$ also lies in $[0,2\min(\Delta_b,\Delta_c)]$.
+This test remains valid even at zero angular differences.
+
+For exactly one auxiliary vertex $i$, bound the correction on the
+one real pair above by $\Delta/32$ and include the two corrections
+on the edges incident to $i$. Use the same triangle parameters
+$a,A,B$ and the two deviations $\lambda,\mu$ relative to the edge
+from $j$ to $k$ opposite $i$, in cyclic order. Of the three vertices
+only $j,k$ supply sectors, starting at $-\lambda,\mu$ respectively.
+If $k=C$ the clipping deviation is $|\mu-B|_q$, and if $j=C$
+it is $|\lambda+A|_q$. Use only the sector test and the separating
+axis exclusions for the one real pair. If at least two vertices are
+auxiliary then $J(T)=0$ and the sum of corrections is at most $1/32$.
+The empty sectors of radius $1-s$ at two auxiliary vertices lie in
+$T$ because all altitudes are at least $1/2$. They have disjoint
+interiors and total area at least $\pi(1-s)^2/6>1/32$.
+
+All other boxes are bisected, retaining the splitting face in both
+children. In \texttt{smoothcert.py}, $Q=2^{16}$ ticks represent $q$ and
+$S=10^9$ units represent one in the other quantities.
+Functions for operations requiring rounding use integer floor,
+ceiling, and integer square root. Distance to multiples of $Q$ uses
+the midpoint distance and the half-width. Inverting $\sin$ and
+$\sin+\cos$ on their increasing branches uses binary search of
+outward tables, taking the first tick with lower bound strictly above
+the target for an upper inverse bound, and the last tick with upper
+bound strictly below it for a lower inverse bound, clipped to the
+domain. All three angles in the gap residual use the same tick scale.
+
+Put $M=10^{20}$ and $P=314159265358979323846$. We use
+$P<\pi M<P+1$ for the sine table.
+For example these bounds follow from
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with the first 16 terms
+of each alternating series and the next term error.
+At each tick round the argument down at scale $M$, with error at
+most $2/M$ including the bound on $\pi$. Evaluate the Taylor
+polynomial through degree 25 at this rounded argument.
+Successive absolute terms use multiplication by
+$x^2/(j(j+1))<1/2$ for even $2\le j\le24$, rounding down at scale
+$M$. Each term thus has error below $2/M$ before summation.
+The omitted tail is smaller than $(\pi/2)^{27}/27!<1/M$.
+An allowance $64/M$ covers all these errors.
+Monotonicity permits prefix maxima for lower bounds and suffix minima
+for upper bounds.
+
+The run of \texttt{python -I -B smoothcert.py} visits
+$6560397$ boxes for three real vertices, with maximum depth $50$
+and $3280198$ splits. The leaf counts for empty bounds, angular
+exclusions, sector estimates and gap estimates are respectively
+$21797,259158,2648272,350972$. With the lone auxiliary vertex at $A,B,C$ the respective
+split counts are $2309,6216,1699$ and the maximum depths are
+$22,32,23$. Unresolved leaves cause a hard failure.
+This proves Proposition~\ref{prop:triangle}.
+
+\subsection{Why the correction matters}
+Take $k=1/\sqrt2$, $p=1/2+k$, $t=7/40$, $x=1/2-t$.
+Let $B=(0,0)$ and $C=(1,t)$ have axis-parallel squares and
+$A=(x,p)$ have axes rotated by $\pi/4$.
+The pairs $BC,BA,CA$ are separated respectively by the lines
+$X=1/2$, $Y=1/2$ and $Y-X=t$.
+The three sides are shorter than $\sqrt2$, the circumradius is
+less than one, and these three centers alone form a Delaunay
+triangle. The uncovered area consists of three triangles.
+One lies between the upper-right corner of the square at $B$
+and the bottom corner of the square at $A$. The other two
+lie along $AB$ and $AC$. Intersecting these lines with the
+lower sides of the square at $A$ gives
+\[
+ E(T)=\frac{t^2}2+\frac{(\sqrt2-1)x^2}{2(x+p)}
+          +\frac{(k-2t)^2}{8(p-t)(p+1/2)}<0.03864.
+\]
+Here $J(T)=\pi\sqrt{1+t^2}/2>1.5946$, so $J(T)>41E(T)$.
+This rules out constant $24$ for the individual uncorrected triangles.

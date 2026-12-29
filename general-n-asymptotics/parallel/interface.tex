@@ -1,0 +1,571 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.12in,vmargin=1.01in,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={One change of row phase for parallel squares in a disk},pdfauthor={},pdfsubject={Research draft. Independent verification pending.}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Wpar}{W_{\parallel}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\fhat}{\widehat f_R}
+\newcommand{\ghat}{\widehat g_R}
+\newcommand{\wh}{\widehat w_R}
+\newcommand{\Mpar}{M_{\parallel}}
+\newcommand{\Rpar}{R_n^{\parallel}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fr}[1]{\lbrace#1\rbrace}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{pale}{RGB}{224,242,241}
+\title[One change of row phase]{One change of row phase for parallel squares in a disk}
+\date{Research draft of December 29, 2026. Independent verification pending.}
+\subjclass[2020]{52C15, 52C17}
+\keywords{Square packing, boundary loss, stability, equidistribution, exponential sums}
+\begin{document}
+
+
+\begin{abstract}
+Consider packings of parallel unit squares in disks of radius $R$
+leaving area $3R+o(R)$ uncovered. Using the directional estimates of
+a companion manuscript, we show that, up to exchanging the axes, the
+top-edge phases modulo one approach two constants separated by one
+vertical line. The assertion is in mean over the tiles and allows a
+constant phase throughout. Conversely, every such pair of phases and
+every interior position of the line can be realized with uncovered area
+$3R+O(R^{2/3})$. A recurrence matches the two families of staggered rows
+across the line. The construction is independent of the lower bound
+in the companion paper.
+\end{abstract}
+\maketitle
+
+\section{Phase profiles in the disk}
+
+Let $D$ be the closed unit disk centered at the origin. We consider
+closed unit squares in $RD$ with disjoint interiors and one common
+orientation. Rotate the configuration so the squares are parallel to
+the coordinate axes. The waste of a packing $\mathcal Q_R$ is
+$\pi R^2-|\mathcal Q_R|$. Write
+$\TT=\RR/\ZZ$ with circle distance $\dist_\TT$, and $\fr{z}$ for
+fractional part. If $Q=[p-1,p]\times[q-1,q]$, its top phase is
+$q\bmod1$ and its center has abscissa $x_Q=p-1/2$.
+
+For phases $a,b\in\TT$ and $-1\le c\le1$, define
+\[
+ \theta_{a,b,c}(x)=
+ \begin{cases}
+ a,&x<c,\\
+ b,&x\ge c.
+ \end{cases}
+\]
+In a specified choice of axes put
+\begin{equation}\label{eq:mean}
+ \mathcal D_R(a,b,c)=
+ \frac1{|\mathcal Q_R|}\sum_{Q\in\mathcal Q_R}
+   \dist_\TT(q\bmod1,\theta_{a,b,c}(x_Q/R)).
+\end{equation}
+The packing is understood to be nonempty.
+The assignment at $x=c$ does not affect any limits below.
+
+\begin{theorem}\label{thm:profile}
+Suppose $R\to\infty$ along a sequence of packings with waste
+$3R+o(R)$. Then
+\[
+ \min_{\text{two orders of axes}}\ \inf_{a,b\in\TT,\ c\in[-1,1]}
+             \mathcal D_R(a,b,c)\longrightarrow0.
+\]
+More precisely, every subsequence has a further subsequence on which
+one fixed order of axes and a fixed triple $(a,b,c)$ give convergence
+to zero in \eqref{eq:mean}.
+\end{theorem}
+
+\begin{theorem}\label{thm:construct}
+Conversely, fix any $a,b\in\TT$ and $c\in[-1,1]$. For all sufficiently
+large $R$ there is an axis-parallel packing with waste
+$3R+O(R^{2/3})$ and $\mathcal D_R(a,b,c)=O(R^{-1/3})$.
+In fact every top phase equals its prescribed value except possibly
+for squares whose centers are within $O(R^{2/3})$ of the line $x=cR$.
+\end{theorem}
+
+The companion manuscript~\cite{main} gives the optimal first-order
+waste $3R+o(R)$ and a necessary condition of alignment on vertical or
+horizontal chords. Theorem~\ref{thm:profile} uses those results.
+Theorem~\ref{thm:construct} is proved from elementary exponential-sum
+estimates in Sections~\ref{sec:discrepancy}--\ref{sec:seam}.
+Its error estimate concerns the constructed count. No corresponding
+error bound for the optimal count is needed or asserted.
+
+\section{Directional information at equality}\label{sec:input}
+
+We specify the input from \cite{main}. A physical point of a tile
+can be marked by its tile's phases, and the resulting marked area
+measure on the rescaled disk admits a subsequential weak limit.
+Its first marginal is ordinary area because the uncovered fraction
+tends to zero. Disintegrating over area gives phase laws at almost
+every rescaled point $(x,y)$. All conditional expectations in the
+next two sections refer to these laws.
+
+After extraction of a subsequence and, if needed, exchange of axes,
+Proposition~16.1 of \cite{main} gives a measurable function
+$\theta(x)\in\TT$ such that the conditional law of $q\bmod1$ is the
+single mass at $\theta(x)$ for almost every $(x,y)\in D^\circ$.
+The same conclusion after an axis exchange uses the transposed
+grids already included in the companion argument. Put
+\[
+ F(y)=\sqrt{1-y^2},\qquad F_R(z)=R F(z/R),\qquad d=F'(y).
+\]
+By extracting joint laws include the phases
+\[
+ U=p-F_R(q),\qquad V=p+F_R(q)\pmod1.
+\]
+We retain the same notation for the corresponding random variables
+in the conditional law. The additional extraction preserves all
+previous limits.
+
+\begin{lemma}\label{lem:input}
+At almost every height $y$, $d$ is irrational. For each such height
+outside another null set there is a common full-measure subset $G_y$
+of $(-F(y),F(y))$ with the following properties.
+\begin{enumerate}
+\item At every $x\in G_y$, the variable $Z=V-U$ is uniform on $\TT$.
+\item Let $s,t$ range independently over the two countable dense
+sets of shifts used for the horizontally adapted grids in \cite{main}.
+Write $\delta_s(x)=\fr{\theta(x)-s}$ and set
+\begin{align*}
+ P^+_{s,t}(x)&=\EE\fr{U+d\delta_s(x)-t}-\half,\\
+ P^-_{s,t}(x)&=\EE\fr{V-d\delta_s(x)-t}-\half .
+\end{align*}
+The extrema $r(x)=\sup_t P^+_{s,t}(x)$ and
+$\ell(x)=\inf_t P^-_{s,t}(x)$ are independent of $s$ and satisfy
+$r-\ell=1/2$.
+\item For each chosen $s,t$, both functions $P^\pm_{s,t}-r$
+are nonincreasing on $G_y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Irrationality fails at most at countably many interior heights.
+For fixed $s$ the selected sampling row of a tile is
+$z=q-\fr{q-s}$. Since the top phase is aligned,
+\[
+ F_R(q)-F_R(z)\longrightarrow d\delta_s(x)
+\]
+in measure in the shrinking differentiation boxes at almost every
+$(x,y)$, by Proposition~5.2 of \cite{main}. The exceptional case
+$\theta(x)=s$ is negligible by the choice of shifts. The limiting
+phases of $p\mp F_R(z)$ thus give exactly the two expectations above.
+The sampled phase $2F_R(z)$ is uniform at such points. To recall the
+argument, in a physical box of side $B\to\infty$ replace each tile
+area by the length of its section on the sampling row. The top and
+bottom errors total $O(B)$, and the missing lengths on sampled rows
+sum to $o(B)$ by Lemma~4.2 of \cite{main}. The mean at frequency
+$k\ne0$ is therefore, up to $o(1)$,
+\[
+ B^{-1}\sum_{j:\ j+s\ \mathrm{in\ the\ box}}
+       \exp(4\pi i k F_R(j+s)).
+\]
+The increments of the phase in turns are monotone and approach
+$2kd\notin\ZZ$, so the partial sums are bounded by summation by parts.
+This proves uniformity, and the shift by $2d\delta_s(x)$ gives the
+claim for $Z=2F_R(q)\bmod1$ in the conditional law.
+
+The independence of the extrema from $s$ is proved in Section~6
+of \cite{main}. Here are the measure equalities that give the
+remaining assertions. Write $\mu$ for the limiting uncovered area
+measure normalized by $R$, $m_y$ for the fixed vertical measure and
+$M_x$ for the enlarged horizontal measure from \cite{main}. At
+equality their masses are $3,2,1$, respectively, and
+$M_x+m_y\le\mu$. Thus $\mu=M_x+m_y$ and $m_y$ vanishes in the open
+disk by the proof of Proposition~16.1 there.
+The plane extensions of $r,\ell$ take values $0,-1/2$ to the west
+and $1/2,0$ to the east for each interior height. Their horizontal
+derivatives have mass $1/2$ per unit height by the slicing lemma of
+\cite{main}, and both are dominated by $M_x$. Equality of total
+masses therefore gives
+\[
+ \partial_x r=\partial_x\ell=M_x .
+\]
+The exterior values then give $r-\ell=1/2$ on almost every chord.
+
+Finally the fixed vertical phase function
+$B_s=\fr{\theta(x)-s}-1/2$ has zero vertical derivative in the open
+disk. The adapted grid inequalities of Section~4 of \cite{main}
+give $\partial_x P^\pm_{s,t}\le\mu-\partial_y B_s=M_x$
+there. Subtracting $\partial_xr$ and taking horizontal sections
+proves monotonicity up to null sets. All shifts under consideration
+are countable, so the full-measure sets can be chosen simultaneously.
+\end{proof}
+
+\section{Two extremal shifts cannot both split}\label{sec:extrema}
+
+Fix a height from Lemma~\ref{lem:input} and restrict to $G_y$.
+For a point $x$ define the nonempty sets of minimizing shifts
+\[
+ T(x)=\mathop{\rm argmin}_{t\in\TT}\EE\fr{t-U},
+ \qquad
+ S(x)=\mathop{\rm argmin}_{u\in\TT}\EE\fr{V-u}.
+\]
+Both minima exist by lower semicontinuity on the compact circle.
+We use oriented arcs in the positive direction modulo one.
+
+\begin{lemma}\label{lem:arcs}
+At each $x\in G_y$ at least one of $T(x),S(x)$ is a singleton.
+\end{lemma}
+
+\begin{proof}
+The first minimum is $1/2-r$ and the second is $1/2+\ell=r$.
+For the first identity take the right limit in $t$ of $P^+_{s,t}$
+and then translate the shift by $d\delta_s(x)$. At an atom of the
+phase law this right limit counts the fractional part in $P^+$
+as one. Equivalently, at an arbitrary shift $t$ the limit is
+\[
+ \half-\EE\fr{t-d\delta_s(x)-U}.
+\]
+For the second minimum take the left limit of $P^-_{s,t}$, obtaining
+$\EE\fr{V-d\delta_s(x)-t}-1/2$ at every shift. These one-sided
+limits can always be taken through the dense set. The right limit
+in the first identity is at least the value at the jump, and the
+left limit in the second identity equals the value. Thus taking
+these limits preserves the respective extrema.
+
+Choose any $t\in T(x),u\in S(x)$. Subadditivity gives
+\[
+ \fr{t-U}+\fr{V-u}\ge\fr{Z+t-u}.
+\]
+The two sides have the same expectation $1/2$ by
+Lemma~\ref{lem:input} and the preceding minima. Equality therefore
+holds almost surely, or equivalently $V$ lies in the closed oriented
+arc from $u$ to $Z+t$. A coincident start and end occurs with
+probability zero.
+
+If there were distinct choices $u_1,u_2$ and $t_1,t_2$, the four
+arc conditions would hold simultaneously almost surely. With
+positive probability $Z+t_1$ lies strictly between $u_1$ and $u_2$
+and $Z+t_2$ strictly between $u_2$ and $u_1$. In fact the first
+open arc has positive measure and its translate by $t_2-t_1$ differs
+from it by positive measure. A nontrivial rotation cannot preserve a
+proper interval modulo null sets, as its first Fourier coefficient
+is nonzero. Uniformity of $Z$ proves the assertion. On this event
+the arcs from $u_1$ to $Z+t_1$ and from $u_2$ to $Z+t_2$ are disjoint,
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:propagate}
+If $x_1<x_2$ in $G_y$ and $\theta(x_1)\ne\theta(x_2)$, then
+$T(x_1)$ and $S(x_2)$ both have at least two elements.
+\end{lemma}
+
+\begin{proof}
+Fix a selected $s$. For each $x$ the maximizing right-limit shifts of
+$P^+_{s,t}$ form $T(x)+d\delta_s(x)$, and the minimizing left-limit
+shifts of $P^-_{s,t}$ form $S(x)-d\delta_s(x)$.
+Lemma~\ref{lem:input} gives the inclusions
+\begin{align*}
+ T(x_2)+d\delta_s(x_2)&\subset T(x_1)+d\delta_s(x_1),\\
+ S(x_1)-d\delta_s(x_1)&\subset S(x_2)-d\delta_s(x_2).
+\end{align*}
+Indeed $P^+_{s,t}-r$ is nonincreasing and nonpositive in the indicated
+limits. If it is zero at $x_2$ it must be zero at $x_1$.
+The corresponding lower bound for $P^-_{s,t}-r$ is $-1/2$ at both
+points, and attaining it at $x_1$ implies attaining it at $x_2$.
+As $s$ ranges through the dense set, the difference
+$\delta_s(x_2)-\delta_s(x_1)$ takes two values differing by one.
+Since $d$ is irrational, translating any one element according to
+each inclusion gives two distinct elements in its target set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+No three ordered points of $G_y$ can have consecutive unequal phases,
+since the middle point would have both minimizing sets nonsingleton
+by Lemma~\ref{lem:propagate}, contradicting Lemma~\ref{lem:arcs}.
+Take a sequence of good heights tending to zero. Their chords exhaust
+$(-1,1)$ in the sense that every compact interior interval lies in all
+sufficiently late chords. Remove the exceptional null sets of abscissae
+for these countably many chords from $(-1,1)$. In what remains
+no ordered triple has two consecutive changes of phase.
+
+Thus on the full-measure set the phase is either constant or has two
+values separated by a single cut. Indeed, given two ordered points
+with different phases, every earlier point has the first phase,
+every later point has the second, and between them the two phases
+must occur in that order. Consequently $\theta=\theta_{a,b,c}$ a.e.
+for some fixed triple. The expectation of
+$\dist_\TT(q\bmod1,\theta_{a,b,c}(x))$ over the marked rescaled area
+tends to zero by weak convergence, since its only possible
+discontinuity in $x$ lies on a line of limiting area zero.
+Changing from the abscissa of a point to the abscissa of its tile
+center affects only a strip of width $O(1/R)$ in rescaled coordinates.
+The total rescaled tile area tends to $\pi$, so \eqref{eq:mean}
+tends to zero as claimed. The subsequence assertion gives the full
+statement by contradiction.
+\end{proof}
+
+
+\section{A uniform discrepancy bound for shifted rows}\label{sec:discrepancy}
+
+We now turn to the independent construction. For $0\le a<2$ let
+\begin{equation}\label{eq:half}
+ X_j(a)=\min\{F_R(j+a),F_R(j+a-1)\}
+\end{equation}
+whenever the entire strip $j+a-1\le y\le j+a$ is between the poles of
+the disk. The interval available across this strip is
+$[-X_j(a),X_j(a)]$. We shall use discrepancy estimates for sums of two
+such half-widths, allowing an index offset of one. All constants in
+this section can be chosen independently of the indicated shifts.
+
+\begin{lemma}\label{lem:discrepancy}
+Take $0\le a,b<2$, $l=0$ or $-1$, and any consecutive finite set of
+indices $I$ on which both terms of
+$z_j=X_j(a)+X_{j+l}(b)$ are defined. Then
+\[
+ \sum_{j\in I}\left(\fr{z_j}-\half\right)=O(R^{2/3}).
+\]
+\end{lemma}
+
+\begin{proof}
+We give the details of the exponential-sum estimate. Set
+$e(u)=\exp(2\pi i u)$. For each positive integer $k$ we have
+\begin{equation}\label{eq:expsum}
+ \left|\sum_{j\in I}e(k z_j)\right|=O(\sqrt{kR}).
+\end{equation}
+Ignore the bounded number of indices with $|j|\le4$ or
+$R-|j|<8$. On each side of the origin the remaining $z_j$ agree
+with a sum of two translates of $F_R$, with offsets bounded by
+three in absolute value. Divide each side into consecutive runs
+where $D\le R-|j|<2D$ for dyadic $D\ge8$. On the real interval
+spanned by the indices of a run, the phase $\phi$ in turns has
+second derivative of one sign with magnitude between constant
+multiples of
+\[
+ \Lambda=kR^{1/2}D^{-3/2}.
+\]
+Indeed $F_R''(x)=-R^2/(R^2-x^2)^{3/2}$, and the two derivatives
+have the same sign.
+
+For clarity, such a run has exponential sum
+$O(D\sqrt\Lambda+\Lambda^{-1/2})$. If $\Lambda\ge1/16$ use the trivial
+bound. Otherwise remove indices where $\phi'$ is within
+$\eta=\sqrt\Lambda$ of an integer. The range of $\phi'$ has length
+$O(D\Lambda)$, and each removed interval has length $O(\eta/\Lambda)$.
+Thus $O((1+D\Lambda)(1+\eta/\Lambda))$ terms are removed.
+The remaining $O(1+D\Lambda)$ intervals have monotone consecutive
+increments between successive integers at distance at least $\eta$
+from both, omitting end indices when necessary. Put $v_j=\phi(j)$.
+Summation by parts using
+\[
+ e(v_j)=\frac{e(v_{j+1})-e(v_j)}{e(v_{j+1}-v_j)-1}
+\]
+bounds each remaining sum by $O(1/\eta)$. The reciprocal in this
+identity has magnitude and variation $O(1/\eta)$ on each such
+interval, as follows from its expression using the cotangent.
+This proves the run estimate. Summing
+$O(k^{1/2}R^{1/4}D^{1/4}+k^{-1/2}R^{-1/4}D^{3/4})$
+over the dyadic runs proves \eqref{eq:expsum}.
+
+To handle the jumps of the fractional part, let $U$ be the sum of
+two independent uniform variables on $[0,\delta/2]$, $0<\delta<1$.
+For every $z$, including integers,
+\[
+ \EE\fr{z+U}-\delta\le\fr{z}\le\EE\fr{z-U}+\delta.
+\]
+Both smoothed functions have mean $1/2$ and Fourier coefficients at
+$k\ne0$ bounded by
+$O(|k|^{-1}\min(1,(\delta |k|)^{-2}))$. This follows by integration
+of the sawtooth and multiplication by the two uniform Fourier factors.
+The series converge absolutely and represent the continuous smoothed
+functions. Since $|I|=O(R)$, \eqref{eq:expsum} bounds the absolute
+discrepancy by
+\[
+ O\left(R\delta+
+ \sqrt R\sum_{k\ge1} k^{-1/2}\min(1,(\delta k)^{-2})\right)
+   =O(R\delta+\sqrt{R/\delta}).
+\]
+Taking $\delta=R^{-1/3}$ proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:baseline}
+The sum of $\lfloor2X_j(a)\rfloor$ over all complete strips is
+$\pi R^2-3R+O(R^{2/3})$. Further, if $0\le J\le R-8$ is an integer,
+\begin{equation}\label{eq:symmetric}
+ \sum_{j=-J}^{J}\bigl(X_j(a)-X_j(b)\bigr)=O(\sqrt R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $s=j+a-1$ we have
+\[
+ 2X_j(a)=F_R(s)+F_R(s+1)-|F_R(s+1)-F_R(s)|.
+\]
+Trapezoidal summation of the first two terms gives
+$\pi R^2+O(\sqrt R)$. Indeed on strips inside $[-R+1,R-1]$ the
+total error is bounded by a constant times
+$\int_{-R+1}^{R-1}|F_R''(u)|\,\dd u=O(\sqrt R)$, by integrating
+the linear interpolation error on each strip. The bounded number of
+remaining strips and omitted end segments contribute $O(\sqrt R)$.
+The variation sum of the absolute differences is $2R+O(\sqrt R)$
+by unimodality and the endpoint estimates. The fractional parts then
+cost $R+O(R^{2/3})$ by Lemma~\ref{lem:discrepancy} with $a=b,l=0$.
+
+For \eqref{eq:symmetric} pair $j$ with $-j$. For $j\ge3$ the pair
+sum is
+\[
+ X_j(a)+X_{-j}(a)=F_R(j+a)+F_R(j+1-a).
+\]
+The first-order Taylor terms about $j$ have sum $F_R'(j)$ for every
+$a$. The error is bounded by a constant times
+$\sup_{[j-1,j+2]} |F_R''|$. Summing over $j\le J$ gives $O(\sqrt R)$
+by monotonicity of $|F_R''|$ on the positive axis and the same
+integral estimate. The bounded number of central pair differences
+also obeys this bound.
+\end{proof}
+
+\section{Joining two staggered families of rows}\label{sec:seam}
+
+\begin{proof}[Proof of Theorem~\ref{thm:construct}]
+If $a=b$ or the cut is an endpoint, Lemma~\ref{lem:baseline} gives
+the result with one family of rows. Otherwise choose representatives
+$0\le a<1$ and $a<b<a+1$. Write $X_j=X_j(a)$ and $Y_j=X_j(b)$.
+Across the central range $-J\le j\le J$, to be chosen below, use
+$L_j$ squares in the left strip with top $j+a$, starting at $-X_j$,
+and $N_j$ squares in the right strip with top $j+b$, ending at $Y_j$.
+Each family is placed contiguously within each strip.
+
+The left strip $j$ has overlapping interior heights with precisely
+the right strips $j,j-1$ in the infinite grid. Set
+\begin{equation}\label{eq:capacities}
+ A_j=\lfloor X_j+Y_j\rfloor,\qquad
+ B_j=\lfloor X_j+Y_{j-1}\rfloor .
+\end{equation}
+To avoid overlap it suffices that $L_j+N_j\le A_j$ and
+$L_j+N_{j-1}\le B_j$ whenever both strips are present, provided
+the individual families fit the corresponding chords. These two conditions
+can be made equalities throughout the central range by the recurrence
+\begin{equation}\label{eq:recurrence}
+ N_0=\lfloor Y_0-cR\rfloor,\qquad
+ N_j-N_{j-1}=A_j-B_j,\qquad L_j=A_j-N_j ,
+\end{equation}
+where the middle equation applies for $-J<j\le J$. Compute it in
+both directions starting at zero.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.02,font=\small]
+\foreach \h/\x in {0/0,1/.12,2/-.16}{
+ \foreach \i in {1,2,3}{
+   \draw[sea,fill=sea!9] (\x-\i,\h) rectangle ++(1,1);
+ }
+}
+\foreach \h/\x in {-.65/.24,.35/.37,1.35/.26,2.35/.31}{
+ \foreach \i in {0,1,2}{
+   \draw[rust,fill=rust!8] (\x+\i,\h) rectangle ++(1,1);
+ }
+}
+\draw[navy,dashed] (.18,-.81)--(.18,3.55);
+\node[left,sea] at (-2.93,1.5) {$j$};
+\node[right,rust] at (3.42,.85) {$j-1$};
+\node[right,rust] at (3.31,1.85) {$j$};
+\node[navy,above] at (.18,3.56) {$x=cR$};
+\end{tikzpicture}
+\caption{A schematic view near the join. The left row marked $j$
+must fit against two right rows. The actual endpoints of the rows
+may move from side to side of the reference line.}
+\label{fig:seam}
+\end{figure}
+
+For any consecutive run, the sum of $A_j-B_j$ equals the sum
+of $Y_j-Y_{j-1}$ up to $O(R^{2/3})$, by two applications of
+Lemma~\ref{lem:discrepancy}. Thus uniformly in the central range,
+\begin{equation}\label{eq:tracks}
+ N_j=Y_j-cR+O(R^{2/3}),\qquad
+ L_j=X_j+cR+O(R^{2/3}).
+\end{equation}
+The constants here are absolute for every $J\le R-8$.
+
+Choose a sufficiently large absolute constant $C$ and take $J$
+to be the greatest nonnegative integer with
+\[
+ F_R(J)\ge |c|R+C R^{2/3}.
+\]
+For every fixed $|c|<1$ this exists for all large $R$, and
+$R-J\ge C^2 R^{1/3}/2$ by squaring. In particular $J\le R-8$.
+By $|F_R(u)-F_R(v)|\le\sqrt{2R|u-v|}$,
+\begin{equation}\label{eq:cutoff}
+ F_R(J)=|c|R+C R^{2/3}+O(\sqrt R).
+\end{equation}
+Throughout the range both $X_j,Y_j$ differ from $F_R(j)$ by
+$O(\sqrt R)$. Taking $C$ greater than the constants in \eqref{eq:tracks}
+plus two, for large $R$ we have
+$0\le N_j\le2Y_j$ and $0\le L_j\le2X_j$. Thus the individual
+families fit and the equalities \eqref{eq:recurrence} ensure no
+interior overlap.
+
+For $c\ge0$, fill the remaining complete strips $|j|>J$ by the left
+family alone, using $\lfloor2X_j\rfloor$ squares in each. Discard
+the right row $J$, which would meet the new left strip $J+1$.
+There are no other new overlaps. For $c<0$, use the right family
+alone outside the central range, discarding the left row $-J$,
+which would meet the right strip $-J-1$. By
+\eqref{eq:tracks}--\eqref{eq:cutoff} the discarded row contains only
+$O(R^{2/3})$ squares in either case.
+
+Before the discard the central count is $\sum_{j=-J}^J A_j$.
+Subtracting the ordinary one-family count on that range gives
+\[
+ \sum_{j=-J}^J (A_j-\lfloor2X_j\rfloor)
+  =\sum_{j=-J}^J(Y_j-X_j)+O(R^{2/3})
+  =O(R^{2/3}),
+\]
+by Lemmas~\ref{lem:discrepancy} and~\ref{lem:baseline}. The same
+holds for comparison with $\lfloor2Y_j\rfloor$. Including the outer
+strips and the discard proves the claimed waste.
+
+Finally the inner endpoints of both families in the central range
+are within $O(R^{2/3})$ of $cR$ by \eqref{eq:tracks}. Beyond that
+range the outermost abscissa on the side of the missing family has
+absolute value at most $|c|R+O(R^{2/3})$ by \eqref{eq:cutoff}.
+Thus every tile with the wrong phase relative to the cut has center
+within $O(R^{2/3})$ of it. All such tiles lie in a vertical strip
+of area $O(R^{5/3})$ and have disjoint interiors. Dividing by the
+total count proves the bound in \eqref{eq:mean}.
+\end{proof}
+
+\subsection*{Status and contribution disclosure}
+OpenAI Codex agents developed the arguments and prepared this
+research draft in the project directed and maintained by
+\texttt{Kiaelen}. Theorem~\ref{thm:profile} depends on the companion
+draft below. Independent mathematical review and formal verification
+are pending. No claim of priority is made.
+
+\begin{thebibliography}{1}
+\bibitem{main}
+\emph{The boundary loss for parallel squares in strictly convex planar
+bodies}, companion research draft, Packing in Disks, 2026.
+\end{thebibliography}
+\end{document}

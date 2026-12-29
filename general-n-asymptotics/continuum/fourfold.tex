@@ -1,0 +1,128 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A fourfold orientation problem and the waste of square packings in a disk},pdfauthor={}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ang}{\mathrm{d}_4}
+\newcommand{\KR}{\mathrm{KR}}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+\title[Fourfold orientation and packing waste]{A fourfold orientation problem and the waste\\of square packings in a disk}
+\date{December 29, 2026}
+\subjclass[2020]{52C15, 49Q20, 49Q22}
+\keywords{Square packing, paired calibrations, optimal transport, orientation, Delaunay triangulation}
+\begin{document}
+\begin{abstract}
+We assign a direction modulo a right angle to each cell of a partition
+of the unit disk. Each interface costs its length times the angular
+change, and the circle is prescribed the radial direction with the
+same penalty for a mismatch. We identify the infimum with the sum of
+four integrals of distance from a quarter-circle to its geometric
+median. A Lipschitz calibration also gives all minimizers of a related
+transport problem allowing signed measures. We certify one step of the calibration and a local triangle inequality
+using integer interval calculations.
+A local comparison on Delaunay triangles turns the continuum bound
+into a lower bound for the uncovered area of a radius-$R$ disk packed
+with independently rotated unit squares. The coefficient of $R$ in
+this bound is greater than $0.4023008$. Sharpness is established for
+the continuum problem only. We also give an extension to convex
+containers and a compactness statement for actual tile orientations.
+\end{abstract}
+\maketitle
+
+\section{Two scales of the disk problem}
+Let $M(R)$ be the largest number of closed unit squares contained in a
+closed disk of radius $R$, with independent rotations and pairwise disjoint
+interiors. Set $W(R)=\pi R^2-M(R)$ and let $R_n$ be the least feasible
+radius for $n$ squares. Compactness gives attainment. Our starting
+point is the local cost of a change of direction between squares.
+For related gap arguments see Roth and Vaughan \cite{rv} and the
+strip estimate in \cite[Lemma 5]{hex}. We encode changes of
+direction by a global partition. A separate variational problem
+then controls its cost.
+
+Identify the plane with $\mathbb C$. Write $\DD$ for the closed unit
+disk. Set $a=\pi/4$, $\TT=\RR/(2a\mathbb Z)$, and
+$\ang(\alpha,\beta)=\min_{k\in\mathbb Z}|\alpha-\beta+2ak|$.
+An admissible partition consists of finitely many regions in $\DD$
+separated by a finite network of piecewise smooth arcs, with a fixed
+label in $\TT$ on each region. We require that after subdivision the
+edges meet only at endpoints and each interior edge has two incident
+sides. Boundary arcs on the circle are included in the network.
+For labels $\theta$ write
+\begin{equation}\label{eq:cost}
+ \mathcal E(\theta)=
+ \sum_{e\ \mathrm{interior}} |e|\ang(\theta_e^+,\theta_e^-)
+ +\int_0^{2\pi}\ang(\theta(e^{it}),t)\,\dd t ,
+\end{equation}
+with the interior label used on each boundary arc. The boundary
+condition identifies the radial and tangential directions.
+
+Put
+\[
+ d(r,t)=|1-r e^{it}|,\quad I(r)=\int_0^a d(r,t)\,\dd t,\qquad
+ u=\operatorname*{arg\,min}_{0\le r\le1}I(r),\quad m=I(u)/a.
+\]
+The function $I$ is strictly convex with $I'(0)<0<I'(1-)$, as
+follows by differentiating a distance for $t>0$. By symmetry and
+strict convexity, $u$ is the geometric median of the uniform circular arc
+$-a\le t\le a$. Numerically,
+\[
+ u=0.95836299268\ldots,\qquad m=0.38416904490\ldots .
+\]
+
+\begin{theorem}\label{thm:field}
+The infimum of \eqref{eq:cost} is $2\pi m=2.41380529839\ldots$.
+It is approached by four fans of straight segments ending at
+$i^ju$ for $j=0,1,2,3$, and a single central region of constant label.
+\end{theorem}
+
+\begin{theorem}\label{thm:packing}
+Every radius $R>0$ satisfies
+\[
+ W(R)\ge\frac{\pi m}{3}R-2 .
+\]
+In particular
+\[
+ \liminf_{n\to\infty}\left(R_n-\sqrt{n/\pi}\right)
+ \ge\frac{m}{6}>0.06402817 .
+\]
+\end{theorem}
+
+For comparison the best constant label has energy $\pi^2/4$.
+The difference from Theorem~\ref{thm:field} is about $0.054$.
+The passage from squares to labels in Theorem~\ref{thm:packing}
+uses a factor of $6$. No equality claim about this comparison,
+or existence claim for the limit of $W(R)/R$, is intended.
+In particular, the limiting fan pattern need not be realizable by
+a sequence of square packings at the corresponding cost.
+
+\input{calibration}
+\input{transport}
+\input{annulus}
+\input{verification}
+\input{packing24}
+\input{convex6}
+\input{criterion}
+\input{localized}
+\appendix
+\input{smoothcert}
+\input{references}
+\end{document}

@@ -1,0 +1,520 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Boundary turning, transport and trees for fourfold orientations},pdfauthor={}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ang}{\mathrm{d}_4}
+\newcommand{\KR}{\mathrm{KR}}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert_{\rm KR}}
+\newcommand{\res}[1]{\left\langle#1\right\rangle_q}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mass}{\operatorname{mass}}
+\title[Boundary turning, transport and trees]{Boundary turning, transport and trees\\for fourfold orientations}
+\date{Research draft, 29 December 2026}
+\subjclass[2020]{49Q22, 52A10, 52C15, 90C39}
+\keywords{Turning measure, branched transport, planar partitions, Steiner trees, square packing}
+\begin{document}
+\begin{abstract}
+Consider the cost of a partition of a planar convex body into regions
+labeled by orientations modulo a right angle. Each internal edge
+is charged its length times the angular jump. The boundary is
+charged for discrepancy from its normal. We show that the infimum
+is the transportation distance from boundary turning to the nearest
+signed integer measure in units of a right angle. Equivalently, it
+is an integrated matching problem with a common set of integer
+defects. For polygonal data, a weighted tree formula gives a finite
+interval recursion with explicit error control. The regular pentagon
+shows that negative defects can be essential. For square packing,
+the formula evaluates a continuum lower bound, not the discrete
+packing cost itself.
+\end{abstract}
+\maketitle
+
+\section{A functional of the boundary}
+Set $q=\pi/2$, $\TT=\RR/q\ZZ$, and $\res x=\min_{k\in\ZZ}|x-kq|$.
+The distance on $\TT$ is $\ang(x,y)=\res{x-y}$.
+Let $K$ be a compact planar convex body with nonempty interior.
+Label a finite subdivision of $K$ by straight internal segments,
+with one element of $\TT$ on each open face. Along the boundary take
+the inner trace $\theta^-$. At regular points write $g$ for the
+angle of the outer normal. The functional is
+\[
+ \FF(K)=\inf_\theta
+ \left(\sum_{e\ {\rm internal}}|e|\,\ang(\theta_L,\theta_R)
+       +\int_{\partial K}\ang(\theta^-,g)\,\dd\HH^1\right).
+\]
+Edges are subdivided at junctions, and segments coincident with
+the boundary contribute only through the integral. This convention
+allows both polygonal and curved boundaries. Taking the infimum
+after lower semicontinuous relaxation in $L^1$ gives the same value.
+
+Traverse $\partial K$ counterclockwise. The lift of $g$ is
+nondecreasing and gains $2\pi$ in one circuit. Let $\kappa_K$ denote
+its derivative measure on the boundary, including the jumps at
+corners. It has total mass $4q$. Equivalently, if $x_K(t)$ is a point
+of support with normal $(\cos t,\sin t)$, then
+\[
+ \kappa_K=\int_0^{2\pi}\delta_{x_K(t)}\,\dd t,\qquad
+ \Sigma_\phi=\sum_{j=0}^3\delta_{x_K(\phi+jq)}.
+\]
+The choice on a flat side is immaterial, since only countably many
+angles admit such a side. The representation follows by the monotone
+change of variables, sweeping the entire normal interval of a corner
+at that corner. Thus $\int_0^q\Sigma_\phi\,\dd\phi=\kappa_K$.
+
+For a finite signed measure $\xi$ of mass zero on a compact subset
+of the plane write $\norm{\xi}$ for the minimum Euclidean cost of
+transporting its positive part to its negative part. We use the
+triangle inequality and absolute homogeneity, or equivalently the
+Kantorovich--Rubinstein formula as the supremum of $\int f\,\dd\xi$
+over $1$-Lipschitz real $f$ \cite{villani}. Let $\VV$ be the set of
+\emph{finite} sums of signed integer point masses, of total mass four.
+We can restrict all points to $K$, since nearest-point projection
+is a contraction fixing the boundary. This also allows comparison
+between different domains using a common class on the entire plane.
+
+\begin{theorem}\label{thm:turn}
+For every planar convex body,
+\begin{equation}\label{eq:turn}
+ \boxed{\displaystyle
+ \FF(K)=\inf_{\nu\in\VV}\norm{\kappa_K-q\nu}
+       =\inf_{\nu\in\VV}\int_0^q\norm{\Sigma_\phi-\nu}\,\dd\phi .}
+\end{equation}
+Both minima have a common minimizer with at most seven positive and
+three negative unit copies. In fact, for \emph{every} $\nu\in\VV$
+supported in $K$,
+\begin{equation}\label{eq:level}
+          \norm{\kappa_K-q\nu}
+           =\int_0^q\norm{\Sigma_\phi-\nu}\,\dd\phi .
+\end{equation}
+\end{theorem}
+
+Each integrand in the last expression is a finite matching cost.
+Match the four support points and all negative copies of the defects
+to the positive copies, counting multiplicities. The defects must stay
+fixed as $\phi$ changes. For integer marginals a matching suffices,
+by splitting into unit copies and using the permutation decomposition
+of doubly stochastic matrices. Thus the cost of transporting averaged data is exactly the
+integrated cost for this ordered sampling of the boundary, against
+any fixed integer list in the body. The analogous assertion for
+general real lists can fail.
+
+This is a planar use of transport with coefficients in a normed
+Abelian group \cite{pz}. The coefficients here are in $\TT$ with
+the shortest-arc norm. Related background includes calibrations for
+partitions and networks \cite{cp}, as well as Wasserstein medians
+\cite{median}. We give a finite graph proof. The connection to
+packings is the estimate of the companion draft \cite{field}:
+\begin{equation}\label{eq:packing}
+       W(tK)\ge t\,\FF(K)/6-O_K(1).
+\end{equation}
+Here $W$ is the least area left uncovered by independently oriented
+unit squares with disjoint interiors. All results about $\FF$ below
+are independent of the packing comparison.
+
+\section{The two transport formulas}
+
+\subsection{Step data on the boundary}
+First let the boundary label be a step function given by a
+nondecreasing lift of total increase $4q$. It need not be the actual
+normal. Write $\kappa$ for its jumps with multiplicity. Define
+$\Sigma_\phi$ by placing at each jump one copy for every level
+$\phi+jq$, $j\in\ZZ$, swept by the jump. Take increments half open.
+There are four copies in total for almost every $\phi$.
+Write $\FF_g$ for the corresponding infimum.
+
+We orient a finite graph arbitrarily, taking the outer perimeter
+counterclockwise. The boundary $\partial C$ of a chain with signed
+edge coefficients is the sum of coefficients entering minus those
+leaving, as point masses at the vertices. Its cost with real or
+integer coefficients is the sum of absolute coefficients times
+lengths, allowing arclength on the outer perimeter. It dominates
+$\norm{\partial C}$ by testing a $1$-Lipschitz function.
+
+
+\begin{proof}[Proof of the lower bound by the integrated matching problem]
+For a partition split the perimeter at all trace changes and all
+jumps of $g$, marking also a base vertex $b$. Take a real lift of
+each face label, and along the exterior of the perimeter take the
+increasing lift of $g$ with the cut at $b$. On each oriented edge,
+with lifts $l_e,r_e$ to its left and right, choose $k_e\in\ZZ$
+so that $l_e-r_e+qk_e$ has absolute value at most $q/2$.
+Write $D$ for the integer chain with coefficients $k_e$.
+
+At level $\phi\in[0,q)$ form the integer chain $C_\phi$ with coefficients
+\[
+ \left\lfloor\frac{l_e-\phi}{q}\right\rfloor
+ -\left\lfloor\frac{r_e-\phi}{q}\right\rfloor+k_e .
+\]
+On each edge these have one weak sign as $\phi$ varies, by absorbing
+$k_e$ into the first floor. Their integrated absolute value is exactly
+$|l_e-r_e+qk_e|$. Summing the face terms at each vertex telescopes.
+The outside lift contributes its positive level crossings, with
+four subtracted at the cut. Therefore
+\[
+ \partial C_\phi=\Sigma_\phi-4\delta_b+\partial D
+                 =\Sigma_\phi-\nu,\qquad
+ \nu=4\delta_b-\partial D\in\VV .
+\]
+Integrating the chain costs proves that the partition cost is at least
+$\int_0^q\norm{\Sigma_\phi-\nu}\,\dd\phi$.
+\end{proof}
+
+By the triangle inequality for transport of measures,
+\[
+ \norm{\kappa-q\nu}\le \int_0^q\norm{\Sigma_\phi-\nu}\,\dd\phi.
+\]
+It remains to prove the matching upper bound by the smaller expression.
+
+\begin{lemma}\label{lem:lift}
+A finite network in $K$ with coefficients in $\TT$ and
+boundary $\kappa$ modulo $q$ gives a partition of cost at most the
+sum over edges of length times shortest-arc norm. Edges may be
+straight segments or perimeter arcs.
+\end{lemma}
+\begin{proof}
+Subdivide at intersections, overlap endpoints and perimeter jumps,
+insert zero-coefficient edges on missing perimeter pieces, and add
+the contributions on coincident pieces. This cannot increase cost.
+Add the counterclockwise perimeter chain of coefficient $g$ modulo
+$q$ on each perimeter piece. Its boundary is $-\kappa$ modulo $q$.
+The resulting chain is a cycle and hence has coefficients
+$\theta_L-\theta_R$ for some face labels, zero on the exterior.
+
+For clarity, one can start with label zero outside and on crossing
+an edge from right to left add the coefficient, subtracting on
+the reverse crossing. Path independence follows by summing around
+a closed transverse path. For a simple loop the sum, up to a sign,
+is the sum of the vertex boundaries inside it, hence zero.
+General polygonal loops split at self-intersections. Paths may avoid
+the finitely many vertices and meet the convex perimeter transversely
+away from flat overlaps. The labels give the original coefficients
+on the internal edges and $\theta^--g$ on the perimeter. Their
+shortest-arc norms are exactly the charges in the energy.
+\end{proof}
+
+For any $\nu\in\VV$ supported in $K$, transport from $q\nu^+$ to
+$\kappa+q\nu^-$ using straight segments. Canceling common masses
+or leaving them in place gives minimum cost $\norm{\kappa-q\nu}$.
+The segment chain has boundary $\kappa-q\nu$. Reduce coefficients
+modulo $q$ and apply Lemma~\ref{lem:lift}.
+This proves the two infimum identities for step data.
+
+There is a further use of the same construction. Keep the real
+coefficients of the optimal segment transport \emph{before} reducing
+them to shortest representatives. The partition of
+Lemma~\ref{lem:lift} realizes these coefficients modulo $q$,
+so one can write them as $l_e-r_e+qk_e$ with integer $k_e$,
+including on perimeter edges. In the level construction use exactly
+these $k_e$ even when they give jumps longer than $q/2$.
+Monotonicity of the floor still gives the weak sign on each edge.
+Integrating the boundary identity now recovers the prescribed
+$\kappa-q\nu$, so the list in that identity is exactly the original
+$\nu$. Therefore the integrated matching cost is at most the
+original real chain cost, which is at most $\norm{\kappa-q\nu}$.
+This proves \eqref{eq:level}. The integer condition matters. If
+arbitrary real lists are allowed, the measure $\kappa_K/q$ makes
+the left side zero, whereas for the disk the right side is positive.
+
+\subsection{General boundary turning}
+Divide the boundary into finitely many arcs of length at most $\eta$.
+Move the increase of the lift on each arc to its initial endpoint,
+using one-sided values to make these arcs a half-open partition.
+Use the corresponding step lift, agreeing with the original one
+at the end of each arc from the left. Then
+\[
+ \int_{\partial K}\ang(g,g_\eta)\,\dd\HH^1\le 2\pi\eta.
+\]
+The boundary energy of every partition changes by at most this much.
+Each level crossing moves by at most $\eta$, so the transport
+cost for the turning measure and the integrated matching cost each
+change by at most $2\pi\eta$, uniformly in $\nu$. Letting $\eta\downarrow0$ proves both \eqref{eq:level} and
+\eqref{eq:turn}.
+
+\begin{corollary}\label{cor:continuity}
+For convex bodies $K,L$,
+\[
+ |\FF(K)-\FF(L)|\ \le\
+ \norm{\kappa_K-\kappa_L}\ \le\
+       \int_0^{2\pi}|x_K(t)-x_L(t)|\,\dd t .
+\]
+In particular $\FF$ is continuous for Hausdorff convergence.
+\end{corollary}
+\begin{proof}
+Use the common class of integer measures on the plane and match
+support points with the same normal. Along a Hausdorff-convergent
+sequence these points converge for each direction where the limiting
+support is a singleton, by compactness. Apply bounded convergence.
+\end{proof}
+
+
+\section{No more than ten unit defects}\label{sec:ten}
+The continuous boundary need not be approximated to obtain attainment.
+A short reduction also bounds the dimension of the first transport
+problem in Theorem~\ref{thm:turn}.
+
+\begin{proposition}\label{prop:ten}
+Let $\mu$ be a positive measure of integer mass $d\ge1$ on a compact
+metric space. To minimize $\norm{\mu-\nu}$ over finite signed integer
+measures of the same mass, it suffices to take
+\[
+        \nu=\sum_{i=1}^{d+k}\delta_{p_i}
+             -\sum_{j=1}^k\delta_{z_j},
+        \qquad 0\le k\le d-1 .
+\]
+The minimum is attained, and repetitions are allowed.
+\end{proposition}
+\begin{proof}
+Start with any finite list of positive and negative unit copies.
+Take an optimal plan from $\mu$ and the negative copies to the
+positive copies, keeping any common mass in place and splitting
+labeled copies if locations repeat. Among transfers from negative
+copies to positive copies we can take the support to be a forest.
+Indeed an alternating addition and subtraction of the same mass
+on a cycle preserves the marginals. Choose a nonincreasing cost
+direction and continue until one edge vanishes.
+
+If a negative copy at $z$ sends mass $\beta\ge1/2$ to a positive
+copy at $p$, cancel these two copies. The other mass arriving at $p$
+and the other mass leaving $z$ are both $1-\beta$. Couple the
+sources of that incoming mass to the destinations of the outgoing
+mass, splitting proportionately if needed. By the triangle inequality
+the extra cost over these two parts is at most
+$(1-\beta)\operatorname{dist}(z,p)$, while the canceled transfer
+saves $\beta\operatorname{dist}(z,p)$. The cost has not increased.
+Repeat, taking an optimal plan with acyclic transfers at every stage.
+
+At termination either $k=0$ or each negative copy has degree at least
+three. A forest on $2k+d$ vertices contains at most $2k+d-1$ edges.
+Thus $3k\le 2k+d-1$. For each remaining $k$, compactness gives
+attainment since moving the atoms changes the cost by at most the
+sum of displacement lengths.
+\end{proof}
+
+Apply this with $\mu=\kappa_K/q$ and $d=4$. There are at most
+seven positive and three negative copies. By \eqref{eq:level}, this choice is
+simultaneously optimal in both formulations. This completes
+Theorem~\ref{thm:turn}.
+
+
+\section{A weighted tree and an interval recursion}\label{sec:trees}
+Let step data have jumps $b_i\ge0$ at $N\ge2$ distinct boundary
+points $p_i$ in counterclockwise order, with $\sum_i b_i=4q$.
+Zero jumps can be added as needed.
+For an abstract tree with these points as labeled leaves, deleting an
+edge $e$ gives two sets of leaves. Using either set $I_e$, define
+\[
+                  w_e=\res{\sum_{i\in I_e}b_i}.
+\]
+The value is independent of the choice. Extra vertices of the
+tree are assigned arbitrary positions $z_v$ in $K$, with repeats
+allowed. At leaf $i$ fix $z_i=p_i$.
+Call a tree ordered if each cut splits the leaves into two cyclic
+intervals. There is no noncrossing constraint on the assigned positions.
+
+\begin{theorem}\label{thm:tree}
+The step-data value is the minimum
+\begin{equation}\label{eq:tree}
+ \FF_g=\min\sum_{e=uv}w_e|z_u-z_v|
+\end{equation}
+over ordered trees in which every nonleaf has degree three and
+over their vertex positions. A single edge suffices for $N=2$.
+The objective for each fixed tree is convex in the positions.
+\end{theorem}
+\begin{proof}
+On any candidate tree orient the edges away from a root and give
+each the sum of the jumps on its descendant side, modulo $q$.
+The boundary equals $\kappa$ modulo $q$. Draw the corresponding
+segments and apply Lemma~\ref{lem:lift}, allowing overlaps, crossings
+and zero lengths. This proves one inequality.
+
+In the opposite direction start with the coefficient graph of any
+partition, with $\theta_L-\theta_R$ on interior edges and
+$\theta^--g$ on the boundary, taken modulo $q$. It has the
+required boundary. On any simple cycle of nonzero edges, add a
+common circulation $t$ with signs taken according to a traversal
+of the cycle. Vary $t$ in the closed interval about zero up to
+the first vanishing coefficient in either direction.
+Inside that interval each affected shortest-arc norm is concave,
+since $x\mapsto\min(x,q-x)$ is concave on $[0,q]$.
+One of the endpoints therefore does not increase the cost.
+Delete zero edges and repeat. The finite process leaves a forest.
+Remove components without terminals and retain isolated terminals.
+All leaves of nontrivial components are terminals by conservation.
+
+The components can be joined along perimeter arcs with zero weight
+until they form one embedded tree. Indeed the perimeter visits every
+component. Whenever more than one is present, a free portion of the
+perimeter connects consecutive visits to distinct components.
+Subdivide at its ends if needed. Give each terminal its own leaf
+by adjoining an edge of zero length if necessary. Suppress
+degree-two nonterminals by the triangle inequality and split vertices
+of higher degree into trivalent ones by edges of zero length,
+respecting cyclic order. In these operations the coefficients on
+unchanged paths are forced by the leaf sums and the new zero-length
+edges have no cost.
+
+To see the ordering, before shortening any paths extend each
+terminal by a short radial edge to a slightly larger homothetic
+copy of $K$ about an interior point. These extensions are disjoint
+and lie outside the original interior. Split vertices in small
+disjoint neighborhoods respecting the drawing. Paths joining
+alternating boundary leaves cannot be disjoint in a disk, by
+separation by a simple arc. Consequently each cut gives cyclic
+intervals. Collapsing the extensions and the small neighborhoods
+preserves this abstract order. Shortening the paths now gives the
+claimed weighted tree of no greater cost. There are finitely many
+topologies and a compact set of positions, proving attainment.
+\end{proof}
+
+\subsection{The recursion}
+Root at $p_N$. For $I=[i,j]\subset[1,N-1]$ put
+$w_I=\res{\sum_{k=i}^j b_k}$. Let $D_I(z)$ denote the cost of the
+subtree of these leaves, including the trunk to the prescribed
+parent position $z$. The previous theorem gives
+\begin{align*}
+ D_{[i,i]}(z)&=w_{\{i\}}|p_i-z|,\\
+ D_{[i,j]}(z)&=\min_{\substack{i\le h<j\\x\in K}}
+ \left[D_{[i,h]}(x)+D_{[h+1,j]}(x)+w_{[i,j]}|x-z|\right].
+\end{align*}
+The answer is $D_{[1,N-1]}(p_N)$. Indeed the two children of
+any nonleaf above the root split its interval at some $h$.
+Conversely every such binary decomposition is admissible.
+
+\begin{proposition}\label{prop:grid}
+Use a finite set of $G$ candidate positions covering $K$ within
+distance $d$. They may lie outside $K$. Keep all terminal positions
+fixed. The resulting value $V$ satisfies
+\[
+             V-\tfrac32 q(N-2)d\le\FF_g\le V.
+\]
+The operation count is $O(N^3G+N^2G^2)$, with $O(N^2G)$ stored values,
+in an exact real arithmetic model.
+\end{proposition}
+\begin{proof}
+Projecting positions to $K$ cannot increase any edge length.
+For the other bound round an optimum to the candidates. There are
+$N-2$ movable vertices with degree three, all incident weights at most
+$q/2$. This gives the error even if the rounded drawing crosses itself.
+At each interval compute the best split at each candidate first,
+then minimize the sum with the trunk cost at every parent position.
+Include $p_N$ among the parent positions.
+\end{proof}
+
+Consequently an additive approximation requires only polynomially
+many real operations in the inverse tolerance for a body of bounded
+perimeter given suitable boundary samples. First discretize the
+turning using boundary arcs of length at most $\eta$, with error
+$2\pi\eta$. Next take $d$ of order $\eta/N$. A square grid in
+a bounding box has $G=O((1+\operatorname{diam}(K)/d)^2)$.
+This estimate presumes access to the boundary data and does not
+assert a bit bound for arbitrary real input. The accompanying
+\texttt{tree.py} uses rational data in units of $q$ and outward
+integer square roots. It illustrates how to include numerical
+errors in the bounds.
+
+
+\section{A test that forces a negative defect}
+Let $K$ be the regular pentagon of circumradius one. Then
+\begin{equation}\label{eq:penta}
+                 \FF(K)=q .
+\end{equation}
+Indeed each exterior turn is $4q/5$. In any tree of
+Theorem~\ref{thm:tree}, an edge separating $k$ leaves from $5-k$
+has weight $q\min(k,5-k)/5$. Take a vertex $z$ of the tree for
+which each remaining component has at most two leaves. Such a
+vertex exists by walking toward the component with a majority
+whenever there is one. The cost is $q/5$ times the sum of the
+five path lengths to $z$. It is at least $q$ since the sum of the
+five Euclidean distances is minimized at the center, by averaging
+rotations and convexity. A star at the center gives equality, with
+trivalent refinement at zero cost if desired.
+In units of $q$, the signed list with a positive unit at every
+corner and a negative unit at the center attains the same cost.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.52]
+\foreach \k in {0,...,4}{
+ \fill[sea!10] (0,0)--({90+72*\k}:1)--({162+72*\k}:1)--cycle;
+ \draw[navy,line width=.75pt] ({90+72*\k}:1)--({162+72*\k}:1);
+ \draw[sea,line width=.85pt] (0,0)--({90+72*\k}:1);
+ \fill[navy] ({90+72*\k}:1) circle (1.65pt);
+ \node[navy,font=\small] at ({90+72*\k}:1.22) {$+1$};
+}
+\fill[rust] (0,0) circle (2pt);
+\node[rust,fill=white,inner sep=1pt,font=\small] at (0,-.2) {$-1$};
+\end{tikzpicture}
+\caption{The center supplies the missing fifth of a unit to each
+corner. The five spokes have equal weight $q/5$.}
+\end{figure}
+
+With positive copies alone the answer would be strictly higher.
+Multiply masses in units of $q$ by five. Each vertex supplies four
+units and each of four destinations takes five. At fixed destinations
+an integral assignment suffices. Write $a=2\sin(\pi/5)>1$ for the
+side and $b=2\sin(2\pi/5)$ for the diagonal.
+Each destination receives from at least two vertices, so the sum of
+its incoming distances is at least $a$ by the triangle inequality.
+If some destination takes at most three units from any one vertex,
+we can form two disjoint pairs of different sources there, at cost
+at least $2a$. The total is then at least $5a>5$. Otherwise every
+destination takes four units from a single vertex and one from the
+remaining fifth vertex. The total is at least $2a+2b>5$.
+Dividing by five proves the strict gap.
+
+\subsection*{Status}
+Kiaelen maintains the project. OpenAI Codex agents developed the
+arguments and prepared this draft under human direction.
+The transport and tree reduction is a preliminary mathematical draft.
+Independent verification, peer review and formal verification are
+pending. No claim of priority is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{pz}
+M.~Petrache and R.~Z\"ust, \emph{Coefficient groups inducing
+nonbranched optimal transport},
+\href{https://arxiv.org/abs/1707.03485}{arXiv:1707.03485}.
+\bibitem{cp}
+M.~Carioni and A.~Pluda, \emph{On different notions of calibrations
+for minimal partitions and minimal networks in $\RR^2$},
+\href{https://arxiv.org/abs/1805.11397}{arXiv:1805.11397}.
+\bibitem{median}
+G.~Carlier, E.~Chenchene and K.~Eichinger,
+\emph{Wasserstein medians: robustness, PDE characterization and numerics},
+\href{https://arxiv.org/abs/2307.01765}{arXiv:2307.01765}.
+\bibitem{villani}
+C.~Villani, \emph{Topics in Optimal Transportation},
+Graduate Studies in Mathematics 58, American Mathematical Society, 2003.
+\bibitem{field}
+\emph{A fourfold orientation problem and the waste of square packings
+in a disk}, companion research draft, Packing in Disks, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,119 @@
+\section{Constructing a sharp calibration}\label{sec:annulus}
+
+Write $f(r,t)$ for $f(re^{it})$ in this section, restricting $0\le t\le a$.
+Even reflection in the two bounding rays defines all other sectors.
+We will maintain $\int_0^a f(r,t)\,\dd t=I(u)$ at every radius.
+We check
+\begin{equation}\label{eq:eikonal}
+ f_r^2+(f_t/r)^2\le1
+\end{equation}
+on the smooth pieces. The formulas are continuous across the interfaces
+and locally Lipschitz away from the origin and the circles of gluing.
+On a compact subannulus of any of the three open annuli below, the
+interfaces are smooth graphs and the derivatives on each side are
+bounded. Thus \eqref{eq:eikonal} yields the Euclidean Lipschitz bound
+locally, for instance by convolution on interior balls. Splitting a
+straight segment at the finitely many circles and taking one-sided
+limits gives the global bound. Values at the origin and outer circle
+are obtained by continuity.
+
+\subsection{From the median to the boundary}
+For $r<1$ write
+\[
+ b(r,t)=d_r(r,t)=\frac{r-\cos t}{d(r,t)},\qquad
+ d_t/r=\frac{\sin t}{d(r,t)} .
+\]
+For $u\le r<1$ put
+\[
+ \alpha(r)=\frac{I'(r)}{\int_0^a b(r,t)_+\,\dd t},
+ \qquad
+ f(r,t)=d(r,t)-\int_u^r \alpha(\rho)b(\rho,t)_+\,\dd\rho .
+\]
+The denominator is positive since $u>\cos a$. Convexity gives
+$0\le\alpha\le1$. The integral in $t$ is constant, and
+$|f_r|\le |b|$. Since
+$b_t=\sin t\,(1-r\cos t)/d^3\ge0$,
+\[
+ 0\le d_t(u,t)\le f_t(r,t)\le d_t(r,t).
+\]
+This proves \eqref{eq:eikonal} because the distance function has
+unit gradient. At $t=0$ the subtracted term vanishes, giving $f(1,0)=0$.
+For every $u<r\le1$ choose an angle just below $a$ with $b>0$.
+In a neighborhood of this point the radial derivative is strictly
+smaller in absolute value than $b$, uniformly up to the outer boundary.
+Here $\alpha$ extends continuously to $1$ by dominated convergence.
+
+\subsection{Two planes with varying intercepts}
+For the inner annulus we use a plane of unit slope in Cartesian
+coordinates on each side of a region where $f=d$. We allow a
+radial correction of its intercept. Define
+\begin{align*}
+ v&=0.4315,\qquad w=0.2265,\qquad r_0=0.869,\qquad r_c=0.884,\\
+ F_g(r,t)&=d(r,t)-r\sin(t-g),\\
+ H(r)&=F_w(u,a)+\tfrac{15}{4}(r_c-r)_+^2 .
+\end{align*}
+All terminating decimals in the construction are exact. For
+$r_0\le r<u$ choose seams $\ell=\ell(r),T=T(r)$ and set
+$C(r)=F_v(r,\ell)$. Use
+\begin{equation}\label{eq:three}
+ f(r,t)=
+ \begin{cases}
+ C(r)+r\sin(t-v)&0\le t\le\ell,\\
+ d(r,t)&\ell\le t\le T,\\
+ H(r)+r\sin(t-w)&T\le t\le a .
+ \end{cases}
+\end{equation}
+Continuity at $T$ and the integral constraint give
+\begin{align}
+ F_w(r,T)-H(r)&=0,\label{eq:hi}\\
+ G(r,\ell,T)&=0,\label{eq:lo}\\
+ G(r,l,t)&= lF_v(r,l)+rD(l,t)+\int_l^t d(r,s)\,\dd s
+              +(a-t)H(r)-I(u),\notag\\
+ D(l,t)&=\cos v-\cos(l-v)+\cos(t-w)-\cos(a-w).\notag
+\end{align}
+Define
+\[
+ B(r,l,t)=D(l,t)+\int_l^t b(r,s)\,\dd s+(a-t)H'(r).
+\]
+Differentiating the integral constraint on the actual seams gives
+$\ell C'=-B(r,\ell,T)$ since the endpoint terms cancel.
+
+\begin{lemma}\label{lem:seams}
+Equations \eqref{eq:hi} and \eqref{eq:lo} have continuously
+differentiable solutions on $[r_0,u)$ with
+$0<\ell<v$, $w<T<a$, $\ell<T$, $\ell\to0$ and $T\to a$ as $r\to u$.
+They satisfy
+\begin{equation}\label{eq:slope}
+ 0<C'<2\sin(v-\ell),\qquad 0\le-H'<2\sin(T-w).
+\end{equation}
+At $r=r_0$ the following strict inequalities hold:
+\begin{align}
+ 0<C-m&<2r\sin(v-\ell),\qquad 0<m-H<2r\sin(T-w),\label{eq:cone1}\\
+ m&<d(r,\ell),\qquad d(r,T)-m<\cos T-r.\label{eq:cone2}
+\end{align}
+\end{lemma}
+
+Section~\ref{sec:cert} gives the integer certificate for this lemma.
+The choice of planes reduces \eqref{eq:eikonal} to scalar inequalities
+at the seams. For example on the left we need
+$|C'+\sin(t-v)|\le|\sin(t-v)|$, which follows strictly from
+\eqref{eq:slope}. The right plane works by the other inequality.
+The middle region is a distance function. The shrinking angular
+intervals in the lemma and continuity at their endpoints imply
+uniform convergence to $d(u,t)$ as $r\to u$.
+
+\subsection{Conical extension to the center}
+For $0\le r\le r_0$ put
+\[
+ p(t)=\frac{f(r_0,t)-m}{r_0},\qquad f(r,t)=m+rp(t).
+\]
+This preserves the integral. We have $p^2+(p')^2<1$ uniformly on
+the three closed pieces with one-sided derivatives. On the two outer
+pieces this follows from \eqref{eq:cone1}. In the middle it follows from
+$0<d(r_0,t)-m<\cos t-r_0$ by \eqref{eq:cone2} and monotonicity.
+Here $d(r_0,t)<r_0$ since $2r_0\cos t\ge2r_0\cos a>1$, so
+$|p(t)|<(\cos t-r_0)/d(r_0,t)$.
+Hence even the origin has a neighborhood of strict contraction.
+At $r_0$ use an angle interior to the left piece, where both one-sided
+bounds are strict. The same piece works throughout $[r_0,u)$.
+This proves Lemma~\ref{lem:f} given Lemma~\ref{lem:seams}.

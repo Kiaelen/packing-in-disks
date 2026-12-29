@@ -1,0 +1,236 @@
+\section{Convex containers and compactness}\label{sec:convex}
+
+The corrected triangle estimate also yields a comparison for arbitrary
+planar convex bodies. A body here is compact and has nonempty interior.
+For such a body $K$ let $\nu(x)$ be the outer unit normal at regular
+boundary points, also regarded as a label modulo $\pi/2$. Define
+\[
+ \mathcal E_K(\theta)=
+ \sum_{e\ \mathrm{interior}} |e|\ang(\theta_e^+,\theta_e^-)
+ +\int_{\partial K}\ang(\theta^-(x),\nu(x))\,\dd\mathcal H^1(x),
+ \qquad \mathcal F(K)=\inf_\theta\mathcal E_K(\theta).
+\]
+Use finite partitions by straight segments inside $K$ and the interior
+trace $\theta^-$ on the boundary. Segments that lie on the boundary
+do not enter the interior sum. Write $\overline{\mathcal E}_K$ for
+the relaxation obtained by taking the infimum of lower limits along
+such partitions converging in angular $L^1$.
+The disk has $\mathcal F(\DD)=2\pi m$ since the approximating fans
+use only straight interior segments.
+
+\begin{theorem}\label{thm:convex}
+For every packing by freely oriented unit squares in $S=tK$, $t\ge1$,
+let $W$ denote its uncovered area. Then
+\[
+ W\ge \frac{t}{6}\mathcal F(K)-O_K(1).
+\]
+Moreover, let $t_j\to\infty$ and suppose $W_j=O(t_j)$.
+Pull the actual square orientations back to $K$, with arbitrary
+measurable labels on uncovered points. These labelings are precompact
+in angular $L^1(K)$. Every subsequence converging to $\theta$ satisfies,
+along that subsequence,
+\[
+ \overline{\mathcal E}_K(\theta)
+ \le 6\liminf_j W_j/t_j .
+\]
+\end{theorem}
+
+We first place a row of exterior squares with bounded total error.
+The parallel body $C=S+\frac12\DD$ has a continuously turning unit
+tangent and total turn $2\pi$. Indeed the nearest-point projection
+$\Pi$ onto $S$ is $1$-Lipschitz, and
+$\nu_C(z)=2(z-\Pi z)$ is the unique outer unit normal on $\partial C$.
+For a convex curve the tangent turns monotonically during one positive
+traversal. We use also
+\begin{equation}\label{eq:parallel}
+ |C\setminus S|=\tfrac12\mathcal H^1(\partial S)+\pi/4,\qquad
+ \mathcal H^1(\partial C)\ge\mathcal H^1(\partial S).
+\end{equation}
+The area formula follows first for polygons by rectangles and circular
+sectors, then by inscribed polygonal approximation with convergent
+perimeters. The perimeter inequality follows by projecting.
+
+\subsection{A row on the parallel curve}
+Throughout, bounds denoted by $O_K(1)$ are uniform as $t\to\infty$.
+There is $c_K>0$ such that chords of $\partial C$ have length at least
+$c_K$ times the shorter intervening arc length. For example, after
+translating $K$ assume $at\DD\subset C\subset bt\DD$ for fixed
+$0<a<b$. Its gauge $g(x)=\inf\{\lambda>0:x\in\lambda C\}$
+is $1/(at)$-Lipschitz by subadditivity. The radial map
+$u\mapsto u/g(u)$ on the unit circle is $(b+b^2/a)t$-Lipschitz,
+and the inverse is $2/(at)$-Lipschitz. Use the shorter circular
+arc between the two inverse images.
+
+Take $\epsilon=1/20$ and fix $M>\max\{4,2/c_K\}$.
+For large $t$, cut $\partial C$ into equal blocks of length between
+$M$ and $2M$. Discard a block if the total turn on it and its two
+neighboring blocks exceeds $\epsilon$. At most $6\pi/\epsilon$
+blocks are so discarded. Discard one further block if needed to open
+the curve. The remaining runs have the following property. Arcs of
+length at most $M$ starting in a run, in either direction, turn by
+at most $\epsilon$.
+
+Start a row at the beginning of each run. From the last chosen
+center take the next at the first arclength increment $h$ such that
+\[
+ h=1+\alpha,
+\]
+where $\alpha$ is the turn on the intervening arc. If no such point
+remains, stop. By continuity $1\le h\le1+\epsilon$ and the omitted
+terminal length is at most $1+\epsilon$. Let $N$ count the centers.
+Since $\sum\alpha\le2\pi$, the total length of the discarded blocks
+and omitted ends is $O_K(1)$ and
+\[
+ N=\mathcal H^1(\partial C)+O_K(1).
+\]
+At each center place a unit square with one axis tangent to the curve.
+Its inward face lies on a supporting line of $S$. Consecutive squares
+have disjoint interiors by projection on the first tangent, since
+\[
+ h\cos\alpha\ge(1+\cos\alpha+\sin\alpha)/2
+ \qquad(0\le\alpha\le\epsilon).
+\]
+For two nonconsecutive centers the shorter arc is at least two.
+If its length is at most $M$, tangent projection gives a chord of
+length at least $2\cos\epsilon>\sqrt2$. Otherwise use $c_K M>2$.
+
+Let $\beta_i$ denote the total turn within arclength one on both
+sides of center $i$. Then $\beta_i\le\epsilon$ and
+$\sum_i\beta_i\le6\pi$ by the spacing. In tangent and outward normal
+coordinates at this center, the boundary over $|x|\le1/2$ is a graph
+of height in $[-|x|\tan\beta_i,0]$. The graph exists over this range
+since the two unit subarcs project at least $\cos\epsilon$ in each
+direction. At height $-1/2$ the whole interval lies in the tangent
+disk of radius $1/2$ inside $C$. Convexity now gives area at least
+$1/2-\tan(\beta_i)/4$ of this square inside $C$. Thus by
+\eqref{eq:parallel} the enlarged packing leaves area at most
+$W+O_K(1)$ uncovered in $C$.
+
+\subsection{A boundary carried by mesh edges}
+Replace the arcs between consecutive centers of each run by their
+chords. This gives a convex body $C'$ by cutting off the corresponding
+caps. Flat portions require no cut. The remaining boundary arcs,
+denoted together by $B$, have total length and number of components
+$O_K(1)$. We have
+\[
+ S+\tfrac25\DD\subset C'\subset C .
+\]
+Indeed the outer normal of a chord lies between the endpoint normals.
+Relative to the support of $C$ in that direction, the chord loses at
+most $h\sin\alpha<1/10$, whereas the support of $S$ is lower by $1/2$.
+
+Augment the original and exterior square centers to a maximal
+$1$-separated set in $S+8\DD$, using auxiliary vertices.
+Its convex hull contains $S+3\DD$ since every point of $S+5\DD$
+is within one of the set. Choose a Delaunay triangulation.
+Every row chord is an edge. Its length is less than $\sqrt2$ and
+its closed diameter disk contains no further vertex by separation.
+Indeed the sum of squared distances to the endpoints there is less
+than two. The strictly empty diameter disk forces the Delaunay edge,
+including when other ties are present.
+
+Take the faces whose interiors meet $\operatorname{int}C'$ and
+let $\Omega$ be their closed union. Each such face has circumradius
+at most one. If its circumcenter is in $S+8\DD$, use maximality.
+Otherwise join a point of the face in $C'$ to the circumcenter.
+The point two units along this segment lies within one of a vertex,
+which would be strictly inside the circumdisk. Thus the faces
+have diameter at most two.
+
+Every row chord is exposed on $\partial\Omega$, since $C'$ lies
+on its inner side. The part of $\Omega$ outside $C'$ lies within
+two of $B$, as do all other exposed edges. Indeed a face interior
+cannot cross a row chord. A segment in a selected face from its
+intersection with $\operatorname{int} C'$ to an exterior point
+must therefore leave through $B$. For an exposed edge use a point
+in its relative interior, which cannot belong to
+$\operatorname{int} C'$. A bounded enlargement of $B$ has area
+$O_K(1)$, by covering the remaining arcs by boundedly many unit disks.
+Separation then gives $O_K(1)$ vertices and edges near $B$.
+In particular the uncovered area in $\Omega$ is at most $W+O_K(1)$.
+
+Apply \eqref{eq:charged} to the selected faces. Interior edges
+contribute a nonnegative sum of corrections. On each row chord
+the absolute correction is at most $\alpha/32$.
+The remaining exposed edges give at most $O_K(1)$ in absolute value.
+Consequently
+\begin{equation}\label{eq:convex-cost}
+ \tfrac14\sum_T J(T)\le6W+O_K(1).
+\end{equation}
+Use the medial triangles and the common auxiliary label as in the
+disk proof. With a suitable choice of the latter, the interior
+interface cost in $\Omega$, plus the discrepancy of the inner
+traces on row chords from the prescribed endpoint labels, is at
+most the left side of \eqref{eq:convex-cost}.
+
+\subsection{Returning the labels to the original boundary}
+At a regular $x\in\partial S$ follow its outward normal until it
+meets $\partial C'$ at $y$. Then $\Pi y=x$ and the entire segment
+projects to $x$. If $y$ lies on $B$, bound the boundary penalty by
+$\pi/4$. Such $x$ have total length $O_K(1)$ since $\Pi$ is
+$1$-Lipschitz. Otherwise $y$ lies on a row chord.
+The prescribed label there differs from $\nu(x)$ by at most a
+constant times the turn $\alpha$ of the replaced arc.
+To see this, take the point $z$ at the same fractional arclength
+on the arc. Its distance to $y$ is at most $2h\alpha$, by integrating
+tangents differing from the initial one by at most $\alpha$.
+Now $|z-\Pi z|=1/2$, $|y-\Pi y|\ge2/5$ and the two displacement
+vectors differ by at most $2|y-z|$. Their directions therefore differ
+by $O(\alpha)$, and $\nu_C(z)$ differs from either endpoint normal
+by at most $\alpha$. Integrating over projected chords costs $O(1)$
+since $\sum\alpha\le2\pi$.
+
+The remaining difference between the label just inside $S$ and
+the prescribed label at $y$ is bounded by the jumps along $[x,y]$,
+including the discrepancy at $y$ and a jump at $x$ if an interface
+coincides with the boundary. Rays hitting subdivision vertices or
+running along an interface may be ignored, since they project to
+finitely many points. Each exterior interface piece is charged for
+at most its projected length, bounded by its own length. This follows
+by summing the jump inequalities and using the projection separately
+on each straight piece of constant jump. Include pieces lying on
+$\partial S$ in this exterior sum. The remaining interior pieces
+give exactly the interface cost in $\operatorname{int} S$.
+After restriction to $S$ and rescaling to $K$ we thus obtain a
+partition $\theta_t$ with
+\begin{equation}\label{eq:convex-field}
+ t\mathcal E_K(\theta_t)\le6W+O_K(1).
+\end{equation}
+This proves the first assertion of Theorem~\ref{thm:convex}.
+
+\subsection{Comparison with the actual tile labels}
+Let $\vartheta_t$ be the actual orientations pulled back to $K$.
+We claim
+\begin{equation}\label{eq:actual}
+ t^2\int_K\ang(\theta_t,\vartheta_t)\,\dd x
+ \le O_K(W+t).
+\end{equation}
+In $S$ discard the uncovered set, and the radius-three neighborhoods
+of auxiliary vertices within three of $S$. There are $O_K(W+t)$
+such vertices since their disjoint disks of radius $1-1/\sqrt2$
+miss all square interiors and lie in $S+4\DD$, whose extra area
+is $O_K(t)$ by the parallel area formula.
+
+For almost every remaining point $x$ join it to the center of its
+actual square. The segment lies in $S$ and has length at most
+$1/\sqrt2$. Every mesh face meeting the segment is selected and
+has only real vertices, all within three of $x$. The faces traversed
+give a chain from the face of $x$ to one containing the square center.
+Consecutive faces have at least one common vertex. The difference of
+two vertex labels in any one face is at most $J(T)/2$ by the triangle
+inequality and side lengths at least one. The partition label at $x$
+is one such vertex label. Hence the discrepancy is at most
+$\frac12\sum J(T)$ over faces meeting this segment, regardless of
+which square owns $x$ and whether its center is nearest to $x$.
+For each fixed face, all points $x$ charging it lie in a disk of
+radius three about any one of its vertices. Integration and
+\eqref{eq:convex-cost} prove \eqref{eq:actual}.
+
+For $W=O(t)$ the maps $\exp(4i\theta_t)$ have uniformly bounded
+variation since their jumps are at most four times the angular jumps.
+Compactness in $L^1$ follows from the usual BV compactness theorem
+on the bounded Lipschitz domain $\operatorname{int}K$.
+Angular distance is comparable to chord distance under this embedding,
+and \eqref{eq:actual} shows that the actual orientations have the same
+limits. The definition of relaxation and \eqref{eq:convex-field} give
+the second assertion of Theorem~\ref{thm:convex}.

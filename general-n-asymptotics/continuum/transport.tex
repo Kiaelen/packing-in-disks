@@ -1,0 +1,83 @@
+\section{A median problem with signed measures}\label{sec:transport}
+
+The calibration admits a second interpretation. For each angle
+$\phi$, let $\sigma_\phi$ be the probability measure putting mass
+$1/4$ at the four points $i^j e^{i\phi}$, $0\le j<4$. Allow a fixed
+finite signed Borel measure $\mu$ on $\DD$ with mass one. Define
+\[
+ \mathcal T(\mu)=\frac{1}{2\pi}\int_0^{2\pi}
+ W_1(\sigma_\phi+\mu^-,\mu^+)\,\dd\phi ,
+\]
+where $\mu^+-\mu^-$ is the Jordan decomposition and $W_1$ is the
+minimum integral of Euclidean distance over couplings of two
+nonnegative measures of equal mass, without normalizing their masses.
+The minimum exists by weak compactness on $\DD^2$, and the integrand
+is continuous in $\phi$ by the triangle inequality. For probability
+measures this is a Wasserstein median problem. See \cite{median}
+for general background.
+
+\begin{theorem}\label{thm:transport}
+The minimum of $\mathcal T$ over the signed measures just described
+is $m$. Its minimizers are precisely the nonnegative probability
+measures supported on $|z|=u$ and invariant under $z\mapsto iz$.
+\end{theorem}
+
+\begin{proof}
+Use $f_\phi(z)=f(e^{-i\phi}z)$. For any admissible coupling $\gamma$,
+\[
+ \int |y-x|\,\dd\gamma(x,y)\ge
+ \int(f_\phi(y)-f_\phi(x))\,\dd\gamma(x,y)
+ =\int f_\phi\,\dd\mu .
+\]
+The average of the last expression is $m$. Conversely, for a
+quarter-turn invariant probability measure on the circle of radius
+$u$, assign each point to a nearest one of the four boundary points,
+dividing ties equally. The resulting masses are all $1/4$, and equality
+holds by Lemma~\ref{lem:f}(3).
+
+Suppose now that $\mathcal T(\mu)=m$. Equality holds at every $\phi$
+by continuity, so every optimal plan is carried by
+\begin{equation}\label{eq:saturation}
+ f_\phi(y)-f_\phi(x)=|y-x|.
+\end{equation}
+A point in a relative open set where the Lipschitz constant is
+strictly below one can only occur on the diagonal of
+\eqref{eq:saturation}. Indeed an initial or final subsegment of
+positive length would give a strict inequality. By rotating the
+neighborhoods in Lemma~\ref{lem:f}(4), every point off the circle
+of radius $u$ lies in such a set for some $\phi$, disjoint from the
+support of $\sigma_\phi$. At the outer circle we may choose the
+neighborhood away from the four atoms, by the strictness construction
+in Section~\ref{sec:annulus}. On that set the two marginals
+$\mu^-$ and $\mu^+$ are mutually singular, so both vanish there.
+A countable subcover shows that they live on $|z|=u$.
+
+For each point of this inner circle, choose $\phi$ so that in a
+neighborhood on the circle its nearest boundary atom $p$ is unique
+and satisfies $(x-p)\cdot x>0$. This is possible since
+$u>\cos a$. If $x$ in this neighborhood is paired with $y$ on the
+inner circle, then
+\[
+ |x-p|+|y-x|=f_\phi(x)+|y-x|=f_\phi(y)\le |y-p|.
+\]
+Equality in the triangle inequality puts $y$ on the ray from $p$
+through $x$, at or beyond $x$. The radial distance strictly increases
+beyond $x$. Thus $y=x$. Mutual singularity and another countable
+subcover give $\mu^-=0$.
+
+Finally \eqref{eq:saturation} forces nearest-point assignment for
+each $\phi$. Almost every open arc of angular length $2a$ on the
+inner circle has mass $1/4$, since its two endpoints have zero mass
+for almost every rotation. This implies quarter-turn invariance.
+Indeed testing this arc-mass identity against the derivative of any
+smooth periodic function $g$ and using Fubini gives
+$\int (g(t)-g(t-2a))\,\dd\mu(ue^{it})=0$ in angular coordinates.
+\end{proof}
+
+In particular one may choose any finite collection of fixed points
+with positive and negative integer weights of total weight four.
+At angle $\phi$, match the four rotating boundary points and all
+negative copies to the positive copies, counting multiplicity.
+The average cost is at least $4m$ even when the matching changes
+with the angle. This follows by division by four, with common
+positive and negative copies canceled or matched at zero distance.

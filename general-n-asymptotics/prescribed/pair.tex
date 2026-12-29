@@ -1,0 +1,396 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,tikz}
+\usepackage[letterpaper,includeheadfoot,hmargin=1.11in,vmargin=1in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Two prescribed orientations for squares in a disk},pdfauthor={}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ang}{\mathrm{d}_4}
+\newcommand{\KR}{\mathrm{KR}}
+\definecolor{navy}{RGB}{27,61,85}
+\definecolor{sea}{RGB}{15,115,117}
+\definecolor{rust}{RGB}{180,79,35}
+\definecolor{fog}{RGB}{220,234,241}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\fracp}[1]{\left\{#1\right\}}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+
+\title[Two prescribed orientations]{Two prescribed orientations for squares in a disk}
+\date{Research draft, 29 December 2026}
+\begin{document}
+\begin{abstract}
+For every two distinct prescribed orientations, using them both
+improves the boundary coefficient in the unit-row construction
+for disks. If $\theta$ is their acute distance modulo a right angle,
+the improvement is at least $10^{-6}\sin^6\theta$.
+The construction changes only a bounded number of squares in each
+selected row, using strings of three squares for the larger angles.
+For small angles an adjustment of the chosen wall slope avoids
+arithmetic resonances. The bound is uniform, elementary and finite.
+The lower bound for unrestricted translates of one square is a
+separate result from a companion draft.
+\end{abstract}
+\maketitle
+
+\section{A fixed pair}
+Two squares have the same orientation if their corresponding sets of
+edge directions coincide. Let $W_\theta(R)$ be the least uncovered
+area when packing a closed disk of radius $R$ by unit squares with
+disjoint interiors, using any subset of two given orientations at
+distance $\theta\in(0,\pi/4]$ modulo $\pi/2$. By rotating or
+reflecting the disk we may take the orientations to be $0,\theta$.
+
+\begin{theorem}\label{thm:two}
+For every $R>0$ and $0<\theta\le\pi/4$,
+\[
+ \boxed{\displaystyle
+ W_\theta(R)\le
+       (3-10^{-6}\sin^6\theta)R+\sqrt{R/2}+1 .}
+\]
+\end{theorem}
+In particular the coefficient is strictly below $3$ for each fixed
+pair. By the parallel-square theorem in~\cite{parallel}, the best
+packing using one orientation has waste $3R+o(R)$, even allowing
+arbitrary translations. With that result, Theorem~\ref{thm:two}
+shows that \emph{every} additional orientation improves the leading
+term. This comparison with general translates is the only use of
+the companion lower bound. We do not claim that the sixth power
+or the numerical coefficient is optimal.
+
+The same argument controls the radius. Write $R_n^\theta$ for the
+smallest disk radius for $n$ such squares. Then
+\[
+ \limsup_{n\to\infty}\left(R_n^\theta-\sqrt{n/\pi}\right)
+ \le \frac{3-10^{-6}\sin^6\theta}{2\pi}.
+\]
+Indeed, take the radius $\sqrt{n/\pi}$ plus the right side and any
+fixed positive increment. The surplus area after subtracting the
+linear term grows like a positive multiple of $\sqrt n$, which
+dominates the remaining error.
+
+\section{Fitting a tilted string}
+Write
+\[
+ v=\sin\theta,\qquad c=\cos\theta,\qquad s=v/c,\qquad
+ \rho=v^2/256.
+\]
+Rows are numbered from $1$ to $H$. In the trapezoid
+\[
+              0\le y\le H,\qquad |x|\le a-py,
+\]
+assume $a-pH$ is large. A string of $n$ squares at the right wall is
+\begin{equation}\label{eq:string}
+ (x,y)=(a-U,0)+u(c,v)+q(-v,c),\qquad
+ 0\le u\le1,\quad 0\le q\le n ,
+\end{equation}
+with
+\[
+             U=c+pv+n(pc-v)_+,\qquad z_+=\max(z,0).
+\]
+It is divided at integer $q$. The formula for $U$ makes the largest
+value of $x+py$ exactly $a$. The top height is $nc+v$.
+
+In row $j-1\le y\le j$ the interval available to upright squares
+initially has length $w_j=2a-2pj$. For the string it suffices to
+reserve at the right end a length
+\begin{equation}\label{eq:reserve}
+ z_j=\left(U-pj+
+       \min\left\{sj,nv,\frac{n-(j-1)c}{v}\right\}\right)_+ .
+\end{equation}
+Indeed $qv-uc$ is bounded by each of $sy$, $nv$ and
+$(n-cy)/v$ from \eqref{eq:string}. This bound is harmless even
+in a row missed by the string.
+
+\begin{lemma}\label{lem:choose}
+For every $0<v\le1/\sqrt2$ there exist integers $H,n\ge1$,
+a slope $v/2\le p\le1$, and an interval of phases of $2a$ modulo
+one of length $2\rho$, such that
+\[
+             1\le Hv\le3,\quad nc+v\le H .
+\]
+Throughout this interval
+\begin{equation}\label{eq:phase}
+ \{w_j\}\le 1-2\rho,\qquad
+ z_j\le \{w_j\}+m_j,\qquad
+ m_j=\begin{cases}1&1\le j<n,\\0&n\le j\le H.\end{cases}
+\end{equation}
+\end{lemma}
+Thus one can remove one upright square from each of the first $n-1$
+rows and insert $n$ tilted squares, a gain of one. The bound on
+$\{w_j\}$ allows the actual container to be slightly wider without
+losing the gain relative to its original rows.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.43cm,y=.43cm,
+  tile/.style={draw=navy,fill=fog,line width=.35pt}]
+\foreach \d/\flag/\lab in {0/0/{32 upright},14/1/{30 upright and 3 tilted}} {
+ \begin{scope}[shift={(\d,0)}]
+  \foreach \j/\num in {1/10,2/9,3/7,4/6}{
+    \pgfmathtruncatemacro{\last}{\num-1-(\j<3 ? \flag : 0)}
+    \foreach \k in {0,...,\last}
+      \draw[tile] ({.7*\j+\k},{\j-1}) rectangle ++(1,1);
+  }
+  \ifnum\flag=1
+    \begin{scope}[shift={({12.197-3.1*cos(30)+1.15},0)},rotate=30]
+     \foreach \j in {0,1,2}
+      \draw[draw=rust,fill=rust!24,line width=.45pt]
+       (0,\j) rectangle ++(1,1);
+    \end{scope}
+  \fi
+  \draw[navy,line width=.7pt] (0,0)--(12.197,0)--(9.397,4)--(2.8,4)--cycle;
+  \node[below,font=\small] at (6.1,-.17) {\lab};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{At $\theta=30^\circ$, choose $p=7/10$ and $2a=12.197$.
+The block gains one square. The tilted string is permitted to cross
+the internal row lines.}
+\label{fig:replacement}
+\end{figure}
+
+\section{Choosing the slope}
+
+\subsection{Three squares for the larger angles}
+For $v\ge2/5$ take $H=4$, $n=3$, so $nc+v\le\sqrt{10}<4$ and $1\le Hv\le3$.
+Use the following choices of $p$. Write $\{w_3\}=1-e$ with
+$2\rho\le e\le4\rho$. The middle column below lists the row phases
+\emph{before} subtracting $e$. In each row of the table the right
+column gives strict upper bounds for \eqref{eq:reserve}, with finite
+decimals denoting exact rationals.
+\[
+\begin{array}{@{}cccc@{}}
+\toprule
+ v & p & (\{w_j\}+e)_{j=1}^4 & (z_j)_{j=1}^4\ \text{below}\\
+\midrule
+{[.40,.45]}&.5&(1,1,1,1)&(1.4,1.4,.993,.1)\\
+{[.45,.55]}&.7&(.8,.4,1,.6)&(1.6,1.35,.985,.1)\\
+{[.55,1/\sqrt2]}&1&(1,1,1,1)&(1.91,1.91,.90,.1)\\
+\bottomrule
+\end{array}
+\]
+These bounds give \eqref{eq:phase} even after subtraction of $4\rho$.
+
+Here are details for checking the entries. Use
+\[
+ U=\max\{c+pv,(1+3p)c+(p-3)v\},\qquad
+ z_j\le(U+j(s-p))_+\quad(j=1,2),
+\]
+\[
+ z_3\le(U+3v-3p)_+,\qquad
+ z_4\le(U+3v/(1+c)-4p)_+ .
+\]
+On the first range $U<1.3$, $s<.505$.
+The two branches of $U+3v-3p$ are increasing and decreasing,
+respectively, so use the right and left endpoints.
+On the next two ranges $s\le p$, so only the second branch of $U$
+is needed and $U+3v-3p$ decreases.
+On the middle range $U+j(s-p)$ decreases for $j=1,2$ since
+\[
+ -(1+3p)s+p-3+j/c^3<0
+\]
+by $s>.5$, $c>.835$. On the last range it suffices to check $j=1$,
+which is decreasing by $s>.65$, $c\ge1/\sqrt2$.
+Use the left endpoint in each decreasing bound. For the fourth
+row on these two ranges use $U<1.74,2.25$ respectively and the
+right endpoint in $3v/(1+c)$. The numerical inequalities follow
+by squaring, or by enclosing $c$ at $v=.40,.45,.55$ between
+$.9165,.8930,.8351$, respectively, and these values plus $.0001$.
+This proves Lemma~\ref{lem:choose} for these angles.
+
+\subsection{Avoiding a resonance at small angles}
+For $0<v\le2/5$ set
+\[
+ n=2+\fl{1.1/v},\quad H=n+1,\quad
+ \beta=nc+v-n,\quad r=1/c-1,\quad A=r+4\rho .
+\]
+We have $c>.916$, $1.1+v<nv\le1.1+2v\le1.9$ and
+\[
+ 0<\beta=v\left(1-\frac{nv}{1+c}\right)<v/2,
+ \qquad
+ \tfrac12v^2\le r=\frac{v^2}{c(1+c)},\quad
+ A<.59v^2,\quad A\le(33/32)r .
+\]
+Thus $nc+v\le H$ and $1\le Hv\le3$.
+
+We will increase the slope from $s$ to $p=s+\lambda$, $\lambda\ge0$.
+What is needed from the increase is
+\begin{equation}\label{eq:avoid}
+ \{2p k\}\ge A+\lambda(k+\beta)
+             \qquad (1\le k\le n-1).
+\end{equation}
+If $\{2s k\}\ge A$ for all these $k$, take $\lambda=0$.
+Otherwise choose a failing $k_0$. Reduce $\fl{2s k_0}/k_0$ to a
+fraction $a_0/K$ in lowest terms. Thus
+\[
+ 2s=\frac{a_0+\epsilon}{K},\qquad
+ 0\le\epsilon<A,\qquad
+ \frac c{2v}\le K\le n-1\le\frac{1.5}{v}.
+\]
+Indeed $a_0>0$ since $2s>A$, and
+$\epsilon=\{2s k_0\}K/k_0$. In particular $K\ge2$.
+Choose
+\[
+                 \lambda=\frac{A-\epsilon}{K-\beta}.
+\]
+This fixes all multiples of $K$ at once, while the other residues
+are too far from a wrap to be spoiled. More precisely,
+\[
+ (\epsilon+2\lambda K)(n-1)
+ \le\frac{2A}{1-\beta/K}\frac{1.5}v
+ \le\frac{1.77v}{1-v^2/c}<1 .
+\]
+Consequently the fractional part of $2pk$ is exactly
+$\{a_0 k/K\}+(\epsilon+2\lambda K)k/K$.
+For $K\mid k$ we have
+\[
+ (\epsilon/K+\lambda)k\ge\epsilon+\lambda K=A+\lambda\beta .
+\]
+For $K\nmid k$ the first term $\{a_0 k/K\}\ge1/K$ already exceeds
+$A+\lambda\beta$ since $1/K\ge v/1.5$ and
+$A+\lambda\beta\le A/(1-v^2/c)$. These prove \eqref{eq:avoid}.
+
+For either choice of $\lambda$ we have
+\[
+ \lambda\le\frac{.59v^2}{2-v/2}<.053,\quad
+ \lambda\beta\le\frac{33r}{32}\frac{v^2}{c-v^2}<.55rv .
+\]
+In particular $p<.49$ and $p\ge v$. Choose $\{w_n\}=1-e$ with
+$2\rho\le e\le4\rho$. For $j=n-k<n$, \eqref{eq:reserve} yields
+\[
+ z_j\le1+r+\lambda(k+\beta),\qquad
+ \{w_j\}=\{2pk\}-e\ge z_j-1 .
+\]
+Here $U=1/c+\lambda(nc+v)$ and \eqref{eq:avoid} prevents a negative
+phase after subtracting $e$. For row $n$,
+\[
+ z_n\le(1-r(nv-1)+\lambda\beta)_+\le 1-.1r\le1-4\rho .
+\]
+For the last row,
+\[
+ z_{n+1}\le
+ \left(\frac{1-v}{c}-\frac{nv}{c(1+c)}\right)_+ .
+\]
+Indeed the omitted term is $\lambda(\beta-1)\le0$.
+The available phase is $1-2p-e>0$. Before taking the positive part,
+the difference between $1-2p$ and the last displayed expression
+is at least
+\[
+ \frac{c-v}{1+c}-2\lambda> .14
+\]
+by $nv\ge1+v$. In all cases the phases are at most $1-2\rho$.
+This finishes the proof of Lemma~\ref{lem:choose}.
+
+\section{From a trapezoid to the disk}
+We give the averaging details to keep the bound independent of any
+asymptotic error and of the angle. Write $a(t)=\sqrt{R^2-t^2}$ for
+$0\le t\le R$ and $f(t)=2a(t)$.
+
+If $F$ is a bounded, piecewise continuous, one-periodic function
+of mean $\bar F$, write $D(F)$ for the oscillation of a primitive
+of $F-\bar F$. On an interval $I$ in $(0,R)$ where $|f'|\ge b>0$,
+\begin{equation}\label{eq:av}
+ \left|\int_I (F(f(t))-\bar F)\,\dd t\right|\le D(F)/b .
+\end{equation}
+Change variables by $f$, which has monotone derivative. The resulting
+weight is monotone between $0$ and $1/b$. Its superlevel sets are
+intervals, so integration over the levels proves the inequality.
+Endpoints follow by limits. For fractional part, $D=1/8$ by the
+primitive $(x^2-x)/2$ on $[0,1]$. For an interval indicator of mean
+$u$, $D=u(1-u)$.
+
+Use block starts $T+jH$ with $T$ uniform on $[0,H)$ and $j\in\ZZ$.
+The expected sum over starts of an integrable function is its integral
+divided by $H$. The induced unit rows have uniform shift modulo one.
+The expected number of upright squares in full rows for $R\ge1/2$ is
+\[
+                        2\int_{1/2}^R \fl{f(t)}\,\dd t .
+\]
+This follows by integrating over row centers and using the endpoint
+of larger absolute height. The discarded central integral costs at
+most $2R$, and the mean fractional part costs at most $R$.
+With $L=\sqrt{R/8}$, the centered fractional parts on one half
+cost at most $L/2$ below $L$ and $R/(16L)$ above it by
+\eqref{eq:av}, since $|f'|\ge 2L/R$ there. Thus the expected waste
+is at most $3R+\sqrt{R/2}$. The same bound for smaller $R$ follows
+from the area alone.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Take $p,H,n$ from Lemma~\ref{lem:choose}. We may assume $R\ge20H$,
+since otherwise $10^{-6}v^6R<1$ by $Hv\le3$.
+Consider the band of positive heights where
+\[
+           p-\frac{\rho}{2H}\ \le -a'(t)\le p .
+\]
+Its length is at least $R\rho/(4\sqrt2 H)$, since the inverse slope
+map is $u\mapsto Ru/\sqrt{1+u^2}$ and $p\le1$. For each block
+$[t,t+H]$ contained in this band, the disk contains the model
+trapezoid with $a=a(t)$. The shortest half-width in the trapezoid
+is at least $R/\sqrt2-H$, so the string and the remaining row
+intervals fit. Indeed $z_j\le U+nv\le 2+2n\le 2+2H$.
+The actual width available to each upright row exceeds the model
+width by between zero and $\rho$, by integrating the slope bounds.
+Thus throughout the favorable phase interval the row counts before
+replacement agree with the model. Insert the string if eligible and
+otherwise retain the original rows.
+Use the negative band by rotation through $\pi$, which preserves
+\emph{both} allowed orientations. These blocks still have a uniform
+shift, and independence between the bands is unnecessary.
+
+Here $|f'|\ge 2p-\rho/H\ge v/2$ in the chosen band.
+Apply \eqref{eq:av} to the favorable phases, with $u=2\rho$.
+After allowing one block length per band for endpoint losses, the
+expected gain in the two bands together is at least
+\[
+ \frac2H\left[2\rho\left(\frac{R\rho}{4\sqrt2 H}-H\right)
+                         -\frac{4\rho}{v}\right]
+ \ \ge\ \frac{R\rho^2}{\sqrt2 H^2}-1
+ \ \ge\ 10^{-6} R v^6-1 .
+\]
+We used $1\le Hv\le3$, $12\rho\le1$ and
+$9\sqrt2\cdot256^2<10^6$. Combining the two expectations and
+choosing a shift attaining at least the mean count proves the result.
+\end{proof}
+
+\subsection*{Scope and provenance}
+The construction uses the tilted strings and averaging of
+\cite{packets}. The slope adjustment is specific to a prescribed
+angle and requires no computer verification. A separate discrepancy
+argument in~\cite{second} applies to strictly convex bodies when the
+additional orientation is allowed to depend on the body.
+Kiaelen maintains the project. OpenAI Codex agents developed the
+arguments and prepared this draft under human direction.
+Independent verification and peer review are pending. No priority
+or formal certification is asserted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{packets}
+\emph{Tangent packets for unit squares in disks and smooth convex
+bodies}, companion research draft, Packing in Disks, 2026.
+\bibitem{parallel}
+\emph{The boundary loss for parallel squares in strictly convex
+planar bodies}, companion research draft, Packing in Disks, 2026.
+\bibitem{second}
+\emph{A second orientation at the boundary of a convex body},
+companion research draft, Packing in Disks, 2026.
+\end{thebibliography}
+\end{document}

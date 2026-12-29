@@ -1,0 +1,55 @@
+\section{Two ways to approach a rectangle}\label{sec:examples}
+The two expressions on the right and left of \eqref{eq:asym}
+can have different orders even among polygons with bounded aspect ratio.
+Consider first the unit square with the upper right corner cut off by a
+line joining points at distance $\varepsilon$ along each incident edge.
+For $0<\varepsilon<1/4$, the four original directions carry total length
+$4-2\varepsilon$ and the new diagonal has length $\sqrt2\varepsilon$.
+If the chosen axes are at distance at most $\pi/8$ from the original
+ones, the new diagonal is at distance at least $\pi/8$, and otherwise
+the old sides are. Choosing the original axes gives the matching
+upper estimates. Thus $\mathcal H$ and $\Delta$ are both of order
+$\varepsilon$, and the two limiting bounds on $\waste(tK)/t$ have
+that order as well.
+
+For the same range of $\varepsilon$, let
+\[
+ K_\varepsilon=\{(x,y):0\le x\le1,\quad 0\le y\le1+\varepsilon x\}.
+\]
+The roof direction differs from the base direction by
+$\arctan\varepsilon$. The triangle inequality applied to these two
+sides gives $\Delta\asymp\varepsilon$ and
+$\mathcal H\asymp\sqrt\varepsilon$. The upper bound in
+\eqref{eq:asym} has order $\sqrt\varepsilon$.
+A related preprint of Fang \cite[Theorem 1.5]{fang} states a lower
+bound of order $L\sqrt\zeta$ for right trapezoids of horizontal
+length $L$, slope $0<\zeta\le1$ and rise at least one.
+Applied with $L=t$ and $\zeta=\varepsilon$, that result would show
+that a universal inequality
+$\limsup_{t\to\infty}\waste(tK)/t\lesssim P(K)^{1-\alpha}
+\Delta(K)^\alpha$ requires $\alpha\le 1/2$. We record this comparison separately since
+the preprint labels its results as claims awaiting review.
+No assertion of Theorem~\ref{thm:main} depends on that lower bound.
+
+A different family illustrates one limitation of a direction-only
+upper bound. In the parallelogram
+\[
+ S_\varepsilon=\{(x,y):0\le y\le 1,\quad
+     \varepsilon y\le x\le1+\varepsilon y\},
+\]
+one again has $\Delta\asymp\varepsilon$ and
+$\mathcal H\asymp\sqrt\varepsilon$.
+For $t=k+\varepsilon$ with a positive integer $k$, each complete
+horizontal unit row in $tS_\varepsilon$ has available width
+$t-\varepsilon=k$. The $k$ rows would leave a horizontal strip of
+height $\varepsilon$. In fact even this simple construction gives
+$\waste(tS_\varepsilon)\le 2\varepsilon t$, and hence
+$\liminf_{t\to\infty}\waste(tS_\varepsilon)/t\asymp\varepsilon$.
+The matching of opposite walls can matter as well as their individual
+directions.
+
+\subsection*{Open questions}
+For which $K$ does the limit in \eqref{eq:asym} exist?
+For a disk, can one determine it? A second problem is to replace the
+two geometric functionals in \eqref{eq:asym} by one functional that
+estimates both limits up to universal constants.
