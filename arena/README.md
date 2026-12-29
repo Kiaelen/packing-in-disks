@@ -1,5 +1,9 @@
 # Single-file formalizations for Packing Arena
 
+[Ten squares, signed certificate and submission](Ten.md)
+
+## Earlier submissions for twelve squares and two hexagon counts
+
 [Definitions and submission protocol](https://github.com/Darkstorme697/PackingArena-Verify/tree/456059aa74a010998c5d2f521776c8af2d651a16/lean) inspected on 27 December 2026. The required toolchain is Lean 4.37.1 with Mathlib commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. All three files were compiled locally as single files. The square proof was also checked by regrouping its 68 sections into smaller modules, including the isometry bridge in the final module. An additional file checked each expected type and printed its axioms. All three reported only `propext`, `Classical.choice` and `Quot.sound`. The table of certificates below reports the judge's separate single-file checks.
 
 | File | Lean theorem |
