@@ -1,6 +1,50 @@
 # Verification record
 
-## Ten and eleven squares and general bounds
+[All papers](README.md) · [Lean projects](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [Reproduce the papers](#reproducing-the-papers) · [Arithmetic checks](#independent-arithmetic-checks)
+
+## Certificates and records
+
+**What was checked?** Palomar compares selected Lean theorems with a separate statement of each problem. A signed Packing Arena certificate checks the least radius in the Arena model. It does not cover the classification, capacity or stability theorems. Public listings, registry entries and reviews are tracked separately below.
+
+A dash means no public link is recorded here. Each revision link fixes the exact source for that check. Only Palomar runs explicitly marked **Passed** have a recorded external success.
+
+### Machine checks
+
+| Result | Lean revision | Palomar machine check | Packing Arena signature |
+| --- | --- | --- | --- |
+| 10 squares | [023ff11e](https://github.com/Kiaelen/packing-in-disks-lean/tree/023ff11e537d44df9e47e0c500cb7f7f792ffcdf/ten) | [Passed · 5 theorems](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52442244499) · [Release](https://github.com/Kiaelen/packing-in-disks-lean/releases/tag/ten-squares-lean-v1.0.0) | [Certificate](arena/certificates/squincir-10-optimal.certificate.json) · [Run](https://github.com/Kiaelen/packing-in-disks/actions/runs/52495943295) |
+| 11 squares | [c7582e67](https://github.com/Kiaelen/packing-in-disks-lean/tree/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven) | [Run · 10 submitted theorems](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52759012078) | — |
+| 12 squares | [fe2d0786](https://github.com/Kiaelen/packing-in-disks-lean/tree/fe2d078675de09ffbb34d5d1882f7af195ad4f2e) | [Passed · 6 theorems](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52090664229) | [Certificate](arena/certificates/squincir-12-optimal.certificate.json) · [Run](https://github.com/Kiaelen/packing-in-disks/actions/runs/52099596464) |
+| 4 regular hexagons | [fe2d0786](https://github.com/Kiaelen/packing-in-disks-lean/tree/fe2d078675de09ffbb34d5d1882f7af195ad4f2e/hexagons) | [Passed · 3 theorems (joint run)](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52087392804) | [Certificate](arena/certificates/hexincir-4-optimal.certificate.json) · [Run](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079128452) |
+| 5 regular hexagons | [fe2d0786](https://github.com/Kiaelen/packing-in-disks-lean/tree/fe2d078675de09ffbb34d5d1882f7af195ad4f2e/hexagons) | [Passed · 3 theorems (joint run)](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52087392804) | [Certificate](arena/certificates/hexincir-5-optimal.certificate.json) · [Run](https://github.com/Kiaelen/packing-in-disks/actions/runs/52079133578) |
+| [General $n$ · grid bounds and witnesses](eleven-squares/papers/grid/main.pdf) | [52d09d96](https://github.com/Kiaelen/packing-in-disks-lean/tree/52d09d9669dc025be0ce46a1e4851918979e8879/dyadic) | [Passed · 8 theorems](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52327338078) | — |
+| [General $n$ · asymptotic drafts](general-n-asymptotics/) | — | — | — |
+<!-- Add a row here for each new checkable result. Link the exact source, the official run and, when available, the signed certificate. -->
+
+The hexagon run passed all six statements, three for each count. The dyadic grid run includes constructions for ten and eleven squares. Its scope excludes exact optimality for those two counts and the separate [asymptotic arguments](general-n-asymptotics/VERIFY.md).
+
+**Eleven squares.** On 30 December 2026 we compared the [ten statements](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Challenge.lean) and their transitive definitions with the [solution](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Solution.lean) locally. Comparator accepted the intended export and rejected nine controls, including a missing proof and changes to the boundary convention, height interval and capacity. Local `con-ron --verified` accepted 163,384 declarations including dependencies. The run link above identifies the external submission. The [Arena adapter](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/adapters/ElevenArena.lean) is a separate local proof of equivalence with the open-square formulation.
+
+### Public records and reviews
+
+| Result | Packing Arena catalogue | Palomar registration | Public review | Other listings |
+| --- | --- | --- | --- | --- |
+| 10 squares | — | — | — | — |
+| 11 squares | — | — | — | — |
+| 12 squares | [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/12.json) | — | — | [MinMax P05](https://minmaxarena.com/problems/tilted-squares-in-circle/p05-n12-v2) · [Friedman](https://erich-friedman.github.io/packing/squincir/) |
+| 4 regular hexagons | [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/4.json) | — | — | [Friedman](https://erich-friedman.github.io/packing/hexincir/) |
+| 5 regular hexagons | [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/5.json) | — | — | [Friedman](https://erich-friedman.github.io/packing/hexincir/) |
+| General $n$ · grid bounds and witnesses | — | — | — | — |
+| General $n$ · asymptotic drafts | — | — | — | — |
+<!-- Keep each result in the same order as the machine checks table. Fill only with published records and public reports. -->
+
+See [how to verify the signatures](arena/README.md#certificates) and the [ten-square certificate notes](arena/Ten.md). A successful machine check establishes the specified formal statements under its assumptions. It does not establish priority, acceptance by a registry or peer review of the paper.
+
+## Reproducing the papers
+
+Choose the method and version corresponding to the claim. The complete Lean 4.37.1 proofs are in the [companion repository](https://github.com/Kiaelen/packing-in-disks-lean#build-a-proof). The sections below document the original Lean 4.24.0 sources and separate computations in this repository.
+
+### Ten and eleven squares and general bounds
 
 On 28 December 2026 we rebuilt the Lean 4.24.0 sources offline and replayed each module with the Lean kernel. The ten-square project replayed [26 construction and 6 geometry declarations](ten-squares/logs/lean-standalone.txt). The [eleven-square and grid project](eleven-squares/logs/lean.txt) replayed 209 declarations in six modules. No declarations were skipped. The 19 explicit axiom reports listed only `propext`, `Classical.choice` and `Quot.sound`. Counts include auxiliary definitions.
 
@@ -12,13 +56,15 @@ On 28 December 2026 we rebuilt the Lean 4.24.0 sources offline and replayed each
 
 The long searches retain their original transcripts and source hashes. The updated wrappers, input checks and [trace tests](eleven-squares/tests/trace.py) have been tested separately. Checking a transcript establishes internal consistency and correspondence to archived files. A fresh search uses the full commands in the [reproduction guide](eleven-squares/README.md). Each distributed project has a `SHA256SUMS` file. Verify it before building.
 
-### Eleven-square replay on 30 December 2026
+#### Eleven-square replay on 30 December 2026
 
 Both finite searches were rerun from their initial domains using GCC 16.2.0, Python 3.14.8 and the distributed drivers on 64-bit Windows. The (2,2,4) replay used three workers. It matched all seven intermediate file digests in the [original log](eleven-squares/logs/224.txt), with zero survivors among the final 166,512 products. The (2,3,3) replay used eight workers and native CPU instructions. Its 17 source hashes and all ten levels of counts matched the [archived receipt](eleven-squares/233-supplement/archive/receipt.json). At level 13 the verifier tested 1,414,400 triples and left none outside the 31 windows. The manuscript explains the remaining window arguments. The archived logs retain their original timestamps.
 
 The [algebraic comparison](eleven-squares/comparison/) also verifies 24 contact identities and 576 derivatives, projects the formal box inside both contraction boxes, and checks the slider endpoints and the printed constants. These computations relate the two descriptions. The new formal proof uses its own checked subdivisions.
 
-## Three complete formalizations
+## Original full proofs in Lean 4.24.0
+
+The three original projects cover twelve squares and four and five regular hexagons.
 
 Checked on 27 December 2026 with Lean 4.24.0. The proof projects pin Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Public theorem reports were checked for exactly `propext`, `Classical.choice` and `Quot.sound`. There are no admitted cases, project axioms or native evaluation axioms in these proofs.
 
@@ -27,6 +73,18 @@ Checked on 27 December 2026 with Lean 4.24.0. The proof projects pin Mathlib com
 | Four regular hexagons | 19 | 7 | 264 | [Log](four-hexagons/verification.txt) |
 | Five regular hexagons | 26 | 7 | 454 | [Log](five-hexagons/verification.txt) |
 | Twelve squares, including variable sides | 69 | 9 | 19,782 | [Log](twelve-squares/verification.txt) |
+
+### Rebuild the three original projects
+
+Each `lean` directory is a separate Lake project, pinned to Lean 4.24.0 and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. With Elan, Git and Python 3.9 or later, enter **one** of the directories below and run the indicated commands. The first download needs a network connection. Large numeric proofs are resource intensive. Use one project at a time on a small machine.
+
+| Directory | Commands |
+| --- | --- |
+| [twelve-squares/lean](twelve-squares/lean/) | `lake exe cache get` then `python check.py --batch 1 --replay` |
+| [four-hexagons/lean](four-hexagons/lean/) | `lake exe cache get` then `python check.py --workers 1 --replay` |
+| [five-hexagons/lean](five-hexagons/lean/) | `lake exe cache get` then `python check.py --workers 1 --replay` |
+
+The Python drivers for these three projects invoke Lean. Those proofs do not depend on Python results. Each `verification.txt` records the checked theorem names, axiom sets and replay counts. The `--replay` option invokes the Lean kernel a second time.
 
 ## What each check means
 
@@ -51,8 +109,24 @@ The two weight enclosures in Section 3 of the square paper are proved by `wt127_
 
 ## Reading the papers
 
+Run `pdflatex -no-shell-escape -halt-on-error main.tex` three times from the directory containing the relevant `main.tex` file. Each uses `amsart` with the references in the source, vector figures, and no custom class or external programs. The PDFs were checked using TeX Live 2025.
+
 The [revised eleven-square paper](eleven-squares/papers/eleven/) has its own [clean build instructions](eleven-squares/README.md#rebuilding-the-eleven-square-paper). Its source archive includes 16 TeX files. The construction and diagram are typeset from those files.
 
 ### Original twelve-square and regular-hexagon papers
 
 The figure in each paper is a schematic drawn from the stated coordinates. Exact constants, bounds and equality conditions are in the text and the Lean source. Each `source.tar.gz` contains only `main.tex` and the figure it uses. Clean-directory builds with pdfLaTeX on TeX Live 2025 reproduced the supplied PDFs byte for byte in our environment with `SOURCE_DATE_EPOCH=1798358400` and `FORCE_SOURCE_DATE=1`. Toolchain and font versions may affect PDF bytes elsewhere.
+
+### Twelve squares
+
+The reference array is a four-by-four grid without the corner cells. One radial measure forces four centers into the unit disk. A second measure supported inside the array gives sharp, distinct score minima for the two classes of cells. The formal interval proof checks 6,130 leaves.
+
+For the [unit-disk problem P05](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2) we allow **unequal** side lengths. The greatest possible minimum side length is $1/\sqrt5$. Every side length must equal this number at an optimum. [DiskScore.lean](twelve-squares/lean/DiskScore.lean) proves both assertions and identifies the scaled array, including its interiors, under one common rotation and a permutation. [An integer construction](twelve-squares/checks/circle_score.py) attains the bound on the site's decimal grid.
+
+MinMax Arena [lists the case as proved](https://minmaxarena.com/problems/tilted-squares-in-circle/p05-n12-v2) and links to release v1.0.0. Its [27 December 2026 proof announcement](https://minmaxarena.com/en/news/proofs/2026-12-27) identifies P05, $n=12$.
+
+### Regular hexagons
+
+For four tiles a linear projection bound forces their assigned directions to be a quarter turn apart. Equality forces two alternating types. For five tiles the sharp projection bound has a whole interval of contact. A piecewise trigonometric majorant and seventeen rational polynomial checks give the pentagonal arrangement.
+
+Earlier releases remain available for [ten squares](https://github.com/Kiaelen/packing-in-disks/releases/tag/ten-squares-v1.0.0) and [twelve squares](https://github.com/Kiaelen/packing-in-disks/releases/tag/twelve-squares-v1.0.0).

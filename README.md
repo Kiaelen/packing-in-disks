@@ -1,16 +1,35 @@
 # Packing in disks
 
-We study how small a disk can contain freely rotating unit squares or regular hexagons with disjoint interiors. The [28 December 2026 release](https://github.com/Kiaelen/packing-in-disks/releases/tag/disk-squares-2026-12-28) collects five papers, three reproducibility bundles and their checksums. The [verification record](VERIFICATION.md) separates the conclusions supported by Lean from the arguments that use external computation.
+[**Certificates and records**](VERIFICATION.md#certificates-and-records) · [**Lean proofs**](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [**General n**](#arbitrary-numbers-of-pieces) · [**Reproduction**](VERIFICATION.md#reproducing-the-papers) · [**Prior work**](PRIOR-WORK.md)
 
-## Ten and eleven unit squares
+How small can a disk be if it must hold a given number of unit squares or regular hexagons? Each piece may translate and rotate independently. Boundary contact is allowed. At the smallest radius, some packings still have room to move.
 
-| Case | Result reported in the manuscript | Reproduce |
-| --- | --- | --- |
-| [Ten squares](ten-squares/paper/main.pdf) | The minimum radius is $3/\sqrt{2}$. Four corners are forced and the other six squares can move subject to explicit constraints. The capacity at this radius is ten. | [Source and finite checks](ten-squares/) · [Prior work](ten-squares/PRIOR.md) |
-| [Eleven squares](eleven-squares/papers/eleven/main.pdf) | The minimum radius is approximately $2.21386684613328644884$. The optimal family has one free height. The paper gives quantitative stability bounds. | [Source and instructions](eleven-squares/) · [31-window computation](eleven-squares/233-supplement/) |
-| [Eleven parallel squares](eleven-squares/papers/parallel/main.pdf) | With a common orientation the minimum radius is approximately $2.21564940329524$. | [Interval and algebraic checks](eleven-squares/checks/parallel/) |
+![Five optimal packings at the same scale. Gold marks the six movable squares in the ten-square case and the single slider in the eleven-square case. The other three arrangements are rigid.](.github/packings.svg)
 
-The earlier Lean packages in this repository cover the [ten-square construction and auxiliary inequalities](ten-squares/lean/) and the [eleven-square upper bound and grid theorems](eleven-squares/lean/). For the full proofs see the separate [ten-square release](https://github.com/Kiaelen/packing-in-disks-lean/releases/tag/ten-squares-lean-v1.0.0) and [eleven-square project](https://github.com/Kiaelen/packing-in-disks-lean/tree/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven). The [eleven-square comparison](eleven-squares/comparison/) relates the two coordinate systems and the distinct finite verifications.
+Gold marks the squares whose centers can vary after fixing a common frame. On the right, the dashed pentagon connects the **centers** of five regular hexagons.
+
+## Optimal packings
+
+Each row gives the least radius for pieces of side one. At that radius the stated number of pieces is also the maximum that fits. The last column links to the full Lean proofs at fixed revisions.
+
+| Pieces | Least radius | Optimal arrangements | Paper | Lean |
+| --- | --- | --- | --- | --- |
+| [10 squares](ten-squares/README.md) | $3/\sqrt{2}$ | All sides are parallel. Four corners are fixed and six centers move within explicit bounds. | [PDF](ten-squares/paper/main.pdf) · [TeX](ten-squares/paper/main.tex) | [5 results](https://github.com/Kiaelen/packing-in-disks-lean/blob/023ff11e537d44df9e47e0c500cb7f7f792ffcdf/ten/Solution.lean) |
+| [11 squares](eleven-squares/README.md) | $2.21386684613328644884\ldots$ | One square can slide. Different heights give inequivalent packings. | [PDF](eleven-squares/papers/eleven/main.pdf) · [TeX](eleven-squares/papers/eleven/main.tex) | [10 results](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Solution.lean) |
+| [12 squares](twelve-squares/) | $\sqrt{5}$ | A rigid four-by-four array with the four corners removed. | [PDF](twelve-squares/paper/main.pdf) · [TeX](twelve-squares/paper/main.tex) | [6 results](https://github.com/Kiaelen/packing-in-disks-lean/blob/fe2d078675de09ffbb34d5d1882f7af195ad4f2e/Solution.lean) |
+| [4 regular hexagons](four-hexagons/) | $(21-\sqrt{145})/4$ | Two opposite pairs, one with sides facing out and the other with vertices facing out. | [PDF](four-hexagons/paper/main.pdf) · [TeX](four-hexagons/paper/main.tex) | [3 results](https://github.com/Kiaelen/packing-in-disks-lean/blob/fe2d078675de09ffbb34d5d1882f7af195ad4f2e/hexagons/Solution.lean#L130) |
+| [5 regular hexagons](five-hexagons/) | $\sqrt{7/2+\sqrt{5}/10+\sqrt{3+6/\sqrt{5}}}$ | The centers form a regular pentagon. Each tile has a side facing out. | [PDF](five-hexagons/paper/main.pdf) · [TeX](five-hexagons/paper/main.tex) | [3 results](https://github.com/Kiaelen/packing-in-disks-lean/blob/fe2d078675de09ffbb34d5d1882f7af195ad4f2e/hexagons/Solution.lean#L157) |
+<!-- Append new exact cases here. Update certificates in VERIFICATION.md only. -->
+
+The twelve-square and both hexagon arrangements are unique up to rotation and relabelling. For eleven squares the decimal is truncated. The [exact value](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/ElevenModel.lean) is the last coordinate of the unique solution of 26 equations in a specified rational box. The [comparison notes](eleven-squares/comparison/) explain how the paper and the formal proof describe the same optimum using different finite checks.
+
+**Parallel squares.** Requiring all eleven squares to be parallel raises the minimum to about $2.21564940329524$. See the [parallel paper](eleven-squares/papers/parallel/main.pdf) and [algebraic checks](eleven-squares/checks/parallel/).
+
+## Reading and checking the proofs
+
+* **Start with a paper** using the PDF column. The [ten-square guide in Chinese](ten-squares/README.zh.md) and [eleven-square reproduction guide](eleven-squares/README.md#reproduction-guide) describe the accompanying computations.
+* **Check a theorem** in the [Lean 4.37.1 repository](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project). The older Lean 4.24.0 folders here cover [construction and auxiliary inequalities for ten](ten-squares/lean/) and [an upper bound for eleven and grid results](eleven-squares/lean/). This repository also contains the earlier full proofs for [twelve squares](twelve-squares/lean/Twelve.lean), [four hexagons](four-hexagons/lean/FourHexagons.lean) and [five hexagons](five-hexagons/lean/FiveHexagons.lean).
+* **Check a certificate** in the [verification record](VERIFICATION.md#certificates-and-records). It distinguishes the scope of each formal statement, signed radius certificate and public listing.
 
 ## Arbitrary numbers of pieces
 
@@ -20,52 +39,12 @@ The earlier Lean packages in this repository cover the [ten-square construction 
 * [Exact disk packing for a fixed family of convex polygons](eleven-squares/papers/exact/main.pdf) gives a theoretical algorithm with $2^{O(n)}$ bit complexity for a fixed finite family of rational polygons. Its proof and complexity analysis are in the [manuscript](eleven-squares/papers/exact/main.tex).
 * [Boundary waste](general-n-probes/01-waste.md) and [row packings](general-n-probes/02-rows.md) are exploratory notes in Chinese. Run [probe.py](general-n-probes/probe.py) to compare row counts with a lattice calculation. The finite experiment does not establish an asymptotic bound.
 
-Earlier releases remain available for [ten squares](https://github.com/Kiaelen/packing-in-disks/releases/tag/ten-squares-v1.0.0) and [twelve squares](https://github.com/Kiaelen/packing-in-disks/releases/tag/twelve-squares-v1.0.0).
+<!-- Add future general-n research here. Separate new draft claims from formally checked results. -->
 
-## Three results with complete Lean proofs
+## Constructions and provenance
 
-Each piece has unit side length and can translate and rotate independently. Boundaries may touch. For the three cases in the table, each optimum is unique up to a common rotation about the disk center and a permutation of the pieces. In each case the indicated number of pieces is the maximum at the optimal radius.
-
-| Pieces | Least radius | Paper | Lean statements |
-| --- | --- | --- | --- |
-| Twelve squares | $\sqrt5$ | [PDF](twelve-squares/paper/main.pdf) · [TeX](twelve-squares/paper/main.tex) | [Twelve.lean](twelve-squares/lean/Twelve.lean) |
-| Four regular hexagons | $(21-\sqrt{145})/4$ | [PDF](four-hexagons/paper/main.pdf) · [TeX](four-hexagons/paper/main.tex) | [FourHexagons.lean](four-hexagons/lean/FourHexagons.lean) |
-| Five regular hexagons | $\sqrt{7/2+\sqrt5/10+\sqrt{3+6/\sqrt5}}$ | [PDF](five-hexagons/paper/main.pdf) · [TeX](five-hexagons/paper/main.tex) | [FiveHexagons.lean](five-hexagons/lean/FiveHexagons.lean) |
-
-Erich Friedman found the [twelve-square arrangement](https://erich-friedman.github.io/packing/squincir/) in 1997. His [hexagon catalogue](https://erich-friedman.github.io/packing/hexincir/) credits both hexagon arrangements to Maurizio Morandi in March 2026. The arguments here establish the matching lower bounds and classify equality. See [prior work and search limits](PRIOR-WORK.md).
-
-### Twelve squares
-
-The reference array is a four-by-four grid without the corner cells. One radial measure forces four centers into the unit disk. A second measure supported inside the array gives sharp, distinct score minima for the two classes of cells. The formal interval proof checks 6,130 leaves.
-
-For the [unit-disk problem P05](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2) we allow **unequal** side lengths. The greatest possible minimum side length is $1/\sqrt5$. Every side length must equal this number at an optimum. [DiskScore.lean](twelve-squares/lean/DiskScore.lean) proves both assertions and identifies the scaled array, including its interiors, under one common rotation and a permutation. [An integer construction](twelve-squares/checks/circle_score.py) attains the bound on the site's decimal grid.
-
-MinMax Arena [lists the case as proved](https://minmaxarena.com/problems/tilted-squares-in-circle/p05-n12-v2) and links to release v1.0.0. Its [27 December 2026 proof announcement](https://minmaxarena.com/en/news/proofs/2026-12-27) identifies P05, $n=12$.
-
-### Regular hexagons
-
-For four tiles a linear projection bound forces their assigned directions to be a quarter turn apart. Equality forces two alternating types. For five tiles the sharp projection bound has a whole interval of contact. A piecewise trigonometric majorant and seventeen rational polynomial checks give the pentagonal arrangement.
-
-### Reproduce the three full Lean proofs
-
-Each `lean` directory is a separate Lake project, pinned to Lean 4.24.0 and Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. With Elan, Git and Python 3.9 or later, enter **one** of the directories below and run the indicated commands. The first download needs a network connection. Large numeric proofs are resource intensive. Use one project at a time on a small machine.
-
-| Directory | Commands |
-| --- | --- |
-| [twelve-squares/lean](twelve-squares/lean/) | `lake exe cache get` then `python check.py --batch 1 --replay` |
-| [four-hexagons/lean](four-hexagons/lean/) | `lake exe cache get` then `python check.py --workers 1 --replay` |
-| [five-hexagons/lean](five-hexagons/lean/) | `lake exe cache get` then `python check.py --workers 1 --replay` |
-
-The Python drivers for these three projects invoke Lean. Those proofs do not depend on Python results. Each `verification.txt` records the checked theorem names, axiom sets and replay counts. The `--replay` option invokes the Lean kernel a second time. The [verification notes](VERIFICATION.md) describe what was checked, what was trusted and how to run the independent numerical checks.
-
-Palomar ran its mechanical checks on the [Lean 4.37.1 projects](https://github.com/Kiaelen/packing-in-disks-lean/tree/fe2d078675de09ffbb34d5d1882f7af195ad4f2e). The [square run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52090664229) checked six statements, including rigidity, capacity and the variable-size problem. The [hexagon run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52087392804) checked the least radius, rigidity and capacity for each of the two cases. These runs establish machine verification of the formal statements. They do not establish priority or human peer review.
-
-The [single-file ports](arena/) use the open sets and arbitrary Euclidean isometries of Packing Arena. They target that project's separate toolchain. The proofs of rigidity, capacity and the variable-size assertion are in the modular projects above.
-
-Packing Arena [recorded all three minimum-radius results](https://github.com/Darkstorme697/PackingArena-Verify/commit/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced) under the project account Kiaelen on 27 December 2026. See the [signed certificates, catalogue entries and verification instructions](arena/README.md#certificates).
-
-## Papers and provenance
-
-Run `pdflatex -no-shell-escape -halt-on-error main.tex` three times from the directory containing the relevant `main.tex` file. Each uses `amsart` with the references in the source, vector figures, and no custom class or external programs. The PDFs were checked using TeX Live 2025.
+[Erich Friedman's square catalogue](https://erich-friedman.github.io/packing/squincir/) credits the ten- and twelve-square arrangements to Friedman (1997) and the eleven-square arrangement to Milan Kovacic (2006). His [hexagon catalogue](https://erich-friedman.github.io/packing/hexincir/) credits both hexagon arrangements to Maurizio Morandi (March 2026). [T.-A. Vu-Le's notes](https://github.com/vltanh/lean4-squares-in-circles/pull/12) give earlier reductions for ten squares and the classification with four prescribed corners. The [starting coordinates for eleven squares](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/11.json) are credited to Yanis Gomes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [search limits](PRIOR-WORK.md) and [prior work on ten squares](ten-squares/PRIOR.md).
 
 The project maintainer is [Kiaelen](https://github.com/Kiaelen). OpenAI Codex agents searched prior work, devised the arguments, generated the formal proofs and checks, and wrote the manuscripts. Gemini agents contributed exploratory arguments, drafted the angular network section for eleven squares and reviewed manuscripts and implementations. Each paper describes its own provenance. The papers have no personal byline and are shared for review. They have not been submitted to arXiv. No priority or independent peer review is claimed. Specific earlier proofs, related results, mismatches between the stated and intended problems, and reproducibility issues are welcome in [Issues](https://github.com/Kiaelen/packing-in-disks/issues).
+
+[Release history](https://github.com/Kiaelen/packing-in-disks/releases) · [28 December archive](https://github.com/Kiaelen/packing-in-disks/releases/tag/disk-squares-2026-12-28) · [29 December large-scale drafts](https://github.com/Kiaelen/packing-in-disks/releases/tag/general-n-2026-12-29)
