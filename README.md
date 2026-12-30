@@ -1,12 +1,18 @@
 # Packing in disks
 
-[**Certificates and records**](VERIFICATION.md#certificates-and-records) · [**Lean proofs**](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [**General n**](#arbitrary-numbers-of-pieces) · [**Reproduction**](VERIFICATION.md#reproducing-the-papers) · [**Prior work**](PRIOR-WORK.md)
+[**English guide**](guide/README.md) · [**中文导读**](guide/zh.md) · [**Certificates and records**](VERIFICATION.md#certificates-and-records) · [**Lean proofs**](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [**General n**](#arbitrary-numbers-of-pieces) · [**Reproduction**](VERIFICATION.md#reproducing-the-papers) · [**Prior work**](PRIOR-WORK.md)
 
 How small can a disk be if it must hold a given number of unit squares or regular hexagons? Each piece may translate and rotate independently. Boundary contact is allowed. At the smallest radius, some packings still have room to move.
 
 ![Five optimal packings at the same scale. Gold marks the six movable squares in the ten-square case and the single slider in the eleven-square case. The other three arrangements are rigid.](.github/packings.svg)
 
 Gold marks the squares whose centers can vary after fixing a common frame. On the right, the dashed pentagon connects the **centers** of five regular hexagons.
+
+## From one square to twelve
+
+The [illustrated guide](guide/README.md#one-through-nine) links to a proof for each of the first nine cases. It traces the three-square interval bounds of [Montanher and coauthors](https://doi.org/10.1007/s10898-018-0711-5), the [classifications through eight](https://vltanh.me/projects/lean4-squares-in-circles/) by The-Anh Vu-Le, and the [nine-square minimum](https://doi.org/10.5281/zenodo.25568852) by Roy Sadaka and Astra.
+
+Why can ten squares slide in six ways, eleven in just one, and twelve in none? Start with [the geometry of a single square](guide/README.md#the-common-geometry), then compare [eight arcs that fill a circle](guide/README.md#ten-squares), [two paths that share four tiles](guide/README.md#eleven-squares) and [two radial measures that force the cross](guide/README.md#twelve-squares). The same guide covers [four and five regular hexagons](guide/README.md#regular-hexagons).
 
 ## Optimal packings
 
@@ -27,7 +33,7 @@ The twelve-square and both hexagon arrangements are unique up to rotation and re
 
 ## Reading and checking the proofs
 
-* **Start with a paper** using the PDF column. The [ten-square guide in Chinese](ten-squares/README.zh.md) and [eleven-square reproduction guide](eleven-squares/README.md#reproduction-guide) describe the accompanying computations.
+* **Start with a paper** using the PDF column. See [ten-square prior work and verification](guide/ten-evidence.md) ([中文](ten-squares/README.zh.md)) and [eleven-square reproduction](eleven-squares/README.md#reproduction-guide) for the accompanying computations.
 * **Check a theorem** in the [Lean 4.37.1 repository](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project). The older Lean 4.24.0 folders here cover [construction and auxiliary inequalities for ten](ten-squares/lean/) and [an upper bound for eleven and grid results](eleven-squares/lean/). This repository also contains the earlier full proofs for [twelve squares](twelve-squares/lean/Twelve.lean), [four hexagons](four-hexagons/lean/FourHexagons.lean) and [five hexagons](five-hexagons/lean/FiveHexagons.lean).
 * **Check a certificate** in the [verification record](VERIFICATION.md#certificates-and-records). It distinguishes the scope of each formal statement, signed radius certificate and public listing.
 
@@ -37,7 +43,7 @@ The twelve-square and both hexagon arrangements are unique up to rotation and re
 
 * [Algebraic grid bounds for squares](eleven-squares/papers/grid/main.pdf) gives two-sided bounds with continuous rotations. The [Lean statements](eleven-squares/lean/README.md) include the integer minimum, radius bounds and coordinate cutoff. [Example calculations](eleven-squares/checks/cells.py) are available separately.
 * [Exact disk packing for a fixed family of convex polygons](eleven-squares/papers/exact/main.pdf) gives a theoretical algorithm with $2^{O(n)}$ bit complexity for a fixed finite family of rational polygons. Its proof and complexity analysis are in the [manuscript](eleven-squares/papers/exact/main.tex).
-* [Boundary waste](general-n-probes/01-waste.md) and [row packings](general-n-probes/02-rows.md) are exploratory notes in Chinese. Run [probe.py](general-n-probes/probe.py) to compare row counts with a lattice calculation. The finite experiment does not establish an asymptotic bound.
+* The early exploratory notes treat [boundary waste](guide/waste.md) ([中文](general-n-probes/01-waste.md)) and [row packings](guide/rows.md) ([中文](general-n-probes/02-rows.md)). Run [probe.py](general-n-probes/probe.py) to compare row counts with a lattice calculation. The finite experiment does not establish an asymptotic bound.
 
 <!-- Add future general-n research here. Separate new draft claims from formally checked results. -->
 
