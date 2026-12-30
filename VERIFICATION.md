@@ -29,16 +29,18 @@ The hexagon run passed all six statements, three for each count. The dyadic grid
 
 | Result | Packing Arena catalogue | Palomar registration | Public review | Other listings |
 | --- | --- | --- | --- | --- |
-| 10 squares | — | — | — | — |
-| 11 squares | — | — | — | — |
-| 12 squares | [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/12.json) | — | — | [MinMax P05](https://minmaxarena.com/problems/tilted-squares-in-circle/p05-n12-v2) · [Friedman](https://erich-friedman.github.io/packing/squincir/) |
-| 4 regular hexagons | [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/4.json) | — | — | [Friedman](https://erich-friedman.github.io/packing/hexincir/) |
-| 5 regular hexagons | [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/5.json) | — | — | [Friedman](https://erich-friedman.github.io/packing/hexincir/) |
+| 10 squares | — | — | — | [MinMax P05](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n10-v2) |
+| 11 squares | — | — | — | [MinMax P05](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n11-v2) |
+| 12 squares | [Page](https://packingarena.pages.dev/squincir/#12) · [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/12.json) | — | — | [MinMax P05](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2) · [Friedman](https://erich-friedman.github.io/packing/squincir/) |
+| 4 regular hexagons | [Page](https://packingarena.pages.dev/hexincir/#4) · [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/4.json) | — | — | [Friedman](https://erich-friedman.github.io/packing/hexincir/) |
+| 5 regular hexagons | [Page](https://packingarena.pages.dev/hexincir/#5) · [Record](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/hexincir/5.json) | — | — | [Friedman](https://erich-friedman.github.io/packing/hexincir/) |
 | General $n$ · grid bounds and witnesses | — | — | — | — |
 | General $n$ · asymptotic drafts | — | — | — | — |
 <!-- Keep each result in the same order as the machine checks table. Fill only with published records and public reports. -->
 
-See [how to verify the signatures](arena/README.md#certificates) and the [ten-square certificate notes](arena/Ten.md). A successful machine check establishes the specified formal statements under its assumptions. It does not establish priority, acceptance by a registry or peer review of the paper.
+**MinMax Arena.** The [28 December 2026 announcement](https://minmaxarena.com/en/news/proofs/2026-12-28) lists the ten- and eleven-square cases. The [ten-square page](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n10-v2) reports a replay of both enumerations. The [eleven-square page](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n11-v2) reports replays of the two global cyclic cases. The site fixes the disk radius at one, so its optimum for the shortest side is the reciprocal of the radius in the papers. The displayed interval for eleven encloses this optimum. These replays concern the [December 28 paper release](https://github.com/Kiaelen/packing-in-disks/releases/tag/disk-squares-2026-12-28).
+
+**Packing Arena.** The table above links to credited records. For the live problem pages, see [10 squares](https://packingarena.pages.dev/squincir/#10) and [11 squares](https://packingarena.pages.dev/squincir/#11). A problem page may list an earlier construction before a proof is added. See [how to verify the signatures](arena/README.md#certificates) and the [ten-square certificate notes](arena/Ten.md). A successful machine check establishes the specified formal statements under its assumptions. It does not establish priority, acceptance by a registry or peer review of the paper.
 
 ## Reproducing the papers
 
