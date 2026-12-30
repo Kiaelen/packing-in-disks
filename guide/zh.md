@@ -176,7 +176,13 @@ Maurizio Morandi 的[两种构造](https://erich-friedman.github.io/packing/hexi
 
 ## 一般块数
 
-块数大时，可以把问题从精确的接触图换成边界附近浪费了多少面积。记 $M(r)$ 为容量，$W(r)=\pi r^2-M(r)$ 为空隙面积。[网格论文](../eleven-squares/papers/grid/main.pdf)和 [Lean 网格定理](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/dyadic/README.md)给出有限规模的界。[渐近研究草稿](../general-n-asymptotics/README.md)研究 $W(r)$ 随半径增长的规律，也研究增加朝向的作用，见[中文小结](../general-n-asymptotics/SUMMARY-zh.md)。自由旋转时的精确首项系数尚未确定。早期札记另见[偏心弦](../general-n-probes/01-waste.md)和[分排装填](../general-n-probes/02-rows.md)。
+块数大时，可以把问题从精确的接触图换成边界附近浪费了多少面积。记 $M(r)$ 为容量，空隙面积就是从圆盘面积中减去所有正方形的面积。
+
+$$
+W(r)=\pi r^2-M(r).
+$$
+
+[网格论文](../eleven-squares/papers/grid/main.pdf)和 [Lean 网格定理](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/dyadic/README.md)给出有限规模的界。[渐近研究草稿](../general-n-asymptotics/README.md)研究 $W(r)$ 随半径增长的规律，也研究增加朝向的作用，见[中文小结](../general-n-asymptotics/SUMMARY-zh.md)。自由旋转时的精确首项系数尚未确定。早期札记另见[偏心弦](../general-n-probes/01-waste.md)和[分排装填](../general-n-probes/02-rows.md)。
 
 **早期札记勘误。** 重新运行[分排脚本](../general-n-probes/probe.py)，在 $R=160$ 时得到 $I(R)/R=1.032867$，保留三位小数应为 $1.033$。原表写作 $1.032$。[英文表](rows.md#sample-calculations)采用复算值。块数和论证均不受影响。
 

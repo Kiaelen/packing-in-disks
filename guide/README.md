@@ -176,7 +176,13 @@ Maurizio Morandi's two [constructions](https://erich-friedman.github.io/packing/
 
 ## What changes for large n
 
-For large counts the question can change from the exact contact pattern to how much area is lost near the boundary. Write $M(r)$ for the maximum count and $W(r)=\pi r^2-M(r)$ for the waste. The [grid paper](../eleven-squares/papers/grid/main.pdf) and [Lean grid results](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/dyadic/README.md) give finite bounds. The [asymptotic drafts](../general-n-asymptotics/README.md) study growth of $W(r)$, including the effect of allowing more orientations. The sharp unrestricted coefficient remains open in that work. See also the English exploratory notes on [off-center chords](waste.md) and [row packings](rows.md).
+For large counts the question can change from the exact contact pattern to how much area is lost near the boundary. Write $M(r)$ for the maximum count. The disk area left over after placing that many unit squares is
+
+$$
+W(r)=\pi r^2-M(r).
+$$
+
+The [grid paper](../eleven-squares/papers/grid/main.pdf) and [Lean grid results](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/dyadic/README.md) give finite bounds. The [asymptotic drafts](../general-n-asymptotics/README.md) study growth of $W(r)$, including the effect of allowing more orientations. The sharp unrestricted coefficient remains open in that work. See also the English exploratory notes on [off-center chords](waste.md) and [row packings](rows.md).
 
 ## Reading the evidence
 
