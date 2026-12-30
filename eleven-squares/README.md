@@ -1,11 +1,12 @@
 # Eleven unit squares in a disk
 
-**Research snapshot, 28 December 2026.** The manuscript and the [new (2,3,3) supplement](233-supplement/) incorporate the completed 31-window verification (`LEVEL 13 TESTED 1414400 RETAINED 0`, `1410.47s`). Global optimality and stability rely on computer-assisted checks outside Lean. Independent review is pending.
+**Revised 30 December 2026.** The [paper](papers/eleven/main.pdf) gives two proofs for arbitrary orientations. The first uses the archived [31-window computation](233-supplement/) and the four-stage exclusion. The second uses the [Lean 4.37.1 proof](https://github.com/Kiaelen/packing-in-disks-lean/tree/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven), including the finite reductions. The [comparison guide](comparison/) explains how the statements, contact equations and allowed heights agree.
 
 ## What has been checked
 
 * [Eleven unit squares](papers/eleven/main.pdf) gives the contact solution, the local analysis and the reduction to two cyclic gap patterns. At radius at most 2.214, the reduction leaves three centers inside the open unit disk. The labels count the outer centers between successive inner centers. The four-stage run excludes **(2,2,4)** up to 2.21386685. The revised (2,3,3) check leaves no unresolved triples.
-* [Lean statements and dependencies](lean/README.md) describe a separate formal proof. `Eleven.certified` supplies a packing at the exact decimal radius 2.213866846133286448840043 with strictly separated closed squares. `Eleven.strict_upper` gives $R_{11}<2.213866846134$. Neither result asserts optimality. The covering arguments use mathematics in the paper and external programs.
+* [The original Lean 4.24.0 package](lean/README.md) verifies a rational construction. `Eleven.certified` supplies a packing at the exact decimal radius 2.213866846133286448840043 with strictly separated closed squares. `Eleven.strict_upper` gives $R_{11}<2.213866846134$. These two results give upper bounds.
+* [The Lean 4.37.1 proof](https://github.com/Kiaelen/packing-in-disks-lean/tree/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven) proves attainment and global minimality, isolates the radius to width $10^{-60}$ and classifies the optimizers without repetition. The estimates are $201\Delta$ and $402\Delta$ on the same interval of radii as the earlier $384\Delta$ and $960\Delta$ bounds. Section 10 also describes the capacity and variable-side theorems.
 * [Parallel squares](papers/parallel/main.pdf) treats the restricted problem, with optimum about 2.21564940329524, and proves an exclusion for small rotations.
 * [Grid bounds](papers/grid/main.pdf) treats arbitrary $n$ and continuous rotations. Lean proves the dyadic bounds $\sqrt W/M\le R_n\le\sqrt W/(M-1)$ for the integer minimum $W$ defined there. Computing that minimum still involves continuous directions.
 * [Exact disk packing](papers/exact/main.pdf) gives a theoretical algorithm for a fixed family of convex polygons. Its complexity argument is a mathematical result in the manuscript. This archive contains no general-purpose implementation of that algorithm.
@@ -18,7 +19,11 @@ Start in `eleven-squares/`. Check the original bytes before building. On systems
 
 The recorded machine used 64-bit Windows, Python 3.14.8 and GCC 16.2.0. The Python calculations use the standard library. Use a C++17 compiler with GCC extensions including 128-bit integers, an x86-64 processor with SSE4.1 and a writable temporary directory. Compilers and `python` should be on PATH. On Windows use the corresponding `.exe` names. The large runs can take hours and use substantial memory. Run them separately.
 
-### Lean 4.24.0
+### Exact theorem and correspondence
+
+The newer project has its own pinned toolchain. Follow the [two-checkout instructions](comparison/README.md) to build it and compare its contact equations with this paper. The comparison checks rational identities and root intervals. The proof of the global lower bound is in the Lean project.
+
+### Lean 4.24.0 construction
 
 Use the prebuilt mathlib revision pinned in [lean/README.md](lean/README.md). Replace the three example paths below. Use a fresh writable output directory.
 
@@ -75,7 +80,23 @@ python -I -B 233-supplement/fresh.py --threads 10 --out-dir ../run-233
 
 The two source trees have identical bytes for every file used in the archived run. The [historical driver](233-supplement/archive/fresh.py.txt) matches the receipt's runner digest. The revised driver checks all recorded counters, disregarding times, and requires a new writable output directory. With `--precheck-only` it stops after testing the inputs and compiling. This option produces no search receipt.
 
+For the replay of 30 December 2026 the commands were run with three workers for (2,2,4) and `--threads 8 --native` for (2,3,3). All seven intermediate digests in the first branch and all ten levels of counts in the second matched the archived records. Both runs started from the first stage without checkpoint inputs.
+
 For a full replay require a normal zero exit, the final `PASS 233` line at radius 221386685/100000000, an empty frontier and a new receipt with `passed` and `unchanged` both true. The result establishes coverage. The paper treats the two rigidity windows separately.
+
+### Rebuilding the eleven-square paper
+
+The revised [eleven-square article](papers/eleven/) is self-contained in 16 LaTeX files. Extract the source archive into an empty directory, or copy the 16 files from `papers/eleven/`. Run the following in that directory with TeX Live 2025 and pdfLaTeX.
+
+```sh
+export SOURCE_DATE_EPOCH=1798588800 FORCE_SOURCE_DATE=1
+for pass in 1 2 3
+do
+    pdflatex -no-shell-escape -halt-on-error main.tex || exit 1
+done
+```
+
+The target is a 48-page PDF. Section 9 concludes the search-based proof. Section 10 connects the formal result to the same coordinates. Section 11 explains which checks are required for each route. The date settings and omission of the path-dependent PDF identifier make clean builds reproducible with the same TeX distribution and fonts.
 
 ### Companion calculations and manuscripts
 

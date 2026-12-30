@@ -1,13 +1,14 @@
 \documentclass[11pt,reqno,oneside]{amsart}
 \newcommand{\DoNotLoadEpstopdf}{}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amssymb,mathtools,booktabs,array,tikz}
 \usepackage[letterpaper,includeheadfoot,hmargin=1.18in,vmargin=1.08in,headheight=14pt,headsep=18pt,footskip=27pt]{geometry}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Eleven unit squares in a disk},pdfauthor={},pdfsubject={A family of configurations and finite verification of structural restrictions}}
+\hypersetup{pdftitle={Eleven unit squares in a disk},pdfauthor={},pdfsubject={Optimality, classification and stability of eleven unit squares with unrestricted orientations}}
 \urlstyle{same}
 \setlength{\emergencystretch}{1.5em}
 \newtheorem{theorem}{Theorem}[section]
@@ -33,7 +34,7 @@
 \usetikzlibrary{calc}
 \title[Eleven unit squares in a disk]{Eleven unit squares in a disk\\
 Local rigidity, stability, and global optimality}
-\date{December 28, 2026}
+\date{December 28, 2026. Revised December 30, 2026}
 \subjclass[2020]{Primary 52C15, Secondary 65G30}
 \keywords{Square packing, circle, finite verification, stability}
 \begin{document}
@@ -53,8 +54,10 @@ to radius $2.21386685$. At the same radius a finite cover places
 every $233$ packing in one of thirty-one windows. We exclude
 twenty-nine of these and apply the local estimates in the remaining
 two. This gives a computer-assisted proof of global optimality,
-classification and stability. A separate Lean proof gives the strict upper bound
-$R_{11}<2.213866846134$ only.
+classification and stability. A second proof in Lean uses different
+finite certificates, gives a strict enclosure of width $10^{-60}$
+and proves that different allowed heights give inequivalent optimal
+packings. It also improves the stability constants.
 \end{abstract}
 \maketitle
 \section{The problem and the construction}
@@ -213,15 +216,19 @@ Theorem~\ref{thm:case224} and Proposition~\ref{prop:cert233},
 \]
 Up to a common rotation, reflection and relabeling, the optimal
 packings are exactly the family of Section~\ref{sec:local} with
-$L_7\le y_7\le U_7$. In particular the height of square 7 is a
-genuine free parameter.
+$L_7\le y_7\le U_7$. In this frame the height of square~7 ranges
+over a nondegenerate interval. Theorem~\ref{thm:formal11} shows that
+different heights give inequivalent packings.
 
 For any packing in a concentric disk of radius
 $\Rs\le\rho\le R_{\rm s}$, set $\Delta=(\rho^2-\Rs^2)/(2\Rs)$.
-After these symmetries let $m$ denote the maximum absolute change
-in the 21 fixed-frame center coordinates other than the height of
-square 7 and in the ten angles relative to square 7, in radians.
-One can choose the symmetries so that
+After a common orthogonal transformation and a relabeling, take
+$a'_7=(1,0)$ and write $y'_7$ for the height of square~7.
+Compare the other 21 center coordinates (including $x'_7$) and the
+ten orientations relative to square~7 with the model of
+Section~\ref{sec:local}. For angles use the smallest absolute
+difference in radians modulo a quarter turn. Let $m$ be the maximum
+of the 31 absolute differences. The choices can be made so that
 \[
  m\le384\Delta,\qquad
  \operatorname{dist}(y_7',[L_7,U_7])\le960\Delta.
@@ -253,7 +260,11 @@ unique. If two centers at distance $d>0$ worked, the disk about
 their midpoint of squared radius $\Rs^2-d^2/4$ would contain the
 same squares by the parallelogram identity.
 
+\input{formal}
+
 \section{Reproduction and scope}
+
+\paragraph{Computer-assisted proof.}
 The attached programs are part of the argument. The directory
 \texttt{checks/eleven} contains the rational verifiers, the finite
 covers and their data, and \texttt{233-supplement} archives the
@@ -262,7 +273,9 @@ certificate, execution log and SHA-256 receipt
 (\texttt{archive/receipt.json}). The accompanying guide gives the
 commands and the exact roles of the individual checks.
 
-In Lean 4, \texttt{Eleven.certified} proves that the stated layout
+\paragraph{Earlier formal construction.}
+In the accompanying Lean~4.24.0 files, \texttt{Eleven.certified}
+proves that the stated layout
 is a packing of eleven freely oriented squares at radius
 \[
                  2.213866846133286448840043.
@@ -274,13 +287,36 @@ The existential statement is \texttt{Eleven.witness}, from which
 The data are rounded rational coordinates and directions. They are
 regenerated from the local solution, but the Lean proof of the displayed
 upper bound relies only on the literal data and direct inequalities.
-The local lower bounds and the elimination of configurations in this
-paper are computer-assisted arguments outside the Lean formalization.
+This earlier formalization proves an upper bound only. Strict
+separation of the closed squares belongs to this rational example.
+In an optimal packing several squares touch.
+
+\paragraph{Formal proof of the global result.}
+For Section~\ref{sec:lean11} use the \texttt{eleven} directory of
+\cite{lean11}. The project pins Lean and Mathlib to version 4.37.1.
+The file \texttt{comparator.json} names ten theorems.
+The specification \texttt{Challenge.lean} contains placeholders for
+their proofs. The proof project has entry point \texttt{Solution.lean}
+and does not import the specification. It checks the finite certificates
+within Lean, independently of the C++ and Python calculations.
+To verify the result, build the two files separately, compare the ten
+statements and the definitions they use, and check that the proofs
+depend only on propositional extensionality, classical choice and
+quotient soundness. These checks exclude proof placeholders and
+additional axioms in the dependencies of the ten results.
+
+The separate script \texttt{comparison/compare.py} checks the coordinate
+change in Section~\ref{sec:lean11}. It compares the contact polynomials
+after substitution, checks their first derivatives and replays both
+rational root tests. This step identifies the two descriptions of the
+same model. The formal proof can be verified without running the script.
 
 \subsection*{Provenance}
 The project maintainer is \texttt{Kiaelen}. OpenAI Codex agents developed
-the proofs and programs and drafted this paper. Gemini agents contributed exploratory arguments, drafted the
-angular network section and reviewed the proofs and implementations.
+the proofs and programs and drafted this paper. Gemini agents
+contributed exploratory arguments, drafted the angular network section,
+reviewed the proofs and implementations, and helped reduce the memory
+required to check the formal proof.
 The input coordinates of Yanis Gomes were rotated into the frame of square 7
 and rounded for the algebraic construction
 \cite{arena}. No claim of priority is made. This research manuscript
@@ -308,5 +344,9 @@ circle}, revision \texttt{9885fcbf}, 2026.
 \bibitem{twelve} Kiaelen (project maintainer), \emph{Twelve unit squares
 in a disk}, 2026.
 \href{https://github.com/Kiaelen/packing-in-disks/tree/924c2ea3b1ee60e140b0547a9fd77eac8eaea20c/twelve-squares}{GitHub revision \texttt{924c2ea3}}.
+\bibitem{lean11} Kiaelen (project maintainer), \emph{Eleven freely
+rotated squares in a disk}, Lean~4.37.1 source and verification
+instructions, 2026.
+\href{https://github.com/Kiaelen/packing-in-disks-lean/tree/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven}{\texttt{Kiaelen/packing-in-disks-lean}, project \texttt{eleven}, revision \texttt{c7582e67}}.
 \end{thebibliography}
 \end{document}

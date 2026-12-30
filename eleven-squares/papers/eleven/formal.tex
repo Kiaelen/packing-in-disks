@@ -1,0 +1,163 @@
+\section{The global theorem in Lean}\label{sec:lean11}
+
+A second proof uses the same packing problem and a different finite
+reduction. It is available in the Lean~4.37.1 project~\cite{lean11}.
+We spell out the correspondence because both the coordinates and the
+constants in the two proofs differ.
+
+\begin{theorem}[Formal result in the coordinates of Section~\ref{sec:local}]\label{thm:formal11}
+The least radius is attained. Write
+\[
+ d=2.213866846133286448840042886874505350034675067281832371153615.
+\]
+Then $d<R_{11}<d+10^{-60}$, and $R_{11}=\Rs$ with the same algebraic
+specification as in Section~\ref{sec:local}. The interval $[L_7,U_7]$
+parametrizes the optimal packings up to rotation about the origin,
+reflection and relabeling, without repetition.
+For $\Rs\le \rho\le R_{\rm s}$ the estimates of
+Theorem~\ref{thm:global11} hold with
+\[
+ m\le 201\Delta,\qquad
+ \operatorname{dist}(y'_7,[L_7,U_7])\le 402\Delta .
+\]
+\end{theorem}
+
+\begin{proof}
+We use the results of \texttt{Solution.lean} in the namespace
+\texttt{ElevenDisk}. The minimum, its enclosure, the classification, inequivalence
+and stability are formal statements in the 26 coordinates below.
+We give the change of variables and the identification with the root
+of Section~\ref{sec:local} outside Lean.
+
+\smallskip\noindent\emph{Admissible packings.}
+A pose is a quadruple of real numbers $(c,s,a,b)$. It is valid if
+$c^2+s^2=1$. For a point $(x,y)$ put $X=cx+sy$ and $Y=cy-sx$.
+For a valid pose the center is $(ca-sb,sa+cb)$.
+The closed unit square is given by
+$|X-a|\le 1/2$ and $|Y-b|\le 1/2$. Both inequalities are strict
+for its interior. The predicate \texttt{SquareGrid.Packing} requires
+$\rho\ge0$, validity of every pose, $x^2+y^2\le\rho^2$ at every point
+of each closed square and pairwise disjoint interiors. Each square
+has its own arbitrary direction and contact is allowed. The contact
+equations below constrain only the model. Competing packings need not
+obey them. The definition of \texttt{radius} takes an infimum.
+The theorem \texttt{minimum} proves that it is a least element and
+gives the two strict inequalities above.
+
+\smallskip\noindent\emph{Identifying the algebraic radius.}
+The vector $t$ in \texttt{ElevenRoot.Contacts} is indexed from zero.
+Its first 21 entries are the center coordinates in the order of
+Section~\ref{sec:local}, omitting $y_7$. Its last five entries are
+\[
+ (t_{21},t_{22},t_{23},t_{24},t_{25})=(c_A,s_A,c_B,s_B,R)
+\]
+for the orientation groups $A=\{4,11\}$ and $B=\{5,8\}$.
+For each group the change of variables from the half-angle tangent $u$
+and its inverse are
+\[
+ (c,s)=\left(\frac{1-u^2}{1+u^2},\frac{2u}{1+u^2}\right),
+ \qquad u=\frac{s}{1+c}.
+\]
+The two extra equations are $c_A^2+s_A^2=c_B^2+s_B^2=1$.
+For both groups $c>0$ throughout the formal box, so $s/(1+c)$
+is defined there. At a solution, $c^2+s^2=1$ gives
+$(1+c)^2+s^2=2(1+c)$, and substituting $u=s/(1+c)$ in the forward
+map recovers $(c,s)$ exactly. Substitution of the forward map into
+the first 24 formal residuals gives the residuals of
+Section~\ref{sec:local} multiplied by the following factors.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Contact type}&\text{Number}&\text{Factor}\\
+\midrule
+\text{Wall}&10&8\\
+\text{Parallel faces}&9&1\\
+\text{Corner against a face}&5&2\\
+\bottomrule
+\end{array}
+\]
+For example, the first formal wall equation has left side
+$(2R)^2-(2x_1+1)^2-(2y_1-1)^2$. This is eight times
+$(R^2-\|z_1+c_1(+,-)\|^2)/2$.
+Thus every solution of all 26 equations in the formal box projects
+to a zero of the 24 equations.
+
+For the integer vector $p$ in \texttt{ElevenRoot.seed}, the formal
+box is defined by $|10^{65}t_i-p_i|\le 1$ for each $i$.
+The theorem \texttt{isolated} proves
+existence and uniqueness in this box. To identify the root in the
+two coordinate systems, take the interval
+$[(p_i-1)10^{-65},(p_i+1)10^{-65}]$ for each coordinate.
+Apply $s/(1+c)$ by interval division to each direction pair
+and keep the other coordinates unchanged. The maximum absolute
+deviation of the resulting 24 intervals from the initial center in
+Section~\ref{sec:local} is less than $4\cdot10^{-14}$. From the
+refined center in \texttt{certify11.py} it is less than
+$2\cdot10^{-65}$. These give strict inclusions in the boxes of radii
+$10^{-11}$ and $10^{-60}$, respectively. The rational calculations
+are reproduced by \texttt{comparison/compare.py}.
+In particular, the projected solution is the unique zero in the
+original box. This one-way inclusion suffices. The theorems
+\texttt{isolated} and \texttt{exact\_radius} identify the same $t$
+throughout the formal statements and give $R_{11}=t_{25}=\Rs$,
+where the last equality uses the coordinate comparison just made.
+
+\smallskip\noindent\emph{Global reduction.}
+The two branch results used by \texttt{ElevenPilot.global\_result}
+are \texttt{all224} and \texttt{Clearing.all233}.
+In the first branch, two path estimates must agree on the squares
+they share. In the second, a sequence of interval bounds brings every
+configuration into the range of the local estimates.
+The Lean files check the finite subdivisions and the inequalities
+that justify them. For the stability bound, \texttt{ElevenPilot.stability}
+uses these two results together with \texttt{three\_inner\_bound} and
+\texttt{LocalEleven.Affine.signs}. The four-stage computation and the 31-window
+computation of Theorem~\ref{thm:global11} belong to the other proof.
+
+\smallskip\noindent\emph{Classification.}
+In \texttt{Congruent}, a single orthogonal map and a single permutation
+identify the open interiors pointwise. Taking closures gives the same
+identification of closed squares. Quarter turns of an individual
+frame, with the center kept fixed, do not change its square.
+The equivalence in
+\texttt{classification} starts with an arbitrary list of eleven poses.
+The model in \texttt{board} uses $h=y_7$, $x_7=t_{12}$,
+$y_6=t_{11}$, $(x_8,y_8)=(t_{13},t_{14})$ and
+$b_8=(-t_{24},t_{23})$. Hence \texttt{bottom} and \texttt{top}
+are exactly $L_7$ and $U_7$, with $t_{23}>0$ in the denominator
+of the latter. The theorem \texttt{slider} gives
+$L_7<U_7$ and an equivalence for every real $h$, including the
+endpoints. The theorem \texttt{distinct} shows that congruent members
+have equal heights.
+
+\smallskip\noindent\emph{Stability.}
+For $R_{11}\le\rho\le R_{\rm s}=2.21386685$, the theorem
+\texttt{stability} gives a congruent representative with seventh
+direction $(1,0)$. In \texttt{CloseTo} the reference board uses the
+actual height $y'_7$, even if it lies outside $[L_7,U_7]$.
+Thus the vertical difference at that site vanishes. The other
+21 coordinate differences are
+bounded in absolute value by $201D$, where
+\[
+ D=\frac{\rho^2-t_{25}^2}{2t_{25}}=\Delta .
+\]
+The actual and reference directions are unit vectors. Their dot
+product and the determinant in reference-to-actual order are
+$\cos\alpha$ and $\sin\alpha$ for some $|\alpha|\le201D$.
+This bounds the ten angular differences, since taking the least
+difference modulo $\pi/2$ can only reduce their absolute values.
+As $L_7<U_7$ and $D\ge0$, the inequalities
+$L_7-402D\le y'_7\le U_7+402D$ are equivalent to the distance
+bound. Both estimates imply those of Theorem~\ref{thm:global11}.
+They concern a common choice of labels and frame. They do not by
+themselves give a local estimate in a prescribed labeling.
+\end{proof}
+
+\paragraph{Further consequences.}
+The formal project also proves that the maximum number of unit
+squares is eleven exactly for $R_{11}\le\rho<\sqrt5$
+(\texttt{capacity}). When the eleven positive side lengths may vary
+independently in the unit disk, the largest attainable minimum side
+is $1/R_{11}$ (\texttt{largest\_minimum}). Equality holds exactly
+when all sides have that length and scaling by $R_{11}$ gives a
+member of the same optimal family up to congruence (\texttt{equality}).

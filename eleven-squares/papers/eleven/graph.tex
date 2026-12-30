@@ -823,16 +823,22 @@ inequalities, including their wall terms. The C++ membership tests only
 check coordinates and angles.
 
 \paragraph{Completed $(2,3,3)$ run.}
-On December~28, 2026 (\texttt{12:14:29}--\texttt{12:38:00\,UTC}), the
-thirty-one-window sources in \texttt{233-supplement/candidate/} were
-compiled with GCC~16.2.0 using
-\texttt{-std=c++17 -O3 -march=native -fwrapv -fno-strict-aliasing
--Wall -Wextra -Werror} and executed from level~$4$ with no checkpoints
-on $10$ threads. All source and binary hashes remained unchanged across
-the run, which exited with status~$0$ and final line
-\texttt{PASS 233 at R <= 221386685/100000000, level 13, 1410.47s}
-(\texttt{LEVEL 4}--\texttt{13} recorded in
-\texttt{233-supplement/archive/233.txt} and \texttt{receipt.json}):
+For the run on December~28, 2026 we compiled the thirty-one-window
+sources in \texttt{233-supplement/candidate/} with GCC~16.2.0 and
+the following options.
+\begin{center}
+\footnotesize\ttfamily
+-std=c++17 -O3 -march=native -fwrapv -fno-strict-aliasing -Wall -Wextra -Werror
+\end{center}
+The run lasted from 12:14:29 to 12:38:00 UTC. It used ten threads
+and started at level~$4$ without checkpoints. All source and binary
+hashes remained unchanged. The process exited with status~$0$.
+The archive contains \texttt{233-supplement/archive/233.txt} and its
+receipt \texttt{receipt.json}. The table gives the counts at each
+level. The final line of the log reads
+\begin{center}
+\small\texttt{PASS 233 at R <= 221386685/100000000, level 13, 1410.47s}
+\end{center}
 \[
 \begin{array}{crr@{\qquad}crr}
 \toprule

@@ -10,7 +10,7 @@ We study how small a disk can contain freely rotating unit squares or regular he
 | [Eleven squares](eleven-squares/papers/eleven/main.pdf) | The minimum radius is approximately $2.21386684613328644884$. The optimal family has one free height. The paper gives quantitative stability bounds. | [Source and instructions](eleven-squares/) · [31-window computation](eleven-squares/233-supplement/) |
 | [Eleven parallel squares](eleven-squares/papers/parallel/main.pdf) | With a common orientation the minimum radius is approximately $2.21564940329524$. | [Interval and algebraic checks](eleven-squares/checks/parallel/) |
 
-The full proofs for ten and eleven squares use the geometric arguments in the papers and finite calculations outside Lean. The [ten-square Lean project](ten-squares/lean/) verifies a construction and auxiliary inequalities. The [eleven-square Lean project](eleven-squares/lean/) verifies a feasible packing and the strict bound $R_{11}<2.213866846134$, along with general grid theorems. Independent review of the computer-assisted proofs is welcome.
+The earlier Lean packages in this repository cover the [ten-square construction and auxiliary inequalities](ten-squares/lean/) and the [eleven-square upper bound and grid theorems](eleven-squares/lean/). For the full proofs see the separate [ten-square release](https://github.com/Kiaelen/packing-in-disks-lean/releases/tag/ten-squares-lean-v1.0.0) and [eleven-square project](https://github.com/Kiaelen/packing-in-disks-lean/tree/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven). The [eleven-square comparison](eleven-squares/comparison/) relates the two coordinate systems and the distinct finite verifications.
 
 ## Arbitrary numbers of pieces
 
