@@ -8,9 +8,14 @@ How small can a disk be if it must hold a given number of unit squares or regula
 
 Gold marks the squares whose centers can vary after fixing a common frame. On the right, the dashed pentagon connects the **centers** of five regular hexagons.
 
-[**Interactive guide · Squares in a Circle**](https://kiaelen.github.io/packing-in-disks/) · [**中文互动图解**](https://kiaelen.github.io/packing-in-disks/#zh/story/11)
+[**Interactive guide · Squares and hexagons in a circle**](https://kiaelen.github.io/packing-in-disks/) · [**中文互动图解**](https://kiaelen.github.io/packing-in-disks/#zh/story/11)
 
-Drag the gold squares to see what moves at the minimum radius. Follow the proofs for [ten](https://kiaelen.github.io/packing-in-disks/#proof/10/1), [eleven](https://kiaelen.github.io/packing-in-disks/#proof/11/1) and [twelve squares](https://kiaelen.github.io/packing-in-disks/#proof/12/1), or [try your own packing](https://kiaelen.github.io/packing-in-disks/#play/11).
+| Shape | English stories | 中文故事 |
+| --- | --- | --- |
+| Regular hexagons | [Four · Sides and tips](https://kiaelen.github.io/packing-in-disks/#hexagons/4) · [Five · The hidden pentagon](https://kiaelen.github.io/packing-in-disks/#hexagons/5) | [四块 · 平边与尖角](https://kiaelen.github.io/packing-in-disks/#zh/hexagons/4) · [五块 · 藏起来的正五边形](https://kiaelen.github.io/packing-in-disks/#zh/hexagons/5) |
+| Squares | [Ten · Six sliders](https://kiaelen.github.io/packing-in-disks/#story/10) · [Eleven · Four tilted tiles](https://kiaelen.github.io/packing-in-disks/#story/11) · [Twelve · A rigid cross](https://kiaelen.github.io/packing-in-disks/#story/12) | [十块 · 六块能动](https://kiaelen.github.io/packing-in-disks/#zh/story/10) · [十一块 · 四块微斜](https://kiaelen.github.io/packing-in-disks/#zh/story/11) · [十二块 · 唯一的十字](https://kiaelen.github.io/packing-in-disks/#zh/story/12) |
+
+Rotate a [separating line](https://kiaelen.github.io/packing-in-disks/#hexagons/5/mechanism), [try a different packing](https://kiaelen.github.io/packing-in-disks/#play/11), or follow the proof guides for [four](https://kiaelen.github.io/packing-in-disks/#hexagons/proof/4/1) and [five hexagons](https://kiaelen.github.io/packing-in-disks/#hexagons/proof/5/1), [ten](https://kiaelen.github.io/packing-in-disks/#proof/10/1), [eleven](https://kiaelen.github.io/packing-in-disks/#proof/11/1) and [twelve squares](https://kiaelen.github.io/packing-in-disks/#proof/12/1).
 
 ## From one square to twelve
 

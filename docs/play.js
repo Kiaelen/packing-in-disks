@@ -1,14 +1,15 @@
 'use strict';
 /* Edits live in this tab. A change of language or count preserves each experiment. */
-function PlayPage(ui,{n}){
+function PlayPage(ui,{n,hex}){
+const geometry=hex?Hex:Pack;
 const {$,all,main,icon,glyphBtn,t,url,counts,range,fmt,num,clean,on}=ui;
-const {PI,TAU,radii,original,copy,clamp,point,corners,inspect,overlapRegion}=Pack;
+const {PI,TAU,radii,original,copy,clamp,point,corners,inspect,overlapRegion}=geometry;
 const {space,defs,frame,poly,line,dot,txt,svg,screenPoint,project}=Ink;
-const ref=radii[n],selected=n===10?4:n===11?6:4;
+const ref=radii[n],selected=hex?0:n===10?4:n===11?6:4;
 const memory=PlayPage.memory??={};
 const experiment=memory[n]??={tiles:original(n),i:selected,wall:ref,history:[]};
 const state=experiment,s=space(1,90,265,265);
-const desc=t('Drag any square. Use its round handle to rotate it. Overlaps turn red.','拖动任一方块，用圆形手柄旋转。重叠部分会标红。');
+const desc=hex?t('Drag any hexagon. Turn it with the round handle. Red stripes show overlaps.','拖动任一正六边形，用圆形手柄旋转。红色斜线表示重叠部分。'):t('Drag any square. Use its round handle to rotate it. Overlaps turn red.','拖动任一方块，用圆形手柄旋转。重叠部分会标红。');
 const lab=t('Playground','自由实验');
 const field=(id,name,lo,hi,v)=>`<div class="range-row"><label for="${id}">${name}</label>${range(id,name,lo,hi,'any',v)}<output id="${id}-value" for="${id}"></output></div>`;
 main.innerHTML=`<section class="lab wrap">
@@ -20,11 +21,11 @@ main.innerHTML=`<section class="lab wrap">
  </figure>
  <div class="panel">
   <div class="panel-header">
-    <label for="chosen">${t('Selected square','选中方块')}</label>
-    <select id="chosen">${state.tiles.map((q,i)=>`<option value="${i}">${t('Square ','第 ')}${i+1}${t('',' 块')}</option>`).join('')}</select>
+    <label for="chosen">${hex?t('Selected tile','选中六边形'):t('Selected square','选中方块')}</label>
+    <select id="chosen">${state.tiles.map((q,i)=>`<option value="${i}">${t(hex?'Hexagon ':'Square ','第 ')}${i+1}${t('',' 块')}</option>`).join('')}</select>
     <div class="toolstrip">${glyphBtn('undo','undo',t('Undo last edit','撤销上一步'))}${glyphBtn('reset','reset',t('Reset packing and radius','还原构型与半径'))}</div>
   </div>
-  <div class="play-tools">${field('tx',t('Center x','横坐标'),-2.4,2.4,0)}${field('ty',t('Center y','纵坐标'),-2.4,2.4,0)}${field('rot',t('Angle','旋转角度'),-180,180,0)}</div>
+  <div class="play-tools">${field('tx',t('Center x','横坐标'),hex?-1.9:-2.4,hex?1.9:2.4,0)}${field('ty',t('Center y','纵坐标'),hex?-1.9:-2.4,hex?1.9:2.4,0)}${field('rot',t('Angle','旋转角度'),-180,180,0)}</div>
   <div class="wall-tools">${field('circle-size',t('Disk radius','圆盘半径'),1.85,2.65,ref)}
    <div class="wall-buttons">
      <button id="fit" class="pill">${t('Fit to corners','贴合最远顶点')}</button>
@@ -36,14 +37,14 @@ main.innerHTML=`<section class="lab wrap">
     <div class="score-row"><span>${t('Farthest corner','最远顶点距离')}</span><strong id="required"></strong></div>
     <div class="score-row"><span>${t('Proven minimum','已证最小半径')}</span><strong>${num(n)}</strong></div>
     <div class="score-row"><span>${t('Overlapping pairs','内部重叠对数')}</span><strong id="pairs"></strong></div>
-    <div class="score-row"><span>${t('Squares outside','越界方块数')}</span><strong id="outside"></strong></div>
+    <div class="score-row"><span>${t(hex?'Hexagons outside':'Squares outside','越界块数')}</span><strong id="outside"></strong></div>
   </div>
   <a href="${url('proof')}" class="article-link">${t('Why is this the minimum?','为什么这是最小半径？')}</a>
  </div></div>
  <div class="lab-notes"><details id="keyboard-help"><summary>${t('Controls and numerical limits','操作说明和数值精度')}</summary>
-  <p>${t('Select a tile on the board or from the menu. With the board focused, use the arrow keys for steps of 0.01 and [ or ] for steps of 1°. Hold Shift for finer movement. Reset returns to the published example. Edits last until you reload this tab.','在画板上或菜单中选择方块。画板获得焦点后，方向键每次移动 0.01，[ 和 ] 键每次旋转 1°。按住 Shift 可微调。还原键恢复公开示例。实验状态保留到当前标签页刷新为止。')}</p>
-  <p>${t('The center of the disk stays fixed. “Fit to corners” sets its radius to the distance of the farthest vertex, even if two tiles overlap. If that distance is outside the display range, move the squares closer to the center.','圆心保持不动。“贴合最远顶点”按最远的顶点距离调整半径，即使方块之间有重叠。若超出显示范围，可以先把外侧的方块移向圆心。')}</p>
-  <p>${t('The overlap check projects each pair onto both squares’ edge normals. Touching is allowed. A tolerance of 10⁻⁹ is used for separation and containment. This floating-point experiment cannot certify a new bound.','重叠检查将每对方块投影到各自边的法线方向上。允许边界相接。分离和包含判断均使用 10⁻⁹ 容差。浮点实验不能认证新界。')}</p>
+  <p>${t('Select a tile on the board or from the menu. With the board focused, use the arrow keys for steps of 0.01 and [ or ] for steps of 1°. Hold Shift for finer movement. Reset returns to the published example. Edits last until you reload this tab.','在画板上或菜单中选一块。画板获得焦点后，方向键每次移动 0.01，[ 和 ] 键每次旋转 1°。按住 Shift 可微调。还原键恢复公开示例。实验状态保留到当前标签页刷新为止。')}</p>
+  <p>${t('The center of the disk stays fixed. “Fit to corners” sets its radius to the distance of the farthest vertex, even if two tiles overlap. If that distance is outside the display range, move the tiles closer to the center.','圆心保持不动。“贴合最远顶点”按最远的顶点距离调整半径，即使各块之间有重叠。若超出显示范围，可以先把最外面的一块移向圆心。')}</p>
+  <p>${t('The overlap check projects each pair onto the edge normals of both tiles. Touching is allowed. A tolerance of 10⁻⁹ is used for separation and containment. This floating-point experiment cannot certify a new bound.','检查重叠时，取两块多边形，分别投影到两者各边的法线方向上。允许边界相接。分离和包含判断均使用 10⁻⁹ 容差。浮点实验不能认证新界。')}</p>
  </details></div>
 </section>`;
 const board=$('#sandbox'),sel=$('#chosen');
@@ -55,7 +56,7 @@ function remember(){
  if(state.history.length>120)state.history.shift();
 }
 function keepInside(){
- const q=chosen(),m=2.9-(Math.abs(Math.cos(q[2]))+Math.abs(Math.sin(q[2])))/2;
+ const q=chosen(),m=hex?1.9:2.9-(Math.abs(Math.cos(q[2]))+Math.abs(Math.sin(q[2])))/2;
  for(let k=0;k<2;k++)q[k]=clamp(q[k],-m,m);
 }
 function update(){
@@ -65,7 +66,7 @@ function update(){
  const order=tiles.map((_,k)=>k).filter(k=>k!==i).concat([i]);
  for(const k of order){
    const p=tiles[k],moving=i===k,c=moving?'gold':result.bad.has(k)?'rose':['p','a','b'][k%3];
-   drawing+=poly(s.ps(p),'tile free-tile fill-'+c+(result.outside.includes(k)?' out-of-bounds':'')+(moving?' picked':''),`data-move="${k}"`);
+   drawing+=poly(corners(p).map(s.at),'tile free-tile fill-'+c+(result.outside.includes(k)?' out-of-bounds':'')+(moving?' picked':''),`data-move="${k}"`);
  }
  for(const [a,b] of result.hits)drawing+=poly(overlapRegion(tiles[a],tiles[b]).map(s.at),'no-hit',`fill="url(#clash)"`);
  drawing+=dot(s.x,s.y,g.rad,'rim-top');
@@ -76,11 +77,11 @@ function update(){
    const p=tiles[k],[x,y]=s.at(p);
    if(showNumbers||k===i)drawing+=txt(x,y+6,k+1,'piece-num');
  }
- const choices=[[0,.76],[.76,0],[0,-.76],[-.76,0]];
+ const choices=hex?[1,2,0,3,4,5].map(i=>Hex.polar(i*Hex.L,1.14)):[[0,.76],[.76,0],[0,-.76],[-.76,0]];
  let tip=gesture?.kind==='turn'?gesture.tip:choices.find(v=>{
    const [x,y]=s.at(point(q,...v));return x>20&&x<510&&y>20&&y<510;
  })||[0,.76];
- const [x,y]=s.at(point(q,...tip)),tail=s.at(point(q,tip[0]*.66,tip[1]*.66));
+ const [x,y]=s.at(point(q,...tip)),tail=s.at(point(q,tip[0]*(hex?.76:.66),tip[1]*(hex?.76:.66)));
  drawing+=line(...tail,x,y,'rotation-bar no-hit')+dot(x,y,19,'handle-zone','data-turn="'+tip.join(',')+'"')+dot(x,y,9.5,'handle no-hit')+dot(x,y,3.2,'no-hit','fill="#fff"');
  board.innerHTML=drawing;
  const set=(id,v,d,suffix='')=>{const el=$('#'+id);el.value=v;$('#'+id+'-value').textContent=f(v,d)+suffix};
@@ -95,8 +96,8 @@ function update(){
  $('#labels').setAttribute('aria-pressed',showNumbers);
  $('#undo').disabled=!state.history.length;
  const st=$('#status'),reason=[];
- if(result.hits.length)reason.push(t('Squares overlap','方块重叠'));
- if(result.outside.length)reason.push(t('Outside the disk','有方块越界'));
+ if(result.hits.length)reason.push(t(hex?'Hexagons overlap':'Squares overlap',hex?'六边形重叠':'方块重叠'));
+ if(result.outside.length)reason.push(t('Outside the disk',hex?'有六边形越界':'有方块越界'));
  st.className='status-line '+(infeasible?'alert':'accepted');
  const message=infeasible?reason.join(' · '):t('Fits within numerical tolerance','在数值容差内可行');
  if(st.dataset.message!==message){st.innerHTML=icon(infeasible?'warn':'check')+message;st.dataset.message=message}
@@ -154,7 +155,7 @@ for(const [id,k] of [['tx',0],['ty',1],['rot',2],['circle-size',3]]){
 }
 $('#undo').onclick=()=>{const last=state.history.pop();if(last)Object.assign(state,last);update()};
 $('#reset').onclick=()=>{remember();state.i=selected;state.tiles=original(n);state.wall=ref;update()};
-$('#fit').onclick=()=>{remember();state.wall=Pack.size(state.tiles);update()};
+$('#fit').onclick=()=>{remember();state.wall=geometry.size(state.tiles);update()};
 $('#opt').onclick=()=>{remember();state.wall=ref;update()};
 $('#labels').onclick=()=>{showNumbers=!showNumbers;experiment.showNumbers=showNumbers;update()};
 update();

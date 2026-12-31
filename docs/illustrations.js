@@ -1,17 +1,20 @@
 'use strict';
-function ProofDiagram(ui,{n,step,zh}){
-const {$,all,t,range,fmt,icon}=ui;
+function ProofDiagram(ui,{n,step,zh},target){
+const {t,range,fmt,icon}=ui;
+const fig=target||ui.$('#diagram');
+const prefix=target?'story-'+step+'-':'';
+const selector=q=>q.replace(/^#diagram /,'').replace(/#/g,'#'+prefix);
+const $=q=>fig.querySelector(selector(q)),all=q=>Array.from(fig.querySelectorAll(selector(q)));
 const {space,line,svg,arc,txt,poly,dot,frame,simple,path,circularMark}=Ink;
 const {PI,TAU,radii,bounds,arcRadius,original,limit,slide,arcInfo,inspect,groups,point,clamp,L}=Pack;
 const {round,floor,cos,sin,abs,hypot}=Math, tiles=original(n),r=radii[n];
 const ns=(v,d=3)=>fmt(v,d),int=v=>v.toLocaleString('en-US');
-const fig=$('#diagram');
 const slate='#193e79',gold='#ba600c',blue='#1855c6',teal='#0a7476',red='#b43727';
 const base=(rad=188,x=250,y=209)=>space(r,rad,x,y);
 const text=(x,y,l,c='ink-label')=>txt(x,y,l,c);
 function plot(h,controls='',cap=''){
   fig.innerHTML=`<div class="diagram-paper"><svg class="viz" id="viz" viewBox="0 0 500 ${h}" aria-hidden="true"></svg></div>
-    <div class="controls">${controls}</div><figcaption class="diag-cap"><div id="readout" aria-live="polite"></div>${cap?`<p>${cap}</p>`:''}</figcaption>`;
+    <div class="controls">${controls}</div><figcaption class="diag-cap"><div class="reading" id="readout" aria-live="polite"></div>${cap?`<p>${cap}</p>`:''}</figcaption>`.replace(/\b(id|for)="/g,'$1="'+prefix);
 }
 const put=(picture,info='')=>{$('#viz').innerHTML=picture;$('#readout').innerHTML=info};
 function buttons(key,names,defaultIndex=0){

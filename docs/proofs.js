@@ -118,17 +118,19 @@ const lessons={
  t('Deleting any one of thirteen would leave a twelve-square packing, always with four inner squares. There would have to be both inner and outer squares. Deleting an inner one and deleting an outer one would give different inner counts, a contradiction.','若有十三块，任删一块都留下十二块，且必有四块是内块。因此原摆法兼有内外块。分别删一块内块或外块，得到的内块数必然不同，矛盾。'),
  src+'Challenge.lean',t('Exact theorem statements','精确定理陈述')]
 ]};
+if(n<10)lessons[n]=HexLessons(ui,n);
+const total=lessons[n].length;
 const [label,title,opening,equation,explanation,why,more,source,ref]=lessons[n][step-1];
-const next=step===5?url('verify',n):url('proof',n,step+1);
+const next=step===total?url('verify',n):url('proof',n,step+1);
 const prev=step===1?url('story',n):url('proof',n,step-1);
 const moves=()=>`<div class="turn-page">
  <a class="button quiet" href="${prev}">${step===1?t('Back to story','返回故事'):t('Previous','上一步')}</a>
- <a class="button primary" href="${next}">${step===5?t('See verification','查看核验'):t('Next step','下一步')}</a></div>`;
+ <a class="button primary" href="${next}">${step===total?t('See verification','查看核验'):t('Next step','下一步')}</a></div>`;
 main.innerHTML=`<section class="wrap explorer">
  <div class="topline"><div class="kicker">${t('Proof explorer','证明导览')}</div>${counts('proof',n)}</div>
- <nav class="steps" aria-label="${t('Proof steps','证明步骤')}">${lessons[n].map(([name],i)=>`<a href="${url('proof',n,i+1)}" ${i+1===step?'aria-current="step"':''} class="${i+1<step?'seen':''}"><span>${i+1}</span>${name}</a>`).join('')}</nav>
+ <nav class="steps" style="--length:${total}" aria-label="${t('Proof steps','证明步骤')}">${lessons[n].map(([name],i)=>`<a href="${url('proof',n,i+1)}" ${i+1===step?'aria-current="step"':''} class="${i+1<step?'seen':''}"><span>${i+1}</span>${name}</a>`).join('')}</nav>
  <div class="proof-grid">
-   <article class="proof-copy"><span class="step-name">${t('Step','步骤')} ${step} / 5 · ${label}</span>
+   <article class="proof-copy"><span class="step-name">${t('Step','步骤')} ${step} / ${total} · ${label}</span>
      <h1>${title}</h1><p>${opening}</p><div class="formula">${equation}</div><p>${explanation}</p>
    </article>
    <figure class="diagram" id="diagram" aria-label="${title}"></figure>
@@ -137,5 +139,5 @@ main.innerHTML=`<section class="wrap explorer">
  </div>
  <p class="scope">${t('This guide explains the argument through examples. The','这里通过实例串起证明思路。完整的普适估计、分支论证和等号条件见')} ${link(pdf,t('paper','论文'))} ${t('and the','及')} ${link(src+'Solution.lean',t('Lean proof','Lean 证明'))}${t(' give the full bounds and case analysis.','。')}</p>
 </section>`;
-ProofDiagram(ui,page);
+if(n<10)HexPanel(ui,page,$('#diagram'));else ProofDiagram(ui,page);
 }

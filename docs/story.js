@@ -16,7 +16,7 @@ const descriptors={
   11:[t('One slider','一块可滑'),t('Four tilted squares help pin down a frame. A single square can move by 0.0782 units.','四块斜放的正方形帮助锁定骨架，只留下一块能滑动约 0.0782 个单位。')],
   12:[t('A rigid cross','刚性十字'),t('Two different ways of measuring coverage force a single arrangement.','用两种测度分别计算覆盖量，等号条件只允许一种摆法。')]
 };
-const sub=t('Explore the proof','探索证明');
+const sub=t('Read the story','读构型故事');
 const underline=`<svg class="underline" viewBox="0 0 250 15" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q96 -1 240 8 Q254 11 241 12 Q110 5 4 15Z"/></svg>`;
 const heading=t(`Squares in<br><em>a Circle${underline}</em>`,`圆内装下<br><em>正方形${underline}</em>`);
 const opt=t('Smallest possible radius','最小半径');
@@ -28,7 +28,7 @@ main.innerHTML=`
     <h1>${heading}</h1>
     <p class="lead" aria-live="polite">${lead[n]}</p>
     ${counts('story',n)}
-    <div class="start"><a href="${url('proof')}" class="button primary">${icon('book',20)}${sub}</a>
+    <div class="start"><a href="${ui.article(n,'discovery')}" class="button primary">${icon('book',20)}${sub}</a>
       <a href="${url('play')}" class="button quiet">${icon('drag',19)}${t('Playground','自由实验')}</a></div>
   </div>
   <figure class="drawing" aria-label="${names[n]}">
@@ -75,7 +75,7 @@ function earlier(j){
   const [r,name,desc]=fact[j-1],other=[6,8].includes(j);
   const result=j===9?nine:vlt+'proof/'+String(j+3).padStart(2,'0')+'-'+name+'.md';
   all('[data-earlier]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.earlier===j));
-  $('#earlier-panel').innerHTML=`<div class="history-r">${radius(j)} ${other?'≈':'='} ${other?num(j,6):r}</div><p>${desc}</p><div>${link(result,j===9?t('The nine-square site','九块的互动网站'):t('Read the proof','阅读证明'))}</div>`;
+  $('#earlier-panel').innerHTML=`<div class="history-r">${radius(j,false)} ${other?'≈':'='} ${other?Pack.radii[j].toFixed(6):r}</div><p>${desc}</p><div>${link(result,j===9?t('The nine-square site','九块的互动网站'):t('Read the proof','阅读证明'))}</div>`;
 }
 earlier(9);
 all('[data-earlier]').forEach(b=>b.onclick=()=>earlier(+b.dataset.earlier));
@@ -165,7 +165,7 @@ $('#restore').onclick=()=>{
 function expand(v){
   drawing.classList.toggle('expanded',v);
   document.body.classList.toggle('expanded-view',v);
-  for(const el of [$('#mast'),$('.intro'),$('.compare'),$('.history'),$('#foot')])el.inert=v;
+  for(const el of [$('#mast'),$('.intro'),$('.compare'),$('.history'),$('#foot'),$('#essay'),$('.more-shapes')])if(el)el.inert=v;
   liveIcon($('#enlarge'),v?'shrink':'expand',v?t('Close enlarged diagram','关闭大图'):t('Expand diagram','放大图形'));
   $('#enlarge').setAttribute('aria-expanded',v);
 }
