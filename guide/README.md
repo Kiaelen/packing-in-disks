@@ -2,9 +2,9 @@
 
 [中文导读](zh.md) · [Papers and results](../README.md) · [Lean projects](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [Certificates and public records](../VERIFICATION.md#certificates-and-records)
 
-Ten squares can slide in six ways. With eleven squares one height remains free. Add a twelfth and the arrangement becomes rigid. Why does the amount of freedom change so sharply?
+In a smallest disk for ten squares, four tiles are fixed once we choose a frame. The other six can slide. With eleven squares one height remains free. Add a twelfth and the arrangement becomes rigid. Why does the amount of freedom change so sharply?
 
-This guide follows the problem from one square to twelve. The last part explains how the same question changes for [regular hexagons](#regular-hexagons) and for [large numbers of squares](#what-changes-for-large-n). The [reading list](#reading-the-evidence) links to the verification notes and the earlier exploratory work.
+Start with the [proofs for one through nine](#one-through-nine) and [their history](#how-the-record-developed). To see how the method works, try the [four-square proof](#a-complete-proof-for-four-squares) and the [nine-square calculation](#a-short-calculation-for-nine-squares). Then compare [our results](#what-the-present-project-proves) for [ten](#ten-squares), [eleven](#eleven-squares) and [twelve](#twelve-squares). The last sections cover [regular hexagons](#regular-hexagons), [large numbers of squares](#what-changes-for-large-n) and [how to check the evidence](#reading-the-evidence).
 
 ## What counts as a solution?
 
@@ -26,7 +26,7 @@ The disks are rescaled separately. Green distinguishes the tilted squares in the
 | 2 | $\sqrt{5}/2$ | The centers must be opposite at distance one. Equality gives a two-by-one rectangle. | [Centers and contact](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/05-two.md) |
 | 3 | $5\sqrt{17}/16$ | The T is forced. A tile containing the disk center needs a separate argument. | [Contact polygon](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/06-three.md) |
 | 4 | $\sqrt{2}$ | Four quarter-circle bounds leave precisely the two-by-two block. | [Quarter circles](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/07-four.md) |
-| 5 | $\sqrt{10}/2$ | One central tile and four neighbors form a plus. | [Central tile](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/08-five.md) |
+| 5 | $\sqrt{10}/2$ | Five off-center tiles would use too much angle. A central tile forces four side neighbors. | [Central tile](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/08-five.md) |
 | 6 | $\approx 1.688543$ | One tile turns through $45^\circ$. Weighted contact inequalities force the tilt. | [Six-square equations and proof](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/09-six.md) |
 | 7 | $\sqrt{13}/2$ | Six angular markers force the outer order. Three middle heights may vary subject to spacing. | [Markers](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/10-seven.md) |
 | 8 | $\approx 1.978771$ | Five boundary squares are fixed in a chosen frame. The others give five parameters and the reflected family. | [Stationary system and proof](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/11-eight.md) |
@@ -36,24 +36,48 @@ The decimals for six and eight are rounded. The linked chapters give exact defin
 
 ### How the record developed
 
-* **Early examples.** The first two cases are elementary. Friedman's catalogue separates layouts from proof credits. For example, David W. Cantrell's eight-square layout dates to March 2002, long before its optimality proof. The [historical notes](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/prior-work.md) also distinguish the six-square construction from David Ellsworth's later calculation of its radius.
+* **1997–2002.** One and two squares are elementary cases. [Friedman’s catalogue](https://erich-friedman.github.io/packing/squincir/) goes back to 1997. His six-square layout dates to that year. David W. Cantrell found the arrangement for eight in March 2002. Both configurations waited more than two decades for the proofs below.
 * **2019.** [Montanher, Neumaier, Markót, Domes and Schichl](https://doi.org/10.1007/s10898-018-0711-5) used interval branch and bound to enclose the three-square minimum and the possible optimizers. Their [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394747/) gives the interval $[1.28847050800547,1.28847050800553]$, which contains the later exact value $5\sqrt{17}/16$.
+* **2023.** According to [Vu-Le’s historical notes](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/prior-work.md), David Ellsworth calculated the exact radius of Friedman’s six-square arrangement. The calculation tells us how small a disk works for those particular positions. It leaves open whether changing the tilt or even the whole contact pattern can improve the radius.
 * **July 2026.** Four squares appeared as [IMSC problem 6, page 2](https://artofproblemsolving.com/downloads/printable_post_collections/4943087#page=2) in the unit-disk normalization. [Friedman](https://erich-friedman.github.io/packing/squincir/) credits the camp for the radius. [Vu-Le's account](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/prior-work.md) records a separate unpublished argument by Wei Zhao including uniqueness. The public four-square proof is linked in the table.
 * **September and October 2026.** [The-Anh Vu-Le](https://vltanh.me/projects/lean4-squares-in-circles/) gave Lean proofs of the radii and equality cases through eight. The [two main theorems](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/SquaresInCircles.lean#L61-L75) distinguish these conclusions. The first six optima are rigid up to the specified symmetries. The seventh and eighth already have continuous families. See also the [Palomar entry for that project](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-02-000002&version=1).
 * **23 December 2026.** [Roy Sadaka and Astra](https://doi.org/10.5281/zenodo.25568852) published the [nine-square proof](https://roysadaka.github.io/nine-squares-in-a-circle/). Their theorem establishes an attained minimum. Their [verification guide](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/verification.md) explains its scope. The [ray argument](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/rays.md) illustrates a step that becomes important again for eleven squares, counting exterior centers between successive interior directions.
 
 These are links to the authors' work. The present project does not claim to have replayed every earlier proof. The dates describe public records and do not settle priority.
 
+### How to choose a test circle
+
+The useful circle is often much smaller than the disk. Look for a radius at which the proposed layout shares a full turn equally. In the [three-square T](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/06-three.md), the horizontal seam is $3/16$ above the center. To give the top tile a $120^\circ$ arc, the seam must be a chord at distance $u\cos 60^\circ$ from the center. This gives $u=3/8$. Reflection splits the remaining arc equally. This calculation finds a promising circle. The hard part is bounding what a tile can occupy in **other** layouts.
+
+![At left, the T divides a circle into thirds. In the middle, the two-by-two square divides a circle into quarters. At right, the orange quarter-circle from P to Q continues inside the tile along the green arc.](quarter-arcs.svg)
+
+### A complete proof for four squares
+
+Here is a coordinate version of the [quarter-circle argument](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/07-four.md). Assume four squares fit in a disk of radius at most $\sqrt{2}$ with center $O$. Draw the circle of radius $1/2$ about $O$. We will show that each tile covers at least a quarter of this circle, with equality only when $O$ is a vertex.
+
+For one tile, put the origin at $O$, choose axes along its sides and arrange the signs and order so that its center is $(a,b)$ with $a\ge b\ge0$. Its farthest vertex gives $(a+1/2)^2+(b+1/2)^2\le 2$. By Cauchy–Schwarz, $a+b\le1$, with equality only at $a=b=1/2$.
+
+* **If $a\le1/2$**, the tile contains the first-quadrant arc. If $b<1/2$, it also contains a short arc just below $(1/2,0)$. Equality therefore requires $a=b=1/2$.
+* **If $a>1/2$**, put $p=a-1/2$ and $q=1/2-b$. Then $q>p>0$. On the small circle the only restrictions are $x\ge p$ and $y\ge-q$. The vertex bound gives $2p\le\sqrt{7}-2<1/\sqrt{2}$, so $s=\sqrt{1/4-p^2}>p$. The points $P=(p,s)$ and $Q=(s,-p)$ are a quarter turn apart. The short arc from $P$ to $Q$ stays in $x\ge p$ and $y\ge-p$. Both tile restrictions are strict at $Q$, so the tile covers a little more than a quarter.
+
+Two tiles can share only finitely many points of the circle, since their interiors are disjoint and their edges are straight. Four quarters use up the circle. Every tile must therefore have a vertex at $O$, and the four right angles fit together into a two-by-two block. Its farthest corners have distance $\sqrt{2}$ from $O$. This proves the minimum and uniqueness up to rotation and relabelling. At [ten squares](#ten-squares), the same idea returns with eight arcs and two exceptionally placed tiles.
+
 ### A short calculation for nine squares
 
-Take rows of three, four and two unit squares, centered horizontally. Put the middle row at height $h$ and the others at $h-1$ and $h+1$. Near $h=0$, the competing squared distances to the rim are
+Take rows of three, four and two unit squares from bottom to top, centered horizontally. Let the middle row have centers at height $h$, with the other rows at $h-1$ and $h+1$. For **every** $h$, the disk must contain the upper right corner of the middle row and the lower right corner of the bottom row. Their squared distances from the origin are
 
 $$
-d_{\rm middle}^2=4+(h+1/2)^2,\qquad
-d_{\rm bottom}^2=9/4+(3/2-h)^2.
+A(h)=4+(h+1/2)^2,\qquad B(h)=9/4+(3/2-h)^2.
 $$
 
-The first increases and the second decreases. They agree at $h=1/16$, giving $1105/256$. The top row needs only $1+(25/16)^2=881/256$. This explains exactly where the candidate radius comes from. Ruling out a better layout with nine independently rotating squares is the hard part of the [global proof](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/endings.md).
+The difference $A-B=4h-1/4$ suggests balancing them at $h=1/16$. Why is this the best vertical shift? At that height the slopes are $9/8$ and $-23/8$. Weight the first by 23 and the second by 9 to cancel the linear terms. Completing the square gives
+
+$$
+\max\{A(h),B(h)\}\ge\frac{23A(h)+9B(h)}{32}
+=\frac{1105}{256}+\left(h-\frac1{16}\right)^2.
+$$
+
+At $h=1/16$ both chosen corners are farthest in their rows. The top row needs only $1+(25/16)^2=881/256$. Thus $\sqrt{1105}/16$ is best among these vertical translates. The weighted average proves exactly that restricted claim. Ruling out all better packings with nine independently rotating squares requires the [global proof](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/endings.md).
 
 ## What the present project proves
 

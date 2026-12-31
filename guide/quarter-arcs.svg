@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="379" viewBox="0 0 1110 379" role="img" aria-labelledby="title description">
+<title id="title">How much of a circle does one square occupy?</title><desc id="description">The T splits a circle of radius 3/8 into thirds. Four squares around the origin split a circle of radius 1/2 into quarters. At right, one translated tile contains the arc from P to Q and continues beyond Q.</desc>
+<rect width="1110" height="379" rx="15" fill="#f4f8fa"/>
+<g font-family="Arial,DejaVu Sans,sans-serif" text-anchor="middle" stroke-linejoin="round">
+<circle cx="181.0000" cy="165.0000" r="143.0000" stroke="#172e42" stroke-width="2.25" fill="#fff"/>
+<polygon points="70.01570,255.17475 181.00000,255.17475 181.00000,144.19044 70.01570,144.19044" fill="#daedf8" stroke="#1c5479" stroke-width="1.8"/>
+<polygon points="181.00000,255.17475 291.98430,255.17475 291.98430,144.19044 181.00000,144.19044" fill="#daedf8" stroke="#1c5479" stroke-width="1.8"/>
+<polygon points="125.50785,144.19044 236.49215,144.19044 236.49215,33.20614 125.50785,33.20614" fill="#daedf8" stroke="#1c5479" stroke-width="1.8"/>
+<polyline points="181.0000,165.0000 217.0432,144.1904" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M217.04321,144.19044 A41.61911,41.61911 0 0 0 144.95679,144.19044" fill="none" stroke="#ad4818" stroke-width="5.4" stroke-linecap="round"/>
+<polyline points="181.0000,165.0000 144.9568,144.1904" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M144.95679,144.19044 A41.61911,41.61911 0 0 0 181.00000,206.61911" fill="none" stroke="#14675d" stroke-width="5.4" stroke-linecap="round"/>
+<polyline points="181.0000,165.0000 181.0000,206.6191" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M181.00000,206.61911 A41.61911,41.61911 0 0 0 217.04321,144.19044" fill="none" stroke="#1c5479" stroke-width="5.4" stroke-linecap="round"/>
+<circle cx="181.0000" cy="165.0000" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="217.0432" cy="144.1904" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="144.9568" cy="144.1904" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="181.0000" cy="206.6191" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<text x="181" y="337" font-size="22" font-weight="bold" fill="#172e42">n = 3</text>
+<text x="181" y="364" font-size="20" font-weight="normal" fill="#1c5479">3 × 120°</text>
+<circle cx="539.0000" cy="165.0000" r="143.0000" stroke="#172e42" stroke-width="2.25" fill="#fff"/>
+<polygon points="539.00000,165.00000 640.11627,165.00000 640.11627,63.88373 539.00000,63.88373" fill="#daedf8" stroke="#1c5479" stroke-width="1.8"/>
+<polygon points="437.88373,165.00000 539.00000,165.00000 539.00000,63.88373 437.88373,63.88373" fill="#daedf8" stroke="#1c5479" stroke-width="1.8"/>
+<polygon points="437.88373,266.11627 539.00000,266.11627 539.00000,165.00000 437.88373,165.00000" fill="#daedf8" stroke="#1c5479" stroke-width="1.8"/>
+<polygon points="539.00000,266.11627 640.11627,266.11627 640.11627,165.00000 539.00000,165.00000" fill="#daedf8" stroke="#1c5479" stroke-width="1.8"/>
+<polyline points="539.0000,165.0000 589.5581,165.0000" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M589.55813,165.00000 A50.55813,50.55813 0 0 0 539.00000,114.44187" fill="none" stroke="#ad4818" stroke-width="5.4" stroke-linecap="round"/>
+<polyline points="539.0000,165.0000 539.0000,114.4419" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M539.00000,114.44187 A50.55813,50.55813 0 0 0 488.44187,165.00000" fill="none" stroke="#14675d" stroke-width="5.4" stroke-linecap="round"/>
+<polyline points="539.0000,165.0000 488.4419,165.0000" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M488.44187,165.00000 A50.55813,50.55813 0 0 0 539.00000,215.55813" fill="none" stroke="#1c5479" stroke-width="5.4" stroke-linecap="round"/>
+<polyline points="539.0000,165.0000 539.0000,215.5581" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M539.00000,215.55813 A50.55813,50.55813 0 0 0 589.55813,165.00000" fill="none" stroke="#87539e" stroke-width="5.4" stroke-linecap="round"/>
+<circle cx="539.0000" cy="165.0000" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="589.5581" cy="165.0000" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="539.0000" cy="114.4419" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="488.4419" cy="165.0000" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="539.0000" cy="215.5581" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<text x="539" y="337" font-size="22" font-weight="bold" fill="#172e42">n = 4</text>
+<text x="539" y="364" font-size="20" font-weight="normal" fill="#1c5479">4 × 90°</text>
+<polygon points="873.28000,246.70000 1075.28000,246.70000 1075.28000,44.70000 873.28000,44.70000" fill="#daedf8" stroke="#1c5479" stroke-width="2.1"/>
+<circle cx="845.0000" cy="176.0000" r="101.0000" stroke="#627d91" stroke-width="2.10" fill="none"/>
+<path d="M917.12843,246.70000 A101.00000,101.00000 0 0 0 941.96000,204.28000" fill="none" stroke="#14675d" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M941.96000,204.28000 A101.00000,101.00000 0 0 0 873.28000,79.04000" fill="none" stroke="#ad4818" stroke-width="6.5" stroke-linecap="round"/>
+<polyline points="873.2800,79.0400 845.0000,176.0000 941.9600,204.2800" fill="none" stroke="#172e42" stroke-width="2.1" stroke-linecap="round"/>
+<polyline points="849.7133,159.8400 865.8733,164.5533 861.1600,180.7133" fill="none" stroke="#172e42" stroke-width="1.7" stroke-linecap="round"/>
+<circle cx="873.2800" cy="79.0400" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="941.9600" cy="204.2800" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="917.1284" cy="246.7000" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<circle cx="845.0000" cy="176.0000" r="4.3000" stroke="#fff" stroke-width="1.30" fill="#172e42"/>
+<text x="863.28" y="66.04" font-size="19" font-weight="bold" fill="#172e42">P</text>
+<text x="958.96" y="210.28" font-size="19" font-weight="bold" fill="#172e42">Q</text>
+<text x="831" y="194" font-size="19" font-weight="bold" fill="#172e42">O</text>
+<text x="991" y="128" font-size="19" font-weight="normal" fill="#1c5479">x ≥ p</text>
+<text x="1000" y="269" font-size="19" font-weight="normal" fill="#1c5479">y ≥ −q</text>
+<text x="912" y="337" font-size="22" font-weight="bold" fill="#172e42">a &gt; 1/2</text>
+<text x="912" y="364" font-size="20" font-weight="normal" fill="#1c5479">∠POQ = 90°</text>
+</g>
+</svg>

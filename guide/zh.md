@@ -4,7 +4,7 @@
 
 十块正方形装进最小圆盘以后，还有六个位置参数可调。到了十一块，只剩一块可以上下滑。再添一块，十二块的拼法就完全固定了。为什么圆盘恰好小到极限时，里面还可能有活动余地？又怎样证明，哪怕让每个正方形各自旋转一点，也挤不出更小的圆盘？
 
-这份导读从一块讲到十二块，最后看同样的思路怎样用到[正六边形](#正六边形)和[一般块数](#一般块数)。
+可以先读[一至九块的证明索引](#从一块到九块)和[研究历史](#几个历史节点)。想亲手试一试，就从[四块的短证明](#四块的完整短证明)和[九块的计算](#亲手算一遍九块的候选半径)开始。也可以直接看[本次研究的结果](#这次研究证明了什么)，比较[十块](#十块)、[十一块](#十一块)和[十二块](#十二块)的证明。最后还有[正六边形](#正六边形)、[一般块数](#一般块数)和[核验入口](#怎样核验证据)。
 
 ## 一张图能证明什么
 
@@ -26,7 +26,7 @@
 | 2 | $\sqrt{5}/2$ | 两中心必须在圆心两侧，相距一。取等时拼成二乘一的矩形。 | [中心与接触](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/05-two.md) |
 | 3 | $5\sqrt{17}/16$ | 证明 T 形摆法被强制确定，单独处理有一块包含圆心的情况。 | [接触多边形](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/06-three.md) |
 | 4 | $\sqrt{2}$ | 四块各占至少四分之一圆周，恰好拼成二乘二方阵。 | [四分之一圆弧](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/07-four.md) |
-| 5 | $\sqrt{10}/2$ | 中央一块，四周各一块，组成加号。 | [中心块](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/08-five.md) |
+| 5 | $\sqrt{10}/2$ | 五块若全都偏心，所需角度就会超出整周。居中一块后，另四块只能贴着它的四条边。 | [中心块](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/08-five.md) |
 | 6 | $\approx 1.688543$ | 其中一块转过 $45^\circ$。对接触不等式加权，迫使相对倾角取等。 | [方程和证明](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/09-six.md) |
 | 7 | $\sqrt{13}/2$ | 六个角度标记确定外围次序，中间一列三块的高度可在间距限制下变化。 | [角度标记](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/10-seven.md) |
 | 8 | $\approx 1.978771$ | 固定坐标系后，五块靠边的正方形固定，其余自由度形成五参数族，另计镜像。 | [驻点方程和证明](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/11-eight.md) |
@@ -36,24 +36,48 @@
 
 ### 几个历史节点
 
-* **早期构造。** 一块和两块是初等结果。发现摆法和证明最优可以相隔很多年。例如 David W. Cantrell 在 2002 年 3 月就已给出八块的摆法。[历史札记](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/prior-work.md)还区分了六块构造和 David Ellsworth 后来算出其精确半径这两件事。
+* **1997 至 2002 年。** 一块和两块是初等结果。[Friedman 的目录](https://erich-friedman.github.io/packing/squincir/)可以追溯到 1997 年。他在那年给出六块的摆法。2002 年 3 月，David W. Cantrell 找到八块的摆法。两种构型都等了二十多年，才有了下面的最优性证明。
 * **2019 年。** [Montanher、Neumaier、Markót、Domes 与 Schichl](https://doi.org/10.1007/s10898-018-0711-5) 用区间分支定界严格包围了三块的最小半径以及可能的最优构型。[论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394747/)给出的半径区间为 $[1.28847050800547,1.28847050800553]$。区间包含后来证明的精确值 $5\sqrt{17}/16$。
-* **2026 年 7 月。** 四块出现在 [IMSC 第六题，见第二页](https://artofproblemsolving.com/downloads/printable_post_collections/4943087#page=2)，题目把圆盘半径定为一。[Friedman](https://erich-friedman.github.io/packing/squincir/)将半径证明记在夏令营名下。[Vu-Le 的文献说明](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/prior-work.md)还提到Wei Zhao 的一份讨论唯一性的未发表证明。表中链接给出了可直接阅读的公开证明。
+* **2023 年。** 据 [Vu-Le 的历史札记](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/prior-work.md)，David Ellsworth 算出了 Friedman 六块构型的精确半径。到这一步，我们知道这种摆法的圆盘能缩到多小。换个倾角，甚至把各块的接触关系全部打乱，还能不能做得更好？这个问题当时仍然悬而未决。
+* **2026 年 7 月。** 四块出现在 [IMSC 第六题，见第二页](https://artofproblemsolving.com/downloads/printable_post_collections/4943087#page=2)，题目把圆盘半径定为一。[Friedman](https://erich-friedman.github.io/packing/squincir/)将半径证明记在夏令营名下。[Vu-Le 的文献说明](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/prior-work.md)还提到 Wei Zhao 的一份讨论唯一性的未发表证明。表中链接给出了可直接阅读的公开证明。
 * **2026 年 9 至 10 月。** [The-Anh Vu-Le](https://vltanh.me/projects/lean4-squares-in-circles/) 用 Lean 证明了一至八块的精确半径和所有取等情形。这是[两条不同的主定理](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/SquaresInCircles.lean#L61-L75)。前六题在规定的对称变换下唯一，七块和八块已经出现连续的最优解族。另见[该项目的 Palomar 登记](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-02-000002&version=1)。
 * **2026 年 12 月 23 日。** [Roy Sadaka 与 Astra](https://doi.org/10.5281/zenodo.25568852) 发布[九块的证明和交互讲解](https://roysadaka.github.io/nine-squares-in-a-circle/)。定理证明最小半径可达，范围见[核验说明](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/verification.md)。其中的[射线计数](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/rays.md)和十一块有很直接的联系。沿着圆周转一圈，数一数相邻两条内块方向之间夹了几个外块。
 
 这些链接指向原作者的工作。本项目没有逐一重放全部前作。公开记录的日期也不足以确定优先权。
 
+### 辅助圆的半径是怎样想到的
+
+有用的圆往往比外面的大圆小得多。先盯住猜想中的最优摆法，试试看能不能让每块恰好分到一样长的圆弧。在[三块的 T 形构型](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/06-three.md)里，水平接缝在圆心上方 $3/16$ 处。若上面一块要分到 $120^\circ$，这条弦到圆心的距离就该是 $u\cos 60^\circ$。令它等于 $3/16$，便得到辅助圆半径 $u=3/8$。剩下的弧由左右两块平分。这样找到了一个值得试的圆，接下来要证明**换成别的摆法**，每一块也得占够这么多。
+
+![左图的 T 形把辅助圆三等分，中图的二乘二方阵把辅助圆四等分。右图中从 P 到 Q 的橙色弧恰为四分之一圆，绿色是这块正方形多占的一小段。](quarter-arcs.svg)
+
+### 四块的完整短证明
+
+下面用坐标重述[四分之一圆弧的论证](https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/proof/07-four.md)。设四块正方形装进了以 $O$ 为圆心、半径不超过 $\sqrt{2}$ 的圆盘。画一个半径为 $1/2$ 的同心圆。只要能说明每块至少占去四分之一圆周，而且只有一个顶点落在 $O$ 时才能恰好占这么多，就能确定整个摆法。
+
+任取一块，以 $O$ 为原点，沿这块的边取坐标轴。适当调换坐标轴和正方向，可以让中心 $(a,b)$ 满足 $a\ge b\ge0$。最远顶点给出 $(a+1/2)^2+(b+1/2)^2\le 2$。由柯西不等式，$a+b\le1$，且只有 $a=b=1/2$ 才能取等。
+
+* **若 $a\le1/2$**，这块包含第一象限的整段圆弧。若 $b<1/2$，还会多包含从 $(1/2,0)$ 往下的一小段。要恰好占四分之一，只能有 $a=b=1/2$。
+* **若 $a>1/2$**，记 $p=a-1/2$、$q=1/2-b$，则 $q>p>0$。小圆上的点只要满足 $x\ge p$ 和 $y\ge-q$ 就在正方形内。由最远顶点的限制，$2p\le\sqrt{7}-2<1/\sqrt{2}$，于是 $s=\sqrt{1/4-p^2}>p$。看右图，$P=(p,s)$ 顺时针转过直角恰到 $Q=(s,-p)$。这段短弧上始终有 $x\ge p$ 和 $y\ge-p$。到了 $Q$，正方形的两个限制都还有余量，所以还能走完图中绿色的那一小段。
+
+两块内部不交，边又是直线段，在小圆上至多共享有限个点。四个直角已经用完整周，谁也不能多占。四块因而必须各有一个顶点落在 $O$，四个直角刚好拼成二乘二方阵。它的最远顶点离 $O$ 恰为 $\sqrt{2}$。最小半径和旋转、重编号意义下的唯一性就一起证完了。到了[十块](#十块)，还会用到同一个想法，只是这次要先找出哪两块可以例外，再让另外八块平分圆周。
+
 ### 亲手算一遍九块的候选半径
 
-从下到上分别排三块、四块、两块，每排水平居中。中间一排的中心高度为 $h$，另两排就分别是 $h-1$ 和 $h+1$。在 $h=0$ 附近，中排和底排最远顶点到圆心的距离平方为
+从下到上分别排三块、四块、两块，每排水平居中。中排的中心高度为 $h$，另两排分别是 $h-1$ 和 $h+1$。**无论 $h$ 取多少**，中排的右上角和底排的右下角都得在圆盘里。它们到圆心的距离平方分别为
 
 $$
-d_{\rm middle}^2=4+(h+1/2)^2,\qquad
-d_{\rm bottom}^2=9/4+(3/2-h)^2.
+A(h)=4+(h+1/2)^2,\qquad B(h)=9/4+(3/2-h)^2.
 $$
 
-把整个构型向上挪一点，第一个量增大，第二个量减小。让两者相等就得到 $h=1/16$，共同的距离平方为 $1105/256$。顶排只需要 $1+(25/16)^2=881/256$。这就找到了候选值。[全局证明](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/endings.md)最难的部分，是排除九块各自倾斜后还能更省空间的可能。
+两式之差为 $A-B=4h-1/4$。让两角一样远，得到 $h=1/16$。为什么把中排抬高这么一点就最好？在这个高度，两式的斜率分别为 $9/8$ 和 $-23/8$。把第一式乘 23，第二式乘 9，两项的一阶变化恰好抵消。加权平均后配方就有
+
+$$
+\max\{A(h),B(h)\}\ge\frac{23A(h)+9B(h)}{32}
+=\frac{1105}{256}+\left(h-\frac1{16}\right)^2.
+$$
+
+当 $h=1/16$ 时，选出的两个角也恰好是各自那排的最远顶点。顶排只需要 $1+(25/16)^2=881/256$。因此保持这三排的相对位置，只上下平移，能做到的最好半径就是 $\sqrt{1105}/16$。加权平均证明到这里为止。要排除九块各自移动和旋转以后摆得更紧，还要靠[全局证明](https://github.com/RoySadaka/nine-squares-in-a-circle/blob/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3/article/endings.md)。
 
 ## 这次研究证明了什么
 
