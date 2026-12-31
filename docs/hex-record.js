@@ -9,14 +9,14 @@ function HexVerify(ui,{n}){
  const combined='https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52087392804';
  const entry='https://packingarena.pages.dev/hexincir/#'+n;
  const action=(href,label,i)=>link(href,icon(i,18)+label,'class="button quiet"');
- const radiusText=n===4?'(21 − √145) / 4':'√(7/2 + √5/10 + √(3 + 6/√5))';
+ const radiusText=n===4?'\\frac{21-\\sqrt{145}}4':'\\sqrt{\\frac72+\\frac{\\sqrt5}{10}+\\sqrt{3+\\frac6{\\sqrt5}}}';
  const text=n===4?t('Four unit regular hexagons fit. A fifth cannot fit at this radius. Every minimizer has the same alternating side and tip pattern, up to a common symmetry and a relabeling.','在这个半径下能装四块边长为一的正六边形，装不下第五块。除整体对称和重新编号外，所有最优解都是同一幅平边、尖角交替的构型。'):t('Five unit regular hexagons fit. A sixth cannot fit at this radius. Every minimizer surrounds a regular pentagon of side one, up to a common symmetry and a relabeling.','在这个半径下能装五块边长为一的正六边形，装不下第六块。除整体对称和重新编号外，最优解只有这一种，它在中间围出一个边长为一的正五边形。');
  main.innerHTML=`<div class="wrap records">
  <div class="topline"><div class="kicker">${t('Verification','核验记录')}</div>${counts('verify',n)}</div>
  <section class="record-panel">
  <div class="record-copy">
   <h1>${t('What was checked?','哪些结论经过了核验？')}</h1>
-  <div class="math result-r">${radius(n)} = ${radiusText} ≈ ${num(n,10)}</div>
+  <div class="math result-r">${DiskMath.block(['H_'+n+'='+radiusText,'\\phantom{H_'+n+'}\\approx '+num(n,10)])}</div>
   <p class="evidence-desc">${text}</p>
   <div class="proof-links">${action(paper(n),t('Paper · PDF','论文 · PDF'),'document')}${action(src+'Challenge.lean',t('Lean statements','Lean 命题'),'data')}${action(target,t('Lean proof','Lean 证明'),'data')}</div>
  </div>

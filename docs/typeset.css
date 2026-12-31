@@ -1,0 +1,57 @@
+/* TeX is displayed with its local fonts and with an accessible MathML branch. */
+body .katex{font-size:1.07em;letter-spacing:normal;word-spacing:normal;font-optical-sizing:auto;color:inherit}
+body .katex *{box-sizing:content-box;letter-spacing:normal;word-spacing:normal;text-transform:none;overflow-wrap:normal;word-break:normal}
+body .katex .katex-html{line-height:normal}
+body .katex-display{margin:0}
+.tex-inline{font-weight:400;white-space:normal;line-height:1;color:inherit}
+.tex-inline .katex{font-size:1.06em}
+html:lang(zh) .tex-inline{margin-inline:.065em}
+h1 .tex-inline,h2 .tex-inline,h3 .tex-inline{font-size:.93em}
+.eq-row{display:block;max-width:100%;min-width:0;overflow:auto hidden;overscroll-behavior-x:contain;
+  text-wrap:nowrap;scrollbar-width:thin;scrollbar-color:#99abc6 transparent;padding:5px 0}
+.eq-row .katex-display>.katex{font-size:var(--eq-size,1em);display:block;width:max-content;text-align:start;
+  line-height:normal;direction:ltr;text-indent:0;white-space:nowrap}
+.eq-row.pan{padding-bottom:10px}
+.math-set{display:block;position:relative;max-width:100%;min-width:0;padding-inline-end:30px;text-align:left}
+.tex-source{position:absolute;inset-inline-end:0;top:0;padding:3px 2px;min-height:30px;min-width:33px;
+ font:600 11.5px/1 var(--sans);letter-spacing:.01em;background:none;color:var(--deep);
+ text-decoration:none;border:1px solid transparent;border-radius:6px;opacity:.76}
+.tex-source:hover,.tex-source:focus-visible{opacity:1;background:white;border-color:var(--cobalt)}
+.first-inequality .eq-row .katex,.tx-view .eq-row .katex{margin-inline:auto}
+.walk-math{padding:11px 12px 11px 23px;margin:19px 0;font-size:clamp(18.5px,1.53vw,22px)}
+.walk-lines li,.proof-copy,.go-deeper,.scene .essay-copy,.scene .argument,.starter-text,.first-inequality,.result-r{min-width:0}
+.proof-copy .formula,.scene .display-eq{font-size:clamp(19px,1.55vw,23px);max-width:100%;width:100%;min-width:0}
+.plate-value .katex{font-size:1.02em}
+.plate-value .katex .mspace{max-width:.265em}
+.first-inequality{width:100%}
+.math.result-r{max-width:100%;display:block;width:fit-content}
+.latex-sheet .tx-hint{font-size:14px;color:var(--muted);margin:14px 0 1px}
+.latex-sheet .tx-preamble{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.latex-sheet{border:1px solid var(--rule);border-radius:18px;padding:27px 30px 28px;max-width:calc(100vw - 30px);
+ width:650px;background:var(--paper);color:var(--ink);box-shadow:0 20px 100px #0d255538;position:fixed;
+ max-height:calc(100svh - 32px)}
+.latex-sheet::backdrop{background:rgba(9,29,54,.44);backdrop-filter:blur(3px)}
+.latex-sheet h2{font:550 28px/1.32 var(--serif);letter-spacing:-.01em}
+.latex-sheet .tx-view{margin:22px 0;color:var(--deep);font-size:21px}
+.latex-sheet .tx-close{position:absolute;right:18px;top:17px;color:var(--muted);font-size:30px;line-height:1;
+ width:44px;height:44px;border-radius:50%}
+.tx-close:hover{background:var(--wash)}
+.latex-sheet textarea{display:block;padding:16px;font:15px/1.62 Consolas,monospace;background:white;width:100%;max-width:100%;
+ color:var(--ink);border-radius:8px;border:1px solid #bccade;resize:vertical}
+.tx-actions{display:flex;align-items:center;gap:16px;margin-top:18px;font-size:15px;flex-wrap:wrap}
+.tx-actions .button{padding-block:9px;min-height:42px;font-size:15px}
+@media(max-width:860px){.walk-math{padding-inline:14px 9px;font-size:18.5px}}
+@media(max-width:600px){
+ .walk-math{padding:9px 8px 9px 13px;margin-block:16px}
+ .math-set{padding-inline-end:27px}
+ .tex-source{font-size:11px;min-height:32px}
+ .latex-sheet{padding:20px}
+ .latex-sheet h2{font-size:24px}
+ .latex-sheet .tx-close{right:9px;top:10px}
+ .latex-sheet textarea{font-size:14px}
+ .first-inequality .math-set{font-size:18.5px}
+}
+@media print{
+ .math-set{padding-right:0}.tex-source,.latex-sheet{display:none}
+ .eq-row{overflow:visible}
+}

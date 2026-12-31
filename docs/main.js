@@ -35,7 +35,7 @@ leans[4]=leans[5]=leans[12]+'hexagons/';
 const paper=n=>paperRoot+papers[n]+'/main.pdf', lean=n=>leanRoot+leans[n];
 const nine='https://roysadaka.github.io/nine-squares-in-a-circle/';
 const vlt='https://github.com/vltanh/lean4-squares-in-circles/blob/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0/docs/';
-const radius=(n,hex=n<10)=>`<span class="math"><i>${hex?'H':'R'}</i><sub>${n}</sub></span>`;
+const radius=(n,hex=n<10)=>DiskMath.inline((hex?'H':'R')+'_{'+n+'}');
 const num=(n,d=8)=>(hexes.includes(n)?Hex:Pack).radii[n].toFixed(d);
 const fmt=(v,d=4)=>v.toFixed(d).replace('-','−');
 const choices=[10,11,12],hexes=[4,5],chapters=['discovery','experiment','surprise','mechanism','equality','checking','puzzles'];
@@ -53,8 +53,13 @@ function parse(){
   if(hex){args.shift();if(hexes.includes(+args[0]))args.unshift('story')}
   const pane=['story','proof','play','verify'].includes(args[0])?args[0]:'story';
   const n=(hex?hexes:choices).includes(+args[1])?+args[1]:hex?4:11;
+  if(pane==='proof'&&args[2]==='guide'){
+    const part=Number(args[3]);
+    const line=/^[1-9]\d?$/.test(args[4])?'-'+args[4]:'';
+    return {pane,n,step:'guide',zh,hex,chapter:Number.isInteger(part)&&part>=1&&part<=length(n)?'part-'+part+line:''};
+  }
   const step=+args[2]>=1&&+args[2]<=length(n)&&Number.isInteger(+args[2])?+args[2]:1;
-  const chapter=pane==='story'&&chapters.includes(args[2])?args[2]:pane==='proof'&&args[3]==='derive'?'derive':'';
+  const chapter=pane==='story'&&chapters.includes(args[2])?args[2]:pane==='proof'&&args[3]==='derive'?'derive'+(/^[1-9]\d?$/.test(args[4])?'-'+args[4]:''):'';
   return {pane,n,step,zh,hex,chapter};
 }
 const url=(pane,n=current.n,step=1,zh=current.zh)=>'#'+(zh?'zh/':'')+(n<10?'hexagons/'+(pane==='story'?'':pane+'/'):pane+'/')+n+(pane==='proof'?'/'+step:'');
@@ -69,8 +74,10 @@ const range=(id,label,lo,hi,step,v)=>`<input type="range" aria-label="${label}" 
 const on=(el,name,f,opt)=>{el.addEventListener(name,f,opt);cleanup.push(()=>el.removeEventListener(name,f,opt))};
 const clean=f=>cleanup.push(f);
 const ui={$,all,main,icon,glyphBtn,liveIcon,t,link,repo,paperRoot,paper,lean,nine,vlt,num,radius,fmt,counts,choices,url,range,on,clean,article,chapters,home};
+const proofSuffix=chapter=>chapter?'/'+chapter.replace(/^part-/,'').replace('-','/'):'';
 function jumpTo(section){
- const target=document.getElementById('scene-'+section);
+ const target=document.getElementById('scene-'+section)
+    ||document.getElementById('scene-'+section.replace(/^(part-\d+|derive)-\d+$/,'$1'));
  if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
  else{window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
@@ -86,7 +93,7 @@ function render(initial=false){
     samePlace=false;retainFocus='';jumpTo(next.chapter);return;
   }
   if(current?.pane==='proof'&&next.pane==='proof'&&next.n===current.n&&next.step===current.step&&next.zh===current.zh){
-    current=next;$('#language').href=url('proof',next.n,next.step,!next.zh)+(next.chapter?'/derive':'');
+    current=next;$('#language').href=url('proof',next.n,next.step,!next.zh)+proofSuffix(next.chapter);
     samePlace=false;retainFocus='';jumpTo(next.chapter);return;
   }
   if(current&&current.pane==='story'&&next.pane==='story'&&next.zh===current.zh&&next.n===current.n){
@@ -103,9 +110,9 @@ function render(initial=false){
   const nav=gallery?{'':t('All packings','全部构型'),guide:t('Reading a proof','怎样读证明'),tools:t('Three tools','几何工具'),library:t('Papers & proofs','论文与证明')}:{story:t('The story','构型故事'),proof:t('Proof explorer','证明导览'),play:t('Playground','自由实验'),verify:t('Verification','核验记录')};
   const countName=t(({4:'Four',5:'Five',10:'Ten',11:'Eleven',12:'Twelve'})[n],({4:'四',5:'五',10:'十',11:'十一',12:'十二'})[n]+'块');
   const name=countName+(hex?t(' Hexagons in a Circle','正六边形的圆内装填'):t(' Squares in a Circle','正方形的圆内装填'));
-  document.title=gallery?t('Packing in Disks · Interactive geometry','圆内装填 · 交互几何图解 · Packing in Disks'):(pane==='story'?name:nav[pane]+' · '+name)+' · Packing in Disks';
+  document.title=gallery?t('Packing in Disks · Interactive geometry','圆内装填 · 交互几何图解 · Packing in Disks'):(pane==='story'?name:(step==='guide'?t('Full derivation','连读推导'):nav[pane])+' · '+name)+' · Packing in Disks';
   document.body.dataset.page=pane;
-  const languageRoute=gallery?home(chapter,!zh):chapter==='derive'?url(pane,n,step,!zh)+'/derive':chapter?article(n,chapter,!zh):url(pane,n,step,!zh);
+  const languageRoute=gallery?home(chapter,!zh):pane==='proof'?url(pane,n,step,!zh)+proofSuffix(chapter):chapter?article(n,chapter,!zh):url(pane,n,step,!zh);
   const brand=`<a class="brand" href="${home()}" title="${t('All packings','全部构型')}"><img src="mark.svg" alt="" width="36" height="36">Packing in Disks</a>`;
   $('#mast').innerHTML=`<a class="skip" href="#main">${t('Skip to content','跳到正文')}</a><div class="wrap bar">${brand}
     ${gallery?'':`<div class="families" role="group" aria-label="${t('Tile shape','形状')}">${[false,true].map(isHex=>{
@@ -124,12 +131,13 @@ function render(initial=false){
   toggle.onclick=()=>menu(!bar.classList.contains('open'));
   on(document,'keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){menu(false);toggle.focus()}});
   on(document,'click',e=>{if(bar.classList.contains('open')&&!e.composedPath().includes(toggle))menu(false)});
-  ({home:Gallery,story:hex?HexStory:StoryPage,proof:ProofPage,play:PlayPage,verify:hex?HexVerify:VerifyPage})[pane](ui,current);
+  ({home:Gallery,story:hex?HexStory:StoryPage,proof:step==='guide'?WalkThrough:ProofPage,play:PlayPage,verify:hex?HexVerify:VerifyPage})[pane](ui,current);
   if(pane==='story')BuildChapters(ui,current);
   if(pane==='story'){
     const use=$('.intro .kicker',main);
     if(use)use.insertAdjacentHTML('beforebegin',`<a class="shelf-link" href="${home()}" aria-label="${t('Back to all packings','回到全部构型')}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z"/></svg>${t('All packings','全部构型')}</a>`);
   }
+  DiskMath.update(main);
   if(!initial){
     if(samePlace&&prior?.pane===pane){
       if(retainFocus)document.getElementById(retainFocus)?.focus({preventScroll:true});

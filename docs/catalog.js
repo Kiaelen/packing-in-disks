@@ -52,7 +52,7 @@ const PackingCatalogue=(()=>{
    return groups.map(({items,...family})=>({...family,items:items.map(entry=>{
      const {n,key,name,caption,idea,links}=entry;
      const geometry=entry.geometry||family.geometry;
-     const paths=links?links(ui):{story:ui.url('story',n),proof:ui.url('proof',n),verify:ui.url('verify',n),paper:ui.paper(n),lean:ui.lean(n)+'Solution.lean'};
+     const paths=links?links(ui):{story:ui.url('story',n),proof:ui.url('proof',n),guide:ui.url('proof',n,'guide'),verify:ui.url('verify',n),paper:ui.paper(n),lean:ui.lean(n)+'Solution.lean'};
      return {...family,free:[],...entry,key,n,geometry,radius:entry.radius??geometry.radii[n],
        name:ui.t(...name),caption:ui.t(...caption),idea:ui.t(...idea),paths};
    })}));

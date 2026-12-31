@@ -36,7 +36,7 @@ main.innerHTML=`
     <svg id="packing" viewBox="0 0 660 558" role="group" aria-label="${names[n]}. ${instructions}"></svg>
    </div>
    <figcaption class="metrics">
-    <div title="${opt}" aria-label="${opt} ${num(n)}">${radius(n)} <span class="approx">≈</span> <span id="value">${num(n)}</span></div>
+    <div title="${opt}" aria-label="${opt} ${num(n)}">${radius(n)} <span class="approx">${DiskMath.inline('\\approx')}</span> <span id="value">${num(n)}</span></div>
     <div class="metric-actions">${free.length?glyphBtn('animate','play',t('Play motion','播放滑动')):glyphBtn('contacts','eye',t('Show or hide contact points','切换触壁点'))}
       ${glyphBtn('restore','reset',t('Reset figure','还原图形'))}
       ${glyphBtn('enlarge','expand',t('Expand diagram','放大图形'))}</div>
@@ -61,21 +61,22 @@ main.innerHTML=`
   </details>
  </section>`;
 const fact=[
- ['1 / √2','one',t('Opposite vertices are √2 apart. A circle that holds them needs a diameter at least that long.','一对对角顶点相距 √2，圆的直径至少要这么长。')],
- ['√5 / 2','two',t('The two centers must be at least a unit apart. At equality the squares make a two-by-one rectangle.','两块的中心至少相距一个单位。取到最优值时，两块拼成长二宽一的矩形。')],
- ['5√17 / 16','three',t('The contacts force a T. The proof separately handles a square that contains the disk center.','接触关系迫使三块拼成 T 字。证明单独处理了某块含有圆心的情形。')],
- ['√2','four',t('Each square must cover at least a quarter of a smaller circle. Four quarters leave no slack.','在一条更小的测试圆上，每块至少占四分之一圈。四个四分之一用尽了全部角度。')],
- ['√10 / 2','five',t('Five off-center squares would need too much angle. A central square leaves room for four neighbors.','五块若全偏离中心，会用去过多的角度。一块居中，给四个邻居留出了位置。')],
- ['1.688543…','six',t('A 45° tilt saves space. A weighted sum of contact constraints explains why that tilt is forced.','斜放一块可以节约空间。对接触约束加权求和，就能解释为什么倾角必须为 45°。')],
- ['√13 / 2','seven',t('Six directions fix the outer order. Three heights may still change, subject to spacing.','六个方向确定外围的次序。满足间距条件时，中间三块的高度仍可变化。')],
+ ["\\frac{1}{\\sqrt2}",'one',t('Opposite vertices are $\\sqrt{2}$ apart. A circle that holds them needs a diameter at least that long.','一对对角顶点相距 $\\sqrt{2}$，圆的直径至少要这么长。')],
+ ["\\frac{\\sqrt5}2",'two',t('The two centers must be at least a unit apart. At equality the squares make a two-by-one rectangle.','两块的中心至少相距一个单位。取到最优值时，两块拼成长二宽一的矩形。')],
+ ["\\frac{5\\sqrt{17}}{16}",'three',t('The contacts force a $T$. The proof separately handles a square that contains the disk center.','接触关系迫使三块拼成 $T$ 字。证明单独处理了某块含有圆心的情形。')],
+ ["\\sqrt{2}",'four',t('Each square must cover at least a quarter of a smaller circle. Four quarters leave no slack.','在一条更小的测试圆上，每块至少占四分之一圈。四个四分之一用尽了全部角度。')],
+ ["\\frac{\\sqrt{10}}2",'five',t('Five off-center squares would need too much angle. A central square leaves room for four neighbors.','五块若全偏离中心，会用去过多的角度。一块居中，给四个邻居留出了位置。')],
+ ['1.688543…','six',t('A $45^\\circ$ tilt saves space. A weighted sum of contact constraints explains why that tilt is forced.','斜放一块可以节约空间。对接触约束加权求和，就能解释为什么倾角必须为 $45^\\circ$。')],
+ ["\\frac{\\sqrt{13}}2",'seven',t('Six directions fix the outer order. Three heights may still change, subject to spacing.','六个方向确定外围的次序。满足间距条件时，中间三块的高度仍可变化。')],
  ['1.978771…','eight',t('Five squares fix a frame. A stationary system gives the critical radius, and a global argument rules out other layouts.','五块锁定骨架。驻点方程给出临界半径，全局论证排除更小的摆法。')],
- ['√1105 / 16','nine',t('Any smaller disk would force one of a short list of cyclic orders. Each order runs out of angular space.','更小的圆盘只允许少数几种环绕次序。逐一检查时，每种次序需要的角度都超过一圈。')]
+ ["\\frac{\\sqrt{1105}}{16}",'nine',t('Any smaller disk would force one of a short list of cyclic orders. Each order runs out of angular space.','更小的圆盘只允许少数几种环绕次序。逐一检查时，每种次序需要的角度都超过一圈。')]
 ];
 function earlier(j){
   const [r,name,desc]=fact[j-1],other=[6,8].includes(j);
   const result=j===9?nine:vlt+'proof/'+String(j+3).padStart(2,'0')+'-'+name+'.md';
   all('[data-earlier]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.earlier===j));
-  $('#earlier-panel').innerHTML=`<div class="history-r">${radius(j,false)} ${other?'≈':'='} ${other?Pack.radii[j].toFixed(6):r}</div><p>${desc}</p><div>${link(result,j===9?t('The nine-square site','九块的互动网站'):t('Read the proof','阅读证明'))}</div>`;
+  $('#earlier-panel').innerHTML=`<div class="history-r">${DiskMath.block('R_{'+j+'}'+(other?'\\approx '+Pack.radii[j].toFixed(6):'='+r))}</div><p>${desc}</p><div>${link(result,j===9?t('The nine-square site','九块的互动网站'):t('Read the proof','阅读证明'))}</div>`;
+  DiskMath.update($('#earlier-panel'));
 }
 earlier(9);
 all('[data-earlier]').forEach(b=>b.onclick=()=>earlier(+b.dataset.earlier));

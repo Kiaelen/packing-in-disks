@@ -65,7 +65,7 @@ function hero(tiles,s,zh){
   h+=dot(x,y,rad,'rim-top');
   h+=line(x,y,ax,ay,'radius-base')+line(x,y,ax,ay,'radius-dash');
   const a=Math.atan2(y-ay,ax-x),[lx,ly]=polar(a,rad*.62);
-  h+=txt(lx-7,ly-10,`R<tspan baseline-shift="sub" font-size="14">${n}</tspan>`,'varmark');
+  h+=DiskMath.plot(lx-7,ly-10,'R_{'+n+'}',66,23);
   for(const [i,p] of wall)h+=dot(...at(p),4.4,'contact');
   h+=dot(x,y,5,'origin');
   if(n===11||n===10){

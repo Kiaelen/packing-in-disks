@@ -16,7 +16,7 @@ function plot(h,controls='',cap=''){
   fig.innerHTML=`<div class="diagram-paper"><svg class="viz" id="viz" viewBox="0 0 500 ${h}" aria-hidden="true"></svg></div>
     <div class="controls">${controls}</div><figcaption class="diag-cap"><div class="reading" id="readout" aria-live="polite"></div>${cap?`<p>${cap}</p>`:''}</figcaption>`.replace(/\b(id|for)="/g,'$1="'+prefix);
 }
-const put=(picture,info='')=>{$('#viz').innerHTML=picture;$('#readout').innerHTML=info};
+const put=(picture,info='')=>{$('#viz').innerHTML=picture;const output=$('#readout');output.innerHTML=info;DiskMath.prose(output)};
 function buttons(key,names,defaultIndex=0){
  return `<div class="options" id="${key}" role="group">${names.map((v,j)=>`<button type="button" aria-pressed="${j===defaultIndex}" data-at="${j}">${v}</button>`).join('')}</div>`;
 }
@@ -27,7 +27,7 @@ function bind(key,onSelect){
  });
 }
 function displayed(key,v){all('#'+key+' button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v))}
-const row=(id,label,min,max,inc,val)=>`<div class="range-row"><label for="${id}">${label}</label>${range(id,label,min,max,inc,val)}<output id="${id}-out" for="${id}"></output></div>`;
+const row=(id,label,min,max,inc,val)=>`<div class="range-row"><label for="${id}">${label.replace('ρ',()=>DiskMath.inline('\\rho'))}</label>${range(id,label,min,max,inc,val)}<output id="${id}-out" for="${id}"></output></div>`;
 const out=(id,value)=>{$('#'+id+'-out').textContent=value};
 const pin=(s,x,y)=>dot(...s.at([x,y]),4.7,'origin');
 function tenMotion(){
@@ -44,7 +44,7 @@ function tenMotion(){
   body+=line(...track(l),...track(h),'slider-track')+dot(...track(v),6,'origin');
   for(const p of [[-1.5,-1.5],[-1.5,1.5],[1.5,-1.5],[1.5,1.5]])body+=dot(...s.at(p),4.6,'contact');
   body+=line(s.x,s.y,...s.at([1.5,1.5]),'radius-dash')+pin(s,0,0);
-  put(body,`<span class="math">${ns(l,5)} ≤ <i>${a?'y':'x'}</i> ≤ ${ns(h,5)}</span>`);
+  put(body,DiskMath.inline(ns(l,5)+'\\le '+(a?'y':'x')+'\\le '+ns(h,5)));
  }
  function choose(k){
    i=keys[k];const [a,l,h]=limit(tiles,i);
@@ -57,7 +57,7 @@ function tenMotion(){
 function probe(){
  const ten=n===10,s=base();
  const marks=ten?[1,arcRadius,1.6,arcRadius]:[1.32,Math.SQRT2,1.7];
- plot(418,row('probe',t('Radius ρ','半径 ρ'),.65,2,'any',marks[ten?1:0])+buttons('marks',ten?['1.00',t('Unit chord','单位弦'),'1.60',t('At a joint','看交界点')]:['1.32','√2','1.70'],ten?1:0),ten?t('Colored arcs lie inside squares. Dashed red arcs are gaps.','彩色弧落在方块内，红色虚线是未覆盖的圆弧。'):t('Look along the four diagonals for gaps in the test circle.','观察四条斜向半径附近有没有未被覆盖的弧。'));
+ plot(418,row('probe',t('Radius ρ','半径 ρ'),.65,2,'any',marks[ten?1:0])+buttons('marks',ten?['1.00',t('Unit chord','单位弦'),'1.60',t('At a joint','看交界点')]:['1.32','$\\sqrt{2}$','1.70'],ten?1:0),ten?t('Colored arcs lie inside squares. Dashed red arcs are gaps.','彩色弧落在方块内，红色虚线是未覆盖的圆弧。'):t('Look along the four diagonals for gaps in the test circle.','观察四条斜向半径附近有没有未被覆盖的弧。'));
  const input=$('#probe');
  function change(a,joint=false){
   const rad=Number(a);
@@ -95,7 +95,7 @@ function probe(){
    body+=text(...s.polar(PI/4,radius+21),'1')+text(...s.polar(PI/4,58),'45°');
   }
   const covered=clamp(data.total,0,360);
-  put(body,exact?'8 × 45° = 360°':t('Covered ','已覆盖 ')+ns(covered,2)+'° · '+t('Gap ','缺口 ')+ns(360-covered,2)+'°');
+  put(body,exact?'$8\\times 45^\\circ= 360^\\circ$':t('Covered ','已覆盖 ')+ns(covered,2)+'° · '+t('Gap ','缺口 ')+ns(360-covered,2)+'°');
  }
  bind('marks',i=>change(marks[i],ten&&i===3));input.oninput=()=>change(input.value);change(marks[ten?1:0]);
 }
@@ -118,11 +118,11 @@ function budget(){
   }
   const cats=[[t('All squares','全部方块'),67000,N],[t('Inner bonus','内块加分'),66300,I],[t('Narrow bonus','窄类加分'),21600,K]];
   cats.forEach(([label,c,k],i)=>{
-    body+=text(109,106+i*36,label,'table-key')+text(271,106+i*36,`${int(c)} × ${k}`,'ink-label')+text(418,106+i*36,int(c*k),'ink-label');
+    body+=text(109,106+i*36,label,'table-key')+DiskMath.plot(271,106+i*36,int(c)+'\\times '+k,158,19)+text(418,106+i*36,int(c*k),'ink-label');
   });
-  body+=line(30,199,470,199,'hair')+text(250,248,`${int(need)} ${over>0?'&gt;':'≤'} 999,999`,over>0?'math-alert':'math-total');
+  body+=line(30,199,470,199,'hair')+DiskMath.plot(250,248,int(need)+(over>0?'\\gt ':'\\le ')+'999{,}999',432,27,over>0?'#9c361c':'#1647b9');
   const fail=K<N-8;
-  const value=fail?t('Too many outer arcs','外部圆弧过多')+' · '+(N-K)+' × 45° > 360°':over>0?t('Over budget by ','超出总量 ')+int(over):t('Passes both counts','满足两条计数条件');
+  const value=fail?t('Too many outer arcs','外部圆弧过多')+' · '+DiskMath.inline((N-K)+'\\times 45^\\circ>360^\\circ'):over>0?t('Over budget by ','超出总量 ')+int(over):t('Passes both counts','满足两条计数条件');
   put(body,`<span class="${fail||over>0?'alert':'accepted'}">${value}</span>`);
  }
  if(cap)bind('eleventh',k=>{N=10+k;draw()});else $('#inner').oninput=$('#narrow').oninput=draw;
@@ -143,7 +143,7 @@ function markers(){
    counts.push(ms.length);
   }
   body+=dot(s.x,s.y,5,'origin');
-  put(body,counts.join(' + ')+' = 7');
+  put(body,DiskMath.inline(counts.join(' + ')+' = 7'));
  }
  $('#turn').oninput=draw;draw();
 }
@@ -195,7 +195,7 @@ function directions(){
     outer.forEach(o=>body+=dot(...s.at(tiles[o.i]),4.5,'marker',`fill="${key[j]}"`));
   });
   body+=dot(s.x,s.y,4,'origin');
-  put(body,v===0?'2 + 3 + 3 = 8':t('Outer squares in ','扇区 ')+`${'ABC'[v-1]}${t('',' 中的外块')} · ${g[v-1].outer.map(o=>o.i+1).join(', ')}`);
+  put(body,v===0?DiskMath.inline('2+3+3=8'):t('Outer squares in ','扇区 ')+`${'ABC'[v-1]}${t('',' 中的外块')} · ${g[v-1].outer.map(o=>o.i+1).join(', ')}`);
  }
  bind('sector',draw);draw(0);
 }
@@ -217,10 +217,10 @@ function shared(){
     const [x,y]=s.polar(a(i));
     let active=v===0||v===1&&(i===0||i===3||i===4||i===5||i>6)||v===2&&(i===3||i===1||i===2||i>=6);
     const p=!active?'muted':key.length===1?'a':i>=7?'gold':'ghost';
-    body+=svg('rect',`x="${x-19}" y="${y-19}" width="38" height="38" rx="${key.length===1?19:5}" class="tile fill-${p}"`)+text(x,y+6,key);
+    body+=svg('rect',`x="${x-19}" y="${y-19}" width="38" height="38" rx="${key.length===1?19:5}" class="tile fill-${p}"`)+(key.length===1?text(x,y+6,key):DiskMath.plot(x,y+6,'O_'+('₀₁₂₃₄₅₆₇'.indexOf(key[1])),42,18));
   });
-  body+=text(250,202,t('Shared','共用位置'),'table-key')+text(250,239,'O₄ – O₇','big-count');
-  put(body,v===0?t('Four shared outer positions','共用四个外块位置'):v===1?'t · O₂ O₃ · O₄ O₅ O₆ O₇ · q':'u · O₄ O₅ O₆ O₇ · O₀ O₁ · t');
+  body+=text(250,202,t('Shared','共用位置'),'table-key')+DiskMath.plot(250,239,'O_4\\ldots O_7',152,24);
+  put(body,v===0?t('Four shared outer positions','共用四个外块位置'):DiskMath.inline(v===1?'t\\cdot O_2\\,O_3\\cdot O_4\\,O_5\\,O_6\\,O_7\\cdot q':'u\\cdot O_4\\,O_5\\,O_6\\,O_7\\cdot O_0\\,O_1\\cdot t'));
  }
  bind('paths',draw);draw(0);
 }
@@ -245,8 +245,8 @@ function stability(){
  function draw(v){
   input.value=v;displayed('delta',[0,500,1000].indexOf(v));
   const e=max*v/1000,D=delta(e),x=75+387*v/1000;
-  out('excess',ns(e*1e9,4)+' × 10⁻⁹');
-  let body=text(121,30,t('Bound × 10⁶','误差上界 × 10⁶'),'table-key');
+  $('#excess-out').innerHTML=DiskMath.inline(ns(e*1e9,4)+'\\times10^{-9}');
+  let body=text(85,30,t('Bound','误差上界'),'table-key')+DiskMath.plot(163,30,'\\times10^6',83,18);
   const y=d=>263-d*1e6*132;
   for(let k=0;k<5;k++)body+=line(75,y(k*.4e-6),462,y(k*.4e-6),'hair')+text(45,y(k*.4e-6)+5,ns(k*.4,1),'table-key');
   body+=line(75,y(1.6e-6),75,263,'reg')+line(75,263,462,263,'reg')+line(x,51,x,263,'zoom-guide');
@@ -254,11 +254,11 @@ function stability(){
     let c=k===201?blue:gold;
     const curve=Array.from({length:61},(_,j)=>(j?'L':'M')+(75+387*j/60)+' '+y(k*delta(max*j/60))).join(' ');
     body+=path(curve,'curve',`stroke="${c}" stroke-width="3" fill="none"`)+dot(x,y(k*D),6,'marker',`fill="${c}"`);
-    body+=text(420,y(k*delta(max*.89))-13,k+'Δ');
+    body+=DiskMath.plot(420,y(k*delta(max*.89))-13,k+'\\Delta',94,18);
   }
-  body+=text(75,292,'0','table-key')+text(434,292,'3.867','table-key')+text(260,321,t('Extra radius × 10⁹','半径增量 × 10⁹'),'table-key');
-  const show=val=>val>0?val.toExponential(3).replace('e-',' × 10<sup>−')+'</sup>':'0';
-  put(body,`201Δ ≈ ${show(201*D)}　402Δ ≈ ${show(402*D)}`);
+  body+=text(75,292,'0','table-key')+text(434,292,'3.867','table-key')+text(220,321,t('Extra radius','半径增量'),'table-key')+DiskMath.plot(315,321,'\\times10^9',100,18);
+  const show=val=>val>0?val.toExponential(3).replace(/e(-?\d+)/,'\\times 10^{$1}'):'0';
+  put(body,DiskMath.inline('201\\Delta\\approx '+show(201*D))+'　'+DiskMath.inline('402\\Delta\\approx '+show(402*D)));
  }
  bind('delta',i=>draw(i*500));input.oninput=()=>draw(+input.value);draw(500);
 }
@@ -273,7 +273,7 @@ function cross(){
   const p=v?[2,1]:[2,2];
   body+=line(s.x,s.y,...s.at(p),'radius-dash')+dot(s.x,s.y,4,'origin')+dot(...s.at(p),5,'contact');
   if(v)for(let [,p] of inspect(tiles).wall)body+=dot(...s.at(p),4.7,'contact');
-  put(body,v?t('12 squares · radius √5','12 块 · 半径 √5'):t('16 squares · radius 2√2','16 块 · 半径 2√2'));
+  put(body,v?t('12 squares · radius $\\sqrt{5}$','12 块 · 半径 $\\sqrt{5}$'):t('16 squares · radius $2\\sqrt{2}$','16 块 · 半径 $2\\sqrt{2}$'));
  }
  bind('corners',draw);draw(1);
 }
@@ -291,7 +291,7 @@ function measures(){
    const seg=arcInfo(tiles,rad);
    body+=circularMark(s,rad,'test-guide');
    seg.paths.forEach((a,i)=>a.forEach(([p,z])=>body+=arc(s.x,s.y,s.k*rad,p,z,hypot(tiles[i][0],tiles[i][1])<1?gold:blue,4)));
-   put(body,'ρ = '+ns(rad,2)+'　 a = '+ns(w/1e10,10));
+   put(body,DiskMath.inline('\\rho='+ns(rad,2))+'　'+DiskMath.inline('a='+ns(w/1e10,10)));
  }
  $('#weight').oninput=draw;draw();
 }
@@ -302,14 +302,14 @@ function equality(){
   const k=+$('#count').value,score=k*a+(12-k)*b;
   out('count',k);
   const x=v=>35+v*430/(12*a);
-  let body=text(250,47,k+'α + '+(12-k)+'β ≈ '+ns(score,6),'math-total');
+  let body=DiskMath.plot(250,47,k+'\\alpha+'+(12-k)+'\\beta\\approx '+ns(score,6),400,26);
   for(let j=0;j<12;j++){
    const start=j<k?j*a:k*a+(j-k)*b,end=start+(j<k?a:b);
    body+=svg('rect',`x="${x(start)}" y="97" width="${x(end)-x(start)-1.3}" height="45" class="tile fill-${j<k?'gold':'a'}" rx="2"`);
   }
-  body+=line(x(m),72,x(m),165,'chord')+text(x(m),190,'4α + 8β ≈ '+ns(m,5));
+  body+=line(x(m),72,x(m),165,'chord')+DiskMath.plot(x(m),190,'4\\alpha+8\\beta\\approx '+ns(m,5),235,18);
   body+=text(250,254,t('Difference ','差额 ')+(k>4?'+':'')+ns(score-m,6),k>4?'math-alert':'math-total');
-  put(body,k===3?t('The first estimate excludes k = 3.','第一条估计排除了 k = 3。'):k===4?t('Exact fit. Every square must attain equality.','恰好用尽。每个方块都必须取等号。'):t('These squares require too much mass.','这些方块需要的总量太大。'));
+  put(body,k===3?t('The first estimate excludes $k= 3$.','第一条估计排除了 $k= 3$。'):k===4?t('Exact fit. Every square must attain equality.','恰好用尽。每个方块都必须取等号。'):t('These squares require too much mass.','这些方块需要的总量太大。'));
  }
  $('#count').oninput=draw;draw();
 }
@@ -325,7 +325,7 @@ function rigid(){
   for(const [i,p] of inspect(tiles).wall)if(slot(tiles[i])<=v)body+=dot(...s.at(p),4.5,'contact');
   body+=circularMark(s,1,'inner-circle');
   for(const mid of [[0,1],[1,0],[0,-1],[-1,0]])body+=dot(...s.at(mid),5.9,'origin');
-  body+=pin(s,0,0);put(body,'4 + '+v+' × 2 = '+(4+2*v));
+  body+=pin(s,0,0);put(body,DiskMath.inline('4+'+v+'\\times 2='+(4+2*v)));
  }
  $('#sides').oninput=draw;draw();
 }

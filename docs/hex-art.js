@@ -40,7 +40,7 @@ const HexArt=(()=>{
    const theta=Math.atan2(y-p[1],p[0]-x);
    let [u,v]=s.polar(theta,rad*.64);
    pic+=line(x,y,...p,'radius-base')+line(x,y,...p,'radius-dash')+dot(x,y,5,'origin')+dot(...p,4.5,'hex-point');
-   pic+=txt(u+13*Math.sin(theta),v-13*Math.cos(theta),`H<tspan baseline-shift="sub" font-size="14">${n}</tspan>`,'varmark');
+   pic+=DiskMath.plot(u+13*Math.sin(theta),v-13*Math.cos(theta),'H_{'+n+'}',66,23);
    return pic;
  }
  const pull=zh=>svg('g','class="no-hit turn-hint"',path('M72 396 Q91 450 144 471 M128 471 L144 471 L139 456','scribble')+txt(92,499,zh?'转一转':'Spin it','hand','transform="rotate(-7 92 499)"'));
@@ -68,7 +68,7 @@ function HexStory(ui,{n,zh}){
       </svg>
     </div>
     <figcaption class="metrics">
-     <div title="${t('Minimum radius','最小半径')}">${radius(n)} <span class="approx">≈</span> <span id="value">${num(n)}</span></div>
+     <div title="${t('Minimum radius','最小半径')}">${radius(n)} <span class="approx">${DiskMath.inline('\\approx')}</span> <span id="value">${num(n)}</span></div>
      <div class="metric-actions">${glyphBtn('animate','play',t('Play rotation','播放旋转'))}${glyphBtn('centers','eye',t('Show or hide the center polygon','切换中心连线'))}${glyphBtn('restore','reset',t('Reset diagram','还原图形'))}${glyphBtn('enlarge','expand',t('Expand diagram','放大图形'))}</div>
     </figcaption>
     <p class="motion-value"></p>
@@ -76,7 +76,7 @@ function HexStory(ui,{n,zh}){
   </section>
   <section class="related-hex ruled"><div class="wrap">
     <div class="section-title"><h2>${t('Two ways to spend a full turn','一整圈，两种分法')}</h2></div>
-    <p class="measure">${t('The minimum angle is different, but both proofs end the same way. Every tile takes its full share of 360°.','最小夹角不同，两道题的最后一步却相似。每块都恰好分到整圈里属于自己的角度。')}</p>
+    <p class="measure">${t('The minimum angle is different, but both proofs end the same way. Every tile takes its full share of $360^\\circ$.','最小夹角不同，两道题的最后一步却相似。每块都恰好分到整圈里属于自己的角度。')}</p>
     <div class="hex-pair">${[4,5].map(j=>`<a class="hex-teaser" href="${url('proof',j)}">${HexArt.mini(j)}<div><span class="case-label">${j===4?t('Four regular hexagons','四块正六边形'):t('Five regular hexagons','五块正六边形')}</span><h3>${j===4?'4 × 90°':'5 × 72°'}</h3><p>${j===4?t('Flat sides and sharp tips alternate.','平边、尖角交替朝外。'):t('Every outer side faces the rim.','五块都以一条边朝向圆周。')}</p></div></a>`).join('')}</div>
   </div></section>`;
   const el=$('#packing'),scene=$('#ring-scene'),drawing=$('.drawing'),toggle=$('#centers');

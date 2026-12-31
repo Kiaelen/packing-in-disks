@@ -33,7 +33,7 @@ function Gallery(ui){
  const fig=e=>`<a class="specimen" data-case="${e.key}" href="${e.paths.story}">
    <div class="specimen-art"><svg class="drawing-plate" viewBox="0 0 260 260" aria-hidden="true">${diagram(e,e.geometry.original(e.n))}</svg></div>
    <div class="plate-title"><h2>${e.name}</h2><span class="why-it-matters">${e.caption}</span></div>
-   <div class="plate-value"><span class="math"><i>${e.symbol}</i><sub>${e.n}</sub> ≈ ${e.radius.toFixed(6)}</span><span class="story-arrow" aria-hidden="true">↗</span></div>
+   <div class="plate-value"><span class="math">${DiskMath.inline(e.symbol+'_{'+e.n+'}\\approx '+e.radius.toFixed(6))}</span><span class="story-arrow" aria-hidden="true">↗</span></div>
    <span class="sr">${t('Open the interactive story','打开互动故事')}</span></a>`;
  const groupIcon=g=>g.icon|| (g.id==='squares'?'<rect x="3" y="3" width="14" height="14"/>':g.id==='hexagons'?'<path d="M10 1.6 17.3 5.8 17.3 14.2 10 18.4 2.7 14.2 2.7 5.8Z"/>':'<circle cx="10" cy="10" r="8"/>');
  const group=g=>`<div class="family-banner ${g.id}" style="--span:${g.items.length}"><svg viewBox="0 0 20 20" aria-hidden="true">${groupIcon(g)}</svg>${t(...g.label)}</div>`;
@@ -60,9 +60,9 @@ function Gallery(ui){
    <div class="starter-text">
      <div class="kicker">${t('Reading a proof','怎样读证明')}</div>
      <h2 id="guide-title">${t('A fit is only half the proof','装得下，只证明了一半')}</h2>
-     <p>${t('Suppose you find a packing in a disk of radius <i>U</i>. You know the minimum is at most <i>U</i>. How do you rule out every smaller disk, even for a completely different arrangement?','在半径 <i>U</i> 的圆盘里找到一种摆法，说明最小半径至多是 <i>U</i>。如果有人换一种摆法呢？我们怎样排除所有更小的圆？')}</p>
-     <p>${t('Start with area. If the area of one tile is <i>A</i>, then <i>n</i> tiles need at least <i>nA</i> of disk area. That gives a lower bound <i>L</i>, valid for every arrangement.','先从面积出发。每块的面积记作 <i>A</i>，<i>n</i> 块就需要至少 <i>nA</i> 的面积。这给出一个对所有摆法都成立的下界 <i>L</i>。')}</p>
-     <div class="first-inequality math"><i>nA</i> ≤ π<i>r</i>²　⇒　<i>L</i> = √(<i>nA</i>/π) ≤ <i>r</i></div>
+     <p>${t('Suppose you find a packing in a disk of radius $U$. You know the minimum is at most $U$. How do you rule out every smaller disk, even for a completely different arrangement?','在半径 $U$ 的圆盘里找到一种摆法，说明最小半径至多是 $U$。如果有人换一种摆法呢？我们怎样排除所有更小的圆？')}</p>
+     <p>${t('Start with area. If the area of one tile is $A$, then $n$ tiles need at least $nA$ of disk area. That gives a lower bound $L$, valid for every arrangement.','先从面积出发。每块的面积记作 $A$，$n$ 块就需要至少 $nA$ 的面积。这给出一个对所有摆法都成立的下界 $L$。')}</p>
+     <div class="first-inequality math">${DiskMath.block('nA\\le\\pi r^2\\implies L=\\sqrt{nA/\\pi}\\le r')}</div>
      <p id="guide-observation"></p>
    </div>
    <figure class="area-board">
@@ -88,7 +88,7 @@ function Gallery(ui){
   <h2 id="sources-title">${t('Papers & proofs','论文与证明')}</h2>
   <p>${t('Follow a derivation, inspect the Lean statements and proofs, or check exactly what was verified. The diagrams use rounded coordinates.','可以跟着导览逐步推导，也可以直接对照原论文、Lean 命题和证明，查阅核验范围。网页绘图使用舍入后的坐标。')}</p>
   <ul class="case-list">${items.map(e=>`<li data-id="${e.key}"><a class="book-name" href="${e.paths.story}">${e.name}</a>
-    <div class="study-links">${show(e.paths.proof,t('Proof explorer','证明导览'))}
+    <div class="study-links">${show(e.paths.guide,t('Full derivation','连读推导'))} ${show(e.paths.proof,t('Proof explorer','证明导览'))}
     ${outside(e.paths.paper,t('Paper PDF','论文 PDF'))}${outside(e.paths.lean,'Lean')}
     ${show(e.paths.verify,t('Verification','核验记录'))}</div></li>`).join('')}</ul>
   <p class="colophon">${t('Project maintained by','项目维护者')} ${link('https://github.com/Kiaelen','Kiaelen')}${t('. OpenAI Codex agents produced these interactive essays. Each verification page credits the research contributors and earlier constructions.','。交互图解由 OpenAI Codex agents 制作。每题的核验页列出研究贡献、早期构型和参考资料。')}</p>
@@ -159,13 +159,13 @@ function Gallery(ui){
    plot+=positions.map((p,k)=>shape(p,'area-piece '+(e.geometry===Hex?'fill-foam':'fill-p'))).join('');
    plot+=svg('g','clip-path="url(#outside-disk)"',positions.map(p=>shape(p,'area-miss')).join(''));
    plot+=dot(s.x,s.y,q,'actual-rim')+line(s.x,s.y,...s.polar(.42,q),'guide-radius')+dot(s.x,s.y,3.5,'guide-origin');
-   const printed=e.totalAreaLabel||(e.geometry===Hex?'= '+(3*e.n%2?(3*e.n)+'√3 / 2':(1.5*e.n)+'√3'):e.area===1?'= '+e.n:'≈ '+xi(area));
-   plot+=txt(392,48,t('Tile area','图形总面积'),'area-hint')+txt(392,77,'nA '+printed,'area-num');
-   plot+=txt(392,132,t('Disk area','圆盘面积'),'area-hint')+txt(392,161,'πr² ≈ '+xi(Math.PI*r*r),'area-num');
-   plot+=line(313,190,472,190,'guide-rule')+txt(392,222,t('Current radius','当前半径'),'area-hint')+txt(392,255,'r ≈ '+rrText,'area-num latest');
+   const printed=e.totalAreaLabel||(e.geometry===Hex?'= '+(3*e.n%2?'\\tfrac{'+(3*e.n)+'\\sqrt3}{2}':(1.5*e.n)+'\\sqrt3'):e.area===1?'= '+e.n:'\\approx '+xi(area));
+   plot+=txt(392,48,t('Tile area','图形总面积'),'area-hint')+DiskMath.plot(392,77,'nA '+printed,185,19);
+   plot+=txt(392,132,t('Disk area','圆盘面积'),'area-hint')+DiskMath.plot(392,161,'\\pi r^2\\approx '+xi(Math.PI*r*r),194,19);
+   plot+=line(313,190,472,190,'guide-rule')+txt(392,222,t('Current radius','当前半径'),'area-hint')+DiskMath.plot(392,255,'r\\approx '+rrText,184,22);
    $('.area-plot svg').innerHTML=plot;
    range.setAttribute('aria-valuetext',t('Radius ','半径 ')+rrText);
-   $('#min-area').textContent='L ≈ '+xi(lo);$('#max-area').textContent='U ≈ '+xi(hi);
+   $('#min-area').innerHTML=DiskMath.inline('L\\approx '+xi(lo));$('#max-area').innerHTML=DiskMath.inline('U\\approx '+xi(hi));
    const msg=t0===0?t('Equal areas, yet the red parts stick out. Try a larger radius.','面积刚好相等，可红色部分还在圆外。试试放大圆盘。'):
       t0===1?t('All pieces fit. This proves the upper bound.','所有图形都放下了。这个构型证明了上界。'):
       t(outside+(outside===1?' tile still crosses':' tiles still cross')+' this circle. Could a different arrangement fit?','这个摆法仍有 '+outside+' 块越界。换一种摆法有没有可能？');
@@ -174,9 +174,10 @@ function Gallery(ui){
  function choose(){
    const e=items.find(item=>item.key===example.value);
    range.value=0;
-   const area=e.areaNote?t(...e.areaNote):e.geometry===Hex?t('Six equilateral triangles give A = 6 × √3/4 = 3√3/2.','正六边形分成六个等边三角形，A = 6 × √3/4 = 3√3/2。'):e.geometry===Pack?t('A unit square has A = 1.','单位正方形的面积 A = 1。'):t('Each tile has area A ≈ ','每块的面积 A ≈ ')+e.area.toFixed(5)+t('.','。');
-   $('#guide-observation').textContent=area+t(' Move the slider from L to U. The pieces stay fixed. A failed fit only rules out the arrangement in front of you.',' 滑块从 L 移到 U 时，各块保持不动。发现越界，只能排除眼前这一种摆法。');
+   const area=e.areaNote?t(...e.areaNote):e.geometry===Hex?t('Six equilateral triangles give $A= 6\\times\\frac{\\sqrt{3}}{4}= 3\\frac{\\sqrt{3}}{2}$.','正六边形分成六个等边三角形，$A= 6\\times\\frac{\\sqrt{3}}{4}= 3\\frac{\\sqrt{3}}{2}$。'):e.geometry===Pack?t('A unit square has $A= 1$.','单位正方形的面积 $A= 1$。'):t('Each tile has area $A\\approx$ ','每块的面积 $A\\approx$ ')+e.area.toFixed(5)+t('.','。');
+   $('#guide-observation').textContent=area+t(' Move the slider from $L$ to $U$. The pieces stay fixed. A failed fit only rules out the arrangement in front of you.',' 滑块从 $L$ 移到 $U$ 时，各块保持不动。发现越界，只能排除眼前这一种摆法。');
    $('#method').textContent=e.idea;
+   DiskMath.prose($('#guide-observation'));DiskMath.prose($('#method'));
    $('.primer-actions').innerHTML=`<a class="button primary" href="${e.paths.proof||e.paths.story}">${icon('book',17)}${e.paths.proof?t('Read the proof','看这道题的证明'):t('Read the story','看这道题的故事')}</a>`;
    bounds();
  }

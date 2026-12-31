@@ -35,6 +35,7 @@ const set=(height,controls,description,extra='')=>{
 const draw=(picture,result,explanation)=>{
  $('.viz').innerHTML=picture;$('.reading').innerHTML=result;
  if(explanation!==undefined)$('.diag-cap p').innerHTML=explanation;
+ DiskMath.prose($('.reading'));DiskMath.prose($('.diag-cap p'));
 };
 const hook=fn=>{all('input[type=range]').forEach(input=>input.oninput=fn);fn()};
 const axes=(r=R,px=186,cy=202)=>space(r,px,250,cy);
@@ -86,8 +87,8 @@ function build(){
   if(mode===2)b+=poly(opt.map(s.at),'polygon-guide')+each(5,i=>pin(s.at(opt[i]),i<k?col.blue:'#a6bbd4',5))+paint(center(s),s.at(opt[0]),col.ink,2.2)+ink(305,191,'D');
   for(const [,p] of Hex.inspect(v,R).wall)b+=pin(s.at(p),col.blue);
   b+=pin(center(s),col.ink,3.7);
-  out('copies',k+' / 5');draw(b,k+' × 72° = '+(k*72)+'°',
-  [t('Each inward edge spans 72° at the center.','每条内侧边对应 72° 的圆心角。'),t('The five inner edges are the sides of a unit regular pentagon.','五条朝内的边围成边长为一的正五边形。'),t('The larger pentagon connects the five possible center positions.','大五边形的顶点是五块的中心位置。')][mode]);
+  out('copies',k+' / 5');draw(b,DiskMath.inline(k+'\\times72^\\circ='+(k*72)+'^\\circ'),
+  [t('Each inward edge spans $72^\\circ$ at the center.','每条内侧边对应 $72^\\circ$ 的圆心角。'),t('The five inner edges are the sides of a unit regular pentagon.','五条朝内的边围成边长为一的正五边形。'),t('The larger pentagon connects the five possible center positions.','大五边形的顶点是五块的中心位置。')][mode]);
  }
  bind('layers',i=>{mode=i;redraw()});hook(redraw);
 }
@@ -109,7 +110,8 @@ function rays(){
   b+=ink(147,137,t('Centers','中心'),'table-key')+ink(147,219,t('Assigned','指定'),'table-key');
   b+=paint([x,y],s.at([a,0]),col.ink,1.5,'4 3')+pin(s.at([a,0]),col.ink,3.7);
   out('offset',c(a,5));chips('preset',a,null,test);
-  draw(b,(l<gap-1e-8?issue(fixed(l)+' < '+gap+'°'):fixed(l)+' ≥ '+gap+'°')+'　'+fine(fixed(d)+(abs(d-gap)<1e-8?' = ':' ≥ ')+gap+'°'),
+  const cmp=(value,op)=>DiskMath.inline(c(value,2)+'^\\circ'+op+gap+'^\\circ');
+  draw(b,(l<gap-1e-8?issue(cmp(l,'\\lt ')):cmp(l,'\\ge '))+'　'+fine(cmp(d,abs(d-gap)<1e-8?'=':'\\ge ')),
    t('Both tiles fit. Only this pair is being tested.','两块都在圆内，图中只检验这一对。')+' '+t('Farthest vertex ','最远顶点 ')+c(Hex.size(tiles),5));
  }
  buttons('offset',test,redraw);hook(redraw);
@@ -127,10 +129,10 @@ function marker(){
   b+=paint(o,s.polar(beta,345),col.blue,2.2)+paint(o,s.polar(f,351),col.gold,2.6,'8 4')+paint(zeta,p,col.ink,2.5);
   b+=pin(o)+pin(p,col.teal)+pin(s.at([x+h,y+.5]),col.gold,5.6);
   b+=ink(65,310,'O')+ink(409,324,'0°')+ink(377,124,'30°');
-  b+=ink(109,75,'f = '+fixed(f/deg,3),'ink-big-gold');
-  b+=ink(110,106,'θ = '+fixed(beta/deg,3),'ink-key-blue');
+  b+=DiskMath.plot(109,75,'f='+c(f/deg,3)+'^\\circ',190,23,'#8c4f02');
+  b+=DiskMath.plot(110,106,'\\theta='+c(beta/deg,3)+'^\\circ',185,20);
   out('alt',c(y,5));chips('preset',y,null,choices);
-  draw(b,n===4?'A = '+c(x,6)+'　 K = '+c(Hex.K,5):'ρ = '+c(y<=.25?.454*y:.032+.32*y,6),
+  draw(b,n===4?DiskMath.inline('A='+c(x,6))+'　'+DiskMath.inline('K='+c(Hex.K,5)):DiskMath.inline('\\rho='+c(y<=.25?.454*y:.032+.32*y,6)),
     n===4?t('The green arc traces the possible extended centers. At both endpoints the two rays coincide.','绿色弧线给出延长后中心的位置。两端点处，两条射线重合。'):t('Try 0.25 and 0.2501. Each point is checked separately, so the small jump is allowed.','比较 0.25 和 0.2501。每个位置分别核验，因此允许这个小跳跃。'));
  }
  buttons('alt',choices,redraw);hook(redraw);
@@ -169,7 +171,7 @@ function contact(){
        b+=paint([l[0],y],[k[0],y],tone,9);
      }
      if(!valid)b+=svg('rect',`x="${right}" width="${left-right}" y="277" height="37" fill="#cc382b" opacity=".48"`);
-     b+=ink(128,348,'−b₂ = '+c((left-250)/r.k,4),'ink-key-blue')+ink(372,348,'b₁ = '+c((right-250)/r.k,4),'ink-label');
+     b+=DiskMath.plot(128,348,'-b_2='+c((left-250)/r.k,4),182,19)+DiskMath.plot(372,348,'b_1='+c((right-250)/r.k,4),182,19,'#12334b');
    }
    const x=v=>42+(v-30)*8.28;
    b+=paint([42,395],[456,395],'#d0deec',7)+paint([x(lo),395],[x(60),395],col.teal,8);
@@ -177,8 +179,8 @@ function contact(){
    if(n===5)b+=ink(x(48),381,'48°');
    b+=ink(x(60),381,'60°')+pin([x(a),395],valid?col.ink:col.red,6);
    out('normal',fixed(a,1));chips('preset',a,null,pts);
-   draw(b,`b₁ + b₂ = ${c(d,5)}　${valid?fine(t('Separates','可以分开')):issue(t('Line cuts a tile','穿过内部'))}`,
-    showProjection?t('The blue interval ends at −b₂. The green one begins at b₁. They can be separated exactly when −b₂ ≤ b₁.','蓝色区间的右端是 −b₂，绿色区间的左端是 b₁。能沿这个方向分开，恰好等价于 −b₂ ≤ b₁。'):t('Normal offsets ','法线偏差 ')+fixed(a,1)+' + '+fixed(span-a,1)+' = '+span+'°'+t('. The tiles stay still.','。两块始终没有移动。'));
+   draw(b,`${DiskMath.inline('b_1+b_2='+c(d,5))}　${valid?fine(t('Separates','可以分开')):issue(t('Line cuts a tile','穿过内部'))}`,
+    showProjection?t('The blue interval ends at $-b_{2}$. The green one begins at $b_{1}$. They can be separated exactly when $-b_{2}\\le b_{1}$.','蓝色区间的右端是 $-b_{2}$，绿色区间的左端是 $b_{1}$。能沿这个方向分开，恰好等价于 $-b_{2}\\le b_{1}$。'):t('Normal offsets ','法线偏差 ')+DiskMath.inline(c(a,1)+'^\\circ+'+c(span-a,1)+'^\\circ='+span+'^\\circ')+t('. The tiles stay still.','。两块始终没有移动。'));
  }
  bind('normal-view',i=>{showProjection=i===1;redraw()});
  buttons('normal',pts,redraw);hook(redraw);
@@ -199,13 +201,13 @@ function envelope(){
    let pic='';
    for(const v of [-1,-.5,0,.5,1])pic+=paint([56,y(v)],[471,y(v)],v===0?'#6586ad':'#dae3ef',1.2)+ink(25,y(v)+6,c(v,1),'table-key');
    for(const v of four?[-90,-60,0,60,120]:[0,24,48,60,84,108])pic+=ink(x(v),322,v+'°','table-key');
-   if(four)pic+=paint([56,y(h-D)],[471,y(h-D)],'#8a98ac',1.2,'4 4')+ink(107,y(h-D)-8,'h − D','table-key');
+   if(four)pic+=paint([56,y(h-D)],[471,y(h-D)],'#8a98ac',1.2,'4 4')+DiskMath.plot(107,y(h-D)-8,'h-D',76,17);
    else pic+=svg('rect',`x="${x(48)}" y="31" width="${x(60)-x(48)}" height="263" fill="#f4bc5033"`);
    pic+=trace(curve(low),col.blue,3.6)+trace(curve(high),col.gold,2.9,'7 4');
    pic+=paint([x(a),31],[x(a),294],col.ink,1.6,'4 4')+pin([x(a),y(b)],col.blue,7)+pin([x(a),y(B)],col.gold,4.6);
    out('arg',fixed(a,1));if(four)out('alt',c(u.y,4));chips('preset',a,null,marks);
-   draw(pic,four?(ok?t('Slack ','上界减投影 ')+c(B-b,6):t('Below the eligibility threshold','未达到适用门槛')):'B(s) = '+c(b,5)+'　 B(108° − s) = '+c(B,5),
-    four?t('Only the part where the blue curve reaches or exceeds h − D is needed.','只需检查蓝线达到或超过 h − D 的部分。'):t('The two readings always sum to zero. Gold shading marks the tight interval.','两处读数之和恒为零。浅金色区域是取等号的区间。'));
+   draw(pic,four?(ok?t('Slack ','上界减投影 ')+c(B-b,6):t('Below the eligibility threshold','未达到适用门槛')):DiskMath.inline('B(s)='+c(b,5))+'　'+DiskMath.inline('B(108^\\circ-s)='+c(B,5)),
+    four?t('Only the part where the blue curve reaches or exceeds $h- D$ is needed.','只需检查蓝线达到或超过 $h- D$ 的部分。'):t('The two readings always sum to zero. Gold shading marks the tight interval.','两处读数之和恒为零。浅金色区域是取等号的区间。'));
  }
  buttons('arg',marks,redraw);hook(redraw);
 }
@@ -221,16 +223,16 @@ function coeff(){
   let b=paint([22,base],[478,base],'#89a8c6',1.5);
   b+=each(7,i=>{
    const x=lineX(i/6),y=hi(a[i]);
-   return svg('rect',`x="${x-20}" y="${y}" width="40" height="${max(0,base-y)}" fill="#4494d8" opacity="${.18+.8*w[i]}" rx="3"`)+paint([x-19,y],[x+19,y],col.blue,2)+ink(x,249,'b'+['₀','₁','₂','₃','₄','₅','₆'][i]);
+   return svg('rect',`x="${x-20}" y="${y}" width="40" height="${max(0,base-y)}" fill="#4494d8" opacity="${.18+.8*w[i]}" rx="3"`)+paint([x-19,y],[x+19,y],col.blue,2)+DiskMath.plot(x,249,'b_'+i,44,18);
   });
   b+=trace(Array.from({length:121},(_,i)=>[lineX(i/120),hi(value(i/120))]),col.teal,3.5)+pin([lineX(t0),hi(value(t0))],col.gold,6.8);
   b+=ink(250,27,t('Bernstein coefficients and polynomial','Bernstein 系数与多项式'),'table-key');
   out('mix',c(t0,3));
-  draw(b,'y = '+c(q.a+t0*(q.b-q.a),5)+'　 P(u) ≈ '+c(value(t0),8),
+  draw(b,DiskMath.inline('y='+c(q.a+t0*(q.b-q.a),5))+'　'+DiskMath.inline('P(u)\\approx '+c(value(t0),8)),
    t('Bar height is the coefficient, darkness its weight. The green curve is the weighted sum. Each row uses its own vertical scale.','柱高表示系数，深浅表示权重。绿线是加权和。每一行的纵轴单独缩放。'));
  }
  source.onchange=()=>{
-  $('.fractions').innerHTML=entries[+source.value].c.map((q,i)=>`<div><i>b<sub>${i}</sub></i><code>${q}</code></div>`).join('');
+  $('.fractions').innerHTML=entries[+source.value].c.map((q,i)=>`<div><span>${DiskMath.inline('b_'+i)}</span><code>${q}</code></div>`).join('');
   redraw();
  };
  source.value='1';source.onchange();hook(redraw);
@@ -253,7 +255,7 @@ function turns(){
    }
    b+=pin(center(s));
    if(!extra&&n===4)b+=each(4,j=>{const [x,y]=s.polar(j*PI/2,196);return ink(x,y+6,j%2?'30°':'60°','ink-key-blue')});
-   draw(b,parts+' × '+gap+'° = '+(parts*gap)+'°'+(extra?' > 360°':''),
+   draw(b,DiskMath.inline(parts+'\\times '+gap+'^\\circ='+(parts*gap)+'^\\circ'+(extra?'\\gt360^\\circ':'')),
     extra?t('The extra rays are schematic. Equal gaps would be only ','新射线只是示意。即便均分，每段也只有 ')+fixed(360/parts,1)+t('.','。'):n===4?t('Outer labels show the offsets from each assigned ray to a separating normal.','外侧数字标出每条指定射线和分离法线之间的偏差。'):t('The five center rays now coincide with the assigned directions.','此时五条中心射线与指定方向重合。'));
  }
  bind('which',redraw);redraw(0);
@@ -277,7 +279,7 @@ function slack(){
    if(u<1)b+=paint([x,397],[460,397],col.blue,13);
    b+=pin([x,397],col.ink,5)+ink(116,436,t('Left ','左侧 ')+c(u*extra,5))+ink(385,436,t('Right ','右侧 ')+c((1-u)*extra,5));
    out('share',c((u-.5)*extra,5));chips('preset',v,null,preset);
-   draw(b,'2L − 3 = '+c(extra,8)+'…');
+   draw(b,DiskMath.inline('2L-3='+c(extra,8)+'\\ldots'));
  }
  buttons('share',preset,redraw);hook(redraw);
 }
@@ -309,8 +311,8 @@ function tilt(){
 }
 function diagonal(){
  const s=axes(R,181,205),vals=[1,1.2,Math.SQRT2];
- set(417,row('xy',t('Coordinate a','坐标 a'),.25,Math.SQRT2,'any',1.2)+option('preset',['1','1.2','√2'],1),
- t('The dashed circle has radius two. The gold disk has radius √2.','虚线圆半径为二。金色圆盘半径为 √2。'));
+ set(417,row('xy',t('Coordinate a','坐标 a'),.25,Math.SQRT2,'any',1.2)+option('preset',['1','1.2','$\\sqrt{2}$'],1),
+ t('The dashed circle has radius two. The gold disk has radius $\\sqrt{2}$.','虚线圆半径为二。金色圆盘半径为 $\\sqrt{2}$。'));
  function redraw(){
    const a=read('xy'),d=a*Math.SQRT2;
    const pt=s.at([a,a]),ok=a<=1+1e-10;
@@ -320,22 +322,22 @@ function diagonal(){
    b+=paint(pt,s.at([a,0]),col.blue,1.4,'4 4')+paint(pt,s.at([0,a]),col.blue,1.4,'4 4');
    b+=ink(pt[0]+24,pt[1]-14,'(a, a)',ok?'ink-key-blue':'ink-hot');
    out('xy',c(a,4));chips('preset',a,null,vals);
-   draw(b,'√2 a ≈ '+c(d,5)+' · '+(ok?fine(t('Covered','已覆盖')):issue(t('Outside the cross','十字以外'))));
+   draw(b,DiskMath.inline('\\sqrt2\\,a\\approx '+c(d,5))+' · '+(ok?fine(t('Covered','已覆盖')):issue(t('Outside the cross','十字以外'))));
  }
  buttons('xy',vals,redraw);hook(redraw);
 }
 function inkBudget(){
  const a=.8924536956408,b=.339171315603085;const m=4*a+8*b;
  set(240,row('inner',t('Inner squares','内块数量'),3,8,1,4)+option('preset',['3','4','5'],1),
- t('Each gold block contributes at least α. A blue block contributes at least β.','每个金色内块至少贡献 α，每个蓝色外块至少贡献 β。'));
+ t('Each gold block contributes at least $\\alpha$. A blue block contributes at least $\\beta$.','每个金色内块至少贡献 $\\alpha$，每个蓝色外块至少贡献 $\\beta$。'));
  function redraw(){
   const k=read('inner'),v=k*a+(12-k)*b,x=u=>41+418*u/(8*a+4*b);
-  let pic=ink(250,33,k+'α + '+(12-k)+'β','math-total');
+  let pic=DiskMath.plot(250,33,k+'\\alpha+'+(12-k)+'\\beta',300,25);
   for(let j=0;j<12;j++){
    const start=j<k?j*a:k*a+(j-k)*b,end=start+(j<k?a:b);
    pic+=svg('rect',`x="${x(start)}" y="76" width="${x(end)-x(start)-1.7}" height="57" class="tile fill-${j<k?'gold':'a'}" rx="3"`);
   }
-  pic+=paint([x(m),57],[x(m),149])+ink(x(m),176,'4α + 8β')+ink(250,221,t('Excess ','超出量 ')+(k>4?'+':'')+c(v-m,6),'ink-label');
+  pic+=paint([x(m),57],[x(m),149])+DiskMath.plot(x(m),176,'4\\alpha+8\\beta',130,19)+ink(250,221,t('Excess ','超出量 ')+(k>4?'+':'')+c(v-m,6),'ink-label');
   chips('preset',k,null,[3,4,5]);out('inner',k);
   draw(pic,k===3?t('The first measure rules this out.','第一组测度已排除这种情况。'):k===4?fine(t('All twelve pay exactly their minimum.','每块都得恰好达到自己的下界。')):issue(t('More than the entire available mass.','已经超过全部可用总量。')));
  }
