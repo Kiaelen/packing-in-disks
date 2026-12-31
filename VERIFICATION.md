@@ -1,6 +1,6 @@
 # Verification record
 
-[All papers](README.md) · [Lean projects](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [Reproduce the papers](#reproducing-the-papers) · [Arithmetic checks](#independent-arithmetic-checks)
+[All papers](README.md) · [Lean projects](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [Eleven-square replay](#replaying-the-eleven-square-lean-proof) · [Reproduce the papers](#reproducing-the-papers) · [Arithmetic checks](#independent-arithmetic-checks)
 
 ## Certificates and records
 
@@ -25,7 +25,7 @@ The hexagon run passed all six statements, three for each count. The dyadic grid
 
 **Eleven squares · Palomar.** In the [30 December 2026 run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52759012078), the comparison succeeded and Lean’s default kernel accepted the solution. The independent checker `con-ron` ran out of time on both attempts (467 and 232 seconds). The mechanical report records `palomar.second_kernel_inconclusive`. This run did not issue a verification pass. [Palomar’s instructions](https://submit.palomar-registry.org/llms.txt) leave further checking to its maintainers.
 
-**Eleven squares · local checks.** We compared the [ten statements](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Challenge.lean) and their transitive definitions with the [solution](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Solution.lean) locally. Comparator accepted the intended export and rejected nine controls, including a missing proof and changes to the boundary convention, height interval and capacity. A separate local run of `con-ron --verified --jobs=1` accepted all 163,384 declarations including dependencies. The [Arena adapter](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/adapters/ElevenArena.lean) is a separate local proof of equivalence with the open-square formulation.
+**Eleven squares · local checks.** We compared the [ten statements](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Challenge.lean) and their transitive definitions with the [solution](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Solution.lean) locally. Comparator accepted the intended export and rejected nine controls, including a missing proof and changes to the boundary convention, height interval and capacity. [Lean’s default kernel and con-ron](#replaying-the-eleven-square-lean-proof) both accepted the same local export of 163,384 declarations including dependencies. The [Arena adapter](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/adapters/ElevenArena.lean) is a separate local proof of equivalence with the open-square formulation.
 
 ### Public records and reviews
 
@@ -43,6 +43,47 @@ The hexagon run passed all six statements, three for each count. The dyadic grid
 **MinMax Arena.** The [28 December 2026 announcement](https://minmaxarena.com/en/news/proofs/2026-12-28) lists the ten- and eleven-square cases. The [ten-square page](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n10-v2) reports a replay of both enumerations. The [eleven-square page](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n11-v2) reports replays of the two global cyclic cases. The site fixes the disk radius at one, so its optimum for the shortest side is the reciprocal of the radius in the papers. The displayed interval for eleven encloses this optimum. These replays concern the [December 28 paper release](https://github.com/Kiaelen/packing-in-disks/releases/tag/disk-squares-2026-12-28).
 
 **Packing Arena.** The table above links to credited records. For the live problem pages, see [10 squares](https://packingarena.pages.dev/squincir/#10) and [11 squares](https://packingarena.pages.dev/squincir/#11). A problem page may list an earlier construction before a proof is added. See [how to verify the signatures](arena/README.md#certificates) and the [ten-square certificate notes](arena/Ten.md). A successful machine check establishes the specified formal statements under its assumptions. It does not establish priority, acceptance by a registry or peer review of the paper.
+
+## Replaying the eleven-square Lean proof
+
+[Proof revision](https://github.com/Kiaelen/packing-in-disks-lean/tree/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven) · [Local transcripts and checker (ZIP)](guide/evidence/Eleven-local-replay-c7582e67.zip) · [ZIP checksum](guide/evidence/Eleven-local-replay-c7582e67.zip.sha256)
+
+On 31 December 2026 we completed two local kernel checks of one Lean 4.37.1 solution export. Both kernels accepted the file. The [external run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52759012078) had a separate time budget and did not finish the second check.
+
+* **What was proved?** Read the ten target statements in [Challenge.lean](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Challenge.lean). The challenge is a specification with placeholders. The proofs come from a separate [Solution.lean](https://github.com/Kiaelen/packing-in-disks-lean/blob/c7582e67144fba5b44701ab2a544cbd68bf09f8c/eleven/Solution.lean). Read the meaning of the definitions before relying on a comparison.
+* **Did the statements change?** `Check.lean` calls Lake.Check to compare the statements and the definitions they use. See `comparison.txt` for the two successes and nine deliberate failures. The incomplete challenge fails when offered as a proof. Eight altered specifications, including one that changes the endpoint of the capacity interval, also fail. `Axioms.txt` lists the three permitted axioms for each target.
+* **Which proof did the kernels check?** `local-run.json` identifies the tools, the ten target indices and the export of 912,078,643 bytes. `leanchecker-full.txt` and `con-ron-single.txt` record separate acceptances. The count of 163,384 declarations includes dependencies. The archive omits the large export. A new build may export declarations in a different order. Both kernels should read the same newly generated file.
+
+### Reproduce the positive checks
+
+Start in the `eleven` directory of the pinned Lean revision. Extract the ZIP to a separate directory and set `REPLAY_DIR` to its absolute path. The following Bash commands use the toolchain pinned by the project. The two kernel checks can take hours. Each command should complete successfully before proceeding.
+
+```bash
+set -eu
+test -f "$REPLAY_DIR/Check.lean"
+lake exe cache get
+LEAN_NUM_THREADS=2 lake build Challenge Solution
+out=$(mktemp -d)
+echo "Proof exports in $out"
+targets=(
+  Quot Quot.mk Quot.lift Quot.ind
+  ElevenDisk.isolated ElevenDisk.minimum ElevenDisk.exact_radius
+  ElevenDisk.classification ElevenDisk.slider ElevenDisk.distinct
+  ElevenDisk.stability ElevenDisk.capacity ElevenDisk.largest_minimum ElevenDisk.equality
+  propext Quot.sound Classical.choice
+  Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble
+  Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList
+  Char.ofNat List eagerReduce Nat String String.mk Char
+  optParam autoParam semiOutParam outParam
+)
+lake env leanexport Challenge -- "${targets[@]}" > "$out/challenge.ndjson"
+lake env leanexport Solution -- "${targets[@]}" > "$out/solution.ndjson"
+lake env lean -j1 -s32768 --run "$REPLAY_DIR/Check.lean" "$out/challenge.ndjson" "$out/solution.ndjson"
+lake env con-ron --verified --jobs=1 --progress=90s "$out/solution.ndjson"
+lake env leanchecker --from-export "$out/solution.ndjson"
+```
+
+The script includes one negative control. The line `REJECT incomplete proof` is expected. This invocation omits the eight modified challenge exports used in the recorded tests. It leaves the fresh exports in the directory printed above.
 
 ## Reproducing the papers
 
