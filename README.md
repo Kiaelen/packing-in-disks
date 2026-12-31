@@ -8,6 +8,10 @@ How small can a disk be if it must hold a given number of unit squares or regula
 
 Gold marks the squares whose centers can vary after fixing a common frame. On the right, the dashed pentagon connects the **centers** of five regular hexagons.
 
+[**Interactive guide · Squares in a Circle**](https://kiaelen.github.io/packing-in-disks/) · [**中文互动图解**](https://kiaelen.github.io/packing-in-disks/#zh/story/11)
+
+Drag the gold squares to see what moves at the minimum radius. Follow the proofs for [ten](https://kiaelen.github.io/packing-in-disks/#proof/10/1), [eleven](https://kiaelen.github.io/packing-in-disks/#proof/11/1) and [twelve squares](https://kiaelen.github.io/packing-in-disks/#proof/12/1), or [try your own packing](https://kiaelen.github.io/packing-in-disks/#play/11).
+
 ## From one square to twelve
 
 The [illustrated guide](guide/README.md#one-through-nine) links to a proof for each of the first nine cases. It traces the three-square interval bounds of [Montanher and coauthors](https://doi.org/10.1007/s10898-018-0711-5), the [classifications through eight](https://vltanh.me/projects/lean4-squares-in-circles/) by The-Anh Vu-Le, and the [nine-square minimum](https://doi.org/10.5281/zenodo.25568852) by Roy Sadaka and Astra.
