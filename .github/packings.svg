@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="304" viewBox="0 0 1160 304" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="374" viewBox="0 0 1160 374" role="img" aria-labelledby="title description">
 <title id="title">Five optimal disk packings of unit-side polygons</title>
 <desc id="description">Gold squares can move. Six centers vary with ten squares and one with eleven. Twelve squares form a rigid cross. Four hexagons form two opposite pairs. Five hexagon centers form a regular pentagon, traced with a dashed line.</desc>
-<rect width="1160" height="304" rx="16" fill="#f4f8fa"/>
+<rect width="1160" height="374" rx="16" fill="#f4f8fa"/>
 <path d="M 696 22 V 282" stroke="#c6d4de" stroke-width="1.5"/>
 <g font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle">
 <g stroke-linejoin="round"><circle cx="116" cy="123" r="86.9741" fill="#fff" stroke="#293f55" stroke-width="2.3"/>
@@ -67,5 +67,12 @@
 <circle cx="1104.6041" cy="103.3085" r="3" fill="#126259"/>
 <text x="1044" y="255" fill="#152f47" font-size="22" font-weight="bold">5 hexagons</text>
 <text x="1044" y="282" fill="#126259" font-size="18">Pentagonal centers</text></g>
+</g>
+<path d="M0 306H1160V358Q1160 374 1144 374H16Q0 374 0 358Z" fill="#124493"/>
+<g fill="white" font-family="Arial, sans-serif" font-weight="bold" font-size="32">
+<text x="590" y="351" text-anchor="end">Explore the interactive proofs</text>
+<path d="M620 325V355" stroke="#9ac1ff" stroke-width="2"/>
+<text x="649" y="351" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">互动证明导读</text>
+<path d="M874 340H916M902 326L916 340L902 354" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

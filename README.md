@@ -1,14 +1,14 @@
 # Packing in disks
 
-[**English guide**](guide/README.md) · [**中文导读**](guide/zh.md) · [**Certificates and records**](VERIFICATION.md#certificates-and-records) · [**Lean proofs**](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [**General n**](#arbitrary-numbers-of-pieces) · [**Reproduction**](VERIFICATION.md#reproducing-the-papers) · [**Prior work**](PRIOR-WORK.md)
+[![Open the interactive proof guide for all five packings · 点击进入五题互动导读](.github/packings.svg)](https://kiaelen.github.io/packing-in-disks/)
 
-How small can a disk be if it must hold a given number of unit squares or regular hexagons? Each piece may translate and rotate independently. Boundary contact is allowed. At the smallest radius, some packings still have room to move.
-
-![Five optimal packings at the same scale. Gold marks the six movable squares in the ten-square case and the single slider in the eleven-square case. The other three arrangements are rigid.](.github/packings.svg)
+[**Explore the interactive proofs →**](https://kiaelen.github.io/packing-in-disks/) · [**中文互动导读 →**](https://kiaelen.github.io/packing-in-disks/#zh/home)
 
 Gold marks the squares whose centers can vary after fixing a common frame. On the right, the dashed pentagon connects the **centers** of five regular hexagons.
 
-[**Interactive gallery · Five optimal packings**](https://kiaelen.github.io/packing-in-disks/) · [**全部构型 · 中文互动图解**](https://kiaelen.github.io/packing-in-disks/#zh/home)
+[**English guide**](guide/README.md) · [**中文导读**](guide/zh.md) · [**Certificates and records**](VERIFICATION.md#certificates-and-records) · [**Lean proofs**](https://github.com/Kiaelen/packing-in-disks-lean#choose-a-project) · [**General n**](#arbitrary-numbers-of-pieces) · [**Reproduction**](VERIFICATION.md#reproducing-the-papers) · [**Prior work**](PRIOR-WORK.md)
+
+How small can a disk be if it must hold a given number of unit squares or regular hexagons? Each piece may translate and rotate independently. Boundary contact is allowed. At the smallest radius, some packings still have room to move.
 
 Compare all five constructions at one scale. Play the sliding motions, mark the vertices on the rim, or [start with the area bound](https://kiaelen.github.io/packing-in-disks/#home/guide). The bilingual proof explorer has 27 worked steps, each with a question, a solution and links to the argument in the paper.
 
