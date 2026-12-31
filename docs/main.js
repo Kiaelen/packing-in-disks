@@ -46,16 +46,20 @@ let current,retainFocus='',samePlace=false;
 function parse(){
   const args=location.hash.slice(1).split('/');
   const zh=args[0]==='zh'; if(zh)args.shift();
+  if(!args[0]||args[0]==='home'){
+    return {pane:'home',zh,chapter:['guide','tools','library'].includes(args[1])?args[1]:''};
+  }
   const hex=args[0]==='hexagons';
   if(hex){args.shift();if(hexes.includes(+args[0]))args.unshift('story')}
   const pane=['story','proof','play','verify'].includes(args[0])?args[0]:'story';
   const n=(hex?hexes:choices).includes(+args[1])?+args[1]:hex?4:11;
   const step=+args[2]>=1&&+args[2]<=length(n)&&Number.isInteger(+args[2])?+args[2]:1;
-  const chapter=pane==='story'&&chapters.includes(args[2])?args[2]:'';
+  const chapter=pane==='story'&&chapters.includes(args[2])?args[2]:pane==='proof'&&args[3]==='derive'?'derive':'';
   return {pane,n,step,zh,hex,chapter};
 }
 const url=(pane,n=current.n,step=1,zh=current.zh)=>'#'+(zh?'zh/':'')+(n<10?'hexagons/'+(pane==='story'?'':pane+'/'):pane+'/')+n+(pane==='proof'?'/'+step:'');
 const article=(n,chapter,zh=current.zh)=>url('story',n,1,zh)+'/'+chapter;
+const home=(section='',zh=current.zh)=>'#'+(zh?'zh/':'')+'home'+(section?'/'+section:'');
 const t=(en,cn)=>current.zh?cn:en;
 function counts(pane,n,step=1){
   return `<div class="counts" aria-label="${t(n<10?'Number of hexagons':'Number of squares',n<10?'六边形数量':'正方形数量')}" role="group">${(n<10?hexes:choices).map(j=>
@@ -64,7 +68,7 @@ function counts(pane,n,step=1){
 const range=(id,label,lo,hi,step,v)=>`<input type="range" aria-label="${label}" id="${id}" min="${lo}" max="${hi}" step="${step}" value="${v}">`;
 const on=(el,name,f,opt)=>{el.addEventListener(name,f,opt);cleanup.push(()=>el.removeEventListener(name,f,opt))};
 const clean=f=>cleanup.push(f);
-const ui={$,all,main,icon,glyphBtn,liveIcon,t,link,repo,paperRoot,paper,lean,nine,vlt,num,radius,fmt,counts,choices,url,range,on,clean,article,chapters};
+const ui={$,all,main,icon,glyphBtn,liveIcon,t,link,repo,paperRoot,paper,lean,nine,vlt,num,radius,fmt,counts,choices,url,range,on,clean,article,chapters,home};
 function jumpTo(section){
  const target=document.getElementById('scene-'+section);
  if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
@@ -72,6 +76,19 @@ function jumpTo(section){
 }
 function render(initial=false){
   const next=parse();
+  if(current?.pane==='home'&&next.pane==='home'&&next.zh===current.zh){
+    current=next;
+    $('#language').href=home(next.chapter,!next.zh);
+    all('#menu a').forEach(el=>{
+      if(el.hash===home(next.chapter))el.setAttribute('aria-current','page');
+      else el.removeAttribute('aria-current');
+    });
+    samePlace=false;retainFocus='';jumpTo(next.chapter);return;
+  }
+  if(current?.pane==='proof'&&next.pane==='proof'&&next.n===current.n&&next.step===current.step&&next.zh===current.zh){
+    current=next;$('#language').href=url('proof',next.n,next.step,!next.zh)+(next.chapter?'/derive':'');
+    samePlace=false;retainFocus='';jumpTo(next.chapter);return;
+  }
   if(current&&current.pane==='story'&&next.pane==='story'&&next.zh===current.zh&&next.n===current.n){
     current=next;$('#language').href=next.chapter?article(next.n,next.chapter,!next.zh):url('story',next.n,1,!next.zh);
     samePlace=false;retainFocus='';jumpTo(next.chapter);return;
@@ -79,33 +96,40 @@ function render(initial=false){
   cleanup.splice(0).forEach(f=>f());
   let prior=current;current=next;
   const {pane,n,step,zh,hex,chapter}=current;
-  recent[hex?'hex':'square']=n;document.body.dataset.shape=hex?'hex':'square';
+  const gallery=pane==='home';
+  if(!gallery)recent[hex?'hex':'square']=n;
+  document.body.dataset.shape=gallery?'all':hex?'hex':'square';
   document.documentElement.lang=zh?'zh-Hans':'en';
-  const nav={story:t('The story','构型故事'),proof:t('Proof explorer','证明导览'),play:t('Playground','自由实验'),verify:t('Verification','核验记录')};
+  const nav=gallery?{'':t('All packings','全部构型'),guide:t('Reading a proof','怎样读证明'),tools:t('Three tools','几何工具'),library:t('Papers & proofs','论文与证明')}:{story:t('The story','构型故事'),proof:t('Proof explorer','证明导览'),play:t('Playground','自由实验'),verify:t('Verification','核验记录')};
   const countName=t(({4:'Four',5:'Five',10:'Ten',11:'Eleven',12:'Twelve'})[n],({4:'四',5:'五',10:'十',11:'十一',12:'十二'})[n]+'块');
   const name=countName+(hex?t(' Hexagons in a Circle','正六边形的圆内装填'):t(' Squares in a Circle','正方形的圆内装填'));
-  document.title=(pane==='story'?name:nav[pane]+' · '+name)+' · Packing in Disks';
+  document.title=gallery?t('Packing in Disks · Interactive geometry','圆内装填 · 交互几何图解 · Packing in Disks'):(pane==='story'?name:nav[pane]+' · '+name)+' · Packing in Disks';
   document.body.dataset.page=pane;
-  const brand=`<a class="brand" href="${url('story',11)}"><img src="mark.svg" alt="" width="36" height="36">Packing in Disks</a>`;
+  const languageRoute=gallery?home(chapter,!zh):chapter==='derive'?url(pane,n,step,!zh)+'/derive':chapter?article(n,chapter,!zh):url(pane,n,step,!zh);
+  const brand=`<a class="brand" href="${home()}" title="${t('All packings','全部构型')}"><img src="mark.svg" alt="" width="36" height="36">Packing in Disks</a>`;
   $('#mast').innerHTML=`<a class="skip" href="#main">${t('Skip to content','跳到正文')}</a><div class="wrap bar">${brand}
-    <div class="families" role="group" aria-label="${t('Tile shape','形状')}">${[false,true].map(isHex=>{
+    ${gallery?'':`<div class="families" role="group" aria-label="${t('Tile shape','形状')}">${[false,true].map(isHex=>{
       const go=isHex?recent.hex:recent.square;
       return `<a class="shape-link" href="${url(pane,go)}" data-family="${isHex?'hex':'square'}" ${isHex===hex?'aria-current="true"':''}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="${isHex?'M10 1.6 17.3 5.8 17.3 14.2 10 18.4 2.7 14.2 2.7 5.8Z':'M3 3H17V17H3Z'}"/></svg>${isHex?t('Hexagons','正六边形'):t('Squares','正方形')}</a>`;
-    }).join('')}</div>
-    <nav aria-label="${t('Main menu','主菜单')}" id="menu">${Object.entries(nav).map(([k,l])=>`<a href="${url(k)}" ${pane===k?'aria-current="page"':''}>${l}</a>`).join('')}</nav>
-    <div class="right-bar"><a id="language" data-same lang="${zh?'en':'zh-Hans'}" href="${chapter?article(n,chapter,!zh):url(pane,n,step,!zh)}">${icon('globe',18)}${t('中文','English')}</a><span class="divider"></span>${link(repo,icon('git',22),'aria-label="GitHub" class="git" title="GitHub"')}
+    }).join('')}</div>`}
+    <nav aria-label="${t('Main menu','主菜单')}" id="menu">${Object.entries(nav).map(([k,l])=>`<a href="${gallery?home(k):url(k)}" ${(gallery?chapter:pane)===k?'aria-current="page"':''}>${l}</a>`).join('')}</nav>
+    <div class="right-bar"><a id="language" data-same lang="${zh?'en':'zh-Hans'}" href="${languageRoute}">${icon('globe',18)}${t('中文','English')}</a><span class="divider"></span>${link(repo,icon('git',22),'aria-label="GitHub" class="git" title="GitHub"')}
       <button id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="${t('Menu','菜单')}">${icon('menu',23)}</button>
     </div></div>`;
   $('#foot').innerHTML=`<div class="wrap footer-bar"><div>${brand}<p>${t('A visual essay from the Kiaelen packing project.','Kiaelen 圆内装填项目的交互图解。')}</p></div>
-    <div class="foot-links"><a href="${url('verify')}">${t('Sources & credits','来源与致谢')}</a>${link(paperRoot+'guide/'+t('README','zh')+'.md',t('Illustrated guide','图文导读'))}${link(repo+'-lean',t('Lean proofs','Lean 证明'))}</div></div>`;
+    <div class="foot-links"><a href="${gallery?home('library'):url('verify')}">${t('Sources & credits','来源与致谢')}</a>${link(paperRoot+'guide/'+t('README','zh')+'.md',t('Illustrated guide','图文导读'))}${link(repo+'-lean',t('Lean proofs','Lean 证明'))}</div></div>`;
   $('.skip').onclick=e=>{e.preventDefault();main.focus()};
   const bar=$('.bar'),toggle=$('#menu-toggle');
   function menu(v){bar.classList.toggle('open',v);toggle.setAttribute('aria-expanded',v);toggle.innerHTML=icon(v?'close':'menu',23)}
   toggle.onclick=()=>menu(!bar.classList.contains('open'));
   on(document,'keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){menu(false);toggle.focus()}});
   on(document,'click',e=>{if(bar.classList.contains('open')&&!e.composedPath().includes(toggle))menu(false)});
-  ({story:hex?HexStory:StoryPage,proof:ProofPage,play:PlayPage,verify:hex?HexVerify:VerifyPage})[pane](ui,current);
+  ({home:Gallery,story:hex?HexStory:StoryPage,proof:ProofPage,play:PlayPage,verify:hex?HexVerify:VerifyPage})[pane](ui,current);
   if(pane==='story')BuildChapters(ui,current);
+  if(pane==='story'){
+    const use=$('.intro .kicker',main);
+    if(use)use.insertAdjacentHTML('beforebegin',`<a class="shelf-link" href="${home()}" aria-label="${t('Back to all packings','回到全部构型')}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z"/></svg>${t('All packings','全部构型')}</a>`);
+  }
   if(!initial){
     if(samePlace&&prior?.pane===pane){
       if(retainFocus)document.getElementById(retainFocus)?.focus({preventScroll:true});

@@ -8,7 +8,11 @@ How small can a disk be if it must hold a given number of unit squares or regula
 
 Gold marks the squares whose centers can vary after fixing a common frame. On the right, the dashed pentagon connects the **centers** of five regular hexagons.
 
-[**Interactive guide · Squares and hexagons in a circle**](https://kiaelen.github.io/packing-in-disks/) · [**中文互动图解**](https://kiaelen.github.io/packing-in-disks/#zh/story/11)
+[**Interactive gallery · Five optimal packings**](https://kiaelen.github.io/packing-in-disks/) · [**全部构型 · 中文互动图解**](https://kiaelen.github.io/packing-in-disks/#zh/home)
+
+Compare all five constructions at one scale. Play the sliding motions, mark the vertices on the rim, or [start with the area bound](https://kiaelen.github.io/packing-in-disks/#home/guide). The bilingual proof explorer has 27 worked steps, each with a question, a solution and links to the argument in the paper.
+
+[Three geometric experiments](https://kiaelen.github.io/packing-in-disks/#home/tools) · [Papers and verification](https://kiaelen.github.io/packing-in-disks/#home/library) · [从面积下界开始](https://kiaelen.github.io/packing-in-disks/#zh/home/guide) · [三个几何小实验](https://kiaelen.github.io/packing-in-disks/#zh/home/tools) · [论文与核验](https://kiaelen.github.io/packing-in-disks/#zh/home/library)
 
 | Shape | English stories | 中文故事 |
 | --- | --- | --- |
@@ -16,6 +20,10 @@ Gold marks the squares whose centers can vary after fixing a common frame. On th
 | Squares | [Ten · Six sliders](https://kiaelen.github.io/packing-in-disks/#story/10) · [Eleven · Four tilted tiles](https://kiaelen.github.io/packing-in-disks/#story/11) · [Twelve · A rigid cross](https://kiaelen.github.io/packing-in-disks/#story/12) | [十块 · 六块能动](https://kiaelen.github.io/packing-in-disks/#zh/story/10) · [十一块 · 四块微斜](https://kiaelen.github.io/packing-in-disks/#zh/story/11) · [十二块 · 唯一的十字](https://kiaelen.github.io/packing-in-disks/#zh/story/12) |
 
 Rotate a [separating line](https://kiaelen.github.io/packing-in-disks/#hexagons/5/mechanism), [try a different packing](https://kiaelen.github.io/packing-in-disks/#play/11), or follow the proof guides for [four](https://kiaelen.github.io/packing-in-disks/#hexagons/proof/4/1) and [five hexagons](https://kiaelen.github.io/packing-in-disks/#hexagons/proof/5/1), [ten](https://kiaelen.github.io/packing-in-disks/#proof/10/1), [eleven](https://kiaelen.github.io/packing-in-disks/#proof/11/1) and [twelve squares](https://kiaelen.github.io/packing-in-disks/#proof/12/1).
+
+For a first derivation, [find the circle that gives two equal 45° arcs](https://kiaelen.github.io/packing-in-disks/#proof/10/2/derive). Then see [why two paths must agree on their shared squares](https://kiaelen.github.io/packing-in-disks/#proof/11/3/derive).
+
+第一次读证明，可以先看[十块里的测试圆为什么选这个半径](https://kiaelen.github.io/packing-in-disks/#zh/proof/10/2/derive)，再试试[十一块里的区间覆盖](https://kiaelen.github.io/packing-in-disks/#zh/proof/11/3/derive)。
 
 ## From one square to twelve
 

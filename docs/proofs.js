@@ -121,6 +121,8 @@ const lessons={
 if(n<10)lessons[n]=HexLessons(ui,n);
 const total=lessons[n].length;
 const [label,title,opening,equation,explanation,why,more,source,ref]=lessons[n][step-1];
+const basics=url('proof',n,step),detail=basics+'/derive';
+const walk=ProofReadings(ui,page);
 const next=step===total?url('verify',n):url('proof',n,step+1);
 const prev=step===1?url('story',n):url('proof',n,step-1);
 const moves=()=>`<div class="turn-page">
@@ -134,10 +136,15 @@ main.innerHTML=`<section class="wrap explorer">
      <h1>${title}</h1><p>${opening}</p><div class="formula">${equation}</div><p>${explanation}</p>
    </article>
    <figure class="diagram" id="diagram" aria-label="${title}"></figure>
-   <div class="go-deeper"><details><summary>${why}</summary><p>${more}</p></details>
+   <div class="go-deeper"><a class="read-steps" href="${detail}">${icon('book',19)}${t('Work through the derivation','跟着推导')}<span aria-hidden="true">↓</span></a><details><summary>${why}</summary><p>${more}</p></details>
     <div class="paper-cite">${icon('document',17)} ${link(source,ref)}</div>${moves()}</div>
  </div>
+ <section class="walk" id="scene-derive" tabindex="-1" aria-labelledby="walk-heading">
+  ${walk.html}
+  <div class="after-walk"><a class="back-to-diagram" href="${basics}">↑ ${t('Back to the diagram','回到本步图解')}</a>${moves()}</div>
+ </section>
  <p class="scope">${t('This guide explains the argument through examples. The','这里通过实例串起证明思路。完整的普适估计、分支论证和等号条件见')} ${link(pdf,t('paper','论文'))} ${t('and the','及')} ${link(src+'Solution.lean',t('Lean proof','Lean 证明'))}${t(' give the full bounds and case analysis.','。')}</p>
 </section>`;
 if(n<10)HexPanel(ui,page,$('#diagram'));else ProofDiagram(ui,page);
+walk.bind();
 }

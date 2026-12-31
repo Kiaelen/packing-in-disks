@@ -37,7 +37,7 @@ if(n===4)return [
  t('The normals are 180° apart. The offsets use up at most 90°, leaving at least 90° between the assigned rays. Four gaps already exhaust the circle. Every inequality around the ring has to be tight.','两根法线相反，两个偏角合计至多 90°，所以指针至少相隔 90°。四段恰好用完一整圈，相邻各对的每一步估计都要取等。')),
  S('envelope',4,t('Read the touching points of two curves','从两条曲线的相遇处读出唯一性'),
  t('Hold the height fixed and sweep the normal. Blue gives the true nearest projection of the tile on the limiting arc. Gold gives the bound. Try the 60° normal, then change the height.','固定高度，转动法线。蓝线是极限弧上那块六边形的真实最小投影，金线是上界。先选 60°，再试着改变高度。'),
- t('For relevant normals, equality survives at 60° throughout the arc. The other chances are at 0° at the bottom and −60° at the top. A tile has two neighbors on opposite sides of its assigned ray, so it cannot use the 60° option for both.','在证明涉及的法线范围内，60° 这一处沿整段弧都能取等。另外两种机会只出现在下端的 0° 和上端的 −60°。一块要同时照顾指针两侧的邻居，不能两次都用 60° 那个选择。'),
+ t('For relevant normals, equality survives at 60° throughout the arc. The other chances are at −60° at the bottom and 0° at the top. A tile has two neighbors on opposite sides of its assigned ray, so it cannot use the 60° option for both.','在证明涉及的法线范围内，60° 这一处沿整段弧都能取等。另外两种机会只出现在下端的 −60° 和上端的 0°。一块要同时照顾指针两侧的邻居，不能两次都用 60° 那个选择。'),
  'H₄ = (21 − √145) / 4',
  t('Every center must therefore be at an endpoint. The offsets on adjacent tiles must add to 90°, so side and tip alternate. Up to rigid motion and relabeling, this recovers exactly the first picture. A fifth direction would require 450°.','每个中心只好落在一个端点。相邻的两个偏角之和必须是 90°，所以平边与尖角交替。除去整体刚体运动和重新编号，只剩开篇那幅图。第五根指针则会让总需求达到 450°。')),
  [
@@ -100,7 +100,7 @@ if(n===10)return [
  '670,000 + 66,300 I + 21,600 K ≤ 999,999',
  t('Apart from K = 2, only I = K = 3 survives. Three inner tiles cut the seven outer positions into groups. There are still arrangements of the counts to rule out.','除 K = 2 外，只剩 I = K = 3 这一支。三块内块把外圈七个位置分成几组。接下来要排除的，就是几组数字沿圆周的不同排法。')),
  S(4,4,t('When eight arcs meet end to end','八段弧首尾相接的那一刻'),
- t('Move a dividing ray in this counting sketch. For three inner tiles, the argument compares the space required by consecutive outer markers with the angles forced by separation of the inner squares. Twelve cyclic cases give incompatible bounds.','在示意图上移动分界射线。假如有三块内块，一方面要给连续的外圈标记留出角度，另一方面内块互不相交也会限制夹角。逐一比较，十二种循环情形都出现上下界冲突。'),
+ t('Move a dividing ray in this counting sketch. For three inner tiles, the argument compares the space required by consecutive outer markers with the angles forced by separation of the inner squares. In the Lean argument the twelve cyclic cases give incompatible bounds.','在示意图上移动分界射线。假如有三块内块，一方面要给连续的外圈标记留出角度，另一方面内块互不相交也会限制夹角。在 Lean 采用的划分中，十二种循环情形都出现上下界冲突。'),
  t('That leaves K = 2. Return to the unit chord and inspect a joint. On one side a tiny radial step outward enters a corner tile. On the other side a step inward enters the neighboring tile. The two behaviors must alternate around the circle.','只剩 K = 2。回到单位弦图，选“看交界点”。从一个公共端点沿半径向外迈一小步就进入角块，向内则进入另一块。这两种角色必须沿圆周交替。'),
  '8 × 45° = 360°',
  t('Exactly four corner tiles are forced. Their vertices touch the wall, so the radius cannot shrink. The remaining freedom is exactly the sliding we started with. Repeating the score count for eleven would require at least 1,000,700.','于是四个角块被确定。它们的顶点触壁，圆再也缩不小。剩下的自由度正是开头那些滑动。若多放一块，同样算分至少需要 1,000,700。')),
